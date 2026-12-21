@@ -1,0 +1,26 @@
+{
+  "type": "entropic_research:circuit_assembly",
+  "duration": 100,
+  "energy_per_tick": 50,
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:copper_coil"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "c:rods/steel"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:electric_motor"
+      }
+    }
+  ]
+}

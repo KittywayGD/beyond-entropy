@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:ingots/bronze"
+    },
+    "C": {
+      "item": "entropic_research:firebrick_casing"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "BFB",
+    "PCP",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:crusher"
+  }
+}

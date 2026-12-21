@@ -1,0 +1,20 @@
+{
+  "type": "entropic_research:mechanical_pressing",
+  "energy_per_tick": 40,
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:polymer_pellet"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:polymer_sheet"
+      }
+    }
+  ]
+}

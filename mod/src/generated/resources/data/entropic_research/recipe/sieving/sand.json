@@ -1,0 +1,57 @@
+{
+  "type": "entropic_research:sieving",
+  "input": {
+    "item": "minecraft:sand"
+  },
+  "outputs": [
+    {
+      "chance": 0.32,
+      "item": {
+        "count": 1,
+        "id": "minecraft:raw_gold"
+      }
+    },
+    {
+      "chance": 0.3,
+      "item": {
+        "count": 1,
+        "id": "minecraft:raw_copper"
+      }
+    },
+    {
+      "chance": 0.28,
+      "item": {
+        "count": 1,
+        "id": "entropic_research:raw_tin"
+      }
+    },
+    {
+      "chance": 0.28,
+      "item": {
+        "count": 1,
+        "id": "minecraft:quartz"
+      }
+    },
+    {
+      "chance": 0.12,
+      "item": {
+        "count": 1,
+        "id": "minecraft:cactus"
+      }
+    },
+    {
+      "chance": 0.12,
+      "item": {
+        "count": 1,
+        "id": "minecraft:kelp"
+      }
+    },
+    {
+      "chance": 0.1,
+      "item": {
+        "count": 1,
+        "id": "minecraft:cocoa_beans"
+      }
+    }
+  ]
+}

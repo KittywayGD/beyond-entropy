@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "entropic_research:item/draconic_singularity_core_t9"
+  }
+}

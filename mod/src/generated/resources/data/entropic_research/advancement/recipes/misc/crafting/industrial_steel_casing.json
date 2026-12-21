@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polymer_sheet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:polymer_sheet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/industrial_steel_casing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polymer_sheet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/industrial_steel_casing"
+    ]
+  }
+}

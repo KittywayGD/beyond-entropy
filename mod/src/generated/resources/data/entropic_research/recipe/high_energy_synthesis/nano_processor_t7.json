@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 300,
+  "energy_per_tick": 8192,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:photonic_wafer_t7"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:arcane_processor_t5"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:singularity_conduit_t6"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:nano_processor_t7"
+      }
+    }
+  ]
+}

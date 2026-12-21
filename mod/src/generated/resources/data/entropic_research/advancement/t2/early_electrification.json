@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t1/steel_metallurgy",
+  "criteria": {
+    "completed_early_electrification": {
+      "conditions": {
+        "research_id": "early_electrification"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.early_electrification.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:basic_circuit"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.early_electrification.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_early_electrification"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

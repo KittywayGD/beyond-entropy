@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t11/event_horizon_mechanics",
+  "criteria": {
+    "formed_entropy_reverser": {
+      "conditions": {
+        "multiblock_id": "entropy_reverser"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.entropy_reverser_formed.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:entropy_reverser_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.entropy_reverser_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_entropy_reverser"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

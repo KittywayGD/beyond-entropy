@@ -1,0 +1,43 @@
+{
+  "type": "entropic_research:entropy_reversal",
+  "duration": 600,
+  "energy_per_tick": 32768,
+  "fluid_input": {
+    "amount": 4000,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 16,
+      "ingredient": {
+        "item": "entropic_research:microprocessor_t4"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:convergence_core_t5"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:singularity_conduit_t6"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:stellar_navigation_core_t8"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:omniversal_archive"
+      }
+    }
+  ]
+}

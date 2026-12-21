@@ -1,0 +1,437 @@
+package com.beyondentropy.entropicresearch.machine;
+
+import com.beyondentropy.entropicresearch.machine.upgrade.IUpgradeableMachine;
+import com.beyondentropy.entropicresearch.machine.upgrade.MachineUpgradeContainer;
+import com.beyondentropy.entropicresearch.recipe.AbstractProcessingRecipe;
+import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
+import com.beyondentropy.entropicresearch.recipe.IngredientWithCount;
+import com.beyondentropy.entropicresearch.recipe.MachineRecipeInput;
+import com.beyondentropy.entropicresearch.recipe.RecipeCacheInvalidator;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Socle serveur réutilisable pour les machines mono-bloc d'Entropic Research (CORE-04..CORE-10, MACH-01).
+ * - Simulation strictement côté serveur
+ * - Cache de recette invalidé sur changement d'entrée
+ * - Consommation atomique et blocage propre si sorties pleines ou énergie insuffisante
+ */
+public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRecipe>
+        extends BlockEntity implements MenuProvider, IUpgradeableMachine {
+
+    public static final int DATA_PROGRESS = 0;
+    public static final int DATA_MAX_PROGRESS = 1;
+    public static final int DATA_ENERGY_LO = 2;
+    public static final int DATA_ENERGY_HI = 3;
+    public static final int DATA_MAX_ENERGY_LO = 4;
+    public static final int DATA_MAX_ENERGY_HI = 5;
+    public static final int DATA_STATE = 6;
+    public static final int DATA_COUNT = 7;
+
+    protected final int inputSlotCount;
+    protected final int outputSlotCount;
+    protected final ItemStackHandler inventory;
+    protected final IItemHandler automationItemHandler;
+    protected final MachineEnergyStorage energyStorage;
+    protected final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
+
+    protected int progress = 0;
+    protected int maxProgress = 0;
+    protected MachineState machineState = MachineState.IDLE;
+
+    private boolean recipeDirty = true;
+    private long cachedRecipeEpoch = -1L;
+    @Nullable
+    private RecipeHolder<R> cachedRecipe;
+
+    protected final ContainerData containerData = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case DATA_PROGRESS -> progress;
+                case DATA_MAX_PROGRESS -> maxProgress;
+                case DATA_ENERGY_LO -> energyStorage.getEnergyStored() & 0xFFFF;
+                case DATA_ENERGY_HI -> (energyStorage.getEnergyStored() >>> 16) & 0xFFFF;
+                case DATA_MAX_ENERGY_LO -> energyStorage.getMaxEnergyStored() & 0xFFFF;
+                case DATA_MAX_ENERGY_HI -> (energyStorage.getMaxEnergyStored() >>> 16) & 0xFFFF;
+                case DATA_STATE -> machineState.ordinal();
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            switch (index) {
+                case DATA_PROGRESS -> progress = value;
+                case DATA_MAX_PROGRESS -> maxProgress = value;
+                case DATA_ENERGY_LO -> {
+                    int hi = energyStorage.getEnergyStored() & 0xFFFF0000;
+                    energyStorage.setEnergy(hi | (value & 0xFFFF));
+                }
+                case DATA_ENERGY_HI -> {
+                    int lo = energyStorage.getEnergyStored() & 0xFFFF;
+                    energyStorage.setEnergy(((value & 0xFFFF) << 16) | lo);
+                }
+                case DATA_STATE -> machineState = MachineState.byOrdinal(value);
+                default -> {
+                    // Max energy is constant on client sync
+                }
+            }
+        }
+
+        @Override
+        public int getCount() {
+            return DATA_COUNT;
+        }
+    };
+
+    protected AbstractMachineBlockEntity(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state,
+            int inputSlotCount,
+            int outputSlotCount,
+            int energyCapacity,
+            int maxEnergyReceive
+    ) {
+        super(type, pos, state);
+        this.inputSlotCount = inputSlotCount;
+        this.outputSlotCount = outputSlotCount;
+        this.inventory = new ItemStackHandler(inputSlotCount + outputSlotCount) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                if (slot < inputSlotCount) {
+                    recipeDirty = true;
+                }
+                setChanged();
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return slot >= 0 && slot < inputSlotCount;
+            }
+        };
+        this.automationItemHandler = new SidedItemHandler(this.inventory, inputSlotCount);
+        this.energyStorage = new MachineEnergyStorage(energyCapacity, maxEnergyReceive, 0, this::setChanged);
+    }
+
+    protected abstract RecipeType<R> getRecipeType();
+
+    public ItemStackHandler getInventory() {
+        return inventory;
+    }
+
+    public IItemHandler getAutomationItemHandler(@Nullable Direction side) {
+        return automationItemHandler;
+    }
+
+    public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        return energyStorage;
+    }
+
+    public ContainerData getContainerData() {
+        return containerData;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    public MachineState getMachineState() {
+        return machineState;
+    }
+
+    @Override
+    public MachineUpgradeContainer getUpgrades() {
+        return upgrades;
+    }
+
+    @Override
+    public void onUpgradesChanged() {
+        this.recipeDirty = true;
+        setChanged();
+    }
+
+    public void serverTick(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide) {
+            return;
+        }
+
+        R recipe = resolveActiveRecipe(level);
+        if (recipe == null) {
+            resetProgress();
+            updateMachineState(level, pos, state, MachineState.IDLE);
+            return;
+        }
+
+        int batch = computeParallelBatch(recipe);
+        if (batch <= 0) {
+            updateMachineState(level, pos, state, MachineState.BLOCKED_OUTPUT);
+            return;
+        }
+
+        this.maxProgress = upgrades.effectiveDuration(recipe.durationTicks());
+
+        int energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
+        if (!energyStorage.hasEnergy(energyCost)) {
+            // Si le batch complet dépasse le buffer/énergie dispo, tente de tourner en batch 1
+            if (batch > 1) {
+                int singleCost = upgrades.effectiveEnergy(recipe.energyPerTick(), 1);
+                if (energyStorage.hasEnergy(singleCost)) {
+                    batch = 1;
+                    energyCost = singleCost;
+                } else {
+                    updateMachineState(level, pos, state, MachineState.NO_ENERGY);
+                    return;
+                }
+            } else {
+                updateMachineState(level, pos, state, MachineState.NO_ENERGY);
+                return;
+            }
+        }
+
+        energyStorage.consumeInternal(energyCost);
+        this.progress++;
+        updateMachineState(level, pos, state, MachineState.WORKING);
+
+        if (this.progress >= this.maxProgress) {
+            int maxExec = upgrades.maxParallel();
+            for (int i = 0; i < maxExec; i++) {
+                if (!recipe.matches(buildRecipeInput(), level) || !canInsertAllOutputs(recipe.outputs())) {
+                    break;
+                }
+                completeRecipe(level, recipe);
+            }
+            this.progress = 0;
+            this.recipeDirty = true;
+        }
+
+        setChanged();
+    }
+
+    private int computeParallelBatch(R recipe) {
+        if (!canInsertAllOutputs(recipe.outputs())) {
+            return 0;
+        }
+        int maxPar = upgrades.maxParallel();
+        if (maxPar <= 1) {
+            return 1;
+        }
+        int available = maxPar;
+        for (IngredientWithCount required : recipe.inputs()) {
+            int total = 0;
+            for (int slot = 0; slot < inputSlotCount; slot++) {
+                ItemStack st = inventory.getStackInSlot(slot);
+                if (!st.isEmpty() && required.ingredient().test(st)) {
+                    total += st.getCount();
+                }
+            }
+            available = Math.min(available, total / Math.max(1, required.count()));
+        }
+        return Math.max(1, available);
+    }
+
+    @Nullable
+    private R resolveActiveRecipe(Level level) {
+        long currentEpoch = RecipeCacheInvalidator.currentEpoch();
+        MachineRecipeInput input = buildRecipeInput();
+        if (!recipeDirty && cachedRecipeEpoch == currentEpoch && cachedRecipe != null) {
+            if (cachedRecipe.value().matches(input, level)) {
+                return cachedRecipe.value();
+            }
+        }
+        recipeDirty = false;
+        cachedRecipeEpoch = currentEpoch;
+        Optional<RecipeHolder<R>> found = level.getRecipeManager().getRecipeFor(getRecipeType(), input, level);
+        cachedRecipe = found.orElse(null);
+        return cachedRecipe != null ? cachedRecipe.value() : null;
+    }
+
+    private MachineRecipeInput buildRecipeInput() {
+        List<ItemStack> stacks = new ArrayList<>(inputSlotCount);
+        for (int i = 0; i < inputSlotCount; i++) {
+            stacks.add(inventory.getStackInSlot(i));
+        }
+        return new MachineRecipeInput(stacks);
+    }
+
+    private boolean canInsertAllOutputs(List<ChanceOutput> outputs) {
+        // Simulation atomique sur une copie des slots de sortie pour gérer plusieurs sorties sans fuite ni duplication.
+        List<ItemStack> simulated = new ArrayList<>(outputSlotCount);
+        for (int i = 0; i < outputSlotCount; i++) {
+            simulated.add(inventory.getStackInSlot(inputSlotCount + i).copy());
+        }
+
+        for (ChanceOutput chanceOutput : outputs) {
+            ItemStack toInsert = chanceOutput.stack().copy();
+            if (toInsert.isEmpty()) {
+                continue;
+            }
+            if (!simulateInsert(simulated, toInsert)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean simulateInsert(List<ItemStack> slots, ItemStack stack) {
+        int remaining = stack.getCount();
+        int maxStackSize = stack.getMaxStackSize();
+
+        for (int i = 0; i < slots.size() && remaining > 0; i++) {
+            ItemStack existing = slots.get(i);
+            if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(existing, stack)) {
+                int space = Math.min(inventory.getSlotLimit(inputSlotCount + i), maxStackSize) - existing.getCount();
+                if (space > 0) {
+                    int moved = Math.min(space, remaining);
+                    existing.grow(moved);
+                    remaining -= moved;
+                }
+            }
+        }
+
+        for (int i = 0; i < slots.size() && remaining > 0; i++) {
+            if (slots.get(i).isEmpty()) {
+                int moved = Math.min(Math.min(inventory.getSlotLimit(inputSlotCount + i), maxStackSize), remaining);
+                ItemStack placed = stack.copy();
+                placed.setCount(moved);
+                slots.set(i, placed);
+                remaining -= moved;
+            }
+        }
+
+        return remaining == 0;
+    }
+
+    private void completeRecipe(Level level, R recipe) {
+        // 1. Consommer exactement les entrées requises
+        boolean[] consumedSlots = new boolean[inputSlotCount];
+        for (IngredientWithCount required : recipe.inputs()) {
+            for (int slot = 0; slot < inputSlotCount; slot++) {
+                if (!consumedSlots[slot] && required.test(inventory.getStackInSlot(slot))) {
+                    inventory.extractItem(slot, required.count(), false);
+                    consumedSlots[slot] = true;
+                    break;
+                }
+            }
+        }
+
+        // 2. Insérer les sorties tirées (garanties d'avoir la place grâce à canInsertAllOutputs)
+        for (ChanceOutput chanceOutput : recipe.outputs()) {
+            ItemStack rolled = chanceOutput.roll(level.random);
+            if (rolled.isEmpty()) {
+                continue;
+            }
+            insertIntoOutputSlots(rolled);
+        }
+    }
+
+    private void insertIntoOutputSlots(ItemStack stack) {
+        ItemStack remaining = stack.copy();
+        for (int i = 0; i < outputSlotCount && !remaining.isEmpty(); i++) {
+            int slot = inputSlotCount + i;
+            ItemStack existing = inventory.getStackInSlot(slot);
+            if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(existing, remaining)) {
+                int space = Math.min(inventory.getSlotLimit(slot), remaining.getMaxStackSize()) - existing.getCount();
+                if (space > 0) {
+                    int moved = Math.min(space, remaining.getCount());
+                    existing.grow(moved);
+                    inventory.setStackInSlot(slot, existing);
+                    remaining.shrink(moved);
+                }
+            }
+        }
+        for (int i = 0; i < outputSlotCount && !remaining.isEmpty(); i++) {
+            int slot = inputSlotCount + i;
+            if (inventory.getStackInSlot(slot).isEmpty()) {
+                int moved = Math.min(Math.min(inventory.getSlotLimit(slot), remaining.getMaxStackSize()), remaining.getCount());
+                ItemStack placed = remaining.copy();
+                placed.setCount(moved);
+                inventory.setStackInSlot(slot, placed);
+                remaining.shrink(moved);
+            }
+        }
+    }
+
+    private void resetProgress() {
+        if (this.progress != 0 || this.maxProgress != 0) {
+            this.progress = 0;
+            this.maxProgress = 0;
+            setChanged();
+        }
+    }
+
+    private void updateMachineState(Level level, BlockPos pos, BlockState state, MachineState newState) {
+        boolean shouldWork = newState == MachineState.WORKING;
+        if (this.machineState != newState) {
+            this.machineState = newState;
+            setChanged();
+        }
+        if (state.hasProperty(AbstractMachineBlock.WORKING) && state.getValue(AbstractMachineBlock.WORKING) != shouldWork) {
+            level.setBlock(pos, state.setValue(AbstractMachineBlock.WORKING, shouldWork), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    public void dropContents(Level level, BlockPos pos) {
+        List<ItemStack> upgDrops = upgrades.toItemStacks();
+        SimpleContainer container = new SimpleContainer(inventory.getSlots() + upgDrops.size());
+        for (int i = 0; i < inventory.getSlots(); i++) {
+            container.setItem(i, inventory.getStackInSlot(i));
+        }
+        for (int i = 0; i < upgDrops.size(); i++) {
+            container.setItem(inventory.getSlots() + i, upgDrops.get(i));
+        }
+        upgrades.clear();
+        Containers.dropContents(level, pos, container);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Inventory", inventory.serializeNBT(registries));
+        tag.putInt("Progress", progress);
+        tag.putInt("MaxProgress", maxProgress);
+        tag.putInt("Energy", energyStorage.getEnergyStored());
+        tag.putInt("MachineState", machineState.ordinal());
+        upgrades.save(tag);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Inventory")) {
+            inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+        }
+        this.progress = tag.getInt("Progress");
+        this.maxProgress = tag.getInt("MaxProgress");
+        this.energyStorage.setEnergy(tag.getInt("Energy"));
+        this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
+        this.upgrades.load(tag);
+        this.recipeDirty = true;
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:copper_coil"
+    },
+    "D": {
+      "item": "minecraft:redstone"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SRS",
+    "CDC",
+    "SRS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:electric_motor"
+  }
+}

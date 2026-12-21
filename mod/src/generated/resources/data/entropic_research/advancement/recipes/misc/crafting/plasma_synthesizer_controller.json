@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_convergence_core_t5": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:convergence_core_t5"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/plasma_synthesizer_controller"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_convergence_core_t5"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/plasma_synthesizer_controller"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_neural_data_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:neural_data_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/lithography_mask"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_neural_data_core"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/lithography_mask"
+    ]
+  }
+}

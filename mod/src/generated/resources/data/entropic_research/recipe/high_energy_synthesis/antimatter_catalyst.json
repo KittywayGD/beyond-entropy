@@ -1,0 +1,35 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 280,
+  "energy_per_tick": 6144,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:stabilized_plasma_cell"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:entropic_infusion_matrix"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:nether_star"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:antimatter_catalyst"
+      }
+    }
+  ]
+}

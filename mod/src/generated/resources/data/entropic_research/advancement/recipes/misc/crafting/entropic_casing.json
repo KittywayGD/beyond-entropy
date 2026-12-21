@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chronos_stabilizer_t11": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:chronos_stabilizer_t11"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/entropic_casing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chronos_stabilizer_t11"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/entropic_casing"
+    ]
+  }
+}

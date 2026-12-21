@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.beyondentropy.entropicresearch.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.beyondentropy.entropicresearch.mixin.ERMixinPlugin",
+  "mixins": [
+    "compat.BeePollinateGoalCaptureMixin",
+    "compat.BeePollinateGoalFixMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

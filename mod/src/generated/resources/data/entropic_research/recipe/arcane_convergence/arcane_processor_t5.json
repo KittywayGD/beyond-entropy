@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:arcane_convergence",
+  "energy_per_tick": 640,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:microprocessor_t4"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:arcane_substrate"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:diamond"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:arcane_processor_t5"
+      }
+    }
+  ]
+}

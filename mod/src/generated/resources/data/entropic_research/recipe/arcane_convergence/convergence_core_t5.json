@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:arcane_convergence",
+  "duration": 360,
+  "energy_per_tick": 1024,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:arcane_processor_t5"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:entropic_infusion_matrix"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:nether_star"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:convergence_core_t5"
+      }
+    }
+  ]
+}

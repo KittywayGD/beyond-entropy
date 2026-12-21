@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t3/polymer_chemistry",
+  "criteria": {
+    "formed_distillation_tower": {
+      "conditions": {
+        "multiblock_id": "distillation_tower"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.distillation_tower_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:distillation_tower_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.distillation_tower_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_distillation_tower"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

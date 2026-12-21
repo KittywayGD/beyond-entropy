@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "entropic_research:basic_circuit"
+    },
+    "C": {
+      "item": "entropic_research:copper_coil"
+    },
+    "L": {
+      "item": "minecraft:lapis_block"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SLS",
+    "CBC",
+    "SLS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:efficiency_upgrade"
+  }
+}

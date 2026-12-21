@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t6/high_energy_physics",
+  "criteria": {
+    "completed_nanoscale_photonics": {
+      "conditions": {
+        "research_id": "nanoscale_photonics"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.nanoscale_photonics.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:nano_processor_t7"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.nanoscale_photonics.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_nanoscale_photonics"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

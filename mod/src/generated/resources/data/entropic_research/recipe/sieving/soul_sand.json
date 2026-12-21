@@ -1,0 +1,50 @@
+{
+  "type": "entropic_research:sieving",
+  "input": {
+    "item": "minecraft:soul_sand"
+  },
+  "outputs": [
+    {
+      "chance": 0.65,
+      "item": {
+        "count": 2,
+        "id": "minecraft:quartz"
+      }
+    },
+    {
+      "chance": 0.35,
+      "item": {
+        "count": 1,
+        "id": "minecraft:glowstone_dust"
+      }
+    },
+    {
+      "chance": 0.25,
+      "item": {
+        "count": 1,
+        "id": "minecraft:nether_wart"
+      }
+    },
+    {
+      "chance": 0.25,
+      "item": {
+        "count": 1,
+        "id": "minecraft:blaze_powder"
+      }
+    },
+    {
+      "chance": 0.12,
+      "item": {
+        "count": 1,
+        "id": "minecraft:ghast_tear"
+      }
+    },
+    {
+      "chance": 0.03,
+      "item": {
+        "count": 1,
+        "id": "minecraft:ancient_debris"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1269 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "mekanism"
+	group: "1000000000000002"
+	icon: {
+		id: "mekanism:metallurgic_infuser"
+	}
+	id: "2000000000005000"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "mekanism:metallurgic_infuser"
+			}
+			id: "2000000000005001"
+			rewards: [
+				{
+					id: "4000000000500101"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000500101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000005001"]
+			id: "2000000000005002"
+			rewards: [
+				{
+					id: "4000000000500201"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000500201"
+					item: {
+						count: 1
+						id: "mekanism:metallurgic_infuser"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000500202"
+					item: {
+						count: 1
+						id: "mekanism:alloy_infused"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000500203"
+					item: {
+						count: 1
+						id: "mekanism:basic_control_circuit"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000005002"]
+			id: "2000000000005003"
+			rewards: [
+				{
+					id: "4000000000500301"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000500301"
+					item: {
+						count: 1
+						id: "mekanism:steel_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000500302"
+					item: {
+						count: 1
+						id: "mekanism:enrichment_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000005003"]
+			id: "2000000000005004"
+			rewards: [
+				{
+					id: "4000000000500401"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000500401"
+					item: {
+						count: 1
+						id: "mekanism:crusher"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000500402"
+					item: {
+						count: 1
+						id: "mekanism:energized_smelter"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000005002"]
+			id: "2000000000005005"
+			rewards: [
+				{
+					id: "4000000000500501"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000500501"
+					item: {
+						count: 1
+						id: "mekanism:configurator"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000500502"
+					item: {
+						count: 1
+						id: "mekanism:basic_universal_cable"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000500503"
+					item: {
+						count: 1
+						id: "mekanism:basic_pressurized_tube"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000005002"]
+			id: "2000000000005006"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000500601"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000500601"
+					item: {
+						count: 1
+						id: "mekanismgenerators:wind_generator"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000500602"
+					item: {
+						count: 1
+						id: "mekanismgenerators:bio_generator"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000005003"]
+			id: "2000000000005007"
+			rewards: [
+				{
+					id: "4000000000500701"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000500701"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_speed"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000500702"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_energy"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000500703"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_muffling"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000005007"]
+			id: "2000000000005008"
+			rewards: [
+				{
+					id: "4000000000500801"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000500801"
+					item: {
+						count: 1
+						id: "mekanism:basic_tier_installer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000500802"
+					item: {
+						count: 1
+						id: "mekanism:advanced_tier_installer"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000005008"]
+			id: "2000000000005009"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000500901"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000500901"
+					item: {
+						count: 1
+						id: "mekanism:elite_tier_installer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000500902"
+					item: {
+						count: 1
+						id: "mekanism:ultimate_tier_installer"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000005003"]
+			id: "200000000000500A"
+			rewards: [
+				{
+					id: "4000000000500A01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000500A01"
+					item: {
+						count: 1
+						id: "mekanism:alloy_reinforced"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000500A02"
+					item: {
+						count: 1
+						id: "mekanism:advanced_control_circuit"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000500A"]
+			id: "200000000000500B"
+			rewards: [
+				{
+					id: "4000000000500B01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000500B01"
+					item: {
+						count: 1
+						id: "mekanism:alloy_atomic"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000500B02"
+					item: {
+						count: 1
+						id: "mekanism:elite_control_circuit"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000500B03"
+					item: {
+						count: 1
+						id: "mekanism:ultimate_control_circuit"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000005003"]
+			id: "200000000000500C"
+			rewards: [
+				{
+					id: "4000000000500C01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000500C01"
+					item: {
+						count: 1
+						id: "mekanism:electrolytic_separator"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000500C"]
+			id: "200000000000500D"
+			rewards: [
+				{
+					id: "4000000000500D01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000500D01"
+					item: {
+						count: 1
+						id: "mekanism:pressurized_reaction_chamber"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000500D02"
+					item: {
+						count: 1
+						id: "mekanism:hdpe_pellet"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000500D03"
+					item: {
+						count: 1
+						id: "mekanism:hdpe_sheet"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000500D"]
+			id: "200000000000500E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000500E01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000500E01"
+					item: {
+						count: 1
+						id: "mekanismgenerators:gas_burning_generator"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["200000000000500C"]
+			id: "200000000000500F"
+			rewards: [
+				{
+					id: "4000000000500F01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000500F01"
+					item: {
+						count: 1
+						id: "mekanism:purification_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000500F"]
+			id: "2000000000005010"
+			rewards: [
+				{
+					id: "4000000000501001"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000501001"
+					item: {
+						count: 1
+						id: "mekanism:thermal_evaporation_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000501002"
+					item: {
+						count: 1
+						id: "mekanism:thermal_evaporation_block"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000501003"
+					item: {
+						count: 1
+						id: "mekanism:thermal_evaporation_valve"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"200000000000500F"
+				"2000000000005010"
+			]
+			id: "2000000000005011"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000501101"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000501101"
+					item: {
+						count: 1
+						id: "mekanism:chemical_injection_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501102"
+					item: {
+						count: 1
+						id: "mekanism:chemical_infuser"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000005011"]
+			id: "2000000000005012"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000501201"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000501201"
+					item: {
+						count: 1
+						id: "mekanism:chemical_dissolution_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501202"
+					item: {
+						count: 1
+						id: "mekanism:chemical_washer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501203"
+					item: {
+						count: 1
+						id: "mekanism:chemical_crystallizer"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["200000000000500B"]
+			id: "2000000000005013"
+			rewards: [
+				{
+					id: "4000000000501301"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000501301"
+					item: {
+						count: 1
+						id: "mekanism:jetpack"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501302"
+					item: {
+						count: 1
+						id: "mekanism:free_runners"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501303"
+					item: {
+						count: 1
+						id: "mekanism:atomic_disassembler"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000500B"]
+			id: "2000000000005014"
+			rewards: [
+				{
+					id: "4000000000501401"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000501401"
+					item: {
+						count: 1
+						id: "mekanism:digital_miner"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000005014"]
+			id: "2000000000005015"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000501501"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000501501"
+					item: {
+						count: 1
+						id: "mekanism:teleporter"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501502"
+					item: {
+						count: 1
+						id: "mekanism:portable_teleporter"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["200000000000500B"]
+			id: "2000000000005016"
+			rewards: [
+				{
+					id: "4000000000501601"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000501601"
+					item: {
+						count: 1
+						id: "mekanism:rotary_condensentrator"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000501602"
+					item: {
+						count: 1
+						id: "mekanism:dynamic_tank"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000005016"]
+			id: "2000000000005017"
+			rewards: [
+				{
+					id: "4000000000501701"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000501701"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fission_reactor_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000501702"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fission_reactor_port"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000501703"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fission_fuel_assembly"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000501704"
+					item: {
+						count: 1
+						id: "mekanismgenerators:control_rod_assembly"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000005017"]
+			id: "2000000000005018"
+			rewards: [
+				{
+					id: "4000000000501801"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000501801"
+					item: {
+						count: 1
+						id: "mekanismgenerators:turbine_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000501802"
+					item: {
+						count: 1
+						id: "mekanismgenerators:turbine_rotor"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000501803"
+					item: {
+						count: 1
+						id: "mekanismgenerators:turbine_blade"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501804"
+					item: {
+						count: 1
+						id: "mekanismgenerators:rotational_complex"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000501805"
+					item: {
+						count: 1
+						id: "mekanismgenerators:electromagnetic_coil"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000005017"]
+			id: "2000000000005019"
+			rewards: [
+				{
+					id: "4000000000501901"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000501901"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000501902"
+					item: {
+						count: 1
+						id: "mekanism:sps_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000501903"
+					item: {
+						count: 1
+						id: "mekanism:sps_port"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000005019"]
+			id: "200000000000501A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000501A01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000501A01"
+					item: {
+						count: 1
+						id: "mekanism:qio_drive_array"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501A02"
+					item: {
+						count: 1
+						id: "mekanism:qio_dashboard"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501A03"
+					item: {
+						count: 1
+						id: "mekanism:qio_drive_base"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501A04"
+					item: {
+						count: 1
+						id: "mekanism:portable_qio_dashboard"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000005010"
+				"2000000000005016"
+			]
+			id: "200000000000501B"
+			rewards: [
+				{
+					id: "4000000000501B01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000501B01"
+					item: {
+						count: 1
+						id: "mekanismgenerators:deuterium_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501B02"
+					item: {
+						count: 1
+						id: "mekanismgenerators:tritium_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501B03"
+					item: {
+						count: 1
+						id: "mekanismgenerators:hohlraum"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"200000000000501B"
+				"2000000000005018"
+			]
+			id: "200000000000501C"
+			rewards: [
+				{
+					id: "4000000000501C01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000501C01"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fusion_reactor_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000501C02"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fusion_reactor_frame"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000501C03"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fusion_reactor_port"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501C04"
+					item: {
+						count: 1
+						id: "mekanismgenerators:laser_focus_matrix"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"2000000000005019"
+				"200000000000501C"
+			]
+			id: "200000000000501D"
+			rewards: [
+				{
+					id: "4000000000501D01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000501D01"
+					item: {
+						count: 1
+						id: "mekanism:mekasuit_helmet"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501D02"
+					item: {
+						count: 1
+						id: "mekanism:mekasuit_bodyarmor"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501D03"
+					item: {
+						count: 1
+						id: "mekanism:mekasuit_pants"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501D04"
+					item: {
+						count: 1
+						id: "mekanism:mekasuit_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000005002"]
+			id: "200000000000501E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000501E01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000501E01"
+					item: {
+						count: 1
+						id: "mekanism:basic_logistical_transporter"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000501E02"
+					item: {
+						count: 1
+						id: "mekanism:basic_mechanical_pipe"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000005007"]
+			id: "200000000000501F"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000501F01"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000501F01"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_chemical"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000501F02"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_filter"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000005018"]
+			id: "2000000000005020"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000502001"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000502001"
+					item: {
+						count: 1
+						id: "mekanismgenerators:saturating_condenser"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000502002"
+					item: {
+						count: 1
+						id: "mekanismgenerators:turbine_vent"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["200000000000501A"]
+			id: "2000000000005021"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000502101"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000502101"
+					item: {
+						count: 1
+						id: "mekanism:qio_importer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000502102"
+					item: {
+						count: 1
+						id: "mekanism:qio_exporter"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["200000000000501D"]
+			id: "2000000000005022"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000502201"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000502201"
+					item: {
+						count: 1
+						id: "mekanism:module_jetpack_unit"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 2.5d
+		}
+	]
+}

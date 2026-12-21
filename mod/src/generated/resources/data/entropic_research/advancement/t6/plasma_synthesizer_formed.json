@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t5/arcane_convergence",
+  "criteria": {
+    "formed_plasma_synthesizer": {
+      "conditions": {
+        "multiblock_id": "plasma_synthesizer"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.plasma_synthesizer_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:plasma_synthesizer_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.plasma_synthesizer_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_plasma_synthesizer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

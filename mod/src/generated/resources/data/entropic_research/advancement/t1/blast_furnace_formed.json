@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t0/primitive_metallurgy",
+  "criteria": {
+    "formed_blast_furnace": {
+      "conditions": {
+        "multiblock_id": "blast_furnace"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.blast_furnace_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:blast_furnace_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.blast_furnace_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_blast_furnace"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:paper"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "pattern": [
+    "CBC",
+    "PTP",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:research_bench"
+  }
+}

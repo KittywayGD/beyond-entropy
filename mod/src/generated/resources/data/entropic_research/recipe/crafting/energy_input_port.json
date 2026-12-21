@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:industrial_steel_casing"
+    },
+    "K": {
+      "item": "entropic_research:copper_coil"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "pattern": [
+    " K ",
+    "CRC",
+    " K "
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:energy_input_port"
+  }
+}

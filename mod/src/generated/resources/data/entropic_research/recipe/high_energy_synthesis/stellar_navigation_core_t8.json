@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 320,
+  "energy_per_tick": 12288,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:orbital_alloy_t8"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:cryogenic_quantum_chip"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:singularity_conduit_t6"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:stellar_navigation_core_t8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "entropic_research:dna_sequencing",
+  "duration": 120,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "entropic_research:dna_sample_empty"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:honeycomb"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:dna_sample_sequenced"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "entropic_research:mutagenic_enzyme"
+      }
+    }
+  ]
+}

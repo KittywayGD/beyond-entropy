@@ -1,0 +1,29 @@
+{
+  "type": "entropic_research:cleanroom_fabrication",
+  "duration": 160,
+  "fluid_input": {
+    "amount": 250,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "entropic_research:etched_wafer"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "c:ingots/gold"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:logic_die"
+      }
+    }
+  ]
+}

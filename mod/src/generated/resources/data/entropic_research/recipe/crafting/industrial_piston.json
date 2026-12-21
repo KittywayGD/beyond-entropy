@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:gears/bronze"
+    },
+    "M": {
+      "item": "entropic_research:electric_motor"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "RMR",
+    "SGS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:industrial_piston"
+  }
+}

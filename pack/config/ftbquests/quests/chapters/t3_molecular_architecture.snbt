@@ -1,0 +1,1230 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t3_molecular_architecture"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:chemical_reactor"
+	}
+	id: "2000000000000300"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2000000000000210"]
+			icon: {
+				id: "entropic_research:chemical_reactor"
+			}
+			id: "2000000000000301"
+			rewards: [
+				{
+					id: "4000000000030101"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000030101"
+					type: "checkmark"
+				}
+			]
+			x: -8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000301"]
+			id: "2000000000000302"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000030201"
+					item: {
+						count: 1
+						id: "entropic_research:basic_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000030202"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000030201"
+					item: {
+						count: 1
+						id: "entropic_research:chemical_reactor"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000302"]
+			id: "2000000000000303"
+			rewards: [
+				{
+					id: "4000000000030301"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000030301"
+					item: {
+						count: 1
+						id: "entropic_research:solvent_bucket"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000030302"
+					item: {
+						count: 1
+						id: "entropic_research:chemical_catalyst"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000303"]
+			id: "2000000000000320"
+			rewards: [
+				{
+					id: "4000000000032001"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000032001"
+					item: {
+						count: 1
+						id: "minecraft:sugar_cane"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032002"
+					item: {
+						count: 1
+						id: "entropic_research:chemical_catalyst"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000302"]
+			id: "2000000000000321"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032101"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000032101"
+					item: {
+						count: 1
+						id: "entropic_research:chemical_reactor"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000303"]
+			id: "2000000000000304"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000030401"
+					item: {
+						count: 1
+						id: "entropic_research:polymer_pellet"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000030402"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000030401"
+					item: {
+						count: 1
+						id: "entropic_research:polymer_pellet"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000030402"
+					item: {
+						count: 1
+						id: "entropic_research:polymer_sheet"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000304"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000305"
+			rewards: [
+				{
+					id: "4000000000030501"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t3/polymer_chemistry"
+					criterion: ""
+					id: "3000000000030501"
+					type: "advancement"
+				}
+			]
+			x: -0.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000304"]
+			id: "2000000000000306"
+			rewards: [
+				{
+					id: "4000000000030601"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000030601"
+					item: {
+						count: 1
+						id: "mekanism:metallurgic_infuser"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000030602"
+					item: {
+						count: 1
+						id: "mekanism:alloy_infused"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000030603"
+					item: {
+						count: 1
+						id: "mekanism:basic_control_circuit"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2000000000000306"]
+			id: "2000000000000322"
+			rewards: [
+				{
+					id: "4000000000032201"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000032201"
+					item: {
+						count: 1
+						id: "mekanism:steel_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032202"
+					item: {
+						count: 1
+						id: "mekanism:enrichment_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032203"
+					item: {
+						count: 1
+						id: "mekanism:electrolytic_separator"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2000000000000322"]
+			id: "2000000000000323"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032301"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000032301"
+					item: {
+						count: 1
+						id: "mekanism:purification_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032302"
+					item: {
+						count: 1
+						id: "mekanism:pressurized_reaction_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2000000000000322"]
+			id: "2000000000000324"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032401"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000032401"
+					item: {
+						count: 1
+						id: "mekanism:alloy_reinforced"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000032402"
+					item: {
+						count: 1
+						id: "mekanism:advanced_control_circuit"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"2000000000000304"
+				"2000000000000305"
+			]
+			id: "2000000000000309"
+			rewards: [
+				{
+					id: "4000000000030901"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000030901"
+					item: {
+						count: 1
+						id: "productivebees:advanced_oak_beehive"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000030902"
+					item: {
+						count: 1
+						id: "productivebees:expansion_box_oak"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000030903"
+					item: {
+						count: 1
+						id: "productivebees:sturdy_bee_cage"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000000309"]
+			id: "2000000000000325"
+			rewards: [
+				{
+					id: "4000000000032501"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000032501"
+					item: {
+						count: 1
+						id: "productivebees:centrifuge"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032502"
+					item: {
+						count: 1
+						id: "productivebees:gene_indexer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032503"
+					item: {
+						count: 1
+						id: "productivebees:incubator"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000000325"]
+			id: "2000000000000310"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000031001"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_empty"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000031002"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000031001"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_empty"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000031002"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_sequenced"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000000310"]
+			id: "2000000000000326"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032601"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000032601"
+					item: {
+						count: 1
+						id: "productivebees:powered_centrifuge"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000032602"
+					item: {
+						count: 1
+						id: "productivebees:honey_treat"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000000304"]
+			id: "2000000000000308"
+			rewards: [
+				{
+					count: 2
+					id: "4000000000030801"
+					item: {
+						count: 1
+						id: "entropic_research:polymer_sheet"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000030802"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000030801"
+					item: {
+						count: 1
+						id: "entropic_research:neural_data_core"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["2000000000000308"]
+			id: "2000000000000327"
+			rewards: [
+				{
+					id: "4000000000032701"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000032701"
+					item: {
+						count: 1
+						id: "hostilenetworks:deep_learner"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000032702"
+					item: {
+						count: 1
+						id: "hostilenetworks:blank_data_model"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["2000000000000327"]
+			id: "2000000000000311"
+			rewards: [
+				{
+					id: "4000000000031101"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000031101"
+					item: {
+						count: 1
+						id: "hostilenetworks:sim_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000031102"
+					item: {
+						count: 1
+						id: "hostilenetworks:loot_fabricator"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000031103"
+					item: {
+						count: 1
+						id: "hostilenetworks:prediction_matrix"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["2000000000000311"]
+			id: "2000000000000328"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032801"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000032801"
+					item: {
+						count: 1
+						id: "hostilenetworks:overworld_prediction"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000032802"
+					item: {
+						count: 1
+						id: "hostilenetworks:nether_prediction"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2000000000000304"]
+			id: "2000000000000307"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000030701"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000030701"
+					item: {
+						count: 1
+						id: "laserio:laser_node"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000030702"
+					item: {
+						count: 1
+						id: "laserio:laser_wrench"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000030703"
+					item: {
+						count: 1
+						id: "laserio:card_item"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000030704"
+					item: {
+						count: 1
+						id: "laserio:card_fluid"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000304"]
+			id: "2000000000000329"
+			rewards: [
+				{
+					id: "4000000000032901"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000032901"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_4k"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000032902"
+					item: {
+						count: 1
+						id: "ae2:me_p2p_tunnel"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000329"]
+			id: "200000000000032A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032A01"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000032A01"
+					item: {
+						count: 1
+						id: "ae2:fluix_smart_dense_cable"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032A02"
+					item: {
+						count: 1
+						id: "ae2:memory_card"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000308"]
+			id: "200000000000032B"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032B01"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000032B01"
+					item: {
+						count: 1
+						id: "extendedae:ex_pattern_provider"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.25d
+		}
+		{
+			dependencies: ["200000000000032B"]
+			id: "200000000000032C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032C01"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000032C01"
+					item: {
+						count: 1
+						id: "advanced_ae:reaction_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032C02"
+					item: {
+						count: 1
+						id: "appflux:flux_accessor"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 4.25d
+		}
+		{
+			dependencies: ["2000000000000304"]
+			id: "200000000000032D"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032D01"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000032D01"
+					item: {
+						count: 1
+						id: "ars_nouveau:enchanting_apparatus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000032D02"
+					item: {
+						count: 1
+						id: "botania:runic_altar"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 4.25d
+		}
+		{
+			dependencies: ["2000000000000328"]
+			id: "200000000000032E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032E01"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000032E01"
+					item: {
+						count: 1
+						id: "powah:crystal_niotic"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000032E02"
+					item: {
+						count: 1
+						id: "powah:crystal_spirited"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000310"
+				"2000000000000311"
+			]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000312"
+			rewards: [
+				{
+					id: "4000000000031201"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t3/dna_sequencing_intro"
+					criterion: ""
+					id: "3000000000031201"
+					type: "advancement"
+				}
+			]
+			x: 9.5d
+			y: -0.5d
+		}
+		{
+			dependencies: ["2000000000000312"]
+			id: "200000000000032F"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000032F01"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000032F01"
+					item: {
+						count: 1
+						id: "entropic_research:polymer_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000032F02"
+					item: {
+						count: 1
+						id: "entropic_research:silicon_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000000312"]
+			id: "2000000000000330"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000033001"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000033001"
+					item: {
+						count: 1
+						id: "entropic_research:solvent_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2000000000000322"
+				"2000000000000312"
+				"2000000000000329"
+			]
+			icon: {
+				id: "entropic_research:neural_data_core"
+			}
+			id: "2000000000000313"
+			rewards: [
+				{
+					count: 2
+					id: "4000000000031301"
+					item: {
+						count: 1
+						id: "entropic_research:neural_data_core"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "4000000000031302"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t1"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "4000000000031303"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_empty"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000031304"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000031301"
+					item: {
+						count: 1
+						id: "entropic_research:polymer_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000031302"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_sequenced"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000031303"
+					item: {
+						count: 1
+						id: "entropic_research:neural_data_core"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000031304"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_4k"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000312"]
+			id: "20000000000E0301"
+			rewards: [
+				{
+					count: 2
+					id: "400000000E030101"
+					item: {
+						count: 1
+						id: "entropic_research:precision_pump"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E030102"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "300000000E030101"
+					item: {
+						count: 1
+						id: "entropic_research:precision_pump"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 6.25d
+		}
+		{
+			dependencies: ["20000000000E0301"]
+			id: "20000000000E0302"
+			rewards: [
+				{
+					count: 8
+					id: "400000000E030201"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_empty"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E030202"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000E030201"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sequencer"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.25d
+		}
+		{
+			dependencies: ["20000000000E0302"]
+			id: "20000000000E0303"
+			rewards: [
+				{
+					count: 4
+					id: "400000000E030301"
+					item: {
+						count: 1
+						id: "entropic_research:mutagenic_enzyme"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E030302"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "300000000E030301"
+					item: {
+						count: 1
+						id: "entropic_research:mutagenic_enzyme"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 6.25d
+		}
+		{
+			dependencies: ["20000000000E0301"]
+			id: "20000000000E0304"
+			rewards: [
+				{
+					count: 1
+					id: "400000000E030401"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t1"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E030402"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000E030401"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t1"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 6.25d
+		}
+	]
+}

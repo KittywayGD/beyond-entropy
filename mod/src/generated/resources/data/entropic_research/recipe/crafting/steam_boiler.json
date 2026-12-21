@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "entropic_research:firebrick_casing"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "K": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "pattern": [
+    "BKB",
+    "CFC",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:steam_boiler"
+  }
+}

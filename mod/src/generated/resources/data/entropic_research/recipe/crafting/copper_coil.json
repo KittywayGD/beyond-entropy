@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:rods/copper"
+    },
+    "I": {
+      "tag": "c:rods/iron"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CIC",
+    " C "
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:copper_coil"
+  }
+}

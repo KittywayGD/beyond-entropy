@@ -1,0 +1,365 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t11_event_horizon"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:chronos_stabilizer_t11"
+	}
+	id: "2000000000000B00"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2000000000000A0C"]
+			icon: {
+				id: "avaritia:infinity_ingot"
+			}
+			id: "2000000000000B01"
+			rewards: [
+				{
+					id: "40000000000B0101"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "30000000000B0101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000B01"]
+			id: "2000000000000B02"
+			rewards: [
+				{
+					id: "40000000000B0201"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 2L
+					id: "30000000000B0201"
+					item: {
+						count: 1
+						id: "avaritia:infinity_catalyst"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000000B01"]
+			id: "2000000000000B03"
+			rewards: [
+				{
+					id: "40000000000B0301"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "30000000000B0301"
+					item: {
+						count: 1
+						id: "molecularmanipulator:miniature_supernova"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000B0302"
+					item: {
+						count: 1
+						id: "molecularmanipulator:event_horizon_singularity_hub"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2000000000000B02"
+				"2000000000000B03"
+			]
+			id: "2000000000000B04"
+			rewards: [
+				{
+					id: "40000000000B0401"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "30000000000B0401"
+					item: {
+						count: 1
+						id: "entropic_research:event_horizon_shard"
+					}
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000B02"]
+			id: "2000000000000B05"
+			rewards: [
+				{
+					count: 2
+					id: "40000000000B0501"
+					item: {
+						count: 1
+						id: "avaritia:infinity_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "40000000000B0502"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "30000000000B0501"
+					item: {
+						count: 1
+						id: "avaritia:infinity_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000B04"
+				"2000000000000B05"
+			]
+			id: "2000000000000B06"
+			rewards: [
+				{
+					id: "40000000000B0601"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "30000000000B0601"
+					item: {
+						count: 1
+						id: "entropic_research:entropic_inversion_cell"
+					}
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000B05"]
+			id: "2000000000000B07"
+			optional: true
+			rewards: [
+				{
+					id: "40000000000B0701"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "30000000000B0701"
+					item: {
+						count: 1
+						id: "avaritia:infinity_helmet"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000B0702"
+					item: {
+						count: 1
+						id: "avaritia:infinity_chestplate"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000B0703"
+					item: {
+						count: 1
+						id: "avaritia:infinity_pants"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000B0704"
+					item: {
+						count: 1
+						id: "avaritia:infinity_boots"
+					}
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000B05"]
+			id: "2000000000000B08"
+			optional: true
+			rewards: [
+				{
+					id: "40000000000B0801"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "30000000000B0801"
+					item: {
+						count: 1
+						id: "avaritia:infinity_sword"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000B0802"
+					item: {
+						count: 1
+						id: "avaritia:infinity_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000B06"]
+			id: "2000000000000B09"
+			rewards: [
+				{
+					count: 1
+					id: "40000000000B0901"
+					item: {
+						count: 1
+						id: "entropic_research:chronos_stabilizer_t11"
+					}
+					type: "item"
+				}
+				{
+					id: "40000000000B0902"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					count: 2L
+					id: "30000000000B0901"
+					item: {
+						count: 1
+						id: "entropic_research:chronos_stabilizer_t11"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000B09"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000B0A"
+			rewards: [
+				{
+					id: "40000000000B0A01"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t11/event_horizon_mechanics"
+					criterion: ""
+					id: "30000000000B0A01"
+					type: "advancement"
+				}
+			]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000B0A"]
+			icon: {
+				id: "entropic_research:chronos_stabilizer_t11"
+			}
+			id: "2000000000000B0B"
+			rewards: [
+				{
+					id: "40000000000B0B01"
+					type: "xp"
+					xp: 4000
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 4L
+					id: "30000000000B0B01"
+					item: {
+						count: 1
+						id: "entropic_research:chronos_stabilizer_t11"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "30000000000B0B02"
+					item: {
+						count: 1
+						id: "avaritia:infinity_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 0.0d
+		}
+	]
+}

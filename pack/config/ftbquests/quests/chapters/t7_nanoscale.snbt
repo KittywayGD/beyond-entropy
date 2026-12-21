@@ -1,0 +1,514 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t7_nanoscale"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:nano_processor_t7"
+	}
+	id: "2000000000000700"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["200000000000061C"]
+			icon: {
+				id: "entropic_research:nano_processor_t7"
+			}
+			id: "2000000000000701"
+			rewards: [
+				{
+					id: "4000000000070101"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000070101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000701"]
+			id: "2000000000000702"
+			rewards: [
+				{
+					id: "4000000000070201"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000070201"
+					item: {
+						count: 1
+						id: "mekanism:hdpe_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000070202"
+					item: {
+						count: 1
+						id: "mekanism:ingot_refined_obsidian"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000701"
+				"2000000000000702"
+			]
+			id: "2000000000000703"
+			rewards: [
+				{
+					id: "4000000000070301"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000070301"
+					item: {
+						count: 1
+						id: "entropic_research:nanocarbon_lattice"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000703"]
+			id: "2000000000000704"
+			rewards: [
+				{
+					id: "4000000000070401"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000070401"
+					item: {
+						count: 1
+						id: "entropic_research:photonic_wafer_t7"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000704"]
+			id: "2000000000000705"
+			rewards: [
+				{
+					count: 2
+					id: "4000000000070501"
+					item: {
+						count: 1
+						id: "entropic_research:nano_processor_t7"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000070502"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "diamond"
+			size: 1.3d
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000070501"
+					item: {
+						count: 1
+						id: "entropic_research:nano_processor_t7"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000701"]
+			id: "2000000000000706"
+			rewards: [
+				{
+					id: "4000000000070601"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000070601"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 64L
+					id: "3000000000070602"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_casing"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000706"]
+			id: "2000000000000707"
+			rewards: [
+				{
+					id: "4000000000070701"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000070701"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_pattern_assembly"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000070702"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_item_input"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000070703"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_item_output"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000707"]
+			id: "2000000000000708"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000070801"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000070801"
+					item: {
+						count: 1
+						id: "molecularmanipulator:folding_assembler"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000070802"
+					item: {
+						count: 1
+						id: "molecularmanipulator:sequence_wireless_hub"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000707"]
+			id: "2000000000000709"
+			rewards: [
+				{
+					id: "4000000000070901"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000070901"
+					item: {
+						count: 1
+						id: "molecularmanipulator:molecular_manipulator"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000070902"
+					item: {
+						count: 1
+						id: "molecularmanipulator:molecular_center_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000705"]
+			id: "200000000000070A"
+			rewards: [
+				{
+					id: "4000000000070A01"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000070A01"
+					item: {
+						count: 1
+						id: "ad_astra:nasa_workbench"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000703"]
+			id: "200000000000070B"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000070B01"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000070B01"
+					item: {
+						count: 1
+						id: "mekanism:qio_drive_supermassive"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000704"]
+			id: "200000000000070C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000070C01"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000070C01"
+					item: {
+						count: 1
+						id: "entropic_research:plasma_synthesizer_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000705"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "200000000000070D"
+			rewards: [
+				{
+					id: "4000000000070D01"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t7/nanoscale_photonics"
+					criterion: ""
+					id: "3000000000070D01"
+					type: "advancement"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000070D"]
+			id: "200000000000070E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000070E01"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000070E01"
+					item: {
+						count: 1
+						id: "entropic_research:nano_processor_t7"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"200000000000070A"
+				"200000000000070D"
+			]
+			icon: {
+				id: "entropic_research:nano_processor_t7"
+			}
+			id: "200000000000070F"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000070F01"
+					item: {
+						count: 1
+						id: "entropic_research:nano_processor_t7"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "4000000000070F02"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t3"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000070F03"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000070F01"
+					item: {
+						count: 1
+						id: "entropic_research:nano_processor_t7"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000070F02"
+					item: {
+						count: 1
+						id: "ad_astra:nasa_workbench"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000070D"]
+			id: "20000000000E0701"
+			rewards: [
+				{
+					count: 1
+					id: "400000000E070101"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t3"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E070102"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000E070101"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t3"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 4.75d
+		}
+	]
+}

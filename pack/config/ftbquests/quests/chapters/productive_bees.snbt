@@ -1,0 +1,833 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "productive_bees"
+	group: "1000000000000002"
+	icon: {
+		id: "productivebees:advanced_oak_beehive"
+	}
+	id: "2000000000006000"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "productivebees:honey_treat"
+			}
+			id: "2000000000006001"
+			rewards: [
+				{
+					id: "4000000000600101"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000600101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000006001"]
+			id: "2000000000006002"
+			rewards: [
+				{
+					id: "4000000000600201"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000600201"
+					item: {
+						count: 1
+						id: "productivebees:bee_cage"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600202"
+					item: {
+						count: 1
+						id: "productivebees:sturdy_bee_cage"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000006001"]
+			id: "2000000000006003"
+			rewards: [
+				{
+					id: "4000000000600301"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000600301"
+					item: {
+						count: 1
+						id: "productivebees:oak_wood_nest"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600302"
+					item: {
+						count: 1
+						id: "productivebees:stone_nest"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600303"
+					item: {
+						count: 1
+						id: "productivebees:sand_nest"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000006001"]
+			id: "2000000000006004"
+			rewards: [
+				{
+					id: "4000000000600401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000600401"
+					item: {
+						count: 1
+						id: "productivebees:nest_locator"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000600402"
+					item: {
+						count: 1
+						id: "productivebees:honey_treat"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"2000000000006002"
+				"2000000000006004"
+			]
+			id: "2000000000006005"
+			rewards: [
+				{
+					id: "4000000000600501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000600501"
+					item: {
+						count: 1
+						id: "productivebees:advanced_oak_beehive"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600502"
+					item: {
+						count: 1
+						id: "productivebees:expansion_box_oak"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000006005"]
+			id: "2000000000006006"
+			rewards: [
+				{
+					id: "4000000000600601"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000600601"
+					item: {
+						count: 1
+						id: "productivebees:feeder"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000006005"]
+			id: "2000000000006007"
+			rewards: [
+				{
+					id: "4000000000600701"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000600701"
+					item: {
+						count: 1
+						id: "productivebees:catcher"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600702"
+					item: {
+						count: 1
+						id: "productivebees:breeding_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000006005"]
+			id: "2000000000006008"
+			rewards: [
+				{
+					id: "4000000000600801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000600801"
+					item: {
+						count: 1
+						id: "productivebees:centrifuge"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000006008"]
+			id: "2000000000006009"
+			rewards: [
+				{
+					id: "4000000000600901"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000600901"
+					item: {
+						count: 1
+						id: "productivebees:powered_centrifuge"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600902"
+					item: {
+						count: 1
+						id: "productivebees:heated_centrifuge"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000006008"]
+			id: "200000000000600A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000600A01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000600A01"
+					item: {
+						count: 1
+						id: "productivebees:honey_generator"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600A02"
+					item: {
+						count: 1
+						id: "productivebees:wax_block"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000006008"]
+			id: "200000000000600B"
+			rewards: [
+				{
+					id: "4000000000600B01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000600B01"
+					item: {
+						count: 1
+						id: "productivebees:bottler"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000600B"]
+			id: "200000000000600C"
+			rewards: [
+				{
+					id: "4000000000600C01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000600C01"
+					item: {
+						count: 1
+						id: "productivebees:gene_indexer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600C02"
+					item: {
+						count: 1
+						id: "productivebees:incubator"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000600C"]
+			id: "200000000000600D"
+			rewards: [
+				{
+					id: "4000000000600D01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000600D01"
+					item: {
+						count: 1
+						id: "productivebees:gene_bottle"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000600D02"
+					item: {
+						count: 1
+						id: "productivebees:honey_treat"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["200000000000600C"]
+			id: "200000000000600E"
+			rewards: [
+				{
+					id: "4000000000600E01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000600E01"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_empty"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000600E02"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_sequenced"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000006005"]
+			id: "200000000000600F"
+			rewards: [
+				{
+					id: "4000000000600F01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000600F01"
+					item: {
+						count: 1
+						id: "productivebees:nether_quartz_nest"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600F02"
+					item: {
+						count: 1
+						id: "productivebees:glowstone_nest"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600F03"
+					item: {
+						count: 1
+						id: "productivebees:soul_sand_nest"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000600F"]
+			id: "2000000000006010"
+			rewards: [
+				{
+					id: "4000000000601001"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000601001"
+					item: {
+						count: 1
+						id: "productivebees:end_stone_nest"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000601002"
+					item: {
+						count: 1
+						id: "productivebees:obsidian_shard"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000006010"]
+			id: "2000000000006011"
+			rewards: [
+				{
+					id: "4000000000601101"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000601101"
+					item: {
+						count: 1
+						id: "productivebees:draconic_dust"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000601102"
+					item: {
+						count: 1
+						id: "productivebees:draconic_chunk"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000601103"
+					item: {
+						count: 1
+						id: "productivebees:wither_skull_chip"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000600D"]
+			id: "2000000000006012"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000601201"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000601201"
+					item: {
+						count: 1
+						id: "productivebees:bee_nest_diamond_helmet"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["200000000000600E"]
+			id: "2000000000006013"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000601301"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000601301"
+					item: {
+						count: 1
+						id: "productivebees:jar_oak"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000601302"
+					item: {
+						count: 1
+						id: "productivebees:amber"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000006011"]
+			id: "2000000000006014"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000601401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000601401"
+					item: {
+						count: 1
+						id: "productivebees:dragon_egg_hive"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000601402"
+					item: {
+						count: 1
+						id: "productivebees:inactive_dragon_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"200000000000600E"
+				"2000000000006009"
+			]
+			id: "2000000000006015"
+			rewards: [
+				{
+					id: "4000000000601501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000601501"
+					item: {
+						count: 1
+						id: "productivebees:advanced_oak_beehive"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000601502"
+					item: {
+						count: 1
+						id: "productivebees:heated_centrifuge"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000006003"]
+			id: "2000000000006016"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000601601"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000601601"
+					item: {
+						count: 1
+						id: "productivebees:coarse_dirt_nest"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000601602"
+					item: {
+						count: 1
+						id: "productivebees:gravel_nest"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000006006"]
+			id: "2000000000006017"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000601701"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000601701"
+					item: {
+						count: 1
+						id: "productivebees:bamboo_hive"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000601702"
+					item: {
+						count: 1
+						id: "productivebees:treat_on_a_stick"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["200000000000600B"]
+			id: "2000000000006018"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000601801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000601801"
+					item: {
+						count: 1
+						id: "productivebees:gene_bottle"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["200000000000600A"]
+			id: "2000000000006019"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000601901"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000601901"
+					item: {
+						count: 1
+						id: "productivebees:honey_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2000000000006011"]
+			id: "200000000000601A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000601A01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000601A01"
+					item: {
+						count: 1
+						id: "productivebees:sturdy_bee_cage"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000601A02"
+					item: {
+						count: 1
+						id: "productivebees:jar_oak"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 4.5d
+		}
+	]
+}

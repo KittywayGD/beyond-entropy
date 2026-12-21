@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:ingots/tin",
+    "#c:ingots/bronze",
+    "#c:ingots/cast_iron",
+    "#c:ingots/steel",
+    "#c:ingots/silicon"
+  ]
+}

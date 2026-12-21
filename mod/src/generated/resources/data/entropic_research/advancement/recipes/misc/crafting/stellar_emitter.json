@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_orbital_alloy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:orbital_alloy_t8"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/stellar_emitter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_orbital_alloy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/stellar_emitter"
+    ]
+  }
+}

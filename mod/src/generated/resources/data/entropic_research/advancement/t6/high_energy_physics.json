@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t6/plasma_synthesizer_formed",
+  "criteria": {
+    "completed_high_energy_physics": {
+      "conditions": {
+        "research_id": "high_energy_physics"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.high_energy_physics.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:singularity_conduit_t6"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.high_energy_physics.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_high_energy_physics"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

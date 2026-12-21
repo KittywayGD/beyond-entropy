@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "entropic_research:block/entropic_sieve"
+    }
+  }
+}

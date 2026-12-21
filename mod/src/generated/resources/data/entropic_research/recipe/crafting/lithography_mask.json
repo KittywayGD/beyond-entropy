@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "entropic_research:basic_circuit"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "GBG",
+    "SGS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:lithography_mask"
+  }
+}

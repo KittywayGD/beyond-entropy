@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:arcane_convergence",
+  "duration": 200,
+  "fluid_input": {
+    "amount": 250,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:etched_wafer"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:gold_ingot"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:arcane_substrate"
+      }
+    }
+  ]
+}

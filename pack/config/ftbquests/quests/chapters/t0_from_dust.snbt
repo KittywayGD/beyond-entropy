@@ -1,0 +1,885 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t0_from_dust"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:forge_hammer"
+	}
+	id: "2000000000000000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "entropic_research:entropic_sieve"
+			}
+			id: "2000000000000001"
+			rewards: [
+				{
+					id: "4000000000000101"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000000101"
+					type: "checkmark"
+				}
+			]
+			x: -8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000001"]
+			id: "2000000000000002"
+			rewards: [
+				{
+					id: "4000000000000201"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000000201"
+					item: {
+						count: 1
+						id: "entropic_research:forge_hammer"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000002"]
+			id: "2000000000000010"
+			rewards: [
+				{
+					count: 32
+					id: "4000000000001001"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000001002"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000001001"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000001002"
+					item: {
+						count: 1
+						id: "minecraft:gravel"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000001003"
+					item: {
+						count: 1
+						id: "minecraft:sand"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000001004"
+					item: {
+						count: 1
+						id: "entropic_research:crushed_dust"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000002"]
+			id: "2000000000000011"
+			rewards: [
+				{
+					count: 16
+					id: "4000000000001101"
+					item: {
+						count: 1
+						id: "minecraft:gravel"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000001102"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000001101"
+					item: {
+						count: 1
+						id: "entropic_research:entropic_sieve"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000001102"
+					item: {
+						count: 1
+						id: "entropic_research:raw_tin"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000001103"
+					item: {
+						count: 1
+						id: "minecraft:raw_copper"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000001104"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000011"]
+			id: "2000000000000012"
+			rewards: [
+				{
+					id: "4000000000001201"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					count: 6L
+					id: "3000000000001201"
+					item: {
+						count: 1
+						id: "entropic_research:copper_dust"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000001202"
+					item: {
+						count: 1
+						id: "entropic_research:tin_dust"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000012"]
+			id: "2000000000000003"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000000301"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000000302"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000000301"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_dust"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000000302"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000002"]
+			id: "2000000000000013"
+			rewards: [
+				{
+					id: "4000000000001301"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000001301"
+					item: {
+						count: 1
+						id: "minecraft:clay_ball"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000001302"
+					item: {
+						count: 1
+						id: "minecraft:brick"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000013"]
+			id: "2000000000000014"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000001401"
+					item: {
+						count: 1
+						id: "entropic_research:firebrick_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000001402"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000001401"
+					item: {
+						count: 1
+						id: "entropic_research:firebrick_casing"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000003"]
+			id: "2000000000000015"
+			rewards: [
+				{
+					id: "4000000000001501"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000001501"
+					item: {
+						count: 1
+						id: "entropic_research:iron_plate"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000003"]
+			id: "2000000000000004"
+			rewards: [
+				{
+					id: "4000000000000401"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000000401"
+					item: {
+						count: 1
+						id: "entropic_research:research_bench"
+					}
+					type: "item"
+				}
+				{
+					advancement: "entropic_research:t0/primitive_metallurgy"
+					criterion: ""
+					id: "3000000000000402"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000003"
+				"2000000000000014"
+				"2000000000000015"
+			]
+			id: "2000000000000005"
+			rewards: [
+				{
+					count: 16
+					id: "4000000000000501"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000000502"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000000501"
+					item: {
+						count: 1
+						id: "entropic_research:solid_generator"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000005"]
+			id: "2000000000000016"
+			rewards: [
+				{
+					id: "4000000000001601"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000001601"
+					item: {
+						count: 1
+						id: "entropic_research:crusher"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000000016"]
+			id: "2000000000000017"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000001701"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000001701"
+					item: {
+						count: 1
+						id: "entropic_research:iron_dust"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000001702"
+					item: {
+						count: 1
+						id: "entropic_research:copper_dust"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000000016"]
+			id: "2000000000000018"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000001801"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000001801"
+					item: {
+						count: 1
+						id: "entropic_research:silicon_dust"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2000000000000005"]
+			id: "2000000000000006"
+			rewards: [
+				{
+					id: "4000000000000601"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000000601"
+					item: {
+						count: 1
+						id: "entropic_research:mechanical_press"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2000000000000006"]
+			id: "2000000000000019"
+			rewards: [
+				{
+					id: "4000000000001901"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000001901"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000001902"
+					item: {
+						count: 1
+						id: "entropic_research:copper_plate"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2000000000000019"]
+			id: "200000000000001A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000001A01"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000001A01"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_rod"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000001A02"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_gear"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"2000000000000014"
+				"2000000000000019"
+			]
+			id: "200000000000001B"
+			rewards: [
+				{
+					id: "4000000000001B01"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					count: 24L
+					id: "3000000000001B01"
+					item: {
+						count: 1
+						id: "entropic_research:firebrick_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000001B02"
+					item: {
+						count: 1
+						id: "entropic_research:blast_furnace_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000001B"]
+			icon: {
+				id: "entropic_research:blast_furnace_controller"
+			}
+			id: "200000000000001C"
+			rewards: [
+				{
+					id: "4000000000001C01"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					advancement: "entropic_research:t1/blast_furnace_formed"
+					criterion: ""
+					id: "3000000000001C01"
+					type: "advancement"
+				}
+			]
+			x: 14.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000001C"]
+			id: "200000000000001D"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000001D01"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000001D01"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 14.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["200000000000001C"]
+			id: "200000000000001E"
+			rewards: [
+				{
+					id: "4000000000001E01"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000001E01"
+					item: {
+						count: 1
+						id: "entropic_research:cast_iron_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 17.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000001E"]
+			id: "200000000000001F"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000001F01"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000001F01"
+					item: {
+						count: 1
+						id: "entropic_research:cast_iron_plate"
+					}
+					type: "item"
+				}
+			]
+			x: 17.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000001E"]
+			id: "2000000000000020"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000002001"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000002001"
+					item: {
+						count: 1
+						id: "entropic_research:tin_block"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000002002"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_block"
+					}
+					type: "item"
+				}
+			]
+			x: 17.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000004"
+				"200000000000001E"
+			]
+			id: "2000000000000007"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000000701"
+					item: {
+						count: 1
+						id: "entropic_research:steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 32
+					id: "4000000000000702"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "4000000000000703"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_1"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000000704"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000000701"
+					item: {
+						count: 1
+						id: "entropic_research:steel_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 19.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000001"]
+			id: "20000000000E0001"
+			rewards: [
+				{
+					count: 2
+					id: "400000000E000101"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_1"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "400000000E000102"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E000103"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "300000000E000101"
+					item: {
+						count: 1
+						id: "cobblegengalore:block_gen_stone"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 5.5d
+		}
+		{
+			dependencies: ["20000000000E0001"]
+			id: "20000000000E0002"
+			rewards: [
+				{
+					count: 2
+					id: "400000000E000201"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E000202"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "300000000E000201"
+					item: {
+						count: 1
+						id: "cobblegengalore:block_gen_copper"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 5.5d
+		}
+	]
+}

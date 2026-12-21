@@ -1,0 +1,149 @@
+package com.beyondentropy.entropicresearch.skyblock;
+
+import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.mojang.brigadier.Command;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Événements Skyblock natifs :
+ * - Génération unique de l'île de départ sur les mondes `entropic_research:skyblock`
+ * - Téléportation sûre à la 1ʳᵉ connexion
+ * - Filet de sécurité anti-chute dans le vide (Y < -58 -> retour sur l'île)
+ * - Commande `/be_island home | regenerate | info`
+ */
+@EventBusSubscriber(modid = EntropicResearch.MOD_ID)
+public final class SkyblockEvents {
+    private SkyblockEvents() {}
+
+    public static boolean isSkyblockOverworld(ServerLevel level) {
+        return level.dimension() == Level.OVERWORLD
+                && level.getChunkSource().getGenerator() instanceof SkyblockChunkGenerator;
+    }
+
+    @SubscribeEvent
+    public static void onLevelLoad(LevelEvent.Load event) {
+        if (event.getLevel() instanceof ServerLevel serverLevel && isSkyblockOverworld(serverLevel)) {
+            ensureIslandExists(serverLevel);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        ServerLevel overworld = player.server.overworld();
+        if (!isSkyblockOverworld(overworld)) {
+            return;
+        }
+
+        ensureIslandExists(overworld);
+        SkyblockSavedData data = SkyblockSavedData.get(overworld);
+        if (data.markPlayerInitialized(player.getUUID())) {
+            teleportToIsland(overworld, player);
+            player.displayClientMessage(
+                    Component.translatable("message.entropic_research.skyblock.welcome")
+                            .withStyle(ChatFormatting.AQUA),
+                    false
+            );
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        if (player.getY() >= -58.0 || player.isSpectator()) {
+            return;
+        }
+        ServerLevel level = player.serverLevel();
+        if (!isSkyblockOverworld(level)) {
+            return;
+        }
+
+        teleportToIsland(level, player);
+        level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.2F);
+        player.displayClientMessage(
+                Component.translatable("message.entropic_research.skyblock.void_rescue")
+                        .withStyle(ChatFormatting.LIGHT_PURPLE),
+                true
+        );
+    }
+
+    @SubscribeEvent
+    public static void onRegisterCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(
+                Commands.literal("be_island")
+                        .then(Commands.literal("home").executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            ServerLevel overworld = player.server.overworld();
+                            if (!isSkyblockOverworld(overworld)) {
+                                ctx.getSource().sendFailure(Component.translatable("message.entropic_research.skyblock.not_skyblock"));
+                                return 0;
+                            }
+                            ensureIslandExists(overworld);
+                            teleportToIsland(overworld, player);
+                            ctx.getSource().sendSuccess(
+                                    () -> Component.translatable("message.entropic_research.skyblock.teleported")
+                                            .withStyle(ChatFormatting.GREEN),
+                                    false
+                            );
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                        .then(Commands.literal("regenerate")
+                                .requires(src -> src.hasPermission(2))
+                                .executes(ctx -> {
+                                    ServerLevel overworld = ctx.getSource().getServer().overworld();
+                                    SkyblockIslandBuilder.buildIsland(overworld);
+                                    overworld.setDefaultSpawnPos(SkyblockIslandBuilder.SPAWN_POS, 0.0F);
+                                    SkyblockSavedData.get(overworld).setIslandGenerated(true);
+                                    ctx.getSource().sendSuccess(
+                                            () -> Component.translatable("message.entropic_research.skyblock.regenerated")
+                                                    .withStyle(ChatFormatting.GOLD),
+                                            true
+                                    );
+                                    return Command.SINGLE_SUCCESS;
+                                }))
+                        .then(Commands.literal("info").executes(ctx -> {
+                            ctx.getSource().sendSuccess(
+                                    () -> Component.translatable("message.entropic_research.skyblock.custom_nbt_info")
+                                            .withStyle(ChatFormatting.AQUA),
+                                    false
+                            );
+                            return Command.SINGLE_SUCCESS;
+                        }))
+        );
+    }
+
+    private static void ensureIslandExists(ServerLevel overworld) {
+        SkyblockSavedData data = SkyblockSavedData.get(overworld);
+        if (!data.isIslandGenerated()) {
+            SkyblockIslandBuilder.buildIsland(overworld);
+            overworld.setDefaultSpawnPos(SkyblockIslandBuilder.SPAWN_POS, 0.0F);
+            data.setIslandGenerated(true);
+        }
+    }
+
+    private static void teleportToIsland(ServerLevel overworld, ServerPlayer player) {
+        BlockPos sp = SkyblockIslandBuilder.SPAWN_POS;
+        player.setDeltaMovement(0.0, 0.0, 0.0);
+        player.fallDistance = 0.0F;
+        player.teleportTo(overworld, sp.getX() + 0.5, sp.getY() + 0.15, sp.getZ() + 0.5, 180.0F, 0.0F);
+        player.fallDistance = 0.0F;
+    }
+}

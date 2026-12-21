@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:cryogenic_quantum_chip"
+    },
+    "O": {
+      "item": "entropic_research:orbital_alloy_t8"
+    },
+    "Q": {
+      "item": "entropic_research:quantum_coil"
+    },
+    "W": {
+      "item": "entropic_research:photonic_wafer_t7"
+    }
+  },
+  "pattern": [
+    "OWO",
+    "QCQ",
+    "OWO"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:stellar_emitter"
+  }
+}

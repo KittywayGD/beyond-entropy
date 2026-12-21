@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:rods/tin",
+    "#c:rods/bronze",
+    "#c:rods/cast_iron",
+    "#c:rods/steel",
+    "#c:rods/copper",
+    "#c:rods/iron",
+    "#c:rods/gold"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:arcane_processor_t5"
+    },
+    "C": {
+      "item": "entropic_research:copper_coil"
+    },
+    "P": {
+      "item": "entropic_research:stabilized_plasma_cell"
+    },
+    "S": {
+      "item": "entropic_research:enriched_actinide_pellet"
+    }
+  },
+  "pattern": [
+    "CSC",
+    "APA",
+    "CSC"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:quantum_coil"
+  }
+}

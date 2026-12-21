@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "entropic_research:block/blast_furnace_front",
+    "side": "entropic_research:block/blast_furnace_side",
+    "top": "entropic_research:block/blast_furnace_top"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "entropic_research:dna_sequencing",
+  "duration": 200,
+  "energy_per_tick": 384,
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:mutagenic_enzyme"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:arcane_substrate"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:arcane_mycelium_culture"
+      }
+    }
+  ]
+}

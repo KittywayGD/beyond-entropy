@@ -1,0 +1,1055 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t2_digital_dawn"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:circuit_assembler"
+	}
+	id: "2000000000000200"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2000000000000106"]
+			icon: {
+				id: "entropic_research:basic_circuit"
+			}
+			id: "2000000000000201"
+			rewards: [
+				{
+					id: "4000000000020101"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000020101"
+					type: "checkmark"
+				}
+			]
+			x: -8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000201"]
+			id: "2000000000000202"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000020201"
+					item: {
+						count: 1
+						id: "entropic_research:copper_coil"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000020202"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000020201"
+					item: {
+						count: 1
+						id: "entropic_research:copper_coil"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000202"]
+			id: "2000000000000203"
+			rewards: [
+				{
+					id: "4000000000020301"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000020301"
+					item: {
+						count: 1
+						id: "entropic_research:electric_motor"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: -1.75d
+		}
+		{
+			dependencies: ["2000000000000202"]
+			id: "2000000000000204"
+			rewards: [
+				{
+					id: "4000000000020401"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000020401"
+					item: {
+						count: 1
+						id: "entropic_research:basic_circuit"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 1.75d
+		}
+		{
+			dependencies: ["2000000000000202"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000205"
+			rewards: [
+				{
+					id: "4000000000020501"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t2/early_electrification"
+					criterion: ""
+					id: "3000000000020501"
+					type: "advancement"
+				}
+			]
+			x: -0.5d
+			y: -3.25d
+		}
+		{
+			dependencies: [
+				"2000000000000203"
+				"2000000000000204"
+			]
+			id: "2000000000000206"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000020601"
+					item: {
+						count: 1
+						id: "entropic_research:copper_coil"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000020602"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000020601"
+					item: {
+						count: 1
+						id: "entropic_research:circuit_assembler"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000206"]
+			id: "2000000000000211"
+			rewards: [
+				{
+					id: "4000000000021101"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000021101"
+					item: {
+						count: 1
+						id: "ae2:meteorite_compass"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000021102"
+					item: {
+						count: 1
+						id: "ae2:certus_quartz_crystal"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000211"]
+			id: "2000000000000212"
+			rewards: [
+				{
+					id: "4000000000021201"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000021201"
+					item: {
+						count: 1
+						id: "ae2:charger"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000021202"
+					item: {
+						count: 1
+						id: "ae2:fluix_crystal"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000021203"
+					item: {
+						count: 1
+						id: "ae2:silicon"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000212"]
+			id: "2000000000000213"
+			rewards: [
+				{
+					id: "4000000000021301"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000021301"
+					item: {
+						count: 1
+						id: "ae2:inscriber"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000021302"
+					item: {
+						count: 1
+						id: "ae2:logic_processor"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000021303"
+					item: {
+						count: 1
+						id: "ae2:calculation_processor"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000021304"
+					item: {
+						count: 1
+						id: "ae2:engineering_processor"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000213"
+				"2000000000000217"
+			]
+			id: "2000000000000207"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000020701"
+					item: {
+						count: 1
+						id: "ae2:fluix_smart_cable"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000020702"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000020701"
+					item: {
+						count: 1
+						id: "ae2:energy_acceptor"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000020702"
+					item: {
+						count: 1
+						id: "ae2:controller"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000020703"
+					item: {
+						count: 1
+						id: "ae2:drive"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000207"]
+			id: "2000000000000214"
+			rewards: [
+				{
+					id: "4000000000021401"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000021401"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_4k"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000021402"
+					item: {
+						count: 1
+						id: "ae2:crafting_terminal"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000021403"
+					item: {
+						count: 1
+						id: "ae2:storage_bus"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000000207"]
+			id: "2000000000000209"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000020901"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000020902"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000020901"
+					item: {
+						count: 1
+						id: "ae2:pattern_encoding_terminal"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000020902"
+					item: {
+						count: 1
+						id: "ae2:pattern_provider"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000020903"
+					item: {
+						count: 1
+						id: "ae2:molecular_assembler"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000020904"
+					item: {
+						count: 1
+						id: "ae2:4k_crafting_storage"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000209"]
+			id: "2000000000000215"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000021501"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000021501"
+					item: {
+						count: 1
+						id: "ae2:crafting_accelerator"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000021502"
+					item: {
+						count: 1
+						id: "ae2:molecular_assembler"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000000206"]
+			id: "2000000000000216"
+			rewards: [
+				{
+					id: "4000000000021601"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 24L
+					id: "3000000000021601"
+					item: {
+						count: 1
+						id: "powah:dielectric_paste"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000021602"
+					item: {
+						count: 1
+						id: "powah:dielectric_casing"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000216"]
+			id: "2000000000000208"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000020801"
+					item: {
+						count: 1
+						id: "powah:energizing_rod_basic"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000020802"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000020801"
+					item: {
+						count: 1
+						id: "powah:energizing_orb"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000020802"
+					item: {
+						count: 1
+						id: "powah:energizing_rod_basic"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000208"]
+			id: "2000000000000217"
+			rewards: [
+				{
+					id: "4000000000021701"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000021701"
+					item: {
+						count: 1
+						id: "powah:steel_energized"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000021702"
+					item: {
+						count: 1
+						id: "powah:energizing_rod_hardened"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000217"]
+			id: "2000000000000218"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000021801"
+					item: {
+						count: 1
+						id: "minecraft:magma_block"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000021802"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000021801"
+					item: {
+						count: 1
+						id: "powah:thermo_generator_hardened"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000021802"
+					item: {
+						count: 1
+						id: "powah:energy_cell_hardened"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000218"]
+			id: "2000000000000219"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000021901"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000021901"
+					item: {
+						count: 1
+						id: "powah:ender_cell_hardened"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000021902"
+					item: {
+						count: 1
+						id: "powah:ender_gate_hardened"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2000000000000218"]
+			id: "200000000000021A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000021A01"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000021A01"
+					item: {
+						count: 1
+						id: "powah:crystal_blazing"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000021A02"
+					item: {
+						count: 1
+						id: "powah:blazing_crystal_block"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000206"]
+			id: "200000000000021B"
+			rewards: [
+				{
+					id: "4000000000021B01"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000021B01"
+					item: {
+						count: 1
+						id: "entropic_research:basic_circuit"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000021B"]
+			id: "200000000000021C"
+			rewards: [
+				{
+					id: "4000000000021C01"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 6L
+					id: "3000000000021C01"
+					item: {
+						count: 1
+						id: "entropic_research:electric_motor"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000021C"]
+			id: "200000000000021D"
+			rewards: [
+				{
+					id: "4000000000021D01"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000021D01"
+					item: {
+						count: 1
+						id: "ae2:pattern_provider"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000021D02"
+					item: {
+						count: 1
+						id: "pipez:item_pipe"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000213"]
+			id: "200000000000021E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000021E01"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000021E01"
+					item: {
+						count: 1
+						id: "ae2:inscriber"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000000209"]
+			id: "200000000000021F"
+			rewards: [
+				{
+					id: "4000000000021F01"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000021F01"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_4k"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000021F02"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_1k"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000218"]
+			id: "2000000000000220"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000022001"
+					type: "xp"
+					xp: 160
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000022001"
+					item: {
+						count: 1
+						id: "powah:player_transmitter_basic"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000022002"
+					item: {
+						count: 1
+						id: "powah:binding_card"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"2000000000000205"
+				"2000000000000209"
+				"2000000000000218"
+				"200000000000021F"
+			]
+			icon: {
+				id: "ae2:pattern_encoding_terminal"
+			}
+			id: "2000000000000210"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000021001"
+					item: {
+						count: 1
+						id: "entropic_research:basic_circuit"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4000000000021002"
+					item: {
+						count: 1
+						id: "entropic_research:speed_upgrade"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4000000000021003"
+					item: {
+						count: 1
+						id: "entropic_research:efficiency_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000021004"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000021001"
+					item: {
+						count: 1
+						id: "entropic_research:basic_circuit"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000021002"
+					item: {
+						count: 1
+						id: "ae2:crafting_terminal"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000021003"
+					item: {
+						count: 1
+						id: "powah:thermo_generator_hardened"
+					}
+					type: "item"
+				}
+			]
+			x: 14.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000021D"]
+			id: "20000000000E0201"
+			rewards: [
+				{
+					count: 2
+					id: "400000000E020101"
+					item: {
+						count: 1
+						id: "entropic_research:industrial_piston"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E020102"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "300000000E020101"
+					item: {
+						count: 1
+						id: "entropic_research:industrial_piston"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["20000000000E0201"]
+			id: "20000000000E0202"
+			rewards: [
+				{
+					count: 1
+					id: "400000000E020201"
+					item: {
+						count: 1
+						id: "entropic_research:speed_upgrade"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "400000000E020202"
+					item: {
+						count: 1
+						id: "entropic_research:efficiency_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E020203"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000E020201"
+					item: {
+						count: 1
+						id: "entropic_research:speed_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000E020202"
+					item: {
+						count: 1
+						id: "entropic_research:efficiency_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.5d
+		}
+		{
+			dependencies: ["20000000000E0202"]
+			icon: {
+				id: "entropic_research:basic_circuit"
+			}
+			id: "20000000000E0203"
+			rewards: [
+				{
+					id: "400000000E020301"
+					type: "xp"
+					xp: 160
+				}
+			]
+			tasks: [
+				{
+					id: "300000000E020301"
+					type: "checkmark"
+				}
+			]
+			x: 7.0d
+			y: 6.5d
+		}
+	]
+}

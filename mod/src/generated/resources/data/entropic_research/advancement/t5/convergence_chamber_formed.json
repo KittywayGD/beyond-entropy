@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t4/silicon_microelectronics",
+  "criteria": {
+    "formed_convergence_chamber": {
+      "conditions": {
+        "multiblock_id": "convergence_chamber"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.convergence_chamber_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:convergence_chamber_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.convergence_chamber_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_convergence_chamber"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

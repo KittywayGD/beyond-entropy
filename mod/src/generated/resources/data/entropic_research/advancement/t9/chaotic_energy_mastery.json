@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t8/interplanetary_logistics",
+  "criteria": {
+    "completed_chaotic_energy_mastery": {
+      "conditions": {
+        "research_id": "chaotic_energy_mastery"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.chaotic_energy_mastery.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:draconic_singularity_core_t9"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.chaotic_energy_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_chaotic_energy_mastery"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

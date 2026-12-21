@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:cleanroom_fabrication",
+  "duration": 220,
+  "energy_per_tick": 320,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:silicon_wafer"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:lithography_mask"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:etched_wafer"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:lithography_mask"
+      }
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "welcome_guide"
+	group: "1000000000000001"
+	icon: {
+		id: "minecraft:book"
+	}
+	id: "2000000000000090"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000091"
+			rewards: [
+				{
+					id: "4000000000009101"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000009101"
+					type: "checkmark"
+				}
+			]
+			x: -6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000091"]
+			icon: {
+				id: "minecraft:crafting_table"
+			}
+			id: "2000000000000092"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000009201"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000009201"
+					type: "checkmark"
+				}
+			]
+			x: -3.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2000000000000092"]
+			icon: {
+				id: "minecraft:spyglass"
+			}
+			id: "2000000000000093"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000009301"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000009301"
+					type: "checkmark"
+				}
+			]
+			x: -1.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2000000000000093"]
+			icon: {
+				id: "minecraft:iron_pickaxe"
+			}
+			id: "2000000000000094"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000009401"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000009401"
+					type: "checkmark"
+				}
+			]
+			x: 0.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2000000000000094"]
+			icon: {
+				id: "minecraft:compass"
+			}
+			id: "2000000000000095"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000009501"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000009501"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2000000000000091"]
+			id: "2000000000000096"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000009601"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000009602"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000009601"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:backpack"
+					}
+					type: "item"
+				}
+			]
+			x: -3.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2000000000000096"]
+			id: "2000000000000097"
+			rewards: [
+				{
+					id: "4000000000009701"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000009701"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:iron_backpack"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000009702"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:crafting_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2000000000000097"]
+			id: "2000000000000098"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000009801"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000009801"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:magnet_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000009802"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:feeding_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2000000000000097"]
+			id: "2000000000000099"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000009901"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000009901"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:diamond_backpack"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000009902"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:stack_upgrade_tier_1"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2000000000000091"]
+			id: "200000000000009A"
+			rewards: [
+				{
+					id: "4000000000009A01"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000009A01"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_1"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000009A02"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_4"
+					}
+					type: "item"
+				}
+			]
+			x: -3.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["200000000000009A"]
+			id: "200000000000009B"
+			rewards: [
+				{
+					id: "4000000000009B01"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000009B01"
+					item: {
+						count: 1
+						id: "functionalstorage:configuration_tool"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000009B02"
+					item: {
+						count: 1
+						id: "functionalstorage:linking_tool"
+					}
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["200000000000009B"]
+			id: "200000000000009C"
+			rewards: [
+				{
+					id: "4000000000009C01"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000009C01"
+					item: {
+						count: 1
+						id: "functionalstorage:storage_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000009C02"
+					item: {
+						count: 1
+						id: "functionalstorage:compacting_drawer"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["200000000000009C"]
+			id: "200000000000009D"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000009D01"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000009D01"
+					item: {
+						count: 1
+						id: "functionalstorage:copper_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000009D02"
+					item: {
+						count: 1
+						id: "functionalstorage:void_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2000000000000091"]
+			id: "200000000000009E"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000009E01"
+					item: {
+						count: 1
+						id: "pipez:item_pipe"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000009E02"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000009E01"
+					item: {
+						count: 1
+						id: "pipez:item_pipe"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000009E02"
+					item: {
+						count: 1
+						id: "pipez:wrench"
+					}
+					type: "item"
+				}
+			]
+			x: -3.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["200000000000009E"]
+			id: "200000000000009F"
+			rewards: [
+				{
+					id: "4000000000009F01"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000009F01"
+					item: {
+						count: 1
+						id: "pipez:fluid_pipe"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000009F02"
+					item: {
+						count: 1
+						id: "pipez:energy_pipe"
+					}
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["200000000000009F"]
+			id: "20000000000000A0"
+			rewards: [
+				{
+					id: "400000000000A001"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "300000000000A001"
+					item: {
+						count: 1
+						id: "pipez:basic_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A002"
+					item: {
+						count: 1
+						id: "pipez:improved_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["20000000000000A0"]
+			id: "20000000000000A1"
+			rewards: [
+				{
+					id: "400000000000A101"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 2L
+					id: "300000000000A101"
+					item: {
+						count: 1
+						id: "laserio:laser_node"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A102"
+					item: {
+						count: 1
+						id: "laserio:laser_wrench"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A103"
+					item: {
+						count: 1
+						id: "laserio:card_item"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["20000000000000A1"]
+			id: "20000000000000A2"
+			optional: true
+			rewards: [
+				{
+					id: "400000000000A201"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "300000000000A201"
+					item: {
+						count: 1
+						id: "laserio:card_fluid"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A202"
+					item: {
+						count: 1
+						id: "laserio:card_energy"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A203"
+					item: {
+						count: 1
+						id: "laserio:filter_count"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["200000000000009C"]
+			id: "20000000000000A3"
+			optional: true
+			rewards: [
+				{
+					id: "400000000000A301"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "300000000000A301"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:chest"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A302"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:iron_chest"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2000000000000099"]
+			id: "20000000000000A4"
+			optional: true
+			rewards: [
+				{
+					id: "400000000000A401"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "300000000000A401"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_dust"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A402"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_plug"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A403"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["20000000000000A4"]
+			id: "20000000000000A5"
+			optional: true
+			rewards: [
+				{
+					id: "400000000000A501"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "300000000000A501"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000000A502"
+					item: {
+						count: 1
+						id: "fluxnetworks:basic_flux_storage"
+					}
+					type: "item"
+				}
+			]
+			x: 6.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2000000000000095"]
+			icon: {
+				id: "entropic_research:forge_hammer"
+			}
+			id: "20000000000000A6"
+			rewards: [
+				{
+					id: "400000000000A601"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "300000000000A601"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 1.0d
+		}
+	]
+}

@@ -1,0 +1,63 @@
+# === Gradle / Java ===
+.gradle/
+build/
+bin/
+out/
+*.class
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# === Python ===
+__pycache__/
+*.py[cod]
+
+# === NeoForge / Minecraft Dev Runs ===
+mod/run/
+mod/run-data/
+mod/run-client/
+mod/run-server/
+mod/src/generated/resources/.cache/
+logs/
+crash-reports/
+saves/
+screenshots/
+local/
+usernamecache.json
+usercache.json
+eula.txt
+server.properties
+
+# === Modpack Runtime (ne jamais versionner les mods téléchargés ni les mondes) ===
+pack/mods/
+pack/saves/
+pack/logs/
+pack/crash-reports/
+pack/screenshots/
+pack/xaero/
+pack/journeymap/
+pack/local/
+pack/options.txt
+
+# === IDEs & Éditeurs ===
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+.eclipse/
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+Desktop.ini

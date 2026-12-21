@@ -1,0 +1,689 @@
+package com.beyondentropy.entropicresearch.datagen;
+
+import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.fluid.ERFluids;
+import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.material.ERMaterials;
+import com.beyondentropy.entropicresearch.material.MaterialEntry;
+import com.beyondentropy.entropicresearch.material.MaterialForm;
+import com.beyondentropy.entropicresearch.registry.ERBlocks;
+import com.beyondentropy.entropicresearch.registry.ERItems;
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+
+public final class ERLanguageProvider extends LanguageProvider {
+    private final boolean french;
+
+    public ERLanguageProvider(PackOutput output, String locale) {
+        super(output, EntropicResearch.MOD_ID, locale);
+        this.french = locale.startsWith("fr");
+    }
+
+    @Override
+    protected void addTranslations() {
+        add("itemGroup." + EntropicResearch.MOD_ID + ".main", "Entropic Research");
+
+        // Blocs, machines, outils, fluides & ports
+        add(ERItems.FORGE_HAMMER.get(),
+                french ? "Marteau de forge" : "Forge Hammer");
+        add(ERItems.MULTIBLOCK_BUILDER.get(),
+                french ? "Constructeur de multiblocks" : "Multiblock Constructor");
+        add(ERItems.COPPER_COIL.get(),
+                french ? "Bobine de cuivre" : "Copper Coil");
+        add(ERItems.ELECTRIC_MOTOR.get(),
+                french ? "Moteur électrique" : "Electric Motor");
+        add(ERItems.BASIC_CIRCUIT.get(),
+                french ? "Circuit logique de base" : "Basic Logic Circuit");
+        add(ERItems.CHEMICAL_CATALYST.get(),
+                french ? "Catalyseur industriel" : "Industrial Catalyst");
+        add(ERItems.POLYMER_PELLET.get(),
+                french ? "Granulé de polymère" : "Polymer Pellet");
+        add(ERItems.POLYMER_SHEET.get(),
+                french ? "Feuille de polymère" : "Polymer Sheet");
+        add(ERItems.DNA_SAMPLE_EMPTY.get(),
+                french ? "Fiole d'ADN vide" : "Empty DNA Vial");
+        add(ERItems.DNA_SAMPLE_SEQUENCED.get(),
+                french ? "Échantillon d'ADN séquencé" : "Sequenced DNA Sample");
+        add(ERItems.NEURAL_DATA_CORE.get(),
+                french ? "Cœur de données neurales" : "Neural Data Core");
+        add(ERItems.MONOCRYSTAL_SILICON_BOULE.get(),
+                french ? "Lingot monocristallin de silicium" : "Monocrystalline Silicon Boule");
+        add(ERItems.SILICON_WAFER.get(),
+                french ? "Wafer de silicium brut" : "Raw Silicon Wafer");
+        add(ERItems.ETCHED_WAFER.get(),
+                french ? "Wafer photolithographié" : "Photolithographed Wafer");
+        add(ERItems.LOGIC_DIE.get(),
+                french ? "Puce logique brute" : "Microprocessor Die");
+        add(ERItems.MICROPROCESSOR_T4.get(),
+                french ? "Microprocesseur industriel T4" : "T4 Industrial Microprocessor");
+        add(ERItems.LITHOGRAPHY_MASK.get(),
+                french ? "Masque de photolithographie" : "Photolithography Mask");
+        add(ERItems.ARCANE_SUBSTRATE.get(),
+                french ? "Substrat arcanique" : "Arcane Substrate");
+        add(ERItems.ARCANE_PROCESSOR_T5.get(),
+                french ? "Processeur arcanique T5" : "T5 Arcane Processor");
+        add(ERItems.ENTROPIC_INFUSION_MATRIX.get(),
+                french ? "Matrice d'infusion entropique" : "Entropic Infusion Matrix");
+        add(ERItems.CONVERGENCE_CORE_T5.get(),
+                french ? "Cœur de convergence T5" : "T5 Convergence Core");
+        add(ERItems.ENRICHED_ACTINIDE_PELLET.get(),
+                french ? "Pastille d'actinide enrichi" : "Enriched Actinide Pellet");
+        add(ERItems.STABILIZED_PLASMA_CELL.get(),
+                french ? "Cellule de plasma stabilisé" : "Stabilized Plasma Cell");
+        add(ERItems.ANTIMATTER_CATALYST.get(),
+                french ? "Catalyseur d'antimatière" : "Antimatter Catalyst");
+        add(ERItems.SINGULARITY_CONDUIT_T6.get(),
+                french ? "Conduit de singularité T6" : "T6 Singularity Conduit");
+        add(ERItems.NANOCARBON_LATTICE.get(),
+                french ? "Treillis nanocarbone" : "Nanocarbon Lattice");
+        add(ERItems.PHOTONIC_WAFER_T7.get(),
+                french ? "Wafer photonique T7" : "T7 Photonic Wafer");
+        add(ERItems.NANO_PROCESSOR_T7.get(),
+                french ? "Nanoprocesseur T7" : "T7 Nano-Processor");
+        add(ERItems.ORBITAL_ALLOY_T8.get(),
+                french ? "Alliage orbital T8" : "T8 Orbital Alloy");
+        add(ERItems.CRYOGENIC_QUANTUM_CHIP.get(),
+                french ? "Puce quantique cryogénique" : "Cryogenic Quantum Chip");
+        add(ERItems.STELLAR_NAVIGATION_CORE_T8.get(),
+                french ? "Cœur de navigation stellaire T8" : "T8 Stellar Navigation Core");
+        add(ERItems.DRACONIC_RESONANCE_COIL.get(),
+                french ? "Bobine de résonance draconique" : "Draconic Resonance Coil");
+        add(ERItems.CHAOTIC_FLUX_STABILIZER.get(),
+                french ? "Stabilisateur de flux chaotique" : "Chaotic Flux Stabilizer");
+        add(ERItems.DRACONIC_SINGULARITY_CORE_T9.get(),
+                french ? "Cœur de singularité draconique T9" : "T9 Draconic Singularity Core");
+        add(ERItems.NEUTRONIUM_WAFER.get(),
+                french ? "Wafer de neutronium" : "Neutronium Wafer");
+        add(ERItems.TRANSFINITE_LOGIC_CUBE.get(),
+                french ? "Cube logique transfini" : "Transfinite Logic Cube");
+        add(ERItems.ETERNAL_CONVERGENCE_MATRIX_T10.get(),
+                french ? "Matrice de convergence éternelle T10" : "T10 Eternal Convergence Matrix");
+        add(ERItems.EVENT_HORIZON_SHARD.get(),
+                french ? "Éclat d'horizon des événements" : "Event Horizon Shard");
+        add(ERItems.ENTROPIC_INVERSION_CELL.get(),
+                french ? "Cellule d'inversion entropique" : "Entropic Inversion Cell");
+        add(ERItems.CHRONOS_STABILIZER_T11.get(),
+                french ? "Stabilisateur de Chronos T11" : "T11 Chronos Stabilizer");
+        add(ERItems.ZERO_ENTROPY_CRYSTAL.get(),
+                french ? "Cristal d'entropie nulle" : "Zero-Entropy Crystal");
+        add(ERItems.OMNIVERSAL_ARCHIVE.get(),
+                french ? "Archive omniverselle" : "Omniversal Archive");
+        add(ERItems.HEART_OF_BEYOND_ENTROPY.get(),
+                french ? "Cœur de Beyond Entropy" : "Heart of Beyond Entropy");
+        add(ERFluids.STEAM_BUCKET.get(),
+                french ? "Seau de vapeur" : "Steam Bucket");
+        add("fluid_type.entropic_research.steam",
+                french ? "Vapeur" : "Steam");
+        add("tag.fluid.c.steam",
+                french ? "Vapeur" : "Steam");
+        add(ERFluids.SOLVENT_BUCKET.get(),
+                french ? "Seau de solvant chimique" : "Chemical Solvent Bucket");
+        add("fluid_type.entropic_research.chemical_solvent",
+                french ? "Solvant chimique" : "Chemical Solvent");
+        add("tag.fluid.c.solvents",
+                french ? "Solvants chimiques" : "Chemical Solvents");
+        add(ERFluids.PHOTORESIST_BUCKET.get(),
+                french ? "Seau de résine photopolymère" : "Photoresist Resin Bucket");
+        add("fluid_type.entropic_research.photoresist_resin",
+                french ? "Résine photopolymère" : "Photoresist Resin");
+        add("tag.fluid.c.photoresists",
+                french ? "Résines photopolymères" : "Photoresist Resins");
+        add(ERFluids.LUBRICANT_BUCKET.get(),
+                french ? "Seau d'huile lubrifiante" : "Lubricant Oil Bucket");
+        add("fluid_type.entropic_research.lubricant_oil",
+                french ? "Huile lubrifiante" : "Lubricant Oil");
+        add("tag.fluid.c.lubricants",
+                french ? "Huiles lubrifiantes" : "Lubricant Oils");
+        add(ERBlocks.FIREBRICK_CASING.get(),
+                french ? "Revêtement en briques réfractaires" : "Firebrick Casing");
+        add(ERBlocks.MECHANICAL_PRESS.get(),
+                french ? "Presse mécanique" : "Mechanical Press");
+        add(ERBlocks.CRUSHER.get(),
+                french ? "Broyeur" : "Crusher");
+        add(ERBlocks.SOLID_GENERATOR.get(),
+                french ? "Générateur à combustible solide" : "Solid Fuel Generator");
+        add(ERBlocks.STEAM_BOILER.get(),
+                french ? "Chaudière à vapeur" : "Steam Boiler");
+        add(ERBlocks.STEAM_TURBINE.get(),
+                french ? "Turbine à vapeur" : "Steam Turbine");
+        add(ERBlocks.FLUID_WASHER.get(),
+                french ? "Laveur à fluides" : "Fluid Washer");
+        add(ERBlocks.CIRCUIT_ASSEMBLER.get(),
+                french ? "Assembleur de circuits" : "Circuit Assembler");
+        add(ERBlocks.CHEMICAL_REACTOR.get(),
+                french ? "Réacteur chimique" : "Chemical Reactor");
+        add(ERBlocks.DNA_SEQUENCER.get(),
+                french ? "Séquenceur ADN" : "DNA Sequencer");
+        add(ERItems.SPEED_UPGRADE.get(),
+                french ? "Module de vitesse" : "Speed Upgrade Module");
+        add(ERItems.EFFICIENCY_UPGRADE.get(),
+                french ? "Module d'efficacité énergétique" : "Energy Efficiency Module");
+        add(ERItems.PARALLEL_UPGRADE_T1.get(),
+                french ? "Module parallèle Mk.I (x2)" : "Parallel Processing Module Mk.I (x2)");
+        add(ERItems.PARALLEL_UPGRADE_T2.get(),
+                french ? "Module parallèle Mk.II (x4)" : "Parallel Processing Module Mk.II (x4)");
+        add(ERItems.PARALLEL_UPGRADE_T3.get(),
+                french ? "Module parallèle Mk.III (x8)" : "Parallel Processing Module Mk.III (x8)");
+        add(ERItems.PARALLEL_UPGRADE_T4.get(),
+                french ? "Module parallèle Mk.IV (x16)" : "Parallel Processing Module Mk.IV (x16)");
+        add(ERItems.INDUSTRIAL_PISTON.get(),
+                french ? "Piston industriel (T2)" : "Industrial Piston (T2)");
+        add(ERItems.PRECISION_PUMP.get(),
+                french ? "Pompe de précision (T3)" : "Precision Fluid Pump (T3)");
+        add(ERItems.LITHOGRAPHY_LENS.get(),
+                french ? "Lentille de lithographie (T4)" : "Lithography Optical Lens (T4)");
+        add(ERItems.QUANTUM_COIL.get(),
+                french ? "Bobine quantique (T6)" : "Quantum Superconducting Coil (T6)");
+        add(ERItems.STELLAR_EMITTER.get(),
+                french ? "Émetteur stellaire (T8)" : "Stellar Field Emitter (T8)");
+        add(ERItems.MUTAGENIC_ENZYME.get(),
+                french ? "Enzyme mutagène (T3)" : "Mutagenic Enzyme (T3)");
+        add(ERItems.ARCANE_MYCELIUM_CULTURE.get(),
+                french ? "Culture mycélienne arcanique (T5)" : "Arcane Mycelium Culture (T5)");
+        add(ERItems.DRACONIC_GENOME_STRAND.get(),
+                french ? "Brin génomique draconique (T8)" : "Draconic Genome Strand (T8)");
+        add(ERItems.SINGULARITY_METALLURGY.get(),
+                french ? "Singularité métallurgique (T10)" : "Metallurgical Singularity (T10)");
+        add(ERItems.SINGULARITY_CHEMISTRY.get(),
+                french ? "Singularité chimique (T10)" : "Chemical Singularity (T10)");
+        add(ERItems.SINGULARITY_MICROELECTRONICS.get(),
+                french ? "Singularité microélectronique (T10)" : "Microelectronic Singularity (T10)");
+        add(ERItems.SINGULARITY_ARCANA.get(),
+                french ? "Singularité arcanique (T10)" : "Arcane Singularity (T10)");
+        add(ERItems.SINGULARITY_GENETICS.get(),
+                french ? "Singularité génétique (T10)" : "Genetic Singularity (T10)");
+        add(ERItems.SINGULARITY_SIMULATION.get(),
+                french ? "Singularité de simulation (T10)" : "Simulation Singularity (T10)");
+        add(ERItems.SINGULARITY_NUCLEAR.get(),
+                french ? "Singularité nucléaire (T10)" : "Nuclear Singularity (T10)");
+        add(ERItems.SINGULARITY_ORBITAL.get(),
+                french ? "Singularité orbitale (T10)" : "Orbital Singularity (T10)");
+        add("tooltip.entropic_research.upgrade.speed",
+                french ? "+75% vitesse par module (max 4 = x4.0), +35% FE/t" : "+75% speed per module (max 4 = x4.0), +35% FE/t");
+        add("tooltip.entropic_research.upgrade.efficiency",
+                french ? "-18.75% FE/t par module (max 4 = -75% FE/t)" : "-18.75% FE/t per module (max 4 = -75% FE/t)");
+        add("tooltip.entropic_research.upgrade.parallel_t1",
+                french ? "Traitement parallèle x2 par cycle" : "x2 parallel batch processing per cycle");
+        add("tooltip.entropic_research.upgrade.parallel_t2",
+                french ? "Traitement parallèle x4 par cycle" : "x4 parallel batch processing per cycle");
+        add("tooltip.entropic_research.upgrade.parallel_t3",
+                french ? "Traitement parallèle x8 par cycle" : "x8 parallel batch processing per cycle");
+        add("tooltip.entropic_research.upgrade.parallel_t4",
+                french ? "Traitement parallèle x16 par cycle" : "x16 parallel batch processing per cycle");
+        add("tooltip.entropic_research.upgrade.usage",
+                french ? "Clic droit sur une machine/contrôleur pour installer (Maj + clic droit main vide pour retirer)" : "Right-click any machine/controller to install (Shift + empty-hand right-click to remove)");
+        add("message.entropic_research.upgrade.installed",
+                french ? "Upgrade installé ! [Vitesse %s/4 | Eff %s/4 | Parallèle x%s]" : "Upgrade installed! [Speed %s/4 | Eff %s/4 | Parallel x%s]");
+        add("message.entropic_research.upgrade.removed",
+                french ? "Upgrade retiré : %s" : "Upgrade removed: %s");
+        add("message.entropic_research.upgrade.full",
+                french ? "Capacité d'upgrade maximale atteinte pour ce type !" : "Maximum upgrade capacity reached for this type!");
+        add("jade.entropic_research.upgrades",
+                french ? "Upgrades : Vit %s/4 | Eff %s/4 | Parallèle x%s" : "Upgrades: Spd %s/4 | Eff %s/4 | Parallel x%s");
+        add(ERBlocks.BLAST_FURNACE_CONTROLLER.get(),
+                french ? "Contrôleur de haut-fourneau" : "Blast Furnace Controller");
+        add(ERBlocks.ITEM_INPUT_PORT.get(),
+                french ? "Port d'entrée d'objets" : "Item Input Port");
+        add(ERBlocks.ITEM_OUTPUT_PORT.get(),
+                french ? "Port de sortie d'objets" : "Item Output Port");
+        add(ERBlocks.FLUID_INPUT_PORT.get(),
+                french ? "Port d'entrée de fluides" : "Fluid Input Port");
+        add(ERBlocks.FLUID_OUTPUT_PORT.get(),
+                french ? "Port de sortie de fluides" : "Fluid Output Port");
+        add(ERBlocks.ENERGY_INPUT_PORT.get(),
+                french ? "Port d'entrée d'énergie" : "Energy Input Port");
+        add(ERBlocks.INDUSTRIAL_STEEL_CASING.get(),
+                french ? "Revêtement en acier industriel" : "Industrial Steel Casing");
+        add(ERBlocks.DISTILLATION_TOWER_CONTROLLER.get(),
+                french ? "Contrôleur de tour de distillation" : "Distillation Tower Controller");
+        add(ERBlocks.CLEANROOM_CASING.get(),
+                french ? "Revêtement de salle blanche" : "Cleanroom Casing");
+        add(ERBlocks.CLEANROOM_GLASS.get(),
+                french ? "Vitre de salle blanche" : "Cleanroom Glass");
+        add(ERBlocks.CLEANROOM_CONTROLLER.get(),
+                french ? "Contrôleur de salle blanche" : "Cleanroom Controller");
+        add(ERBlocks.ARCANE_CASING.get(),
+                french ? "Revêtement arcanique" : "Arcane Casing");
+        add(ERBlocks.ARCANE_GLASS.get(),
+                french ? "Vitre arcanique" : "Arcane Glass");
+        add(ERBlocks.ARCANE_FOCUS_CORE.get(),
+                french ? "Noyau de focalisation arcanique" : "Arcane Focus Core");
+        add(ERBlocks.CONVERGENCE_CHAMBER_CONTROLLER.get(),
+                french ? "Contrôleur de chambre de convergence" : "Convergence Chamber Controller");
+        add(ERBlocks.SHIELDED_CASING.get(),
+                french ? "Revêtement blindé anti-radiation" : "Radiation-Shielded Casing");
+        add(ERBlocks.SHIELDED_GLASS.get(),
+                french ? "Vitre borosilicate blindée" : "Shielded Borosilicate Glass");
+        add(ERBlocks.PLASMA_CONTAINMENT_CORE.get(),
+                french ? "Noyau de confinement plasma" : "Plasma Containment Core");
+        add(ERBlocks.PLASMA_SYNTHESIZER_CONTROLLER.get(),
+                french ? "Contrôleur de synthétiseur à plasma" : "Plasma Synthesizer Controller");
+        add(ERBlocks.ENTROPIC_CASING.get(),
+                french ? "Revêtement d'entropie inversée" : "Reversed-Entropy Casing");
+        add(ERBlocks.ENTROPIC_GLASS.get(),
+                french ? "Vitre d'horizon entropique" : "Entropic Horizon Glass");
+        add(ERBlocks.SINGULARITY_STABILIZER_CORE.get(),
+                french ? "Noyau stabilisateur de singularité" : "Singularity Stabilizer Core");
+        add(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get(),
+                french ? "Contrôleur d'Inverseur d'Entropie" : "Entropy Reverser Controller");
+        add(ERBlocks.RESEARCH_BENCH.get(),
+                french ? "Banc de recherche" : "Research Bench");
+        add(ERBlocks.CRUSHED_DUST.get(),
+                french ? "Poussière minérale" : "Crushed Mineral Dust");
+        add(ERBlocks.ENTROPIC_SIEVE.get(),
+                french ? "Tamis entropique" : "Entropic Sieve");
+        add("generator.entropic_research.skyblock",
+                french ? "Beyond Entropy — Skyblock" : "Beyond Entropy — Skyblock");
+
+        // Catégories & textes EMI
+        add("emi.category.entropic_research.mechanical_pressing",
+                french ? "Presse mécanique" : "Mechanical Press");
+        add("emi.category.entropic_research.crushing",
+                french ? "Broyeur" : "Crusher");
+        add("emi.category.entropic_research.fluid_washing",
+                french ? "Laveur à fluides" : "Fluid Washer");
+        add("emi.category.entropic_research.circuit_assembly",
+                french ? "Assembleur de circuits" : "Circuit Assembler");
+        add("emi.category.entropic_research.chemical_reaction",
+                french ? "Réacteur chimique" : "Chemical Reactor");
+        add("emi.category.entropic_research.dna_sequencing",
+                french ? "Séquenceur ADN" : "DNA Sequencer");
+        add("emi.category.entropic_research.distillation",
+                french ? "Tour de distillation (3x5x3)" : "Distillation Tower (3x5x3)");
+        add("emi.category.entropic_research.cleanroom_fabrication",
+                french ? "Salle blanche (5x4x5)" : "Cleanroom Wafer Fab (5x4x5)");
+        add("emi.category.entropic_research.arcane_convergence",
+                french ? "Convergence arcanique (5x5x5)" : "Arcane Convergence (5x5x5)");
+        add("emi.category.entropic_research.high_energy_synthesis",
+                french ? "Synthèse haute énergie (5x5x5)" : "High-Energy Synthesis (5x5x5)");
+        add("emi.category.entropic_research.entropy_reversal",
+                french ? "Inversion d'Entropie (7x7x7)" : "Entropy Reversal (7x7x7)");
+        add("emi.category.entropic_research.blast_furnace",
+                french ? "Haut-fourneau" : "Blast Furnace");
+        add("emi.category.entropic_research.research",
+                french ? "Banc de recherche" : "Research Bench");
+        add("emi.category.entropic_research.sieving",
+                french ? "Tamis entropique" : "Entropic Sieve");
+        add("emi.entropic_research.sieve_hint",
+                french ? "Clic droit (manuel) ou automatisé (%s FE/t + coffre dessous)" : "Right-click (manual) or automated (%s FE/t + chest below)");
+        add("emi.category.entropic_research.multiblock_structures",
+                french ? "Structures multiblocks (3D)" : "Multiblock Structures (3D)");
+        add("emi.entropic_research.prereq",
+                french ? "Prérequis : %s" : "Requires: %s");
+        add("emi.entropic_research.multiblock.all_layers",
+                french ? "Toutes" : "All");
+        add("emi.entropic_research.multiblock.all_btn",
+                french ? "Tout" : "All");
+        add("emi.entropic_research.multiblock.layer",
+                french ? "Y : %s/%s" : "Y: %s/%s");
+        add("emi.entropic_research.multiblock.help_btn",
+                french ? "Aide" : "Help");
+        add("emi.entropic_research.multiblock.tip.prev_layer",
+                french ? "Couche précédente (-1, Maj : -5)" : "Previous layer (-1, Shift: -5)");
+        add("emi.entropic_research.multiblock.tip.next_layer",
+                french ? "Couche suivante (+1, Maj : +5)" : "Next layer (+1, Shift: +5)");
+        add("emi.entropic_research.multiblock.tip.all_layers",
+                french ? "Afficher toutes les couches (3D complète)" : "Show all layers (full 3D)");
+        add("emi.entropic_research.multiblock.tip.spin",
+                french ? "Pause / Reprise de la rotation auto" : "Pause / Resume auto-rotation");
+        add("emi.entropic_research.multiblock.tip.reset",
+                french ? "Réinitialiser la caméra et les couches" : "Reset camera and layer view");
+        add("emi.entropic_research.multiblock.tip.drag",
+                french ? "Clic gauche + glisser dans la vue 3D pour tourner." : "Left-click & drag inside the 3D view to rotate.");
+        add("emi.entropic_research.multiblock.tip.particles",
+                french ? "Utilise +/- (ou Maj) pour inspecter couche par couche." : "Use +/- (or Shift) to inspect layer by layer.");
+        add("emi.entropic_research.multiblock.note.blast_furnace",
+                french
+                        ? "Centre creux (Air). Les ports d'objets sont optionnels et peuvent remplacer n'importe quelle brique."
+                        : "Hollow air center. Item ports are optional and can replace any firebrick casing.");
+        add("emi.entropic_research.multiblock.note.distillation_tower",
+                french
+                        ? "Colonne centrale creuse (Air). Les ports peuvent remplacer n'importe quel revêtement ; utilisez 2 Ports Fluide Sortie."
+                        : "Hollow center shaft (Air). Ports can replace any steel casing; use 2 Fluid Output Ports.");
+        add("emi.entropic_research.multiblock.note.cleanroom",
+                french
+                        ? "Intérieur 3x2x3 d'air stérile. Les vitres peuvent être remplacées par des revêtements et les ports vont n'importe où sur la coque."
+                        : "Hollow 3x2x3 sterile air interior. Glass may be replaced by casings and ports can go anywhere on the shell.");
+        add("emi.entropic_research.multiblock.note.convergence_chamber",
+                french
+                        ? "Chambre 5x5x5 avec Noyau de focalisation flottant au centre (Y=3). Fusionne Tech T4 + Botania + Ars Nouveau + FE !"
+                        : "5x5x5 chamber with a floating Arcane Focus Core at center (Y=3). Merges T4 Tech + Botania + Ars Nouveau + FE!");
+        add("emi.entropic_research.multiblock.note.plasma_synthesizer",
+                french
+                        ? "Chambre blindée 5x5x5 avec Noyau de confinement plasma au centre (Y=3). Haute énergie (2 048–8 192 FE/t) pour T6 Nucléaire & Antimatière !"
+                        : "5x5x5 radiation-shielded chamber with Plasma Containment Core at center (Y=3). High-energy (2,048–8,192 FE/t) for T6 Nuclear & Antimatter!");
+        add("emi.entropic_research.multiblock.note.entropy_reverser",
+                french
+                        ? "Monument chanfreiné 7x7x7 (T12) avec Noyau stabilisateur au centre (Y=4). 16 384–32 768 FE/t pour forger le Cœur de Beyond Entropy !"
+                        : "7x7x7 chamfered monument (T12) with Singularity Stabilizer Core at center (Y=4). 16,384–32,768 FE/t to forge the Heart of Beyond Entropy!");
+        add("emi.entropic_research.multiblock.note.mek_dynamic_tank",
+                french
+                        ? "Mekanism — Modèle 3x3x3 (extensible jusqu'à 18x18x18). Arêtes en Dynamic Tank, faces en verre/valves, intérieur vide."
+                        : "Mekanism — 3x3x3 starter (expandable up to 18x18x18). Dynamic Tank edges, glass/valves on faces, hollow air interior.");
+        add("emi.entropic_research.multiblock.note.mek_evaporation",
+                french
+                        ? "Mekanism — Base 4x4 pleine, hauteur 3 à 18. Chauffez via Resistive Heater sur une Valve ou 4 Solar Generators sur les coins du haut."
+                        : "Mekanism — Solid 4x4 floor, height 3–18. Heat via Resistive Heater on a Valve or 4 Advanced Solar Generators on top corners.");
+        add("emi.entropic_research.multiblock.note.mek_induction_matrix",
+                french
+                        ? "Mekanism — Modèle 4x3x3 (extensible 18x18x18). Intérieur : au moins 1 Induction Cell + 1 Induction Provider (tous tiers)."
+                        : "Mekanism — 4x3x3 starter (expandable 18x18x18). Interior needs at least 1 Induction Cell + 1 Induction Provider (any tier).");
+        add("emi.entropic_research.multiblock.note.mek_boiler",
+                french
+                        ? "Mekanism — Modèle 3x5x3 (extensible 18x18x18). Superheating Elements en bas, 1 couche pleine de Pressure Dispersers, chambre vapeur vide au-dessus."
+                        : "Mekanism — 3x5x3 starter (expandable 18x18x18). Superheating Elements below, full Pressure Disperser layer, empty steam cavity above.");
+        add("emi.entropic_research.multiblock.note.mek_turbine",
+                french
+                        ? "Mekanism — Modèle 5x6x5 (extensible 17x18x17). Pensez à poser les Turbine Blades sur les Rotors avant de refermer !"
+                        : "Mekanism — 5x6x5 starter (expandable 17x18x17). Attach Turbine Blades onto the Rotors before sealing the shell!");
+        add("emi.entropic_research.multiblock.note.mek_fission",
+                french
+                        ? "Mekanism — Modèle 3x4x3 (extensible 18x18x18). Colonnes de Fuel Assemblies en damier coiffées chacune d'un Control Rod Assembly."
+                        : "Mekanism — 3x4x3 starter (expandable 18x18x18). Checkerboard Fuel Assembly columns each topped with a Control Rod Assembly.");
+        add("emi.entropic_research.multiblock.note.mek_sps",
+                french
+                        ? "Mekanism — Cube chanfreiné 7x7x7 (60 SPS Casings). Placez les Supercharged Coils à l'intérieur, face aux SPS Ports d'énergie."
+                        : "Mekanism — 7x7x7 chamfered cube (60 SPS Casings). Place Supercharged Coils inside facing the energy SPS Ports.");
+        add("emi.entropic_research.multiblock.note.mek_fusion",
+                french
+                        ? "Mekanism — Cube chanfreiné 5x5x5 (36 Frames). Contrôleur au centre du toit, Laser Focus Matrix sur une face pour l'allumage."
+                        : "Mekanism — 5x5x5 chamfered cube (36 Frames). Controller at top center, Laser Focus Matrix on a side face for ignition.");
+        add("emi.entropic_research.multiblock.note.omni_matter_well",
+                french
+                        ? "OmniSequence — Mégastructure 41x27x41 (44 baies de service). Utilisez Projection + Auto-Build directement depuis le Contrôleur !"
+                        : "OmniSequence — 41x27x41 megastructure (44 service bays). Use Projection + Auto-Build directly from the Controller!");
+        add("emi.entropic_research.multiblock.note.omni_sequence_array",
+                french
+                        ? "OmniSequence — Mégastructure 61x29x61 (7 200 patterns). Utilisez Projection + Auto-Build ou un Folded Building Package."
+                        : "OmniSequence — 61x29x61 megastructure (7,200 patterns). Use Projection + Auto-Build or a Folded Building Package.");
+        add("emi.entropic_research.multiblock.note.omni_computation",
+                french
+                        ? "OmniSequence — Mégastructure 65x35x65. Utilisez Projection + Auto-Build depuis le Contrôleur pour assembler sans erreur."
+                        : "OmniSequence — 65x35x65 megastructure. Use Projection + Auto-Build from the Controller for effortless assembly.");
+        add("emi.entropic_research.multiblock.note.omni_singularity_hub",
+                french
+                        ? "OmniSequence — Colosse 97x129x97 (puits central 3x3 libre). Assemblez-le via Folding Assembler / Auto-Build !"
+                        : "OmniSequence — 97x129x97 colossus (keep central 3x3 light shaft clear). Deploy via Folding Assembler / Auto-Build!");
+        add("emi.entropic_research.multiblock.note.omni_star_orrery",
+                french
+                        ? "OmniSequence — Corps central 3x3x3 (1 Core + 22 Casings + 4 Ports). Nécessite aussi la fondation 37x37x4 (928 blocs, projetable en jeu)."
+                        : "OmniSequence — 3x3x3 central body (1 Core + 22 Casings + 4 Ports). Also requires the 37x37x4 foundation (928 blocks, projectable in-world).");
+
+        // HUD Jade (ART-11)
+        add("config.jade.plugin_entropic_research.machine_info",
+                french ? "Entropic Research — Infos machines" : "Entropic Research — Machine Info");
+        add("jade.entropic_research.formed",
+                french ? "Multiblock : Formé" : "Multiblock: Formed");
+        add("jade.entropic_research.incomplete",
+                french ? "Multiblock : Incomplet (clic droit pour le guide)" : "Multiblock: Incomplete (right-click for guide)");
+        add("jade.entropic_research.status",
+                french ? "État : %s" : "Status: %s");
+        add("jade.entropic_research.progress",
+                french ? "Progression : %s%%" : "Progress: %s%%");
+        add("jade.entropic_research.generation",
+                french ? "Production : +%s FE/t" : "Output: +%s FE/t");
+        add("jade.entropic_research.steam_output",
+                french ? "Vapeur : +%s mB/t" : "Steam: +%s mB/t");
+        add("jade.entropic_research.research_selected",
+                french ? "Recherche : %s" : "Research: %s");
+
+        // États diagnostiques, GUI & tooltips
+        add(MachineState.IDLE.translationKey(), french ? "En attente" : "Idle");
+        add(MachineState.WORKING.translationKey(), french ? "En cours" : "Working");
+        add(MachineState.BLOCKED_OUTPUT.translationKey(), french ? "Sortie bloquée" : "Output Blocked");
+        add(MachineState.NO_ENERGY.translationKey(), french ? "Énergie / chauffe insuff." : "Low Energy / Heat");
+        add("tooltip.entropic_research.energy", french ? "Énergie : %s / %s FE" : "Energy: %s / %s FE");
+        add("tooltip.entropic_research.energy_pct", french ? "Charge ports FE : %s%%" : "Energy Port Charge: %s%%");
+        add("tooltip.entropic_research.temperature", french ? "Température : %s / %s °C" : "Temperature: %s / %s °C");
+        add("tooltip.entropic_research.water", french ? "Eau : %s / %s mB" : "Water: %s / %s mB");
+        add("tooltip.entropic_research.steam", french ? "Vapeur : %s / %s mB" : "Steam: %s / %s mB");
+        add("tooltip.entropic_research.fluid", french ? "Fluide : %s / %s mB" : "Fluid: %s / %s mB");
+        add("tooltip.entropic_research.fluid_in", french ? "Fluide (entrée) : %s / %s mB" : "Input Fluid: %s / %s mB");
+        add("tooltip.entropic_research.fluid_out", french ? "Fluide (sortie) : %s / %s mB" : "Output Fluid: %s / %s mB");
+        add("gui.entropic_research.analyze", french ? "Analyser" : "Analyze");
+
+        // Messages multiblock, ports & recherche
+        add("message.entropic_research.multiblock_incomplete",
+                french
+                        ? "Structure incomplète (%s bloc(s) manquant(s)). Attendu : %s en [%s, %s, %s]."
+                        : "Incomplete structure (%s block(s) missing). Expected: %s at [%s, %s, %s].");
+        add("message.entropic_research.port_empty",
+                french ? "Le port de sortie est vide." : "Output port is empty.");
+        add("message.entropic_research.port_items",
+                french ? "Port d'entrée : %s objet(s) en attente." : "Input port: %s item(s) buffered.");
+        add("message.entropic_research.fluid_port_empty",
+                french ? "Port de fluides : vide." : "Fluid port: empty.");
+        add("message.entropic_research.fluid_port_status",
+                french ? "Port de fluides : %s (%s / %s mB)" : "Fluid port: %s (%s / %s mB)");
+        add("message.entropic_research.energy_port_status",
+                french ? "Port d'énergie : %s / %s FE" : "Energy port: %s / %s FE");
+        add("tooltip.entropic_research.builder.use",
+                french ? "Clic droit sur un Contrôleur : assemble le multiblock depuis l'inventaire" : "Right-click a Controller: auto-build from inventory");
+        add("tooltip.entropic_research.builder.shift",
+                french ? "Maj + Clic droit : particules de guidage & liste des blocs manquants" : "Shift + Right-click: guide particles & missing blocks list");
+        add("tooltip.entropic_research.builder.compat",
+                french ? "Compatible : Entropic Research & Mekanism (gratuit en Créatif)" : "Supports: Entropic Research & Mekanism (free in Creative)");
+        add("message.entropic_research.builder_complete",
+                french ? "Multiblock assemblé ! (%s bloc(s) posé(s))" : "Multiblock assembled! (%s block(s) placed)");
+        add("message.entropic_research.builder_already_complete",
+                french ? "Ce multiblock est déjà complet !" : "This multiblock is already complete!");
+        add("message.entropic_research.builder_partial",
+                french ? "Construction partielle : %s bloc(s) posé(s)." : "Partially built: %s block(s) placed.");
+        add("message.entropic_research.builder_missing",
+                french ? "Blocs manquants : %s" : "Missing blocks: %s");
+        add("message.entropic_research.builder_obstructed",
+                french ? "%s emplacement(s) bloqué(s) par des obstacles (particules rouges)." : "%s position(s) obstructed by blocks (flame particles).");
+        add("message.entropic_research.builder_obstructed_at",
+                french ? "%s obstacle(s) à dégager (premier en [%s, %s, %s])." : "%s obstruction(s) to clear (first at [%s, %s, %s]).");
+        add("message.entropic_research.builder_omnisequence_builtin",
+                french ? "Les contrôleurs OmniSequence intègrent déjà Projection + Auto-Build dans leur interface !" : "OmniSequence controllers already have built-in Projection + Auto-Build in their GUI!");
+        add("message.entropic_research.skyblock.welcome",
+                french ? "Bienvenue sur ton île Beyond Entropy Skyblock ! Ouvre le coffre et utilise le Tamis entropique (commande : /be_island home)." : "Welcome to your Beyond Entropy Skyblock island! Check the starter chest and Entropic Sieve (command: /be_island home).");
+        add("message.entropic_research.skyblock.void_rescue",
+                french ? "Le champ entropique t'a rattrapé in extremis avant le vide !" : "The entropic field caught you right before the void!");
+        add("message.entropic_research.skyblock.not_skyblock",
+                french ? "Ce monde n'utilise pas le générateur Beyond Entropy Skyblock." : "This world does not use the Beyond Entropy Skyblock generator.");
+        add("message.entropic_research.skyblock.teleported",
+                french ? "Téléporté sur ton île de départ !" : "Teleported back to your starting island!");
+        add("message.entropic_research.skyblock.regenerated",
+                french ? "Île de départ régénérée en [0, 64, 0] !" : "Starter island regenerated at [0, 64, 0]!");
+        add("message.entropic_research.skyblock.custom_nbt_info",
+                french ? "Pour remplacer l'île par la tienne : enregistre une structure en pack/kubejs/data/entropic_research/structure/skyblock_island.nbt puis /be_island regenerate." : "To replace the island with your own: save a Structure Block file to pack/kubejs/data/entropic_research/structure/skyblock_island.nbt and run /be_island regenerate.");
+        add("message.entropic_research.research_already_done",
+                french ? "Cette recherche est déjà complétée." : "This research is already completed.");
+        add("message.entropic_research.research_missing_prereq",
+                french ? "Prérequis de recherche non débloqué." : "Prerequisite research not unlocked.");
+        add("message.entropic_research.research_missing_samples",
+                french ? "Échantillons requis manquants ou insuffisants." : "Missing or insufficient required samples.");
+        add("message.entropic_research.research_completed",
+                french ? "Recherche terminée : %s !" : "Research completed: %s!");
+
+        // Nœuds de recherche
+        add("research.entropic_research.primitive_metallurgy.title",
+                french ? "Métallurgie primitive" : "Primitive Metallurgy");
+        add("research.entropic_research.primitive_metallurgy.desc",
+                french ? "Étude des alliages cuivre-étain et du bronze." : "Study of copper-tin alloys and bronze.");
+        add("research.entropic_research.blast_furnace_basics.title",
+                french ? "Hauts-fourneaux" : "Blast Furnaces");
+        add("research.entropic_research.blast_furnace_basics.desc",
+                french ? "Chauffe réfractaire haute température." : "High-temperature refractory smelting.");
+        add("research.entropic_research.steel_metallurgy.title",
+                french ? "Métallurgie de l'acier" : "Steel Metallurgy");
+        add("research.entropic_research.steel_metallurgy.desc",
+                french ? "Affinage de la fonte en acier industriel." : "Refining cast iron into industrial steel.");
+        add("research.entropic_research.early_electrification.title",
+                french ? "Électrification initiale" : "Early Electrification");
+        add("research.entropic_research.early_electrification.desc",
+                french ? "Bobines de cuivre, circuits logiques et réseaux numériques." : "Copper coils, logic circuits, and digital networks.");
+        add("research.entropic_research.polymer_chemistry.title",
+                french ? "Chimie des polymères" : "Polymer Chemistry");
+        add("research.entropic_research.polymer_chemistry.desc",
+                french ? "Solvants industriels, catalyseurs et synthèses de polymères." : "Industrial solvents, catalysts, and polymer synthesis.");
+        add("research.entropic_research.dna_sequencing_intro.title",
+                french ? "Systèmes bio-neuraux et ADN" : "Bio-Neural Systems and DNA");
+        add("research.entropic_research.dna_sequencing_intro.desc",
+                french ? "Convergence génétique apicole et simulation de données neurales." : "Converging bee genetics with neural data simulation.");
+        add("research.entropic_research.silicon_microelectronics.title",
+                french ? "Microélectronique sur silicium" : "Silicon Microelectronics");
+        add("research.entropic_research.silicon_microelectronics.desc",
+                french ? "Croissance monocristalline, photolithographie et microprocesseurs T4 en salle blanche." : "Monocrystalline growth, photolithography, and T4 microprocessors in a cleanroom.");
+        add("research.entropic_research.arcane_convergence.title",
+                french ? "Convergence arcanique" : "Arcane Convergence");
+        add("research.entropic_research.arcane_convergence.desc",
+                french ? "Fusion de la microélectronique T4, du Mana de Botania et de la Source d'Ars Nouveau." : "Fusing T4 microelectronics, Botania Mana, and Ars Nouveau Source.");
+        add("research.entropic_research.high_energy_physics.title",
+                french ? "Physique nucléaire haute énergie" : "High-Energy Nuclear Physics");
+        add("research.entropic_research.high_energy_physics.desc",
+                french ? "Confinement plasma, catalyse d'antimatière et conduits de singularité T6." : "Plasma containment, antimatter catalysis, and T6 singularity conduits.");
+        add("research.entropic_research.nanoscale_photonics.title",
+                french ? "Photonique nanométrique" : "Nanoscale Photonics");
+        add("research.entropic_research.nanoscale_photonics.desc",
+                french ? "Treillis nanocarbone, wafers photoniques et nanoprocesseurs T7." : "Nanocarbon lattices, photonic wafers, and T7 nano-processors.");
+        add("research.entropic_research.interplanetary_logistics.title",
+                french ? "Logistique interplanétaire" : "Interplanetary Logistics");
+        add("research.entropic_research.interplanetary_logistics.desc",
+                french ? "Alliages orbitaux Desh/Ostrum/Calorite et navigation stellaire T8." : "Orbital Desh/Ostrum/Calorite alloys and T8 stellar navigation.");
+        add("research.entropic_research.chaotic_energy_mastery.title",
+                french ? "Maîtrise de l'énergie chaotique" : "Chaotic Energy Mastery");
+        add("research.entropic_research.chaotic_energy_mastery.desc",
+                french ? "Fusion draconique, éclats du Chaos et singularités draconiques T9." : "Draconic fusion, Chaos shards, and T9 draconic singularities.");
+        add("research.entropic_research.transfinite_computation.title",
+                french ? "Calcul transfini" : "Transfinite Computation");
+        add("research.entropic_research.transfinite_computation.desc",
+                french ? "Wafers de neutronium, Star Orrery et matrices de convergence éternelle T10." : "Neutronium wafers, Star Orrery, and T10 eternal convergence matrices.");
+        add("research.entropic_research.event_horizon_mechanics.title",
+                french ? "Mécanique de l'horizon des événements" : "Event Horizon Mechanics");
+        add("research.entropic_research.event_horizon_mechanics.desc",
+                french ? "Infini, inversion entropique et stabilisation temporelle de Chronos T11." : "Infinity, entropic inversion, and T11 Chronos stabilization.");
+        add("research.entropic_research.beyond_entropy.title",
+                french ? "Beyond Entropy" : "Beyond Entropy");
+        add("research.entropic_research.beyond_entropy.desc",
+                french ? "Inversion complète de la mort thermique de l'univers : le Cœur de Beyond Entropy." : "Reversing the heat death of the universe: the Heart of Beyond Entropy.");
+
+        // Advancements (intégrables dans FTB Quests)
+        add("advancement.entropic_research.root.title", "Entropic Research");
+        add("advancement.entropic_research.root.desc",
+                french ? "Fabriquer votre premier banc de recherche." : "Craft your first Research Bench.");
+        add("advancement.entropic_research.primitive_metallurgy.title",
+                french ? "Alliages de base" : "Basic Alloys");
+        add("advancement.entropic_research.primitive_metallurgy.desc",
+                french ? "Terminer la recherche Métallurgie primitive." : "Complete Primitive Metallurgy research.");
+        add("advancement.entropic_research.blast_furnace_formed.title",
+                french ? "Sous pression et sous chaleur" : "Into the Furnace");
+        add("advancement.entropic_research.blast_furnace_formed.desc",
+                french ? "Former votre premier haut-fourneau multiblock." : "Assemble your first multiblock Blast Furnace.");
+        add("advancement.entropic_research.steel_metallurgy.title",
+                french ? "Âge de l'acier" : "Age of Steel");
+        add("advancement.entropic_research.steel_metallurgy.desc",
+                french ? "Terminer la recherche Métallurgie de l'acier." : "Complete Steel Metallurgy research.");
+        add("advancement.entropic_research.early_electrification.title",
+                french ? "L'aube numérique" : "Digital Dawn");
+        add("advancement.entropic_research.early_electrification.desc",
+                french ? "Terminer la recherche Électrification initiale." : "Complete Early Electrification research.");
+        add("advancement.entropic_research.polymer_chemistry.title",
+                french ? "Architecture moléculaire" : "Molecular Architecture");
+        add("advancement.entropic_research.polymer_chemistry.desc",
+                french ? "Terminer la recherche Chimie des polymères." : "Complete Polymer Chemistry research.");
+        add("advancement.entropic_research.dna_sequencing_intro.title",
+                french ? "Génétique éthique et simulation" : "Ethical Genetics and Simulation");
+        add("advancement.entropic_research.dna_sequencing_intro.desc",
+                french ? "Terminer la recherche Systèmes bio-neuraux et ADN." : "Complete Bio-Neural Systems and DNA research.");
+        add("advancement.entropic_research.distillation_tower_formed.title",
+                french ? "Distillation fractionnée" : "Fractional Distillation");
+        add("advancement.entropic_research.distillation_tower_formed.desc",
+                french ? "Former votre première Tour de distillation 3x5x3." : "Assemble your first 3x5x3 Distillation Tower.");
+        add("advancement.entropic_research.cleanroom_formed.title",
+                french ? "Atmosphère ISO-1" : "ISO-1 Atmosphere");
+        add("advancement.entropic_research.cleanroom_formed.desc",
+                french ? "Former votre première Salle blanche 5x4x5." : "Assemble your first 5x4x5 Cleanroom Wafer Fab.");
+        add("advancement.entropic_research.silicon_microelectronics.title",
+                french ? "Rêves de silicium" : "Silicon Dreams");
+        add("advancement.entropic_research.silicon_microelectronics.desc",
+                french ? "Terminer la recherche Microélectronique sur silicium T4." : "Complete T4 Silicon Microelectronics research.");
+        add("advancement.entropic_research.convergence_chamber_formed.title",
+                french ? "Résonance technomagique" : "Technomagic Resonance");
+        add("advancement.entropic_research.convergence_chamber_formed.desc",
+                french ? "Former votre première Chambre de convergence arcanique 5x5x5." : "Assemble your first 5x5x5 Arcane Convergence Chamber.");
+        add("advancement.entropic_research.arcane_convergence.title",
+                french ? "L'Éveil d'ARCANA" : "ARCANA Awakened");
+        add("advancement.entropic_research.arcane_convergence.desc",
+                french ? "Terminer la recherche Convergence arcanique T5." : "Complete T5 Arcane Convergence research.");
+        add("advancement.entropic_research.plasma_synthesizer_formed.title",
+                french ? "Confinement Cherenkov" : "Cherenkov Containment");
+        add("advancement.entropic_research.plasma_synthesizer_formed.desc",
+                french ? "Former votre premier Synthétiseur à plasma haute énergie 5x5x5." : "Assemble your first 5x5x5 High-Energy Plasma Synthesizer.");
+        add("advancement.entropic_research.high_energy_physics.title",
+                french ? "Point de criticité" : "Point of Criticality");
+        add("advancement.entropic_research.high_energy_physics.desc",
+                french ? "Terminer la recherche Physique nucléaire haute énergie T6." : "Complete T6 High-Energy Nuclear Physics research.");
+        add("advancement.entropic_research.nanoscale_photonics.title",
+                french ? "Échelle nanométrique" : "Nanoscale Precision");
+        add("advancement.entropic_research.nanoscale_photonics.desc",
+                french ? "Terminer la recherche Photonique nanométrique T7." : "Complete T7 Nanoscale Photonics research.");
+        add("advancement.entropic_research.interplanetary_logistics.title",
+                french ? "Horizons orbitaux" : "Orbital Horizons");
+        add("advancement.entropic_research.interplanetary_logistics.desc",
+                french ? "Terminer la recherche Logistique interplanétaire T8." : "Complete T8 Interplanetary Logistics research.");
+        add("advancement.entropic_research.chaotic_energy_mastery.title",
+                french ? "Singularité draconique" : "Draconic Singularity");
+        add("advancement.entropic_research.chaotic_energy_mastery.desc",
+                french ? "Terminer la recherche Maîtrise de l'énergie chaotique T9." : "Complete T9 Chaotic Energy Mastery research.");
+        add("advancement.entropic_research.transfinite_computation.title",
+                french ? "Matière transfinie" : "Transfinite Matter");
+        add("advancement.entropic_research.transfinite_computation.desc",
+                french ? "Terminer la recherche Calcul transfini T10." : "Complete T10 Transfinite Computation research.");
+        add("advancement.entropic_research.event_horizon_mechanics.title",
+                french ? "Horizon des événements" : "Event Horizon");
+        add("advancement.entropic_research.event_horizon_mechanics.desc",
+                french ? "Terminer la recherche Mécanique de l'horizon des événements T11." : "Complete T11 Event Horizon Mechanics research.");
+        add("advancement.entropic_research.entropy_reverser_formed.title",
+                french ? "Monument anti-entropique" : "Anti-Entropic Monument");
+        add("advancement.entropic_research.entropy_reverser_formed.desc",
+                french ? "Former l'Inverseur d'Entropie 7x7x7 (T12)." : "Assemble the 7x7x7 Entropy Reverser (T12).");
+        add("advancement.entropic_research.beyond_entropy.title",
+                french ? "Au-delà de l'Entropie" : "Beyond Entropy");
+        add("advancement.entropic_research.beyond_entropy.desc",
+                french ? "Terminer la recherche ultime Beyond Entropy T12 !" : "Complete the ultimate T12 Beyond Entropy research!");
+
+        // Tous les matériaux enregistrés dans ERMaterials + traductions des tags #c: (requis par EMI)
+        Set<String> emittedTagKeys = new HashSet<>();
+
+        for (MaterialForm form : MaterialForm.values()) {
+            String folderKey = "tag.item.c." + form.commonTagFolder();
+            if (emittedTagKeys.add(folderKey)) {
+                add(folderKey, french ? form.frenchTagFolderName() : form.englishTagFolderName());
+            }
+        }
+
+        for (MaterialEntry material : ERMaterials.all()) {
+            material.items().forEach((form, item) -> {
+                add(
+                        item.get(),
+                        french ? form.formatFrench(material.frenchName()) : form.formatEnglish(material.englishName())
+                );
+                String tagKey = "tag.item.c." + form.commonTagFolder() + "." + material.id();
+                if (emittedTagKeys.add(tagKey)) {
+                    add(
+                            tagKey,
+                            french ? form.formatFrenchTag(material.frenchName()) : form.formatEnglishTag(material.englishName())
+                    );
+                }
+            });
+            material.blocks().forEach((form, block) -> {
+                add(
+                        block.get(),
+                        french ? form.formatFrench(material.frenchName()) : form.formatEnglish(material.englishName())
+                );
+                String tagKey = "tag.item.c." + form.commonTagFolder() + "." + material.id();
+                if (emittedTagKeys.add(tagKey)) {
+                    add(
+                            tagKey,
+                            french ? form.formatFrenchTag(material.frenchName()) : form.formatEnglishTag(material.englishName())
+                    );
+                }
+            });
+        }
+    }
+}

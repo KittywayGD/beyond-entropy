@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t12/entropy_reverser_formed",
+  "criteria": {
+    "completed_beyond_entropy": {
+      "conditions": {
+        "research_id": "beyond_entropy"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.beyond_entropy.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:heart_of_beyond_entropy"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.beyond_entropy.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_beyond_entropy"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

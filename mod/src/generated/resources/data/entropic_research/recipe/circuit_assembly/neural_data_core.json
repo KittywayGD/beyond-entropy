@@ -1,0 +1,26 @@
+{
+  "type": "entropic_research:circuit_assembly",
+  "duration": 160,
+  "energy_per_tick": 80,
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:basic_circuit"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:polymer_sheet"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:neural_data_core"
+      }
+    }
+  ]
+}

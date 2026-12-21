@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t10/transfinite_computation",
+  "criteria": {
+    "completed_event_horizon_mechanics": {
+      "conditions": {
+        "research_id": "event_horizon_mechanics"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.event_horizon_mechanics.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:chronos_stabilizer_t11"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.event_horizon_mechanics.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_event_horizon_mechanics"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

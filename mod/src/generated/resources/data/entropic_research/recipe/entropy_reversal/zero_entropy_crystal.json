@@ -1,0 +1,43 @@
+{
+  "type": "entropic_research:entropy_reversal",
+  "duration": 600,
+  "energy_per_tick": 32768,
+  "fluid_input": {
+    "amount": 4000,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:chronos_stabilizer_t11"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:entropic_inversion_cell"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:eternal_convergence_matrix_t10"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:draconic_singularity_core_t9"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:zero_entropy_crystal"
+      }
+    }
+  ]
+}

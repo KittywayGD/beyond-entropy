@@ -1,0 +1,32 @@
+{
+  "type": "entropic_research:chemical_reaction",
+  "fluid_input": {
+    "amount": 1000,
+    "id": "minecraft:water"
+  },
+  "fluid_output": {
+    "amount": 1000,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "minecraft:coals"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:redstone"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:chemical_catalyst"
+      }
+    }
+  ]
+}

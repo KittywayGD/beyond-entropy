@@ -1,0 +1,578 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t9_draconic_singularity"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:draconic_singularity_core_t9"
+	}
+	id: "2000000000000900"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["200000000000080F"]
+			icon: {
+				id: "draconicevolution:chaotic_core"
+			}
+			id: "2000000000000901"
+			rewards: [
+				{
+					id: "4000000000090101"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000090101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000901"
+				"2000000000000905"
+			]
+			id: "2000000000000902"
+			rewards: [
+				{
+					id: "4000000000090201"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000090201"
+					item: {
+						count: 1
+						id: "draconicevolution:draconium_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000090202"
+					item: {
+						count: 1
+						id: "draconicevolution:draconium_core"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000090203"
+					item: {
+						count: 1
+						id: "draconicevolution:wyvern_core"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000902"]
+			id: "2000000000000903"
+			rewards: [
+				{
+					id: "4000000000090301"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000090301"
+					item: {
+						count: 1
+						id: "draconicevolution:wyvern_crafting_injector"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000090302"
+					item: {
+						count: 1
+						id: "draconicevolution:dragon_heart"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000903"
+				"2000000000000906"
+			]
+			id: "2000000000000904"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000090401"
+					item: {
+						count: 1
+						id: "draconicevolution:awakened_draconium_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000090402"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000090401"
+					item: {
+						count: 1
+						id: "draconicevolution:awakened_draconium_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000090402"
+					item: {
+						count: 1
+						id: "draconicevolution:awakened_core"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000090403"
+					item: {
+						count: 1
+						id: "draconicevolution:awakened_crafting_injector"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000901"]
+			id: "2000000000000905"
+			rewards: [
+				{
+					id: "4000000000090501"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000090501"
+					item: {
+						count: 1
+						id: "cataclysm:ignitium_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000903"
+				"2000000000000905"
+			]
+			id: "2000000000000906"
+			rewards: [
+				{
+					id: "4000000000090601"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000090601"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_resonance_coil"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000906"
+				"2000000000000908"
+			]
+			id: "2000000000000907"
+			rewards: [
+				{
+					id: "4000000000090701"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000090701"
+					item: {
+						count: 1
+						id: "draconicevolution:chaos_shard"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000090702"
+					item: {
+						count: 1
+						id: "draconicevolution:chaotic_core"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000904"]
+			id: "2000000000000908"
+			rewards: [
+				{
+					id: "4000000000090801"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000090801"
+					item: {
+						count: 1
+						id: "entropic_research:chaotic_flux_stabilizer"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000907"]
+			id: "2000000000000909"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000090901"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_singularity_core_t9"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000090902"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "diamond"
+			size: 1.3d
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000090901"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_singularity_core_t9"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000904"]
+			id: "200000000000090A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000090A01"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000090A01"
+					item: {
+						count: 1
+						id: "draconicevolution:energy_core"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000090A02"
+					item: {
+						count: 1
+						id: "draconicevolution:energy_core_stabilizer"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000090A03"
+					item: {
+						count: 1
+						id: "draconicevolution:energy_pylon"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000907"]
+			id: "200000000000090B"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000090B01"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000090B01"
+					item: {
+						count: 1
+						id: "draconicevolution:chaotic_chestpiece"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000090B02"
+					item: {
+						count: 1
+						id: "draconicevolution:chaotic_staff"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000907"]
+			id: "200000000000090C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000090C01"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000090C01"
+					item: {
+						count: 1
+						id: "draconicevolution:reactor_core"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000090C02"
+					item: {
+						count: 1
+						id: "draconicevolution:reactor_stabilizer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000090C03"
+					item: {
+						count: 1
+						id: "draconicevolution:reactor_injector"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000909"]
+			id: "200000000000090D"
+			rewards: [
+				{
+					id: "4000000000090D01"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000090D01"
+					item: {
+						count: 1
+						id: "avaritia:extreme_crafting_table"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000909"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "200000000000090E"
+			rewards: [
+				{
+					id: "4000000000090E01"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t9/chaotic_energy_mastery"
+					criterion: ""
+					id: "3000000000090E01"
+					type: "advancement"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"200000000000090D"
+				"200000000000090E"
+			]
+			icon: {
+				id: "entropic_research:draconic_singularity_core_t9"
+			}
+			id: "200000000000090F"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000090F01"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_singularity_core_t9"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "4000000000090F02"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t4"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000090F03"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000090F01"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_singularity_core_t9"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000090F02"
+					item: {
+						count: 1
+						id: "avaritia:extreme_crafting_table"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000090E"]
+			id: "20000000000E0901"
+			rewards: [
+				{
+					count: 1
+					id: "400000000E090101"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t4"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E090102"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000E090101"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t4"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 4.75d
+		}
+	]
+}

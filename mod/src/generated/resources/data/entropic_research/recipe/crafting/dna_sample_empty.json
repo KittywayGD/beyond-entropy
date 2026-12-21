@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "P": {
+      "item": "entropic_research:polymer_pellet"
+    }
+  },
+  "pattern": [
+    " P ",
+    "G G",
+    " G "
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:dna_sample_empty"
+  }
+}

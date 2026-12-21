@@ -1,0 +1,37 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 520,
+  "energy_per_tick": 32768,
+  "fluid_input": {
+    "amount": 2000,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:entropic_inversion_cell"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:eternal_convergence_matrix_t10"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:event_horizon_shard"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:chronos_stabilizer_t11"
+      }
+    }
+  ]
+}

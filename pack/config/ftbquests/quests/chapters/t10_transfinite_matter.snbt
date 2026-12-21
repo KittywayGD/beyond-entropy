@@ -1,0 +1,648 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t10_transfinite_matter"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:eternal_convergence_matrix_t10"
+	}
+	id: "2000000000000A00"
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["200000000000090F"]
+			icon: {
+				id: "entropic_research:eternal_convergence_matrix_t10"
+			}
+			id: "2000000000000A01"
+			rewards: [
+				{
+					id: "40000000000A0101"
+					type: "xp_levels"
+					xp_levels: 14
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "30000000000A0101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000A01"]
+			id: "2000000000000A02"
+			rewards: [
+				{
+					id: "40000000000A0201"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "30000000000A0201"
+					item: {
+						count: 1
+						id: "avaritia:neutron_collector"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "30000000000A0202"
+					item: {
+						count: 1
+						id: "avaritia:neutron_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "30000000000A0203"
+					item: {
+						count: 1
+						id: "avaritia:crystal_matrix_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000A07"]
+			id: "2000000000000A03"
+			rewards: [
+				{
+					id: "40000000000A0301"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "30000000000A0301"
+					item: {
+						count: 1
+						id: "avaritia:neutron_compressor"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000A0302"
+					item: {
+						count: 1
+						id: "avaritia:eternal_singularity"
+					}
+					type: "item"
+				}
+			]
+			x: 1.25d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000A05"]
+			id: "2000000000000A04"
+			rewards: [
+				{
+					id: "40000000000A0401"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "30000000000A0401"
+					item: {
+						count: 1
+						id: "molecularmanipulator:omni_computation_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000A0402"
+					item: {
+						count: 1
+						id: "molecularmanipulator:star_computation_engine_core"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000A01"]
+			id: "2000000000000A05"
+			rewards: [
+				{
+					id: "40000000000A0501"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "30000000000A0501"
+					item: {
+						count: 1
+						id: "molecularmanipulator:star_marrow_crystal"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000A0502"
+					item: {
+						count: 1
+						id: "molecularmanipulator:star_sea_calculation_mainframe"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000A02"]
+			id: "2000000000000A06"
+			rewards: [
+				{
+					id: "40000000000A0601"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "30000000000A0601"
+					item: {
+						count: 1
+						id: "entropic_research:neutronium_wafer"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000A05"
+				"2000000000000A06"
+			]
+			id: "2000000000000A07"
+			rewards: [
+				{
+					id: "40000000000A0701"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "30000000000A0701"
+					item: {
+						count: 1
+						id: "entropic_research:transfinite_logic_cube"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000A03"
+				"2000000000000A07"
+			]
+			id: "2000000000000A08"
+			rewards: [
+				{
+					count: 1
+					id: "40000000000A0801"
+					item: {
+						count: 1
+						id: "entropic_research:eternal_convergence_matrix_t10"
+					}
+					type: "item"
+				}
+				{
+					id: "40000000000A0802"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			size: 1.3d
+			tasks: [
+				{
+					count: 2L
+					id: "30000000000A0801"
+					item: {
+						count: 1
+						id: "entropic_research:eternal_convergence_matrix_t10"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000A02"]
+			id: "2000000000000A09"
+			rewards: [
+				{
+					id: "40000000000A0901"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			tasks: [
+				{
+					id: "30000000000A0901"
+					item: {
+						count: 1
+						id: "avaritia:cosmic_meatballs"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000A0902"
+					item: {
+						count: 1
+						id: "avaritia:ultimate_stew"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000A0903"
+					item: {
+						count: 1
+						id: "avaritia:endest_pearl"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000A04"]
+			id: "2000000000000A0A"
+			optional: true
+			rewards: [
+				{
+					id: "40000000000A0A01"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "30000000000A0A01"
+					item: {
+						count: 1
+						id: "molecularmanipulator:transfinite_compute_nexus"
+					}
+					type: "item"
+				}
+				{
+					id: "30000000000A0A02"
+					item: {
+						count: 1
+						id: "molecularmanipulator:universal_pattern_matrix"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000A0B"
+			rewards: [
+				{
+					id: "40000000000A0B01"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t10/transfinite_computation"
+					criterion: ""
+					id: "30000000000A0B01"
+					type: "advancement"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000A09"
+				"2000000000000A0B"
+			]
+			icon: {
+				id: "entropic_research:eternal_convergence_matrix_t10"
+			}
+			id: "2000000000000A0C"
+			rewards: [
+				{
+					count: 8
+					id: "40000000000A0C01"
+					item: {
+						count: 1
+						id: "avaritia:neutron_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "40000000000A0C02"
+					item: {
+						count: 1
+						id: "avaritia:neutron_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "40000000000A0C03"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 2L
+					id: "30000000000A0C01"
+					item: {
+						count: 1
+						id: "entropic_research:eternal_convergence_matrix_t10"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "30000000000A0C02"
+					item: {
+						count: 1
+						id: "avaritia:eternal_singularity"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A01"
+			rewards: [
+				{
+					id: "400000000E0A0101"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000E0A0101"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_metallurgy"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A02"
+			rewards: [
+				{
+					id: "400000000E0A0201"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000E0A0201"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_chemistry"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A03"
+			rewards: [
+				{
+					id: "400000000E0A0301"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000E0A0301"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_microelectronics"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A04"
+			rewards: [
+				{
+					id: "400000000E0A0401"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000E0A0401"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_arcana"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A05"
+			rewards: [
+				{
+					id: "400000000E0A0501"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000E0A0501"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_genetics"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A06"
+			rewards: [
+				{
+					id: "400000000E0A0601"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000E0A0601"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_simulation"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A07"
+			rewards: [
+				{
+					id: "400000000E0A0701"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000E0A0701"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_nuclear"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A08"
+			rewards: [
+				{
+					id: "400000000E0A0801"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000E0A0801"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_orbital"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000000A08"]
+			id: "20000000000E0A09"
+			rewards: [
+				{
+					count: 2
+					id: "400000000E0A0901"
+					item: {
+						count: 1
+						id: "avaritia:neutron_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E0A0902"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "300000000E0A0901"
+					item: {
+						count: 1
+						id: "avaritia:neutron_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: -10.0d
+			y: 4.75d
+		}
+	]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "entropic_research:blast_furnace",
+  "duration": 120,
+  "inputs": [
+    {
+      "count": 3,
+      "ingredient": {
+        "tag": "c:ingots/copper"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "c:ingots/tin"
+      }
+    }
+  ],
+  "min_temperature": 600,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:bronze_ingot"
+      }
+    }
+  ]
+}

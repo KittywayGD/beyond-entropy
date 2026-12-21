@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:gears/bronze"
+    },
+    "C": {
+      "item": "entropic_research:crusher"
+    },
+    "K": {
+      "item": "minecraft:bucket"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SKS",
+    "BCB",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:fluid_washer"
+  }
+}

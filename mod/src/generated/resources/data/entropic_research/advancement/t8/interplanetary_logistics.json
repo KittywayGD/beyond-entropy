@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t7/nanoscale_photonics",
+  "criteria": {
+    "completed_interplanetary_logistics": {
+      "conditions": {
+        "research_id": "interplanetary_logistics"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.interplanetary_logistics.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:stellar_navigation_core_t8"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.interplanetary_logistics.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_interplanetary_logistics"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

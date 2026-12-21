@@ -1,0 +1,24 @@
+{
+  "type": "entropic_research:fluid_washing",
+  "duration": 100,
+  "energy_per_tick": 25,
+  "fluid": {
+    "amount": 250,
+    "id": "minecraft:water"
+  },
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:sand"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:silicon_dust"
+      }
+    }
+  ]
+}

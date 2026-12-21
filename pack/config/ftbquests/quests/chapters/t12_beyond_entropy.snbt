@@ -1,0 +1,336 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t12_beyond_entropy"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:heart_of_beyond_entropy"
+	}
+	id: "2000000000000C00"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2000000000000B0B"]
+			icon: {
+				id: "entropic_research:entropy_reverser_controller"
+			}
+			id: "2000000000000C01"
+			rewards: [
+				{
+					id: "40000000000C0101"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "hexagon"
+			size: 1.6d
+			tasks: [
+				{
+					id: "30000000000C0101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000C01"]
+			id: "2000000000000C02"
+			rewards: [
+				{
+					id: "40000000000C0201"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			tasks: [
+				{
+					count: 80L
+					id: "30000000000C0201"
+					item: {
+						count: 1
+						id: "entropic_research:entropic_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 64L
+					id: "30000000000C0202"
+					item: {
+						count: 1
+						id: "entropic_research:entropic_glass"
+					}
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000000C01"]
+			id: "2000000000000C03"
+			rewards: [
+				{
+					id: "40000000000C0301"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "30000000000C0301"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_stabilizer_core"
+					}
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2000000000000C02"
+				"2000000000000C03"
+			]
+			id: "2000000000000C04"
+			rewards: [
+				{
+					id: "40000000000C0401"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "30000000000C0401"
+					item: {
+						count: 1
+						id: "entropic_research:entropy_reverser_controller"
+					}
+					type: "item"
+				}
+				{
+					advancement: "entropic_research:t12/entropy_reverser_formed"
+					criterion: ""
+					id: "30000000000C0402"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000C04"]
+			id: "2000000000000C05"
+			rewards: [
+				{
+					id: "40000000000C0501"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "30000000000C0501"
+					item: {
+						count: 1
+						id: "entropic_research:zero_entropy_crystal"
+					}
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"2000000000000C04"
+				"2000000000000C05"
+			]
+			id: "2000000000000C06"
+			rewards: [
+				{
+					id: "40000000000C0601"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 2L
+					id: "30000000000C0601"
+					item: {
+						count: 1
+						id: "entropic_research:omniversal_archive"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2000000000000C05"
+				"2000000000000C06"
+			]
+			id: "2000000000000C07"
+			rewards: [
+				{
+					count: 1
+					id: "40000000000C0701"
+					item: {
+						count: 1
+						id: "entropic_research:heart_of_beyond_entropy"
+					}
+					type: "item"
+				}
+				{
+					id: "40000000000C0702"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "30000000000C0701"
+					item: {
+						count: 1
+						id: "entropic_research:heart_of_beyond_entropy"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000C07"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000C08"
+			rewards: [
+				{
+					id: "40000000000C0801"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t12/beyond_entropy"
+					criterion: ""
+					id: "30000000000C0801"
+					type: "advancement"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000C08"]
+			icon: {
+				id: "entropic_research:heart_of_beyond_entropy"
+			}
+			id: "2000000000000C09"
+			rewards: [
+				{
+					count: 16
+					id: "40000000000C0901"
+					item: {
+						count: 1
+						id: "avaritia:infinity_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "40000000000C0902"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "40000000000C0903"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+			]
+			shape: "gear"
+			size: 1.75d
+			tasks: [
+				{
+					id: "30000000000C0901"
+					type: "checkmark"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000C09"]
+			id: "20000000000E0C01"
+			optional: true
+			rewards: [
+				{
+					id: "400000000E0C0101"
+					type: "xp_levels"
+					xp_levels: 100
+				}
+			]
+			shape: "octagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "300000000E0C0101"
+					item: {
+						count: 1
+						id: "ae2:creative_energy_cell"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000E0C0102"
+					item: {
+						count: 1
+						id: "botania:creative_pool"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000E0C0103"
+					item: {
+						count: 1
+						id: "mekanism:creative_energy_cube"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000E0C0104"
+					item: {
+						count: 1
+						id: "draconicevolution:creative_capacitor"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.5d
+		}
+	]
+}

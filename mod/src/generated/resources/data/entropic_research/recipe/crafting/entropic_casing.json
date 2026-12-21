@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:arcane_casing"
+    },
+    "H": {
+      "item": "entropic_research:event_horizon_shard"
+    },
+    "O": {
+      "item": "entropic_research:orbital_alloy_t8"
+    },
+    "S": {
+      "item": "entropic_research:shielded_casing"
+    }
+  },
+  "pattern": [
+    "OSO",
+    "AHA",
+    "OSO"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:entropic_casing"
+  }
+}

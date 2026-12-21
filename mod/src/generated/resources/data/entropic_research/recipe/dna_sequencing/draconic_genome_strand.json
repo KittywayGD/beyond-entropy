@@ -1,0 +1,26 @@
+{
+  "type": "entropic_research:dna_sequencing",
+  "duration": 240,
+  "energy_per_tick": 768,
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:arcane_mycelium_culture"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:dragon_breath"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:draconic_genome_strand"
+      }
+    }
+  ]
+}

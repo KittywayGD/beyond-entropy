@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "entropic_research:nano_processor_t7"
+    },
+    "P": {
+      "item": "entropic_research:parallel_upgrade_t2"
+    },
+    "Q": {
+      "item": "entropic_research:quantum_coil"
+    },
+    "S": {
+      "item": "entropic_research:singularity_conduit_t6"
+    }
+  },
+  "pattern": [
+    "NQN",
+    "PSP",
+    "NQN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:parallel_upgrade_t3"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "entropic_research:crushing",
+  "duration": 100,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:quartz"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:silicon_dust"
+      }
+    }
+  ]
+}

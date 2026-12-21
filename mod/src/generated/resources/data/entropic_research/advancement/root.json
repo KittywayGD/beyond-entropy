@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_bench": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:research_bench"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "entropic_research:textures/block/firebrick_casing.png",
+    "description": {
+      "translate": "advancement.entropic_research.root.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:research_bench"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_bench"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

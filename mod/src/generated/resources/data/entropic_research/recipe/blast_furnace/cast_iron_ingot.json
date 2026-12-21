@@ -1,0 +1,23 @@
+{
+  "type": "entropic_research:blast_furnace",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/iron"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "minecraft:coals"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:cast_iron_ingot"
+      }
+    }
+  ]
+}

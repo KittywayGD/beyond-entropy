@@ -1,0 +1,64 @@
+{
+  "type": "entropic_research:sieving",
+  "input": {
+    "item": "minecraft:gravel"
+  },
+  "outputs": [
+    {
+      "chance": 0.45,
+      "item": {
+        "count": 1,
+        "id": "minecraft:raw_iron"
+      }
+    },
+    {
+      "chance": 0.45,
+      "item": {
+        "count": 1,
+        "id": "minecraft:raw_copper"
+      }
+    },
+    {
+      "chance": 0.35,
+      "item": {
+        "count": 1,
+        "id": "entropic_research:raw_tin"
+      }
+    },
+    {
+      "chance": 0.4,
+      "item": {
+        "count": 1,
+        "id": "minecraft:coal"
+      }
+    },
+    {
+      "chance": 0.35,
+      "item": {
+        "count": 1,
+        "id": "minecraft:flint"
+      }
+    },
+    {
+      "chance": 0.18,
+      "item": {
+        "count": 1,
+        "id": "minecraft:lapis_lazuli"
+      }
+    },
+    {
+      "chance": 0.06,
+      "item": {
+        "count": 1,
+        "id": "minecraft:diamond"
+      }
+    },
+    {
+      "chance": 0.04,
+      "item": {
+        "count": 1,
+        "id": "minecraft:emerald"
+      }
+    }
+  ]
+}

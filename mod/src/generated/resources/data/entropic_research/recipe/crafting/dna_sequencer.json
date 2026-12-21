@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "entropic_research:basic_circuit"
+    },
+    "C": {
+      "item": "entropic_research:industrial_steel_casing"
+    },
+    "D": {
+      "item": "entropic_research:dna_sample_empty"
+    },
+    "P": {
+      "item": "entropic_research:polymer_sheet"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "U": {
+      "item": "entropic_research:precision_pump"
+    }
+  },
+  "pattern": [
+    "PDP",
+    "UCU",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:dna_sequencer"
+  }
+}

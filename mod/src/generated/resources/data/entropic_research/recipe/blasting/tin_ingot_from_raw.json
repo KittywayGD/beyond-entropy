@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": {
+    "item": "entropic_research:raw_tin"
+  },
+  "result": {
+    "count": 1,
+    "id": "entropic_research:tin_ingot"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t4/cleanroom_formed",
+  "criteria": {
+    "completed_silicon_microelectronics": {
+      "conditions": {
+        "research_id": "silicon_microelectronics"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.silicon_microelectronics.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:microprocessor_t4"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.silicon_microelectronics.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_silicon_microelectronics"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

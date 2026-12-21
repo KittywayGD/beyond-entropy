@@ -1,0 +1,19 @@
+{
+  "type": "entropic_research:mechanical_pressing",
+  "duration": 80,
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "c:plates/copper"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:copper_rod"
+      }
+    }
+  ]
+}

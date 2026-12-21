@@ -1,0 +1,29 @@
+{
+  "type": "entropic_research:cleanroom_fabrication",
+  "duration": 180,
+  "energy_per_tick": 200,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:lubricant_oil"
+  },
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "entropic_research:monocrystal_silicon_boule"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "c:plates/steel"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 8,
+        "id": "entropic_research:silicon_wafer"
+      }
+    }
+  ]
+}

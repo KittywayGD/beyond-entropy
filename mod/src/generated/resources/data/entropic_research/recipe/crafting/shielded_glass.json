@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "entropic_research:arcane_glass"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "pattern": [
+    "GOG",
+    "OGO",
+    "GOG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:shielded_glass"
+  }
+}

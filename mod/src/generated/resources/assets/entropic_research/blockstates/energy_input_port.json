@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "entropic_research:block/energy_input_port"
+    }
+  }
+}

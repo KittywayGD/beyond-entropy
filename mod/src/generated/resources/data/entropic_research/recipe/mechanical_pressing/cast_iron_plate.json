@@ -1,0 +1,18 @@
+{
+  "type": "entropic_research:mechanical_pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/cast_iron"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:cast_iron_plate"
+      }
+    }
+  ]
+}

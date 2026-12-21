@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t3/distillation_tower_formed",
+  "criteria": {
+    "formed_cleanroom": {
+      "conditions": {
+        "multiblock_id": "cleanroom"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.cleanroom_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:cleanroom_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.cleanroom_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_cleanroom"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

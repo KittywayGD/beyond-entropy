@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "F": {
+      "item": "entropic_research:firebrick_casing"
+    },
+    "R": {
+      "item": "minecraft:blast_furnace"
+    }
+  },
+  "pattern": [
+    "FBF",
+    "BRB",
+    "FBF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:blast_furnace_controller"
+  }
+}

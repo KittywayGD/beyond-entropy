@@ -1,0 +1,1072 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "ars_nouveau"
+	group: "1000000000000002"
+	icon: {
+		id: "ars_nouveau:archmage_spell_book"
+	}
+	id: "2000000000003000"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "ars_nouveau:worn_notebook"
+			}
+			id: "2000000000003001"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000300101"
+					item: {
+						count: 1
+						id: "ars_nouveau:worn_notebook"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000300102"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000300101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003001"]
+			id: "2000000000003002"
+			rewards: [
+				{
+					id: "4000000000300201"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000300201"
+					item: {
+						count: 1
+						id: "ars_nouveau:novice_spell_book"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000300202"
+					item: {
+						count: 1
+						id: "ars_nouveau:scribes_table"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003002"]
+			id: "2000000000003003"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000300301"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_gem"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000300302"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000300301"
+					item: {
+						count: 1
+						id: "ars_nouveau:imbuement_chamber"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000300302"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_gem"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003003"]
+			id: "2000000000003020"
+			rewards: [
+				{
+					id: "4000000000302001"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000302001"
+					item: {
+						count: 1
+						id: "ars_nouveau:air_essence"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302002"
+					item: {
+						count: 1
+						id: "ars_nouveau:earth_essence"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302003"
+					item: {
+						count: 1
+						id: "ars_nouveau:fire_essence"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302004"
+					item: {
+						count: 1
+						id: "ars_nouveau:water_essence"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000003020"]
+			id: "2000000000003021"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302101"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302101"
+					item: {
+						count: 1
+						id: "ars_nouveau:abjuration_essence"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302102"
+					item: {
+						count: 1
+						id: "ars_nouveau:conjuration_essence"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302103"
+					item: {
+						count: 1
+						id: "ars_nouveau:manipulation_essence"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000003003"]
+			id: "2000000000003004"
+			rewards: [
+				{
+					id: "4000000000300401"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000300401"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_jar"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000300402"
+					item: {
+						count: 1
+						id: "ars_nouveau:agronomic_sourcelink"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000003004"]
+			id: "2000000000003022"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302201"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302201"
+					item: {
+						count: 1
+						id: "ars_nouveau:volcanic_sourcelink"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302202"
+					item: {
+						count: 1
+						id: "ars_nouveau:alchemical_sourcelink"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -4.25d
+		}
+		{
+			dependencies: ["2000000000003022"]
+			id: "2000000000003023"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302301"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302301"
+					item: {
+						count: 1
+						id: "ars_nouveau:mycelial_sourcelink"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302302"
+					item: {
+						count: 1
+						id: "ars_nouveau:vitalic_sourcelink"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -4.25d
+		}
+		{
+			dependencies: ["2000000000003003"]
+			id: "2000000000003005"
+			rewards: [
+				{
+					id: "4000000000300501"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000300501"
+					item: {
+						count: 1
+						id: "ars_nouveau:relay"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000300502"
+					item: {
+						count: 1
+						id: "ars_nouveau:dominion_wand"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000003005"]
+			id: "2000000000003024"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302401"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302401"
+					item: {
+						count: 1
+						id: "ars_nouveau:relay_splitter"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302402"
+					item: {
+						count: 1
+						id: "ars_nouveau:relay_collector"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302403"
+					item: {
+						count: 1
+						id: "ars_nouveau:relay_deposit"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 4.25d
+		}
+		{
+			dependencies: ["2000000000003024"]
+			id: "2000000000003025"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302501"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302501"
+					item: {
+						count: 1
+						id: "ars_nouveau:relay_warp"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.25d
+		}
+		{
+			dependencies: [
+				"2000000000003003"
+				"2000000000003004"
+			]
+			id: "2000000000003006"
+			rewards: [
+				{
+					id: "4000000000300601"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000300601"
+					item: {
+						count: 1
+						id: "ars_nouveau:enchanting_apparatus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000300602"
+					item: {
+						count: 1
+						id: "ars_nouveau:arcane_core"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000300603"
+					item: {
+						count: 1
+						id: "ars_nouveau:arcane_pedestal"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003006"]
+			id: "2000000000003007"
+			rewards: [
+				{
+					id: "4000000000300701"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000300701"
+					item: {
+						count: 1
+						id: "ars_nouveau:magebloom_fiber"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000003007"]
+			id: "2000000000003026"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302601"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302601"
+					item: {
+						count: 1
+						id: "ars_nouveau:arcanist_hood"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302602"
+					item: {
+						count: 1
+						id: "ars_nouveau:arcanist_robes"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302603"
+					item: {
+						count: 1
+						id: "ars_nouveau:arcanist_leggings"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302604"
+					item: {
+						count: 1
+						id: "ars_nouveau:arcanist_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2000000000003026"]
+			id: "2000000000003027"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302701"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302701"
+					item: {
+						count: 1
+						id: "ars_nouveau:alteration_table"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2000000000003006"]
+			id: "2000000000003008"
+			rewards: [
+				{
+					id: "4000000000300801"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000300801"
+					item: {
+						count: 1
+						id: "ars_nouveau:basic_spell_turret"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000300802"
+					item: {
+						count: 1
+						id: "ars_nouveau:spell_prism"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003008"]
+			id: "2000000000003028"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302801"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302801"
+					item: {
+						count: 1
+						id: "ars_nouveau:rotating_spell_turret"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302802"
+					item: {
+						count: 1
+						id: "ars_nouveau:timer_spell_turret"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000003006"]
+			id: "2000000000003029"
+			rewards: [
+				{
+					id: "4000000000302901"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000302901"
+					item: {
+						count: 1
+						id: "ars_nouveau:ritual_brazier"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000003029"]
+			id: "200000000000302A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302A01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302A01"
+					item: {
+						count: 1
+						id: "ars_nouveau:ritual_binding"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302A02"
+					item: {
+						count: 1
+						id: "ars_nouveau:ritual_cloudshaping"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302A03"
+					item: {
+						count: 1
+						id: "ars_nouveau:ritual_flight"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 4.25d
+		}
+		{
+			dependencies: ["2000000000003029"]
+			id: "200000000000302B"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302B01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302B01"
+					item: {
+						count: 1
+						id: "ars_nouveau:ritual_containment"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302B02"
+					item: {
+						count: 1
+						id: "ars_nouveau:ritual_awakening"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 4.25d
+		}
+		{
+			dependencies: ["2000000000003006"]
+			id: "2000000000003009"
+			rewards: [
+				{
+					id: "4000000000300901"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000300901"
+					item: {
+						count: 1
+						id: "ars_nouveau:starbuncle_charm"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000003009"]
+			id: "200000000000302C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302C01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302C01"
+					item: {
+						count: 1
+						id: "ars_nouveau:drygmy_charm"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302C02"
+					item: {
+						count: 1
+						id: "ars_nouveau:whirlisprig_charm"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["200000000000302C"]
+			id: "200000000000302D"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302D01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302D01"
+					item: {
+						count: 1
+						id: "ars_nouveau:wixie_charm"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302D02"
+					item: {
+						count: 1
+						id: "ars_nouveau:amethyst_golem_charm"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.25d
+		}
+		{
+			dependencies: ["200000000000302C"]
+			id: "200000000000302E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302E01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302E01"
+					item: {
+						count: 1
+						id: "ars_nouveau:storage_lectern"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302E02"
+					item: {
+						count: 1
+						id: "ars_nouveau:bookwyrm_charm"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000003008"]
+			id: "200000000000302F"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000302F01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000302F01"
+					item: {
+						count: 1
+						id: "ars_nouveau:enchanters_sword"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000302F02"
+					item: {
+						count: 1
+						id: "ars_nouveau:enchanters_shield"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["200000000000302F"]
+			id: "2000000000003030"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000303001"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000303001"
+					item: {
+						count: 1
+						id: "ars_nouveau:enchanters_mirror"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000303002"
+					item: {
+						count: 1
+						id: "ars_nouveau:enchanters_gauntlet"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000003025"]
+			id: "2000000000003031"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000303101"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000303101"
+					item: {
+						count: 1
+						id: "ars_nouveau:warp_scroll"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000303102"
+					item: {
+						count: 1
+						id: "ars_nouveau:stable_warp_scroll"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 4.25d
+		}
+		{
+			dependencies: [
+				"2000000000003007"
+				"2000000000003008"
+			]
+			id: "2000000000003010"
+			rewards: [
+				{
+					id: "4000000000301001"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000301001"
+					item: {
+						count: 1
+						id: "ars_nouveau:apprentice_spell_book"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003010"]
+			id: "2000000000003032"
+			rewards: [
+				{
+					id: "4000000000303201"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000303201"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_gem"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000303202"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_jar"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003032"]
+			id: "2000000000003033"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000303301"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000303301"
+					item: {
+						count: 1
+						id: "ars_nouveau:brazier_relay"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000303302"
+					item: {
+						count: 1
+						id: "ars_nouveau:redstone_relay"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003032"]
+			id: "2000000000003034"
+			rewards: [
+				{
+					id: "4000000000303401"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000303401"
+					item: {
+						count: 1
+						id: "ars_nouveau:ritual_challenge"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"2000000000003032"
+				"2000000000003034"
+			]
+			id: "2000000000003011"
+			rewards: [
+				{
+					id: "4000000000301101"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000301101"
+					item: {
+						count: 1
+						id: "ars_nouveau:archmage_spell_book"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.0d
+		}
+	]
+}

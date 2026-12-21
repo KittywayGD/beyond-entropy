@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 440,
+  "energy_per_tick": 24576,
+  "fluid_input": {
+    "amount": 2000,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "entropic_research:eternal_convergence_matrix_t10"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:antimatter_catalyst"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:chaotic_flux_stabilizer"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:event_horizon_shard"
+      }
+    }
+  ]
+}

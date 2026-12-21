@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "entropic_research:polymer_sheet"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "PAP",
+    "SGS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:arcane_casing"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:plates/tin",
+    "#c:plates/bronze",
+    "#c:plates/cast_iron",
+    "#c:plates/steel",
+    "#c:plates/copper",
+    "#c:plates/iron",
+    "#c:plates/gold",
+    "#c:plates/silicon"
+  ]
+}

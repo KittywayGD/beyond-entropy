@@ -1,0 +1,24 @@
+{
+  "type": "entropic_research:circuit_assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "c:plates/silicon"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:copper_coil"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:basic_circuit"
+      }
+    }
+  ]
+}

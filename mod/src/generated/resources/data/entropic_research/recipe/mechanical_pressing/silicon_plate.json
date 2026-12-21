@@ -1,0 +1,18 @@
+{
+  "type": "entropic_research:mechanical_pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/silicon"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:silicon_plate"
+      }
+    }
+  ]
+}

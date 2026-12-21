@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 440,
+  "energy_per_tick": 24576,
+  "fluid_input": {
+    "amount": 2000,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:transfinite_logic_cube"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:entropic_infusion_matrix"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:draconic_singularity_core_t9"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:eternal_convergence_matrix_t10"
+      }
+    }
+  ]
+}

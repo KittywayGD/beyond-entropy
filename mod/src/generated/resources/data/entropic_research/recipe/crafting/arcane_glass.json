@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "entropic_research:cleanroom_glass"
+    }
+  },
+  "pattern": [
+    "GAG",
+    "AGA",
+    "GAG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:arcane_glass"
+  }
+}

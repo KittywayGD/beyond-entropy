@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "CBC",
+    "BCB"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:firebrick_casing"
+  }
+}

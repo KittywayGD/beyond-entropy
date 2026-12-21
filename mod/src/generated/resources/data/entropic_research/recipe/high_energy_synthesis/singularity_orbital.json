@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 240,
+  "energy_per_tick": 16384,
+  "fluid_input": {
+    "amount": 2000,
+    "id": "entropic_research:lubricant_oil"
+  },
+  "inputs": [
+    {
+      "count": 16,
+      "ingredient": {
+        "item": "entropic_research:orbital_alloy_t8"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:stellar_navigation_core_t8"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:transfinite_logic_cube"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:singularity_orbital"
+      }
+    }
+  ]
+}

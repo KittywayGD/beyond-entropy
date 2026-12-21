@@ -1,0 +1,37 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 240,
+  "energy_per_tick": 4096,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:polymer_sheet"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:obsidian"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:arcane_substrate"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:nanocarbon_lattice"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "entropic_research:root",
+  "criteria": {
+    "completed_primitive_metallurgy": {
+      "conditions": {
+        "research_id": "primitive_metallurgy"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.primitive_metallurgy.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:bronze_ingot"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.primitive_metallurgy.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_primitive_metallurgy"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

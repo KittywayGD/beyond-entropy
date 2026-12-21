@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:arcane_convergence",
+  "duration": 280,
+  "energy_per_tick": 800,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:arcane_processor_t5"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:neural_data_core"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:ender_pearl"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:entropic_infusion_matrix"
+      }
+    }
+  ]
+}

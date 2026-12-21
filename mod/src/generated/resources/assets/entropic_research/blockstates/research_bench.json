@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "entropic_research:block/research_bench",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "entropic_research:block/research_bench"
+    },
+    "facing=south": {
+      "model": "entropic_research:block/research_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "entropic_research:block/research_bench",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "entropic_research:fluid_washing",
+  "fluid": {
+    "amount": 250,
+    "id": "minecraft:water"
+  },
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:raw_copper"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:copper_dust"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "entropic_research:tin_dust"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t1/blast_furnace_formed",
+  "criteria": {
+    "completed_steel_metallurgy": {
+      "conditions": {
+        "research_id": "steel_metallurgy"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.steel_metallurgy.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:steel_ingot"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.steel_metallurgy.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_steel_metallurgy"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

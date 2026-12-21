@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "entropic_research:block/item_output_port"
+    }
+  }
+}

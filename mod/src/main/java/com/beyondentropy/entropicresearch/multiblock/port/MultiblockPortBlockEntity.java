@@ -1,0 +1,118 @@
+package com.beyondentropy.entropicresearch.multiblock.port;
+
+import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Port générique d'entrée ou de sortie d'items pour tous les multiblocks (MACH-10).
+ */
+public final class MultiblockPortBlockEntity extends BlockEntity {
+    public enum PortMode {
+        ITEM_INPUT,
+        ITEM_OUTPUT
+    }
+
+    public static final int SLOT_COUNT = 4;
+
+    private final PortMode mode;
+    private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+
+    private final IItemHandler externalHandler;
+
+    public MultiblockPortBlockEntity(BlockPos pos, BlockState state) {
+        super(ERBlockEntities.MULTIBLOCK_PORT.get(), pos, state);
+        this.mode = state.getBlock() instanceof MultiblockPortBlock portBlock
+                ? portBlock.getMode()
+                : PortMode.ITEM_INPUT;
+        this.externalHandler = new ExternalPortItemHandler();
+    }
+
+    public PortMode getMode() {
+        return mode;
+    }
+
+    public ItemStackHandler getInternalInventory() {
+        return inventory;
+    }
+
+    public IItemHandler getExternalItemHandler(@Nullable Direction side) {
+        return externalHandler;
+    }
+
+    public void dropContents(Level level, BlockPos pos) {
+        SimpleContainer container = new SimpleContainer(inventory.getSlots());
+        for (int i = 0; i < inventory.getSlots(); i++) {
+            container.setItem(i, inventory.getStackInSlot(i));
+        }
+        Containers.dropContents(level, pos, container);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Inventory", inventory.serializeNBT(registries));
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Inventory")) {
+            inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+        }
+    }
+
+    private final class ExternalPortItemHandler implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return inventory.getSlots();
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return inventory.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (mode != PortMode.ITEM_INPUT) {
+                return stack;
+            }
+            return inventory.insertItem(slot, stack, simulate);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (mode != PortMode.ITEM_OUTPUT) {
+                return ItemStack.EMPTY;
+            }
+            return inventory.extractItem(slot, amount, simulate);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return inventory.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return mode == PortMode.ITEM_INPUT && inventory.isItemValid(slot, stack);
+        }
+    }
+}

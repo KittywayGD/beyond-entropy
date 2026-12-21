@@ -1,0 +1,611 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "hostile_networks"
+	group: "1000000000000002"
+	icon: {
+		id: "hostilenetworks:sim_chamber"
+	}
+	id: "2000000000007000"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "hostilenetworks:deep_learner"
+			}
+			id: "2000000000007001"
+			rewards: [
+				{
+					id: "4000000000700101"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000700101"
+					type: "checkmark"
+				}
+			]
+			x: -8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000007001"]
+			id: "2000000000007002"
+			rewards: [
+				{
+					id: "4000000000700201"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000700201"
+					item: {
+						count: 1
+						id: "hostilenetworks:deep_learner"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000700202"
+					item: {
+						count: 1
+						id: "hostilenetworks:blank_data_model"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000007002"]
+			id: "2000000000007003"
+			rewards: [
+				{
+					count: 16
+					id: "4000000000700301"
+					item: {
+						count: 1
+						id: "hostilenetworks:prediction_matrix"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000700302"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000700301"
+					item: {
+						count: 1
+						id: "hostilenetworks:prediction_matrix"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000007003"]
+			id: "2000000000007004"
+			rewards: [
+				{
+					id: "4000000000700401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000700401"
+					item: {
+						count: 1
+						id: "hostilenetworks:sim_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000007004"]
+			id: "2000000000007005"
+			rewards: [
+				{
+					id: "4000000000700501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000700501"
+					item: {
+						count: 1
+						id: "hostilenetworks:loot_fabricator"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000007004"]
+			id: "2000000000007006"
+			rewards: [
+				{
+					id: "4000000000700601"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000700601"
+					item: {
+						count: 1
+						id: "hostilenetworks:overworld_prediction"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000007006"]
+			id: "2000000000007007"
+			rewards: [
+				{
+					id: "4000000000700701"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000700701"
+					item: {
+						count: 1
+						id: "hostilenetworks:nether_prediction"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000007007"]
+			id: "2000000000007008"
+			rewards: [
+				{
+					id: "4000000000700801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000700801"
+					item: {
+						count: 1
+						id: "hostilenetworks:end_prediction"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000007005"]
+			id: "2000000000007009"
+			rewards: [
+				{
+					id: "4000000000700901"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000700901"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000700902"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000007005"]
+			id: "200000000000700A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000700A01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000700A01"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000700A02"
+					item: {
+						count: 1
+						id: "minecraft:bone"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 2.25d
+		}
+		{
+			dependencies: ["2000000000007009"]
+			id: "200000000000700B"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000700B01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000700B01"
+					item: {
+						count: 1
+						id: "minecraft:ghast_tear"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000700B02"
+					item: {
+						count: 1
+						id: "minecraft:prismarine_shard"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000007009"]
+			id: "200000000000700C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000700C01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000700C01"
+					item: {
+						count: 1
+						id: "minecraft:shulker_shell"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000700C02"
+					item: {
+						count: 1
+						id: "minecraft:slime_ball"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 2.25d
+		}
+		{
+			dependencies: ["200000000000700B"]
+			id: "200000000000700D"
+			rewards: [
+				{
+					id: "4000000000700D01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 6L
+					id: "3000000000700D01"
+					item: {
+						count: 1
+						id: "minecraft:wither_skeleton_skull"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000700D02"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000700D"]
+			id: "200000000000700E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000700E01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000700E01"
+					item: {
+						count: 1
+						id: "minecraft:dragon_breath"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000007005"]
+			id: "200000000000700F"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000700F01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000700F01"
+					item: {
+						count: 1
+						id: "hostilenetworks:fab_directive"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.25d
+		}
+		{
+			dependencies: ["2000000000007004"]
+			id: "2000000000007010"
+			rewards: [
+				{
+					id: "4000000000701001"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000701001"
+					item: {
+						count: 1
+						id: "ae2:export_bus"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000701002"
+					item: {
+						count: 1
+						id: "pipez:item_pipe"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 2.25d
+		}
+		{
+			dependencies: ["2000000000007004"]
+			id: "2000000000007011"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000701101"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000701101"
+					item: {
+						count: 1
+						id: "powah:ender_gate_hardened"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["200000000000700D"]
+			id: "2000000000007012"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000701201"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000701201"
+					item: {
+						count: 1
+						id: "hostilenetworks:sim_chamber"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000701202"
+					item: {
+						count: 1
+						id: "hostilenetworks:loot_fabricator"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 2.25d
+		}
+		{
+			dependencies: ["200000000000700D"]
+			id: "2000000000007013"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000701301"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000701301"
+					item: {
+						count: 1
+						id: "hostilenetworks:data_center"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000701302"
+					item: {
+						count: 1
+						id: "hostilenetworks:data_center_io_port"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"200000000000700D"
+				"2000000000007008"
+			]
+			id: "2000000000007014"
+			rewards: [
+				{
+					id: "4000000000701401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000701401"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000701402"
+					item: {
+						count: 1
+						id: "entropic_research:neural_data_core"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.5d
+		}
+	]
+}

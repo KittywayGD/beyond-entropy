@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:ingots/bronze"
+    },
+    "C": {
+      "item": "entropic_research:firebrick_casing"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "ICI",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:mechanical_press"
+  }
+}

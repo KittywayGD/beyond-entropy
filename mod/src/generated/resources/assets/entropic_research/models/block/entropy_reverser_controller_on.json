@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "entropic_research:block/entropy_reverser_front_on",
+    "side": "entropic_research:block/entropy_reverser_side",
+    "top": "entropic_research:block/entropy_reverser_top"
+  }
+}

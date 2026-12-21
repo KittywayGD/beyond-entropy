@@ -1,0 +1,27 @@
+{
+  "type": "entropic_research:distillation",
+  "duration": 140,
+  "energy_per_tick": 140,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "entropic_research:lubricant_oil"
+  },
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:chemical_solvent"
+    },
+    {
+      "amount": 250,
+      "id": "entropic_research:photoresist_resin"
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "minecraft:coal"
+      }
+    }
+  ]
+}

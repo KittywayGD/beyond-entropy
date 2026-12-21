@@ -1,0 +1,696 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "expeditions_challenges"
+	group: "1000000000000003"
+	icon: {
+		id: "cataclysm:flame_eye"
+	}
+	id: "2000000000008000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "cataclysm:monstrous_eye"
+			}
+			id: "2000000000008001"
+			rewards: [
+				{
+					id: "4000000000800101"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000800101"
+					type: "checkmark"
+				}
+			]
+			x: -8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000008001"]
+			id: "2000000000008002"
+			rewards: [
+				{
+					id: "4000000000800201"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					count: 10L
+					id: "3000000000800201"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000800202"
+					item: {
+						count: 1
+						id: "minecraft:flint_and_steel"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000008002"]
+			id: "2000000000008003"
+			rewards: [
+				{
+					id: "4000000000800301"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					count: 12L
+					id: "3000000000800301"
+					item: {
+						count: 1
+						id: "minecraft:ender_eye"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000008002"]
+			id: "2000000000008004"
+			rewards: [
+				{
+					id: "4000000000800401"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000800401"
+					item: {
+						count: 1
+						id: "cataclysm:monstrous_eye"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000008004"]
+			id: "2000000000008005"
+			rewards: [
+				{
+					id: "4000000000800501"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000800501"
+					item: {
+						count: 1
+						id: "cataclysm:belt_of_monstrosity"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000008002"]
+			id: "2000000000008006"
+			rewards: [
+				{
+					id: "4000000000800601"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000800601"
+					item: {
+						count: 1
+						id: "cataclysm:flame_eye"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000800602"
+					item: {
+						count: 1
+						id: "cataclysm:burning_ashes"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000008006"]
+			id: "2000000000008007"
+			rewards: [
+				{
+					id: "4000000000800701"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000800701"
+					item: {
+						count: 1
+						id: "cataclysm:ignitium_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000008007"]
+			id: "2000000000008008"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000800801"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000800801"
+					item: {
+						count: 1
+						id: "cataclysm:ignitium_helmet"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000800802"
+					item: {
+						count: 1
+						id: "cataclysm:ignitium_elytra_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000008003"]
+			id: "2000000000008009"
+			rewards: [
+				{
+					id: "4000000000800901"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000800901"
+					item: {
+						count: 1
+						id: "cataclysm:void_eye"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000800902"
+					item: {
+						count: 1
+						id: "cataclysm:void_core"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000008002"]
+			id: "200000000000800A"
+			rewards: [
+				{
+					id: "4000000000800A01"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000800A01"
+					item: {
+						count: 1
+						id: "cataclysm:mech_eye"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000800A02"
+					item: {
+						count: 1
+						id: "cataclysm:witherite_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000008002"]
+			id: "200000000000800B"
+			rewards: [
+				{
+					id: "4000000000800B01"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000800B01"
+					item: {
+						count: 1
+						id: "cataclysm:abyss_eye"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000800B02"
+					item: {
+						count: 1
+						id: "cataclysm:abyssal_sacrifice"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000008002"]
+			id: "200000000000800C"
+			rewards: [
+				{
+					id: "4000000000800C01"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000800C01"
+					item: {
+						count: 1
+						id: "cataclysm:desert_eye"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000800C02"
+					item: {
+						count: 1
+						id: "cataclysm:sandstorm_in_a_bottle"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000008002"]
+			id: "200000000000800D"
+			rewards: [
+				{
+					id: "4000000000800D01"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000800D01"
+					item: {
+						count: 1
+						id: "cataclysm:cursed_eye"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000800D02"
+					item: {
+						count: 1
+						id: "cataclysm:cursium_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000800D"]
+			id: "200000000000800E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000800E01"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000800E01"
+					item: {
+						count: 1
+						id: "cataclysm:storm_eye"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000008005"
+				"2000000000008007"
+				"2000000000008009"
+				"200000000000800A"
+				"200000000000800D"
+			]
+			id: "200000000000800F"
+			rewards: [
+				{
+					id: "4000000000800F01"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000800F01"
+					item: {
+						count: 1
+						id: "cataclysm:ignitium_block"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000800F02"
+					item: {
+						count: 1
+						id: "cataclysm:witherite_block"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000800F03"
+					item: {
+						count: 1
+						id: "cataclysm:cursium_block"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2000000000008001"]
+			id: "2000000000008010"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "4000000000801001"
+					item: {
+						count: 1
+						id: "entropic_research:steel_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000801002"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000801001"
+					item: {
+						count: 1
+						id: "entropic_research:steel_block"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000008010"]
+			id: "2000000000008011"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "4000000000801101"
+					item: {
+						count: 1
+						id: "entropic_research:copper_coil"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000801102"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 64L
+					id: "3000000000801101"
+					item: {
+						count: 1
+						id: "entropic_research:basic_circuit"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000008011"]
+			id: "2000000000008012"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "4000000000801201"
+					item: {
+						count: 1
+						id: "entropic_research:chemical_catalyst"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000801202"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 64L
+					id: "3000000000801201"
+					item: {
+						count: 1
+						id: "entropic_research:polymer_sheet"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000008012"]
+			id: "2000000000008013"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000801301"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000801301"
+					item: {
+						count: 1
+						id: "entropic_research:dna_sample_sequenced"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000801302"
+					item: {
+						count: 1
+						id: "entropic_research:neural_data_core"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000008013"]
+			id: "2000000000008014"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000801401"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000801401"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_256k"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000801402"
+					item: {
+						count: 1
+						id: "powah:crystal_nitro"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000008014"]
+			id: "2000000000008015"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000801501"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000801501"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000008015"]
+			id: "2000000000008016"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000801601"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000801601"
+					item: {
+						count: 1
+						id: "botania:gaia_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000801602"
+					item: {
+						count: 1
+						id: "ars_nouveau:archmage_spell_book"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 2.5d
+		}
+	]
+}

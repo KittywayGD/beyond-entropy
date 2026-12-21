@@ -1,0 +1,392 @@
+// Beyond Entropy — Boucle complète Skyblock (zéro softlock T0 -> T10)
+// Enrichit les tables du Tamis entropique (AE2, Mekanism, Botania, Ars Nouveau, Productive Bees)
+// et ajoute tous les crafts indispensables en monde vide (Terre, Argile, Presses AE2, End Portal Frame, etc.).
+
+ServerEvents.recipes(event => {
+    // 1. Crafts de survie Skyblock T0 (Terre, Ficelle, Argile, Cuir, Slime, Netherrack, Soul Sand, End Stone)
+    event.shapeless('2x minecraft:dirt', ['8x #minecraft:leaves'])
+        .id('beyond_entropy:skyblock/dirt_from_leaves')
+
+    event.shapeless('minecraft:string', ['4x #minecraft:leaves'])
+        .id('beyond_entropy:skyblock/string_from_leaves')
+
+    event.shapeless('minecraft:clay', ['entropic_research:crushed_dust', 'minecraft:water_bucket'])
+        .replaceIngredient('minecraft:water_bucket', 'minecraft:bucket')
+        .id('beyond_entropy:skyblock/clay_from_crushed_dust')
+
+    event.smelting('minecraft:leather', 'minecraft:rotten_flesh', 0.35, 100)
+        .id('beyond_entropy:skyblock/leather_from_rotten_flesh')
+
+    event.shapeless('2x minecraft:slime_ball', ['minecraft:clay_ball', 'minecraft:cactus'])
+        .id('beyond_entropy:skyblock/slime_from_clay_cactus')
+
+    event.shaped('4x minecraft:netherrack', [
+        'CC',
+        'CB'
+    ], {
+        C: 'minecraft:cobblestone',
+        B: 'minecraft:blaze_powder'
+    }).id('beyond_entropy:skyblock/netherrack')
+
+    event.shapeless('minecraft:soul_sand', ['minecraft:sand', 'minecraft:bone_meal'])
+        .id('beyond_entropy:skyblock/soul_sand')
+
+    event.shaped('4x minecraft:end_stone', [
+        'SS',
+        'SG'
+    ], {
+        S: 'minecraft:sandstone',
+        G: 'minecraft:glowstone_dust'
+    }).id('beyond_entropy:skyblock/end_stone')
+
+    // Accès à l'End en Skyblock (pas de Stronghold dans le vide Overworld -> cadres d'End Portal craftables dès T3 !)
+    event.shaped('minecraft:end_portal_frame', [
+        'EPE',
+        'OSO',
+        'EEE'
+    ], {
+        E: 'minecraft:end_stone',
+        P: 'entropic_research:polymer_sheet',
+        O: 'minecraft:obsidian',
+        S: 'minecraft:ender_pearl'
+    }).id('beyond_entropy:skyblock/end_portal_frame')
+
+    // Nid d'abeilles craftable sans collision avec la Ruche vanilla (PPP/HHH/PPP)
+    event.shaped('minecraft:bee_nest', [
+        'PHP',
+        'HSH',
+        'PHP'
+    ], {
+        P: '#minecraft:planks',
+        H: 'minecraft:honeycomb',
+        S: '#minecraft:saplings'
+    }).id('beyond_entropy:skyblock/bee_nest')
+
+    // Sturdy Bee Cage craftable dès T3 en Skyblock (évite de dépendre uniquement du butin de village / Hero of the Village)
+    if (Platform.isLoaded('productivebees')) {
+        event.shaped('productivebees:sturdy_bee_cage', [
+            'SPS',
+            'DCD',
+            'SPS'
+        ], {
+            S: '#c:plates/steel',
+            P: 'entropic_research:polymer_sheet',
+            D: '#c:gems/diamond',
+            C: 'productivebees:bee_cage'
+        }).id('beyond_entropy:skyblock/sturdy_bee_cage')
+    }
+
+    // Pétrole brut renouvelable en Skyblock pour le 1er décollage Ad Astra (pas de puits océaniques dans le vide Overworld)
+    if (Platform.isLoaded('ad_astra')) {
+        // Voie fluide continue en Tour de distillation : Résine photorésist -> Pétrole brut Ad Astra + Lubrifiant
+        event.custom({
+            type: 'entropic_research:distillation',
+            duration: 140,
+            energy_per_tick: 160,
+            fluid_input: { id: 'entropic_research:photoresist_resin', amount: 1000 },
+            fluid_outputs: [
+                { id: 'ad_astra:oil', amount: 750 },
+                { id: 'entropic_research:lubricant_oil', amount: 250 }
+            ],
+            item_outputs: [
+                { item: { id: 'minecraft:coal', count: 1 }, chance: 0.5 }
+            ]
+        }).id('beyond_entropy:skyblock/distillation_synthetic_oil')
+
+        // Voie Fischer-Tropsch en Réacteur chimique : Liquéfaction du charbon -> Seau de pétrole Ad Astra
+        event.custom({
+            type: 'entropic_research:chemical_reaction',
+            duration: 120,
+            energy_per_tick: 160,
+            fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
+            inputs: [
+                { ingredient: { item: 'minecraft:bucket' }, count: 1 },
+                { ingredient: { tag: 'minecraft:coals' }, count: 4 }
+            ],
+            outputs: [
+                { item: { id: 'ad_astra:oil_bucket', count: 1 } }
+            ]
+        }).id('beyond_entropy:skyblock/fischer_tropsch_oil_bucket')
+    }
+
+    // Synthèse pré-Avaritia du Sculk Catalyst & des Echo Shards en Skyblock (pas de Deep Dark dans le vide Overworld)
+    event.custom({
+        type: 'entropic_research:arcane_convergence',
+        duration: 220,
+        energy_per_tick: 640,
+        fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
+        inputs: [
+            { ingredient: { item: 'minecraft:bone_block' }, count: 1 },
+            { ingredient: { item: 'minecraft:soul_sand' }, count: 4 },
+            { ingredient: { item: 'entropic_research:arcane_substrate' }, count: 2 }
+        ],
+        outputs: [
+            { item: { id: 'minecraft:sculk_catalyst', count: 2 } }
+        ]
+    }).id('beyond_entropy:skyblock/sculk_catalyst_convergence')
+
+    event.custom({
+        type: 'entropic_research:arcane_convergence',
+        duration: 180,
+        energy_per_tick: 512,
+        fluid_input: { id: 'entropic_research:photoresist_resin', amount: 250 },
+        inputs: [
+            { ingredient: { item: 'minecraft:sculk_catalyst' }, count: 1 },
+            { ingredient: { item: 'minecraft:amethyst_shard' }, count: 4 },
+            { ingredient: { item: 'entropic_research:neural_data_core' }, count: 1 }
+        ],
+        outputs: [
+            { item: { id: 'minecraft:echo_shard', count: 4 } }
+        ]
+    }).id('beyond_entropy:skyblock/echo_shard_convergence')
+
+    // 2. Ponts Skyblock AE2 (plus besoin de chasser des météorites dans le vide !)
+    if (Platform.isLoaded('ae2')) {
+        event.shaped('8x ae2:sky_stone_block', [
+            'SSS',
+            'SDS',
+            'SSS'
+        ], {
+            S: 'minecraft:stone',
+            D: 'ae2:sky_dust'
+        }).id('beyond_entropy:skyblock/ae2_sky_stone')
+
+        event.shaped('ae2:flawed_budding_quartz', [
+            'CQC',
+            'QSQ',
+            'CQC'
+        ], {
+            C: 'ae2:charged_certus_quartz_crystal',
+            Q: 'ae2:quartz_block',
+            S: 'ae2:sky_stone_block'
+        }).id('beyond_entropy:skyblock/ae2_budding_quartz')
+
+        // 4 Presses d'Inscriber craftables en Skyblock
+        var presses = [
+            ['ae2:calculation_processor_press', 'ae2:certus_quartz_crystal'],
+            ['ae2:engineering_processor_press', 'minecraft:diamond'],
+            ['ae2:logic_processor_press', 'minecraft:gold_ingot'],
+            ['ae2:silicon_press', 'entropic_research:silicon_ingot']
+        ]
+        presses.forEach(([press, core]) => {
+            event.shaped(press, [
+                'III',
+                'ICI',
+                'III'
+            ], {
+                I: 'minecraft:iron_ingot',
+                C: core
+            }).id('beyond_entropy:skyblock/' + press.split(':')[1])
+        })
+    }
+
+    // 3. Tables enrichies du Tamis entropique (remplacent les tables de base pour intégrer tous les mods dans EMI)
+    const hasAE2 = Platform.isLoaded('ae2')
+    const hasMek = Platform.isLoaded('mekanism')
+    const hasBotania = Platform.isLoaded('botania')
+    const hasArs = Platform.isLoaded('ars_nouveau')
+
+    // Terre : Cobble + Pousses + Graines + Archwoods Ars + Honeycomb
+    const dirtDrops = [
+        { item: { id: 'minecraft:cobblestone', count: 2 }, chance: 1.0 },
+        { item: { id: 'minecraft:oak_sapling', count: 1 }, chance: 0.25 },
+        { item: { id: 'minecraft:spruce_sapling', count: 1 }, chance: 0.15 },
+        { item: { id: 'minecraft:birch_sapling', count: 1 }, chance: 0.15 },
+        { item: { id: 'minecraft:wheat_seeds', count: 1 }, chance: 0.25 },
+        { item: { id: 'minecraft:sugar_cane', count: 1 }, chance: 0.15 },
+        { item: { id: 'minecraft:bone_meal', count: 1 }, chance: 0.25 },
+        { item: { id: 'minecraft:string', count: 1 }, chance: 0.20 },
+        { item: { id: 'minecraft:honeycomb', count: 1 }, chance: 0.15 }
+    ]
+    if (hasArs) {
+        dirtDrops.push({ item: { id: 'ars_nouveau:blue_archwood_sapling', count: 1 }, chance: 0.15 })
+        dirtDrops.push({ item: { id: 'ars_nouveau:purple_archwood_sapling', count: 1 }, chance: 0.12 })
+        dirtDrops.push({ item: { id: 'ars_nouveau:red_archwood_sapling', count: 1 }, chance: 0.10 })
+    }
+    event.remove({ id: 'entropic_research:sieving/dirt' })
+    event.custom({
+        type: 'entropic_research:sieving',
+        duration: 20,
+        energy_per_tick: 20,
+        input: { item: 'minecraft:dirt' },
+        outputs: dirtDrops
+    }).id('beyond_entropy:skyblock/sieve_dirt')
+
+    // Gravier : Fer, Cuivre, Étain, Charbon, Silex, Lapis, Diamant, Émeraude + Osmium, Plomb, Uranium, Fluorite (Mekanism)
+    const gravelDrops = [
+        { item: { id: 'minecraft:raw_iron', count: 1 }, chance: 0.45 },
+        { item: { id: 'minecraft:raw_copper', count: 1 }, chance: 0.45 },
+        { item: { id: 'entropic_research:raw_tin', count: 1 }, chance: 0.35 },
+        { item: { id: 'minecraft:coal', count: 1 }, chance: 0.40 },
+        { item: { id: 'minecraft:flint', count: 1 }, chance: 0.35 },
+        { item: { id: 'minecraft:lapis_lazuli', count: 1 }, chance: 0.18 },
+        { item: { id: 'minecraft:diamond', count: 1 }, chance: 0.07 },
+        { item: { id: 'minecraft:emerald', count: 1 }, chance: 0.05 }
+    ]
+    if (hasMek) {
+        gravelDrops.push({ item: { id: 'mekanism:raw_osmium', count: 1 }, chance: 0.35 })
+        gravelDrops.push({ item: { id: 'mekanism:raw_lead', count: 1 }, chance: 0.25 })
+        gravelDrops.push({ item: { id: 'mekanism:raw_uranium', count: 1 }, chance: 0.18 })
+        gravelDrops.push({ item: { id: 'mekanism:fluorite_gem', count: 1 }, chance: 0.22 })
+    }
+    event.remove({ id: 'entropic_research:sieving/gravel' })
+    event.custom({
+        type: 'entropic_research:sieving',
+        duration: 20,
+        energy_per_tick: 20,
+        input: { item: 'minecraft:gravel' },
+        outputs: gravelDrops
+    }).id('beyond_entropy:skyblock/sieve_gravel')
+
+    // Sable : Or, Cuivre, Étain, Quartz, Cactus, Kelp, Cacao + Certus Quartz & Sky Dust (AE2) + Sel (Mekanism)
+    const sandDrops = [
+        { item: { id: 'minecraft:raw_gold', count: 1 }, chance: 0.32 },
+        { item: { id: 'minecraft:raw_copper', count: 1 }, chance: 0.30 },
+        { item: { id: 'entropic_research:raw_tin', count: 1 }, chance: 0.28 },
+        { item: { id: 'minecraft:quartz', count: 1 }, chance: 0.28 },
+        { item: { id: 'minecraft:cactus', count: 1 }, chance: 0.12 },
+        { item: { id: 'minecraft:kelp', count: 1 }, chance: 0.12 },
+        { item: { id: 'minecraft:cocoa_beans', count: 1 }, chance: 0.10 }
+    ]
+    if (hasAE2) {
+        sandDrops.push({ item: { id: 'ae2:certus_quartz_crystal', count: 1 }, chance: 0.35 })
+        sandDrops.push({ item: { id: 'ae2:sky_dust', count: 1 }, chance: 0.25 })
+    }
+    if (hasMek) {
+        sandDrops.push({ item: { id: 'mekanism:salt', count: 1 }, chance: 0.28 })
+    }
+    event.remove({ id: 'entropic_research:sieving/sand' })
+    event.custom({
+        type: 'entropic_research:sieving',
+        duration: 20,
+        energy_per_tick: 20,
+        input: { item: 'minecraft:sand' },
+        outputs: sandDrops
+    }).id('beyond_entropy:skyblock/sieve_sand')
+
+    // Poussière minérale : Redstone, Argile, Bone Meal, Glowstone, Poudre, Améthyste, Blaze + Engrais Botania + Source/Magebloom Ars
+    const dustDrops = [
+        { item: { id: 'minecraft:redstone', count: 1 }, chance: 0.55 },
+        { item: { id: 'minecraft:clay_ball', count: 2 }, chance: 0.50 },
+        { item: { id: 'minecraft:bone_meal', count: 1 }, chance: 0.40 },
+        { item: { id: 'minecraft:glowstone_dust', count: 1 }, chance: 0.30 },
+        { item: { id: 'minecraft:gunpowder', count: 1 }, chance: 0.25 },
+        { item: { id: 'minecraft:amethyst_shard', count: 1 }, chance: 0.18 },
+        { item: { id: 'minecraft:blaze_powder', count: 1 }, chance: 0.12 }
+    ]
+    if (hasBotania) {
+        dustDrops.push({ item: { id: 'botania:fertilizer', count: 1 }, chance: 0.28 })
+    }
+    if (hasArs) {
+        dustDrops.push({ item: { id: 'ars_nouveau:source_gem', count: 1 }, chance: 0.18 })
+        dustDrops.push({ item: { id: 'ars_nouveau:magebloom_crop', count: 1 }, chance: 0.12 })
+    }
+    event.remove({ id: 'entropic_research:sieving/crushed_dust' })
+    event.custom({
+        type: 'entropic_research:sieving',
+        duration: 20,
+        energy_per_tick: 20,
+        input: { item: 'entropic_research:crushed_dust' },
+        outputs: dustDrops
+    }).id('beyond_entropy:skyblock/sieve_crushed_dust')
+
+    // 4. Cobblegen Galore (Skyblock : générateurs échelonnés T0 -> T5 + Gravier/Sable/Poussière/End Stone auto)
+    if (Platform.isLoaded('cobblegengalore')) {
+        // Tier 1 (Stone) reste 100 % accessible dès T0 ; les tiers suivants s'améliorent en escalier sans bloquer la cobble
+        event.remove({ id: 'cobblegengalore:crafting/block_gen_copper' })
+        event.shaped('cobblegengalore:block_gen_copper', [
+            'CCC',
+            'GSG',
+            'CRC'
+        ], {
+            C: '#c:plates/copper',
+            G: '#c:glass_blocks',
+            S: 'cobblegengalore:block_gen_stone',
+            R: '#c:gears/copper'
+        }).id('beyond_entropy:skyblock/cobblegen_copper')
+
+        event.remove({ id: 'cobblegengalore:crafting/block_gen_iron' })
+        event.shaped('cobblegengalore:block_gen_iron', [
+            'BBB',
+            'GCG',
+            'SSS'
+        ], {
+            B: '#c:plates/bronze',
+            G: '#c:glass_blocks',
+            C: 'cobblegengalore:block_gen_copper',
+            S: '#c:plates/steel'
+        }).id('beyond_entropy:skyblock/cobblegen_iron')
+
+        event.remove({ id: 'cobblegengalore:crafting/block_gen_gold' })
+        event.shaped('cobblegengalore:block_gen_gold', [
+            'PBP',
+            'GIG',
+            'PMP'
+        ], {
+            P: '#c:plates/gold',
+            B: 'entropic_research:basic_circuit',
+            G: '#c:glass_blocks',
+            I: 'cobblegengalore:block_gen_iron',
+            M: 'entropic_research:electric_motor'
+        }).id('beyond_entropy:skyblock/cobblegen_gold')
+
+        event.remove({ id: 'cobblegengalore:crafting/block_gen_emerald' })
+        event.shaped('cobblegengalore:block_gen_emerald', [
+            'EPE',
+            'GOG',
+            'EPE'
+        ], {
+            E: '#c:gems/emerald',
+            P: 'entropic_research:polymer_sheet',
+            G: '#c:glass_blocks',
+            O: 'cobblegengalore:block_gen_gold'
+        }).id('beyond_entropy:skyblock/cobblegen_emerald')
+
+        event.remove({ id: 'cobblegengalore:crafting/block_gen_diamond' })
+        event.shaped('cobblegengalore:block_gen_diamond', [
+            'DMD',
+            'GEG',
+            'DMD'
+        ], {
+            D: '#c:gems/diamond',
+            M: 'entropic_research:microprocessor_t4',
+            G: '#c:glass_blocks',
+            E: 'cobblegengalore:block_gen_emerald'
+        }).id('beyond_entropy:skyblock/cobblegen_diamond')
+
+        event.remove({ id: 'cobblegengalore:crafting/block_gen_netherite' })
+        event.shaped('cobblegengalore:block_gen_netherite', [
+            'NAN',
+            'GDG',
+            'NAN'
+        ], {
+            N: '#c:ingots/netherite',
+            A: 'entropic_research:arcane_processor_t5',
+            G: '#c:glass_blocks',
+            D: 'cobblegengalore:block_gen_diamond'
+        }).id('beyond_entropy:skyblock/cobblegen_netherite')
+
+        // Blocs Skyblock bonus générables une fois le bloc modificateur obtenu
+        event.remove({ id: 'cobblegengalore:blockgen/end_stone' })
+        var skyblockGens = [
+            ['gravel', 'minecraft:gravel'],
+            ['sand', 'minecraft:sand'],
+            ['crushed_dust', 'entropic_research:crushed_dust'],
+            ['end_stone', 'minecraft:end_stone']
+        ];
+        skyblockGens.forEach(entry => {
+            event.custom({
+                type: 'cobblegengalore:blockgen',
+                result: { id: entry[1], count: 1 },
+                speed: 2,
+                left: { Name: 'minecraft:water' },
+                right: { Name: 'minecraft:lava' },
+                modifier: { Name: entry[1] }
+            }).id('beyond_entropy:skyblock/blockgen_' + entry[0])
+        })
+
+        console.info('[Beyond Entropy] Cobblegen Galore T0-T5 integration & Skyblock blockgen recipes applied.')
+    }
+
+    console.info('[Beyond Entropy] Skyblock loop & enriched Entropic Sieve tables applied.')
+})

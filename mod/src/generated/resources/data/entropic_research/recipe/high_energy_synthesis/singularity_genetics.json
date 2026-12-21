@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 240,
+  "energy_per_tick": 16384,
+  "fluid_input": {
+    "amount": 2000,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 8,
+      "ingredient": {
+        "item": "entropic_research:draconic_genome_strand"
+      }
+    },
+    {
+      "count": 16,
+      "ingredient": {
+        "item": "entropic_research:arcane_mycelium_culture"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:transfinite_logic_cube"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:singularity_genetics"
+      }
+    }
+  ]
+}

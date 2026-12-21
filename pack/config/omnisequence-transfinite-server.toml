@@ -1,0 +1,162 @@
+#Sequence Array controller, construction, and power settings.
+#构序阵列控制器、结构施工与耗电设置。
+[sequence_array]
+	#Pattern pages per Sequence Array, with 36 slots per page.
+	#构序阵列的样板页数，每页 36 槽。
+	# Default: 200
+	# Range: 1 ~ 300
+	pattern_pages = 200
+	#Maximum Sequence Array structure blocks placed or removed per tick.
+	#构序阵列每 tick 最多安放或拆卸的结构方块数。
+	# Default: 32
+	# Range: 1 ~ 256
+	build_blocks_per_tick = 32
+	#Molecular Center idle power usage in AE/t.
+	#构序阵列控制器维持 ME 联网时的基础待机耗电（AE/t）。
+	# Default: 128
+	# Range: 1 ~ 4096
+	idle_power = 128
+
+#Event Horizon Singularity Hub resource collection and matter duplication settings.
+#视界奇点天枢的资源采集与物质复制设置。
+[singularity_hub]
+
+	#Collection item tags, blacklists, per-item output and collection interval.
+	#采集物品标签、黑名单、单类产量和采集间隔。
+	[singularity_hub.singularity_collection]
+		#Select resources by item tag, with or without #. Tags are merged and deduplicated before the collection blacklists are applied. An empty list stops collection.
+		#按物品标签设置采集范围。可带或不带 #。多个标签合并去重后再应用采集黑名单。留空 [] 停止采集。
+		item_tags = ["#c:raw_ores", "#c:raw_materials", "#minecraft:raw_ores", "#minecraft:logs", "#c:logs"]
+		#Exact item IDs excluded from resource collection, even when their whitelist tags match. An empty list excludes nothing.
+		#资源采集物品 ID 黑名单，优先于物品标签白名单；留空 [] 不排除物品。
+		#Example / 示例：item_blacklist = ["minecraft:raw_iron", "minecraft:oak_log"]
+		item_blacklist = []
+		#Exclude items in any listed item tag, with or without #. Example: #c:logs.
+		#排除命中任一所列物品标签的物品，可带或不带 #。例如 #c:logs。
+		tag_blacklist = []
+		#Exclude items whose registry namespace matches a listed mod ID. Example: kubejs.
+		#排除注册 ID 命名空间与所列模组 ID 相同的物品。例如 kubejs。
+		mod_blacklist = []
+		#Exclude items when any Java regular expression matches part of their registry ID (namespace:path).
+		#任一 Java 正则表达式匹配物品注册 ID（namespace:path）的任意部分时，排除该物品。
+		regex_blacklist = []
+		#Output per resource each collection cycle. Default: 1000.
+		#每次采集时，每种资源的产出数量。默认：1000。
+		# Default: 1000
+		# Range: 1 ~ 1000000
+		batch_size = 1000
+		#Ticks between resource collection cycles. Changing this starts a fresh cycle. Default: 20.
+		#两次资源采集之间的 tick 数，修改后重新计时。默认：20。
+		# Default: 20
+		# Range: 1 ~ 1200
+		interval_ticks = 20
+
+	#Item duplication restrictions, sequence-matter production and black-hole energy settings.
+	#物品复制限制、奇点序质生产与黑洞能源设置。
+	[singularity_hub.singularity_duplication]
+		#Exact item IDs that cannot be copied by either Singularity Hub, regardless of item components. An empty list blocks nothing. Does not affect collection or Sequence Matter generation.
+		#两种奇点天枢共用的复制物品 ID 黑名单，同一物品的所有组件变体均禁止复制；留空 [] 不限制。不影响资源采集或奇点序质生产。
+		#Default / 默认：item_blacklist = []
+		item_blacklist = ["entropic_research:heart_of_beyond_entropy", "entropic_research:zero_entropy_crystal", "entropic_research:omniversal_archive", "entropic_research:entropy_reverser_controller", "entropic_research:singularity_stabilizer_core", "entropic_research:chronos_stabilizer_t11", "entropic_research:entropic_inversion_cell", "entropic_research:event_horizon_shard", "entropic_research:eternal_convergence_matrix_t10", "avaritia:infinity_ingot", "avaritia:infinity_nugget", "avaritia:infinity", "avaritia:infinity_catalyst", "avaritia:eternal_singularity", "draconicevolution:chaotic_core", "draconicevolution:reactor_core", "ae2:creative_energy_cell", "botania:creative_pool", "mekanism:creative_energy_cube", "mekanism:creative_fluid_tank", "mekanism:creative_chemical_tank", "draconicevolution:creative_capacitor", "draconicevolution:creative_op_capacitor", "entropic_research:singularity_metallurgy", "entropic_research:singularity_chemistry", "entropic_research:singularity_microelectronics", "entropic_research:singularity_arcana", "entropic_research:singularity_genetics", "entropic_research:singularity_simulation", "entropic_research:singularity_nuclear", "entropic_research:singularity_orbital"]
+		#Block copying items in any listed item tag, with or without #. Example: #c:logs.
+		#禁止复制命中任一所列物品标签的物品，可带或不带 #。例如 #c:logs。
+		tag_blacklist = []
+		#Block copying items whose registry namespace matches a listed mod ID. Example: kubejs.
+		#禁止复制注册 ID 命名空间与所列模组 ID 相同的物品。例如 kubejs。
+		mod_blacklist = []
+		#Block copying items when any Java regular expression matches part of their registry ID (namespace:path).
+		#任一 Java 正则表达式匹配物品注册 ID（namespace:path）的任意部分时，禁止复制该物品。
+		regex_blacklist = []
+		#Block copying items with a nonempty data component patch, including added, changed or removed components.
+		#禁止复制具有非空数据组件补丁的物品，包括组件的新增、修改或移除。
+		block_nbt_items = true
+		#Use energy sources in list order. fe comes from adjacent blocks; ae comes from the connected ME network.
+		#按列表顺序使用能源。fe 来自相邻方块，ae 来自已连接的 ME 网络。
+		energy_priority = ["fe", "ae"]
+		#FE consumed per millibucket of singularity sequence matter. Full-cycle FE cost = black-hole count * matter_per_black_hole * fe_per_unit.
+		#每生产 1 mB 奇点序质流体消耗的 FE；满速每次消耗 = 黑洞数量 × matter_per_black_hole × fe_per_unit。
+		# Default: 1000
+		# Range: > 1
+		fe_per_unit = 1000
+		#AE power consumed per millibucket of singularity sequence matter. Full-cycle AE cost = black-hole count * matter_per_black_hole * ae_per_unit.
+		#每生产 1 mB 奇点序质流体消耗的 AE；满速每次消耗 = 黑洞数量 × matter_per_black_hole × ae_per_unit。
+		# Default: 256
+		# Range: > 1
+		ae_per_unit = 256
+		#Sequence Matter generated per miniature black hole per cycle, in mB.
+		#每个微型黑洞每次的奇点序质产量（mB）。
+		# Default: 20
+		# Range: 1 ~ 1000000
+		matter_per_black_hole = 20
+		#Ticks between sequence-matter production cycles. 20 ticks = 1 second; production never catches up with missed cycles.
+		#奇点序质生产间隔（tick）；20 tick = 1 秒，卸载或暂停期间不补发产物。
+		# Default: 20
+		# Range: 1 ~ 1200
+		interval_ticks = 20
+
+#Shared multiblock chunk-loading settings.
+#所有多方块共用的区块加载设置。
+[multiblocks]
+	#Keep multiblock chunks loaded while formed or under construction. When disabled, keep the machine and its motion area loaded yourself. Miniature white holes always keep their chunks loaded.
+	#多方块成型或施工时保持所占区块加载。关闭后需自行加载机器及运动范围所在区块。微型白洞始终保持加载。
+	force_load_chunks = true
+
+#Omni-Computation Core crafting dispatch and output-return settings.
+#万物演算核心的合成派发与产物回收设置。
+[omni_computation]
+
+	#Crafting dispatch budgets, batch transfers and output-return settings.
+	#合成派发预算、批量推送和产物回收设置。
+	[omni_computation.dispatch]
+		#Allow capacity-based batch transfers at L7 and above. When disabled, use bounded single-craft dispatch.
+		#允许 L7 及以上按目标容量批量推送。关闭后使用有预算上限的单份派发。
+		omni_batch_dispatch_enabled = true
+		#Maximum single-craft fallback attempts per server tick across all L7+ Omni controllers.
+		#全服 L7 及以上万物演算控制器每 tick 共用的单份回退尝试上限。
+		# Default: 16
+		# Range: 1 ~ 16
+		omni_compat_dispatch_max_calls_per_tick = 16
+		#Maximum shared L7+ dispatch time window per server tick in microseconds. The window shrinks as average server MSPT approaches 45.
+		#全服 L7 及以上派发每 tick 共用的时间窗口（微秒）。平均 MSPT 接近 45 时自动收缩。
+		# Default: 2000
+		# Range: 250 ~ 2000
+		omni_compat_dispatch_max_time_us = 2000
+		#Maximum dispatch work units per L7+ Omni controller and tick. Scans, input extraction, and provider work spend units independently of recipe count.
+		#每台 L7 及以上控制器每 tick 的派发工作上限。扫描、抽料和供应器操作消耗工作单元，与批次份数无关。
+		# Default: 64
+		# Range: 8 ~ 64
+		omni_dispatch_max_work_units = 64
+		#Combine output-return notifications for each resource to reduce repeated updates.
+		#合并同种资源的产物回收通知，减少重复更新。
+		omni_coalesce_return_notifications = true
+		#Return UselessMod intermediate outputs directly to their bound CPU on the same network.
+		#将 UselessMod 中间产物直接返回同一网络中绑定的 CPU。
+		omni_direct_native_output_return = true
+
+#Transfinite Compute Nexus power settings.
+#超限算枢耗电设置。
+[transfinite_compute_nexus]
+	#Base idle power for the Transfinite Compute Nexus in AE/t.
+	#超限算枢的基础待机耗电（AE/t）。
+	# Default: 16384
+	# Range: > 1
+	idle_power = 16384
+
+#Star Sea Calculation Mainframe production and power settings.
+#星海解算主楼的产出与耗能设置。
+[star_sea_calculation]
+	#Base Star Signal output per operating local tick, in bits. Default: 128.
+	#每个有效本地工作刻的基础星讯产量（bit），默认 128。
+	# Default: 128
+	# Range: 1 ~ 1000000
+	output_bits_per_tick = 128
+	#AE consumed per operating local tick. The dimension output bonus does not increase this cost. Set 0 for free operation. Default: 1024.
+	#每个有效本地工作刻的 AE 消耗，维度产出加成不增加此能耗；设为 0 可免耗能运行。默认 1024。
+	# Default: 1024.0
+	# Range: 0.0 ~ 2.147483647E9
+	energy_per_tick = 1024.0
+	#Output multiplier in the Detached Signal Realm. Its half-speed/double-speed simulation applies separately. Default: 8.
+	#离讯之境中的产出倍率，默认 8；该维度的半速／双速时间另外影响每秒工作次数。
+	# Default: 8
+	# Range: 1 ~ 1000000
+	detached_signal_output_multiplier = 8

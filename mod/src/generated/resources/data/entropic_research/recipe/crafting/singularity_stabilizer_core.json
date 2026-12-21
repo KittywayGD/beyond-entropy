@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:chronos_stabilizer_t11"
+    },
+    "D": {
+      "item": "entropic_research:draconic_singularity_core_t9"
+    },
+    "E": {
+      "item": "entropic_research:eternal_convergence_matrix_t10"
+    }
+  },
+  "pattern": [
+    "EDE",
+    "DCD",
+    "EDE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:singularity_stabilizer_core"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "entropic_research:copper_coil"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "tag": "c:plates/silicon"
+    }
+  },
+  "pattern": [
+    "RCR",
+    "BSB",
+    "RCR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:basic_circuit"
+  }
+}

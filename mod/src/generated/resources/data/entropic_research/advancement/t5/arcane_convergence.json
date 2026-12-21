@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t5/convergence_chamber_formed",
+  "criteria": {
+    "completed_arcane_convergence": {
+      "conditions": {
+        "research_id": "arcane_convergence"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.arcane_convergence.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:convergence_core_t5"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.arcane_convergence.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_arcane_convergence"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

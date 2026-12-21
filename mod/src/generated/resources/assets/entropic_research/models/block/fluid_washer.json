@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "entropic_research:block/fluid_washer_front",
+    "side": "entropic_research:block/fluid_washer_side",
+    "top": "entropic_research:block/fluid_washer_top"
+  }
+}

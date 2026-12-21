@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "entropic_research:block/fluid_output_port"
+    }
+  }
+}

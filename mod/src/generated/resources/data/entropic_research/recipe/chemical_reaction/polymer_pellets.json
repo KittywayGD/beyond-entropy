@@ -1,0 +1,29 @@
+{
+  "type": "entropic_research:chemical_reaction",
+  "duration": 140,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "minecraft:coals"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "c:ingots/silicon"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:polymer_pellet"
+      }
+    }
+  ]
+}

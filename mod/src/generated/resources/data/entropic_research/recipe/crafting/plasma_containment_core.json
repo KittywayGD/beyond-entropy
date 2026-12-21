@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:convergence_core_t5"
+    },
+    "M": {
+      "item": "entropic_research:entropic_infusion_matrix"
+    },
+    "S": {
+      "item": "entropic_research:shielded_casing"
+    }
+  },
+  "pattern": [
+    "SMS",
+    "MCM",
+    "SMS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:plasma_containment_core"
+  }
+}

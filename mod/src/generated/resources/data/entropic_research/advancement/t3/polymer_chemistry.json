@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t2/early_electrification",
+  "criteria": {
+    "completed_polymer_chemistry": {
+      "conditions": {
+        "research_id": "polymer_chemistry"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.polymer_chemistry.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:polymer_sheet"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.polymer_chemistry.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_polymer_chemistry"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

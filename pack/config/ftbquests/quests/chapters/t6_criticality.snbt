@@ -1,0 +1,1178 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t6_criticality"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:singularity_conduit_t6"
+	}
+	id: "2000000000000600"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["200000000000051C"]
+			icon: {
+				id: "entropic_research:plasma_synthesizer_controller"
+			}
+			id: "2000000000000601"
+			rewards: [
+				{
+					id: "4000000000060101"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000060101"
+					type: "checkmark"
+				}
+			]
+			x: -12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000601"]
+			id: "2000000000000602"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000060201"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000060201"
+					item: {
+						count: 1
+						id: "mekanism:hazmat_mask"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060202"
+					item: {
+						count: 1
+						id: "mekanism:hazmat_gown"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060203"
+					item: {
+						count: 1
+						id: "mekanism:hazmat_pants"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060204"
+					item: {
+						count: 1
+						id: "mekanism:hazmat_boots"
+					}
+					type: "item"
+				}
+			]
+			x: -9.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000601"]
+			id: "2000000000000603"
+			rewards: [
+				{
+					id: "4000000000060301"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000060301"
+					item: {
+						count: 1
+						id: "mekanism:chemical_oxidizer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060302"
+					item: {
+						count: 1
+						id: "mekanism:chemical_infuser"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060303"
+					item: {
+						count: 1
+						id: "mekanism:chemical_dissolution_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060304"
+					item: {
+						count: 1
+						id: "mekanism:isotopic_centrifuge"
+					}
+					type: "item"
+				}
+			]
+			x: -9.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000603"
+				"2000000000000608"
+			]
+			id: "2000000000000604"
+			rewards: [
+				{
+					id: "4000000000060401"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					count: 26L
+					id: "3000000000060401"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fission_reactor_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000060402"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fission_reactor_port"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000060403"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fission_fuel_assembly"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000060404"
+					item: {
+						count: 1
+						id: "mekanismgenerators:control_rod_assembly"
+					}
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000604"]
+			id: "2000000000000605"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000060501"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 48L
+					id: "3000000000060501"
+					item: {
+						count: 1
+						id: "mekanismgenerators:turbine_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060502"
+					item: {
+						count: 1
+						id: "mekanismgenerators:rotational_complex"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000060503"
+					item: {
+						count: 1
+						id: "mekanismgenerators:turbine_rotor"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000060504"
+					item: {
+						count: 1
+						id: "mekanismgenerators:turbine_blade"
+					}
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000604"]
+			id: "2000000000000606"
+			rewards: [
+				{
+					id: "4000000000060601"
+					type: "xp"
+					xp: 900
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000060601"
+					item: {
+						count: 1
+						id: "mekanism:solar_neutron_activator"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060602"
+					item: {
+						count: 1
+						id: "mekanism:pressurized_reaction_chamber"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000060603"
+					item: {
+						count: 1
+						id: "mekanism:radioactive_waste_barrel"
+					}
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000606"]
+			id: "2000000000000607"
+			rewards: [
+				{
+					count: 2
+					id: "4000000000060701"
+					item: {
+						count: 1
+						id: "mekanism:pellet_polonium"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4000000000060702"
+					item: {
+						count: 1
+						id: "mekanism:pellet_plutonium"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000060703"
+					type: "xp"
+					xp: 900
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000060701"
+					item: {
+						count: 1
+						id: "mekanism:pellet_polonium"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000060702"
+					item: {
+						count: 1
+						id: "mekanism:pellet_plutonium"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000061A"]
+			id: "2000000000000608"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000060801"
+					item: {
+						count: 1
+						id: "entropic_research:shielded_glass"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000060802"
+					type: "xp"
+					xp: 900
+				}
+			]
+			tasks: [
+				{
+					count: 48L
+					id: "3000000000060801"
+					item: {
+						count: 1
+						id: "entropic_research:shielded_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000060802"
+					item: {
+						count: 1
+						id: "entropic_research:shielded_glass"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060803"
+					item: {
+						count: 1
+						id: "entropic_research:plasma_containment_core"
+					}
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000607"
+				"2000000000000608"
+			]
+			id: "2000000000000609"
+			rewards: [
+				{
+					id: "4000000000060901"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000060901"
+					item: {
+						count: 1
+						id: "entropic_research:plasma_synthesizer_controller"
+					}
+					type: "item"
+				}
+				{
+					advancement: "entropic_research:t6/plasma_synthesizer_formed"
+					criterion: ""
+					id: "3000000000060902"
+					type: "advancement"
+				}
+			]
+			x: -2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000609"]
+			id: "200000000000060A"
+			rewards: [
+				{
+					id: "4000000000060A01"
+					type: "xp"
+					xp: 900
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000060A01"
+					item: {
+						count: 1
+						id: "entropic_research:enriched_actinide_pellet"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000060A"]
+			id: "200000000000060B"
+			rewards: [
+				{
+					count: 2
+					id: "4000000000060B01"
+					item: {
+						count: 1
+						id: "entropic_research:stabilized_plasma_cell"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000060B02"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000060B01"
+					item: {
+						count: 1
+						id: "entropic_research:stabilized_plasma_cell"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000060B"]
+			id: "200000000000060C"
+			rewards: [
+				{
+					id: "4000000000060C01"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000060C01"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fusion_reactor_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 36L
+					id: "3000000000060C02"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fusion_reactor_frame"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000060C03"
+					item: {
+						count: 1
+						id: "mekanismgenerators:fusion_reactor_port"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060C04"
+					item: {
+						count: 1
+						id: "mekanismgenerators:laser_focus_matrix"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["200000000000060C"]
+			id: "200000000000060D"
+			rewards: [
+				{
+					id: "4000000000060D01"
+					type: "xp"
+					xp: 900
+				}
+			]
+			tasks: [
+				{
+					count: 3L
+					id: "3000000000060D01"
+					item: {
+						count: 1
+						id: "mekanism:laser"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060D02"
+					item: {
+						count: 1
+						id: "mekanism:laser_amplifier"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060D03"
+					item: {
+						count: 1
+						id: "mekanismgenerators:hohlraum"
+					}
+					type: "item"
+				}
+			]
+			x: 5.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["2000000000000609"]
+			id: "200000000000060E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000060E01"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000060E01"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_plug"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000060E02"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000060E03"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"2000000000000607"
+				"200000000000060B"
+			]
+			id: "200000000000060F"
+			rewards: [
+				{
+					id: "4000000000060F01"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					count: 60L
+					id: "3000000000060F01"
+					item: {
+						count: 1
+						id: "mekanism:sps_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000060F02"
+					item: {
+						count: 1
+						id: "mekanism:sps_port"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000060F03"
+					item: {
+						count: 1
+						id: "mekanism:supercharged_coil"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["200000000000060F"]
+			id: "2000000000000610"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000061001"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000061002"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000061001"
+					item: {
+						count: 1
+						id: "mekanism:chemical_crystallizer"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000061002"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"200000000000060B"
+				"2000000000000610"
+			]
+			id: "2000000000000611"
+			rewards: [
+				{
+					id: "4000000000061101"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000061101"
+					item: {
+						count: 1
+						id: "entropic_research:antimatter_catalyst"
+					}
+					type: "item"
+				}
+			]
+			x: 5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000610"
+				"200000000000060B"
+			]
+			id: "2000000000000612"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000061201"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000061201"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+				}
+			]
+			x: 5.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000611"]
+			id: "2000000000000613"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000061301"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_conduit_t6"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000061302"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000061301"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_conduit_t6"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000601"]
+			id: "2000000000000614"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000061401"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 12L
+					id: "3000000000061401"
+					item: {
+						count: 1
+						id: "minecraft:end_portal_frame"
+					}
+					type: "item"
+				}
+				{
+					count: 12L
+					id: "3000000000061402"
+					item: {
+						count: 1
+						id: "minecraft:ender_eye"
+					}
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000060D"]
+			id: "2000000000000615"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000061501"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000061501"
+					item: {
+						count: 1
+						id: "fluxnetworks:gargantuan_flux_storage"
+					}
+					type: "item"
+				}
+				{
+					count: 26L
+					id: "3000000000061502"
+					item: {
+						count: 1
+						id: "mekanism:induction_casing"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000613"]
+			id: "2000000000000616"
+			rewards: [
+				{
+					id: "4000000000061601"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000061601"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000613"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000617"
+			rewards: [
+				{
+					id: "4000000000061701"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t6/high_energy_physics"
+					criterion: ""
+					id: "3000000000061701"
+					type: "advancement"
+				}
+			]
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000613"]
+			id: "2000000000000618"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000061801"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000061801"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_conduit_t6"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000061802"
+					item: {
+						count: 1
+						id: "entropic_research:antimatter_catalyst"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"200000000000060D"
+				"2000000000000612"
+			]
+			id: "2000000000000619"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000061901"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000061901"
+					item: {
+						count: 1
+						id: "mekanism:ingot_refined_obsidian"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000061902"
+					item: {
+						count: 1
+						id: "mekanism:hdpe_sheet"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000601"]
+			id: "200000000000061A"
+			rewards: [
+				{
+					id: "4000000000061A01"
+					type: "xp"
+					xp: 900
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000061A01"
+					item: {
+						count: 1
+						id: "mekanism:ingot_lead"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000061A02"
+					item: {
+						count: 1
+						id: "mekanism:ingot_uranium"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000061A03"
+					item: {
+						count: 1
+						id: "mekanism:fluorite_gem"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000061A04"
+					item: {
+						count: 1
+						id: "mekanism:hdpe_sheet"
+					}
+					type: "item"
+				}
+			]
+			x: -9.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000606"]
+			id: "200000000000061B"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000061B01"
+					type: "xp"
+					xp: 900
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000061B01"
+					item: {
+						count: 1
+						id: "mekanism:pellet_plutonium"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000061B02"
+					item: {
+						count: 1
+						id: "mekanism:pellet_polonium"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000616"
+				"2000000000000617"
+			]
+			icon: {
+				id: "entropic_research:singularity_conduit_t6"
+			}
+			id: "200000000000061C"
+			rewards: [
+				{
+					count: 2
+					id: "4000000000061C01"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_conduit_t6"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4000000000061C02"
+					item: {
+						count: 1
+						id: "entropic_research:quantum_coil"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4000000000061C03"
+					item: {
+						count: 1
+						id: "entropic_research:efficiency_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000061C04"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000061C01"
+					item: {
+						count: 1
+						id: "entropic_research:singularity_conduit_t6"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000061C02"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000061C03"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000061C"]
+			id: "20000000000E0601"
+			rewards: [
+				{
+					count: 2
+					id: "400000000E060101"
+					item: {
+						count: 1
+						id: "entropic_research:quantum_coil"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E060102"
+					type: "xp"
+					xp: 900
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "300000000E060101"
+					item: {
+						count: 1
+						id: "entropic_research:quantum_coil"
+					}
+					type: "item"
+				}
+			]
+			x: 5.5d
+			y: 7.0d
+		}
+	]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "entropic_research:cleanroom_fabrication",
+  "fluid_input": {
+    "amount": 250,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "c:ingots/silicon"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:chemical_catalyst"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:monocrystal_silicon_boule"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:chemical_catalyst"
+      }
+    }
+  ]
+}

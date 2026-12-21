@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:basic_circuit"
+    },
+    "M": {
+      "item": "entropic_research:electric_motor"
+    },
+    "P": {
+      "item": "entropic_research:mechanical_press"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "MPM",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:circuit_assembler"
+  }
+}

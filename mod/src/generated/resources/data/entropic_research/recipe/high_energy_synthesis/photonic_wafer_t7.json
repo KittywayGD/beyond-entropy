@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 260,
+  "energy_per_tick": 6144,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:etched_wafer"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:nanocarbon_lattice"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:antimatter_catalyst"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:photonic_wafer_t7"
+      }
+    }
+  ]
+}

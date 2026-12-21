@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:arcane_casing"
+    },
+    "K": {
+      "item": "entropic_research:arcane_focus_core"
+    },
+    "M": {
+      "item": "entropic_research:microprocessor_t4"
+    }
+  },
+  "pattern": [
+    "CMC",
+    "MKM",
+    "CMC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:convergence_chamber_controller"
+  }
+}

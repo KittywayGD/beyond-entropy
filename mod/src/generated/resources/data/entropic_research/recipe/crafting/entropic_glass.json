@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "entropic_research:shielded_glass"
+    },
+    "H": {
+      "item": "entropic_research:event_horizon_shard"
+    }
+  },
+  "pattern": [
+    "GHG",
+    "HGH",
+    "GHG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:entropic_glass"
+  }
+}

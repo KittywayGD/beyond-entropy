@@ -1,0 +1,24 @@
+{
+  "type": "entropic_research:dna_sequencing",
+  "energy_per_tick": 192,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "entropic_research:dna_sample_sequenced"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:chemical_catalyst"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:mutagenic_enzyme"
+      }
+    }
+  ]
+}

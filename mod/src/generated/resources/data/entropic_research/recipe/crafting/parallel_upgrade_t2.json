@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:arcane_processor_t5"
+    },
+    "L": {
+      "item": "entropic_research:lithography_lens"
+    },
+    "M": {
+      "item": "entropic_research:entropic_infusion_matrix"
+    },
+    "P": {
+      "item": "entropic_research:parallel_upgrade_t1"
+    }
+  },
+  "pattern": [
+    "ALA",
+    "PMP",
+    "ALA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:parallel_upgrade_t2"
+  }
+}

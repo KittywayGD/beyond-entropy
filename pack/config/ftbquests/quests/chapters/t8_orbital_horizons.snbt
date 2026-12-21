@@ -1,0 +1,590 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t8_orbital_horizons"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:stellar_navigation_core_t8"
+	}
+	id: "2000000000000800"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["200000000000070F"]
+			icon: {
+				id: "ad_astra:tier_1_rocket"
+			}
+			id: "2000000000000801"
+			rewards: [
+				{
+					id: "4000000000080101"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000080101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000801"]
+			id: "2000000000000802"
+			rewards: [
+				{
+					id: "4000000000080201"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000080201"
+					item: {
+						count: 1
+						id: "ad_astra:oxygen_loader"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080202"
+					item: {
+						count: 1
+						id: "ad_astra:fuel_refinery"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080203"
+					item: {
+						count: 1
+						id: "ad_astra:launch_pad"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000802"]
+			id: "2000000000000803"
+			rewards: [
+				{
+					id: "4000000000080301"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000080301"
+					item: {
+						count: 1
+						id: "ad_astra:space_suit"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080302"
+					item: {
+						count: 1
+						id: "ad_astra:tier_1_rocket"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000803"]
+			id: "2000000000000804"
+			rewards: [
+				{
+					id: "4000000000080401"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000080401"
+					item: {
+						count: 1
+						id: "ad_astra:desh_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080402"
+					item: {
+						count: 1
+						id: "ad_astra:tier_2_rocket"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000804"
+				"200000000000080A"
+			]
+			id: "2000000000000805"
+			rewards: [
+				{
+					id: "4000000000080501"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000080501"
+					item: {
+						count: 1
+						id: "ad_astra:ostrum_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080502"
+					item: {
+						count: 1
+						id: "ad_astra:tier_3_rocket"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080503"
+					item: {
+						count: 1
+						id: "ad_astra:netherite_space_suit"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2000000000000805"
+				"2000000000000809"
+			]
+			id: "2000000000000806"
+			rewards: [
+				{
+					id: "4000000000080601"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000080601"
+					item: {
+						count: 1
+						id: "ad_astra:calorite_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080602"
+					item: {
+						count: 1
+						id: "ad_astra:tier_4_rocket"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000805"]
+			id: "2000000000000807"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000080701"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 32L
+					id: "3000000000080701"
+					item: {
+						count: 1
+						id: "ad_astra:ice_shard"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080702"
+					item: {
+						count: 1
+						id: "ad_astra:cryo_freezer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080703"
+					item: {
+						count: 1
+						id: "ad_astra:cryo_fuel_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000805"]
+			id: "2000000000000808"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000080801"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000080801"
+					item: {
+						count: 1
+						id: "ad_astra:oxygen_distributor"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080802"
+					item: {
+						count: 1
+						id: "ad_astra:jet_suit"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000805"]
+			id: "2000000000000809"
+			rewards: [
+				{
+					id: "4000000000080901"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000080901"
+					item: {
+						count: 1
+						id: "entropic_research:orbital_alloy_t8"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000804"]
+			id: "200000000000080A"
+			rewards: [
+				{
+					id: "4000000000080A01"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000080A01"
+					item: {
+						count: 1
+						id: "entropic_research:cryogenic_quantum_chip"
+					}
+					type: "item"
+				}
+			]
+			x: -3.75d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000806"
+				"2000000000000809"
+				"200000000000080A"
+			]
+			id: "200000000000080B"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000080B01"
+					item: {
+						count: 1
+						id: "entropic_research:stellar_navigation_core_t8"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000080B02"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "diamond"
+			size: 1.3d
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000080B01"
+					item: {
+						count: 1
+						id: "entropic_research:stellar_navigation_core_t8"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000080B"]
+			id: "200000000000080C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000080C01"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000080C01"
+					item: {
+						count: 1
+						id: "draconicevolution:crafting_core"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000080B"]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "200000000000080D"
+			rewards: [
+				{
+					id: "4000000000080D01"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t8/interplanetary_logistics"
+					criterion: ""
+					id: "3000000000080D01"
+					type: "advancement"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000080B"]
+			id: "200000000000080E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000080E01"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000080E01"
+					item: {
+						count: 1
+						id: "ae2:quantum_ring"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080E02"
+					item: {
+						count: 1
+						id: "ae2:quantum_link"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["200000000000080D"]
+			icon: {
+				id: "entropic_research:stellar_navigation_core_t8"
+			}
+			id: "200000000000080F"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000080F01"
+					item: {
+						count: 1
+						id: "entropic_research:orbital_alloy_t8"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4000000000080F02"
+					item: {
+						count: 1
+						id: "entropic_research:stellar_emitter"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000080F03"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000080F01"
+					item: {
+						count: 1
+						id: "entropic_research:stellar_navigation_core_t8"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000080F02"
+					item: {
+						count: 1
+						id: "draconicevolution:crafting_core"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000080B"]
+			id: "20000000000E0801"
+			rewards: [
+				{
+					count: 2
+					id: "400000000E080101"
+					item: {
+						count: 1
+						id: "entropic_research:stellar_emitter"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E080102"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "300000000E080101"
+					item: {
+						count: 1
+						id: "entropic_research:stellar_emitter"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 4.75d
+		}
+		{
+			dependencies: ["200000000000080B"]
+			id: "20000000000E0802"
+			rewards: [
+				{
+					count: 4
+					id: "400000000E080201"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_genome_strand"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000E080202"
+					type: "xp"
+					xp: 1600
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "300000000E080201"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_genome_strand"
+					}
+					type: "item"
+				}
+			]
+			x: 5.5d
+			y: 4.75d
+		}
+	]
+}

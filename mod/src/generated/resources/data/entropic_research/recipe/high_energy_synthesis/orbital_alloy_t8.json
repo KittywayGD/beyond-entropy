@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 260,
+  "energy_per_tick": 8192,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:lubricant_oil"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:nanocarbon_lattice"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "c:ingots/steel"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:netherite_ingot"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:orbital_alloy_t8"
+      }
+    }
+  ]
+}

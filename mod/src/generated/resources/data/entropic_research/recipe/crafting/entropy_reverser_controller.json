@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:entropic_casing"
+    },
+    "K": {
+      "item": "entropic_research:singularity_stabilizer_core"
+    },
+    "T": {
+      "item": "entropic_research:chronos_stabilizer_t11"
+    }
+  },
+  "pattern": [
+    "CTC",
+    "TKT",
+    "CTC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:entropy_reverser_controller"
+  }
+}

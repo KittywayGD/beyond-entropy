@@ -1,0 +1,513 @@
+{
+  "name": "Beyond Entropy",
+  "version": "0.1.0-alpha.1",
+  "minecraft": "1.21.1",
+  "loader": "neoforge",
+  "loaderVersion": "21.1.268",
+  "languages": ["en_us", "fr_fr"],
+  "mods": [
+    {
+      "id": "entropic_research",
+      "name": "Entropic Research",
+      "category": "core",
+      "status": "local",
+      "source": "mod/build/libs/entropic_research-0.1.0-alpha.1.jar",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "kubejs",
+      "name": "KubeJS",
+      "category": "scripting",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "kubejs",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "ftbquests",
+      "name": "FTB Quests (NeoForge)",
+      "category": "quests",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "ftb-quests-neoforge",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "ftbultimine",
+      "name": "FTB Ultimine (NeoForge)",
+      "category": "qol",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "ftb-ultimine-neoforge",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "emi",
+      "name": "EMI",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "emi",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "jade",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "functionalstorage",
+      "name": "Functional Storage",
+      "category": "storage",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "functional-storage",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "cobblegengalore",
+      "name": "Cobblegen Galore",
+      "category": "skyblock",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "cobblegen-galore",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "squatgrow",
+      "name": "Squat Grow",
+      "category": "skyblock",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "squat-grow",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "ironfurnaces",
+      "name": "Iron Furnaces",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "iron-furnaces",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "sophisticatedstorage",
+      "name": "Sophisticated Storage",
+      "category": "storage",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "sophisticated-storage",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "sophisticatedbackpacks",
+      "name": "Sophisticated Backpacks",
+      "category": "storage",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "sophisticated-backpacks",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "pipez",
+      "name": "Pipez",
+      "category": "logistics",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "pipez",
+      "tiers": "T1-T10"
+    },
+    {
+      "id": "laserio",
+      "name": "LaserIO",
+      "category": "logistics",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "laserio",
+      "tiers": "T3-T10"
+    },
+    {
+      "id": "ae2",
+      "name": "Applied Energistics 2",
+      "category": "storage",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "ae2",
+      "tiers": "T2-T10"
+    },
+    {
+      "id": "extendedae",
+      "name": "ExtendedAE",
+      "category": "ae2_addon",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "extendedae",
+      "tiers": "T5-T10"
+    },
+    {
+      "id": "advanced_ae",
+      "name": "AdvancedAE",
+      "category": "ae2_addon",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "advancedae",
+      "tiers": "T5-T10"
+    },
+    {
+      "id": "appflux",
+      "name": "Applied Flux",
+      "category": "ae2_addon",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "applied-flux",
+      "tiers": "T5-T10"
+    },
+    {
+      "id": "appliedenhancements",
+      "name": "Applied Enhancements",
+      "category": "ae2_addon",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "applied-enhancements",
+      "tiers": "T5-T10"
+    },
+    {
+      "id": "molecularmanipulator",
+      "name": "OmniSequence: Transfinite",
+      "category": "ae2_addon",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "omnisequence-transfinite",
+      "tiers": "T7-T10"
+    },
+    {
+      "id": "ldlib2",
+      "name": "LDLib2 (dépendance OmniSequence)",
+      "category": "library",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "ldlib2",
+      "tiers": "T7-T10"
+    },
+    {
+      "id": "mekanism",
+      "name": "Mekanism",
+      "category": "industry",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "mekanism",
+      "tiers": "T3-T10"
+    },
+    {
+      "id": "mekanismgenerators",
+      "name": "Mekanism Generators",
+      "category": "energy",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "mekanism-generators",
+      "tiers": "T6-T10"
+    },
+    {
+      "id": "powah",
+      "name": "Powah! (Rearchitected)",
+      "category": "energy",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "powah-rearchitected",
+      "tiers": "T2-T9"
+    },
+    {
+      "id": "fluxnetworks",
+      "name": "Flux Networks",
+      "category": "energy",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "flux-networks",
+      "tiers": "T5-T10"
+    },
+    {
+      "id": "productivebees",
+      "name": "Productive Bees",
+      "category": "bio_dna",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "productive-bees",
+      "tiers": "T3-T10"
+    },
+    {
+      "id": "hostilenetworks",
+      "name": "Hostile Neural Networks",
+      "category": "simulation",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "hostile-neural-networks",
+      "tiers": "T3-T10"
+    },
+    {
+      "id": "farmersdelight",
+      "name": "Farmer's Delight",
+      "category": "bio",
+      "status": "secondary",
+      "platform": "modrinth",
+      "slug": "farmers-delight",
+      "tiers": "T0-T3"
+    },
+    {
+      "id": "botania",
+      "name": "Botania Revived",
+      "category": "magic",
+      "status": "community_port",
+      "platform": "curseforge",
+      "slug": "botania-revived",
+      "tiers": "T1-T10"
+    },
+    {
+      "id": "ars_nouveau",
+      "name": "Ars Nouveau",
+      "category": "magic",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "ars-nouveau",
+      "tiers": "T2-T10"
+    },
+    {
+      "id": "cataclysm",
+      "name": "L_Ender's Cataclysm",
+      "category": "exploration",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "cataclysm",
+      "tiers": "T3-T9"
+    },
+    {
+      "id": "ad_astra",
+      "name": "Ad Astra",
+      "category": "space",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "ad-astra",
+      "tiers": "T8-T10"
+    },
+    {
+      "id": "draconicevolution",
+      "name": "Draconic Evolution",
+      "category": "endgame",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "draconic-evolution",
+      "tiers": "T9-T10"
+    },
+    {
+      "id": "avaritia",
+      "name": "Re:Avaritia / AvaritiaNeo (à arbitrer en jeu)",
+      "category": "endgame",
+      "status": "community_port",
+      "platform": "curseforge",
+      "slug": "re-avaritia",
+      "tiers": "T10"
+    },
+    {
+      "id": "spark",
+      "name": "spark",
+      "category": "performance",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "spark",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "ferritecore",
+      "name": "FerriteCore",
+      "category": "performance",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "ferrite-core",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "modernfix",
+      "name": "ModernFix",
+      "category": "performance",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "modernfix",
+      "tiers": "T0-T10"
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium",
+      "category": "performance",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "sodium",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "lithium",
+      "name": "Lithium",
+      "category": "performance",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "lithium",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "immediatelyfast",
+      "name": "ImmediatelyFast",
+      "category": "performance",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "immediatelyfast",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "entityculling",
+      "name": "Entity Culling",
+      "category": "performance",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "entityculling",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "jei",
+      "name": "Just Enough Items (JEI — bridge plugins vers EMI)",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "jei",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "emiaddon",
+      "name": "EMI QoL Tweaks (pont FTB Quests <-> EMI)",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "emi-qol-tweaks",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "emi_loot",
+      "name": "EMI Loot",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "emi-loot",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "ftbchunks",
+      "name": "FTB Chunks (NeoForge)",
+      "category": "qol",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "ftb-chunks-neoforge",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "ftbxmodcompat",
+      "name": "FTB XMod Compat (pont officiel FTB Quests -> JEI/EMI)",
+      "category": "qol",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "ftb-xmod-compat",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "buildinggadgets2",
+      "name": "Building Gadgets 2",
+      "category": "qol",
+      "status": "secondary",
+      "platform": "curseforge",
+      "slug": "building-gadgets",
+      "tiers": "T2-T12"
+    },
+    {
+      "id": "mousetweaks",
+      "name": "Mouse Tweaks",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "mouse-tweaks",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "polymorph",
+      "name": "Polymorph",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "polymorph",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "trashcans",
+      "name": "Trash Cans",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "trash-cans",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "controlling",
+      "name": "Controlling",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "controlling",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "constructionstick",
+      "name": "Construction Sticks",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "construction-sticks",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "elevatorid",
+      "name": "OpenBlocks Elevator",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "elevatorid",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "corpse",
+      "name": "Corpse",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "corpse",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "craftingtweaks",
+      "name": "Crafting Tweaks",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "crafting-tweaks",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "appleskin",
+      "name": "AppleSkin",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "appleskin",
+      "tiers": "T0-T12"
+    }
+  ]
+}

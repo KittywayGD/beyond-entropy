@@ -1,0 +1,1076 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "botania"
+	group: "1000000000000002"
+	icon: {
+		id: "botania:lexicon"
+	}
+	id: "2000000000004000"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			id: "2000000000004001"
+			rewards: [
+				{
+					id: "4000000000400101"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000400101"
+					item: {
+						count: 1
+						id: "botania:lexicon"
+					}
+					type: "item"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004001"]
+			id: "2000000000004002"
+			rewards: [
+				{
+					id: "4000000000400201"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000400201"
+					item: {
+						count: 1
+						id: "botania:apothecary_default"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400202"
+					item: {
+						count: 1
+						id: "botania:pure_daisy"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004002"]
+			id: "2000000000004003"
+			rewards: [
+				{
+					id: "4000000000400301"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000400301"
+					item: {
+						count: 1
+						id: "botania:livingwood_log"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000400302"
+					item: {
+						count: 1
+						id: "botania:livingrock"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400303"
+					item: {
+						count: 1
+						id: "botania:twig_wand"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004003"]
+			id: "2000000000004004"
+			rewards: [
+				{
+					id: "4000000000400401"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000400401"
+					item: {
+						count: 1
+						id: "botania:mana_spreader"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400402"
+					item: {
+						count: 1
+						id: "botania:mana_pool"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000400403"
+					item: {
+						count: 1
+						id: "botania:endoflame"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004004"]
+			id: "2000000000004005"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000400501"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000400501"
+					item: {
+						count: 1
+						id: "botania:hydroangeas"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400502"
+					item: {
+						count: 1
+						id: "botania:thermalily"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000004004"]
+			id: "2000000000004006"
+			rewards: [
+				{
+					id: "4000000000400601"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000400601"
+					item: {
+						count: 1
+						id: "botania:gourmaryllis"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400602"
+					item: {
+						count: 1
+						id: "botania:rosa_arcana"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000004006"]
+			id: "2000000000004007"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000400701"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000400701"
+					item: {
+						count: 1
+						id: "botania:kekimurus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400702"
+					item: {
+						count: 1
+						id: "botania:entropinnyum"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000004004"]
+			id: "2000000000004008"
+			rewards: [
+				{
+					id: "4000000000400801"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000400801"
+					item: {
+						count: 1
+						id: "botania:hopperhock"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400802"
+					item: {
+						count: 1
+						id: "botania:agricarnation"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000004008"]
+			id: "2000000000004009"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000400901"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000400901"
+					item: {
+						count: 1
+						id: "botania:jaded_amaranthus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400902"
+					item: {
+						count: 1
+						id: "botania:clayconia"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000004009"]
+			id: "200000000000400A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000400A01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000400A01"
+					item: {
+						count: 1
+						id: "botania:orechid"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000004004"]
+			id: "200000000000400B"
+			rewards: [
+				{
+					id: "4000000000400B01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000400B01"
+					item: {
+						count: 1
+						id: "botania:manasteel_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000400B02"
+					item: {
+						count: 1
+						id: "botania:mana_diamond"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000400B03"
+					item: {
+						count: 1
+						id: "botania:mana_pearl"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000400B"]
+			id: "200000000000400C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000400C01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000400C01"
+					item: {
+						count: 1
+						id: "botania:mana_tablet"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400C02"
+					item: {
+						count: 1
+						id: "botania:mana_ring"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["200000000000400B"]
+			id: "200000000000400D"
+			rewards: [
+				{
+					id: "4000000000400D01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000400D01"
+					item: {
+						count: 1
+						id: "botania:runic_altar"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000400D"]
+			id: "200000000000400E"
+			rewards: [
+				{
+					id: "4000000000400E01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000400E01"
+					item: {
+						count: 1
+						id: "botania:rune_water"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400E02"
+					item: {
+						count: 1
+						id: "botania:rune_fire"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400E03"
+					item: {
+						count: 1
+						id: "botania:rune_earth"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400E04"
+					item: {
+						count: 1
+						id: "botania:rune_air"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400E05"
+					item: {
+						count: 1
+						id: "botania:rune_mana"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -1.75d
+		}
+		{
+			dependencies: ["200000000000400E"]
+			id: "200000000000400F"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000400F01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000400F01"
+					item: {
+						count: 1
+						id: "botania:rune_spring"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400F02"
+					item: {
+						count: 1
+						id: "botania:rune_summer"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400F03"
+					item: {
+						count: 1
+						id: "botania:rune_autumn"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000400F04"
+					item: {
+						count: 1
+						id: "botania:rune_winter"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["200000000000400D"]
+			id: "2000000000004010"
+			rewards: [
+				{
+					id: "4000000000401001"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000401001"
+					item: {
+						count: 1
+						id: "botania:spark"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000004010"]
+			id: "2000000000004011"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401101"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401101"
+					item: {
+						count: 1
+						id: "botania:spark_upgrade_dominant"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000401102"
+					item: {
+						count: 1
+						id: "botania:spark_upgrade_recessive"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000401103"
+					item: {
+						count: 1
+						id: "botania:spark_upgrade_dispersive"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 4.25d
+		}
+		{
+			dependencies: ["200000000000400E"]
+			id: "2000000000004012"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401201"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401201"
+					item: {
+						count: 1
+						id: "botania:lens_speed"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000401202"
+					item: {
+						count: 1
+						id: "botania:lens_power"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000401203"
+					item: {
+						count: 1
+						id: "botania:lens_mine"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"200000000000400E"
+				"2000000000004010"
+			]
+			id: "2000000000004013"
+			rewards: [
+				{
+					id: "4000000000401301"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000401301"
+					item: {
+						count: 1
+						id: "botania:terra_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000401302"
+					item: {
+						count: 1
+						id: "botania:terrasteel_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004013"]
+			id: "2000000000004014"
+			rewards: [
+				{
+					id: "4000000000401401"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000401401"
+					item: {
+						count: 1
+						id: "botania:alfheim_portal"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000401402"
+					item: {
+						count: 1
+						id: "botania:natura_pylon"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004014"]
+			id: "2000000000004015"
+			rewards: [
+				{
+					id: "4000000000401501"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000401501"
+					item: {
+						count: 1
+						id: "botania:elementium_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000401502"
+					item: {
+						count: 1
+						id: "botania:dragonstone"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000401503"
+					item: {
+						count: 1
+						id: "botania:pixie_dust"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004015"]
+			id: "2000000000004016"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401601"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401601"
+					item: {
+						count: 1
+						id: "botania:elven_spreader"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000004015"]
+			id: "2000000000004017"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401701"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401701"
+					item: {
+						count: 1
+						id: "botania:corporea_spark_master"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000401702"
+					item: {
+						count: 1
+						id: "botania:corporea_spark"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000401703"
+					item: {
+						count: 1
+						id: "botania:corporea_index"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000401704"
+					item: {
+						count: 1
+						id: "botania:corporea_funnel"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000004015"]
+			id: "2000000000004018"
+			rewards: [
+				{
+					id: "4000000000401801"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000401801"
+					item: {
+						count: 1
+						id: "botania:gaia_pylon"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000401802"
+					item: {
+						count: 1
+						id: "botania:life_essence"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004018"]
+			id: "2000000000004019"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401901"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401901"
+					item: {
+						count: 1
+						id: "botania:gaia_spreader"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000004018"]
+			id: "200000000000401A"
+			rewards: [
+				{
+					id: "4000000000401A01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000401A01"
+					item: {
+						count: 1
+						id: "botania:gaia_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 17.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000004003"]
+			id: "200000000000401B"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401B01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401B01"
+					item: {
+						count: 1
+						id: "botania:apothecary_livingrock"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000004003"]
+			id: "200000000000401C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401C01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401C01"
+					item: {
+						count: 1
+						id: "botania:livingwood_funnel"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000004013"]
+			id: "200000000000401D"
+			rewards: [
+				{
+					id: "4000000000401D01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000401D01"
+					item: {
+						count: 1
+						id: "botania:mana_pool"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000004014"]
+			id: "200000000000401E"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401E01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401E01"
+					item: {
+						count: 1
+						id: "botania:lens_weight"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000401E02"
+					item: {
+						count: 1
+						id: "botania:lens_piston"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000004014"]
+			id: "200000000000401F"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000401F01"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000401F01"
+					item: {
+						count: 1
+						id: "botania:floating_pure_daisy"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["200000000000401A"]
+			id: "2000000000004020"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000402001"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000402001"
+					item: {
+						count: 1
+						id: "botania:floating_orechid"
+					}
+					type: "item"
+				}
+			]
+			x: 17.5d
+			y: -2.5d
+		}
+	]
+}

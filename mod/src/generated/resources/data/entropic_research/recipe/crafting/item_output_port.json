@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:ingots/bronze"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "F": {
+      "item": "entropic_research:firebrick_casing"
+    }
+  },
+  "pattern": [
+    " B ",
+    "FCF",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:item_output_port"
+  }
+}

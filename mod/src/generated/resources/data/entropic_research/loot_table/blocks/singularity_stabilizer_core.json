@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "entropic_research:singularity_stabilizer_core"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "entropic_research:blocks/singularity_stabilizer_core"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:rods/copper"
+    },
+    "F": {
+      "item": "entropic_research:firebrick_casing"
+    },
+    "G": {
+      "tag": "c:gears/bronze"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "GFG",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:steam_turbine"
+  }
+}

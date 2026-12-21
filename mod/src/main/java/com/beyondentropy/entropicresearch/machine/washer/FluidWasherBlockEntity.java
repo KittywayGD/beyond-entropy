@@ -1,0 +1,409 @@
+package com.beyondentropy.entropicresearch.machine.washer;
+
+import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.machine.MachineEnergyStorage;
+import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.machine.SidedItemHandler;
+import com.beyondentropy.entropicresearch.machine.upgrade.IUpgradeableMachine;
+import com.beyondentropy.entropicresearch.machine.upgrade.MachineUpgradeContainer;
+import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
+import com.beyondentropy.entropicresearch.recipe.FluidWashingRecipe;
+import com.beyondentropy.entropicresearch.recipe.IngredientWithCount;
+import com.beyondentropy.entropicresearch.recipe.MachineRecipeInput;
+import com.beyondentropy.entropicresearch.recipe.RecipeCacheInvalidator;
+import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
+import com.beyondentropy.entropicresearch.registry.ERRecipes;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Laveur à fluides T1 (MACH-02) : 1 entrée item + 1 réservoir fluide (8000 mB) -> 2 sorties items + FE.
+ */
+public final class FluidWasherBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine {
+    public static final int INPUT_SLOT = 0;
+    public static final int OUTPUT_SLOT_0 = 1;
+    public static final int OUTPUT_SLOT_1 = 2;
+    public static final int FLUID_CAPACITY = 8_000;
+    public static final int ENERGY_CAPACITY = 32_000;
+    public static final int MAX_ENERGY_RECEIVE = 512;
+
+    public static final int DATA_PROGRESS = 0;
+    public static final int DATA_MAX_PROGRESS = 1;
+    public static final int DATA_ENERGY_LO = 2;
+    public static final int DATA_ENERGY_HI = 3;
+    public static final int DATA_FLUID = 4;
+    public static final int DATA_STATE = 5;
+    public static final int DATA_COUNT = 6;
+
+    private final ItemStackHandler inventory = new ItemStackHandler(3) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            if (slot == INPUT_SLOT) {
+                recipeDirty = true;
+            }
+            setChanged();
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return slot == INPUT_SLOT;
+        }
+    };
+
+    private final IItemHandler automationItemHandler = new SidedItemHandler(inventory, 1);
+
+    private final FluidTank fluidTank = new FluidTank(FLUID_CAPACITY) {
+        @Override
+        protected void onContentsChanged() {
+            recipeDirty = true;
+            setChanged();
+        }
+    };
+
+    private final MachineEnergyStorage energyStorage = new MachineEnergyStorage(
+            ENERGY_CAPACITY,
+            MAX_ENERGY_RECEIVE,
+            0,
+            this::setChanged
+    );
+    private final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
+
+    private int progress = 0;
+    private int maxProgress = 0;
+    private MachineState machineState = MachineState.IDLE;
+
+    private boolean recipeDirty = true;
+    private long cachedEpoch = -1L;
+    @Nullable
+    private RecipeHolder<FluidWashingRecipe> cachedRecipe;
+
+    private final ContainerData containerData = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case DATA_PROGRESS -> progress;
+                case DATA_MAX_PROGRESS -> maxProgress;
+                case DATA_ENERGY_LO -> energyStorage.getEnergyStored() & 0xFFFF;
+                case DATA_ENERGY_HI -> (energyStorage.getEnergyStored() >>> 16) & 0xFFFF;
+                case DATA_FLUID -> fluidTank.getFluidAmount();
+                case DATA_STATE -> machineState.ordinal();
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            switch (index) {
+                case DATA_PROGRESS -> progress = value;
+                case DATA_MAX_PROGRESS -> maxProgress = value;
+                case DATA_ENERGY_LO -> {
+                    int hi = energyStorage.getEnergyStored() & 0xFFFF0000;
+                    energyStorage.setEnergy(hi | (value & 0xFFFF));
+                }
+                case DATA_ENERGY_HI -> {
+                    int lo = energyStorage.getEnergyStored() & 0xFFFF;
+                    energyStorage.setEnergy(((value & 0xFFFF) << 16) | lo);
+                }
+                case DATA_STATE -> machineState = MachineState.byOrdinal(value);
+                default -> {}
+            }
+        }
+
+        @Override
+        public int getCount() {
+            return DATA_COUNT;
+        }
+    };
+
+    public FluidWasherBlockEntity(BlockPos pos, BlockState state) {
+        super(ERBlockEntities.FLUID_WASHER.get(), pos, state);
+    }
+
+    public ItemStackHandler getInventory() {
+        return inventory;
+    }
+
+    public FluidTank getFluidTank() {
+        return fluidTank;
+    }
+
+    public IItemHandler getAutomationItemHandler(@Nullable Direction side) {
+        return automationItemHandler;
+    }
+
+    public IFluidHandler getFluidHandler(@Nullable Direction side) {
+        return fluidTank;
+    }
+
+    public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        return energyStorage;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    public MachineState getMachineState() {
+        return machineState;
+    }
+
+    @Override
+    public MachineUpgradeContainer getUpgrades() {
+        return upgrades;
+    }
+
+    @Override
+    public void onUpgradesChanged() {
+        this.recipeDirty = true;
+        setChanged();
+    }
+
+    public void serverTick(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide) {
+            return;
+        }
+
+        FluidWashingRecipe recipe = resolveActiveRecipe(level);
+        if (recipe == null) {
+            resetProgress();
+            updateState(level, pos, state, MachineState.IDLE);
+            return;
+        }
+
+        this.maxProgress = upgrades.effectiveDuration(recipe.durationTicks());
+
+        if (!canAcceptAllOutputs(recipe.outputs())) {
+            updateState(level, pos, state, MachineState.BLOCKED_OUTPUT);
+            return;
+        }
+
+        int energyCost = upgrades.effectiveEnergy(recipe.energyPerTick());
+        if (!energyStorage.hasEnergy(energyCost)) {
+            updateState(level, pos, state, MachineState.NO_ENERGY);
+            return;
+        }
+
+        energyStorage.consumeInternal(energyCost);
+        progress++;
+        updateState(level, pos, state, MachineState.WORKING);
+
+        if (progress >= maxProgress) {
+            int maxExec = upgrades.maxParallel();
+            for (int i = 0; i < maxExec; i++) {
+                MachineRecipeInput in = new MachineRecipeInput(List.of(inventory.getStackInSlot(INPUT_SLOT)));
+                if (!recipe.matches(in, level) || !recipe.matchesFluid(fluidTank.getFluid()) || !canAcceptAllOutputs(recipe.outputs())) {
+                    break;
+                }
+                completeRecipe(level, recipe);
+            }
+            progress = 0;
+            recipeDirty = true;
+        }
+
+        setChanged();
+    }
+
+    @Nullable
+    private FluidWashingRecipe resolveActiveRecipe(Level level) {
+        long epoch = RecipeCacheInvalidator.currentEpoch();
+        MachineRecipeInput input = new MachineRecipeInput(List.of(inventory.getStackInSlot(INPUT_SLOT)));
+
+        if (!recipeDirty && cachedEpoch == epoch && cachedRecipe != null) {
+            FluidWashingRecipe candidate = cachedRecipe.value();
+            if (candidate.matches(input, level) && candidate.matchesFluid(fluidTank.getFluid())) {
+                return candidate;
+            }
+        }
+
+        recipeDirty = false;
+        cachedEpoch = epoch;
+        Optional<RecipeHolder<FluidWashingRecipe>> found = level.getRecipeManager()
+                .getRecipesFor(ERRecipes.FLUID_WASHING_TYPE.get(), input, level)
+                .stream()
+                .filter(holder -> holder.value().matchesFluid(fluidTank.getFluid()))
+                .findFirst();
+        cachedRecipe = found.orElse(null);
+        return cachedRecipe != null ? cachedRecipe.value() : null;
+    }
+
+    private boolean canAcceptAllOutputs(List<ChanceOutput> outputs) {
+        List<ItemStack> simulated = new ArrayList<>(2);
+        simulated.add(inventory.getStackInSlot(OUTPUT_SLOT_0).copy());
+        simulated.add(inventory.getStackInSlot(OUTPUT_SLOT_1).copy());
+
+        for (ChanceOutput out : outputs) {
+            ItemStack toInsert = out.stack().copy();
+            if (toInsert.isEmpty()) {
+                continue;
+            }
+            if (!simulateInsert(simulated, toInsert)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean simulateInsert(List<ItemStack> slots, ItemStack stack) {
+        int remaining = stack.getCount();
+        int maxStack = stack.getMaxStackSize();
+        for (int i = 0; i < slots.size() && remaining > 0; i++) {
+            ItemStack existing = slots.get(i);
+            if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(existing, stack)) {
+                int space = maxStack - existing.getCount();
+                if (space > 0) {
+                    int moved = Math.min(space, remaining);
+                    existing.grow(moved);
+                    remaining -= moved;
+                }
+            }
+        }
+        for (int i = 0; i < slots.size() && remaining > 0; i++) {
+            if (slots.get(i).isEmpty()) {
+                int moved = Math.min(maxStack, remaining);
+                ItemStack placed = stack.copy();
+                placed.setCount(moved);
+                slots.set(i, placed);
+                remaining -= moved;
+            }
+        }
+        return remaining == 0;
+    }
+
+    private void completeRecipe(Level level, FluidWashingRecipe recipe) {
+        for (IngredientWithCount req : recipe.inputs()) {
+            inventory.extractItem(INPUT_SLOT, req.count(), false);
+        }
+        if (!recipe.fluidInput().isEmpty()) {
+            fluidTank.drain(recipe.fluidInput().getAmount(), IFluidHandler.FluidAction.EXECUTE);
+        }
+        for (ChanceOutput out : recipe.outputs()) {
+            ItemStack rolled = out.roll(level.random);
+            if (!rolled.isEmpty()) {
+                insertIntoOutputs(rolled);
+            }
+        }
+    }
+
+    private void insertIntoOutputs(ItemStack stack) {
+        ItemStack remaining = stack.copy();
+        for (int slot = OUTPUT_SLOT_0; slot <= OUTPUT_SLOT_1 && !remaining.isEmpty(); slot++) {
+            ItemStack existing = inventory.getStackInSlot(slot);
+            if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(existing, remaining)) {
+                int space = remaining.getMaxStackSize() - existing.getCount();
+                if (space > 0) {
+                    int moved = Math.min(space, remaining.getCount());
+                    existing.grow(moved);
+                    inventory.setStackInSlot(slot, existing);
+                    remaining.shrink(moved);
+                }
+            }
+        }
+        for (int slot = OUTPUT_SLOT_0; slot <= OUTPUT_SLOT_1 && !remaining.isEmpty(); slot++) {
+            if (inventory.getStackInSlot(slot).isEmpty()) {
+                inventory.setStackInSlot(slot, remaining.copy());
+                remaining = ItemStack.EMPTY;
+            }
+        }
+    }
+
+    private void resetProgress() {
+        if (progress != 0 || maxProgress != 0) {
+            progress = 0;
+            maxProgress = 0;
+            setChanged();
+        }
+    }
+
+    private void updateState(Level level, BlockPos pos, BlockState state, MachineState next) {
+        boolean working = next == MachineState.WORKING;
+        if (this.machineState != next) {
+            this.machineState = next;
+            setChanged();
+        }
+        if (state.hasProperty(AbstractMachineBlock.WORKING) && state.getValue(AbstractMachineBlock.WORKING) != working) {
+            level.setBlock(pos, state.setValue(AbstractMachineBlock.WORKING, working), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    public void dropContents(Level level, BlockPos pos) {
+        List<ItemStack> upgDrops = upgrades.toItemStacks();
+        SimpleContainer container = new SimpleContainer(inventory.getSlots() + upgDrops.size());
+        for (int i = 0; i < inventory.getSlots(); i++) {
+            container.setItem(i, inventory.getStackInSlot(i));
+        }
+        for (int i = 0; i < upgDrops.size(); i++) {
+            container.setItem(inventory.getSlots() + i, upgDrops.get(i));
+        }
+        upgrades.clear();
+        Containers.dropContents(level, pos, container);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Inventory", inventory.serializeNBT(registries));
+        tag.put("FluidTank", fluidTank.writeToNBT(registries, new CompoundTag()));
+        tag.putInt("Progress", progress);
+        tag.putInt("MaxProgress", maxProgress);
+        tag.putInt("Energy", energyStorage.getEnergyStored());
+        tag.putInt("MachineState", machineState.ordinal());
+        upgrades.save(tag);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Inventory")) {
+            inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+        }
+        if (tag.contains("FluidTank")) {
+            fluidTank.readFromNBT(registries, tag.getCompound("FluidTank"));
+        }
+        this.progress = tag.getInt("Progress");
+        this.maxProgress = tag.getInt("MaxProgress");
+        this.energyStorage.setEnergy(tag.getInt("Energy"));
+        this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
+        this.upgrades.load(tag);
+        this.recipeDirty = true;
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("block.entropic_research.fluid_washer");
+    }
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+        return new FluidWasherMenu(containerId, playerInventory, this, containerData);
+    }
+}

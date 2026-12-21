@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t3/polymer_chemistry",
+  "criteria": {
+    "completed_dna_sequencing_intro": {
+      "conditions": {
+        "research_id": "dna_sequencing_intro"
+      },
+      "trigger": "entropic_research:research_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.dna_sequencing_intro.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:dna_sample_sequenced"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.dna_sequencing_intro.title"
+    }
+  },
+  "requirements": [
+    [
+      "completed_dna_sequencing_intro"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,29 @@
+{
+  "type": "entropic_research:cleanroom_fabrication",
+  "energy_per_tick": 400,
+  "fluid_input": {
+    "amount": 250,
+    "id": "entropic_research:photoresist_resin"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:logic_die"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:polymer_sheet"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:microprocessor_t4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t1_under_pressure"
+	group: "1000000000000001"
+	icon: {
+		id: "entropic_research:steam_boiler"
+	}
+	id: "2000000000000100"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2000000000000007"]
+			icon: {
+				id: "entropic_research:steam_bucket"
+			}
+			id: "2000000000000101"
+			rewards: [
+				{
+					id: "4000000000010101"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000010101"
+					type: "checkmark"
+				}
+			]
+			x: -8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000101"]
+			id: "2000000000000110"
+			rewards: [
+				{
+					id: "4000000000011001"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000011001"
+					item: {
+						count: 1
+						id: "entropic_research:steel_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000011002"
+					item: {
+						count: 1
+						id: "entropic_research:copper_rod"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000101"]
+			id: "2000000000000111"
+			rewards: [
+				{
+					id: "4000000000011101"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000011101"
+					item: {
+						count: 1
+						id: "entropic_research:bronze_gear"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000011102"
+					item: {
+						count: 1
+						id: "entropic_research:steel_gear"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000101"]
+			id: "2000000000000112"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000011201"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000011201"
+					item: {
+						count: 1
+						id: "botania:lexicon"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000011202"
+					item: {
+						count: 1
+						id: "botania:apothecary_default"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000110"]
+			id: "2000000000000102"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000010201"
+					item: {
+						count: 1
+						id: "minecraft:water_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000010202"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000010201"
+					item: {
+						count: 1
+						id: "entropic_research:steam_boiler"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000102"]
+			id: "2000000000000113"
+			rewards: [
+				{
+					id: "4000000000011301"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000011301"
+					item: {
+						count: 1
+						id: "pipez:fluid_pipe"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000011302"
+					item: {
+						count: 1
+						id: "pipez:wrench"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000102"]
+			id: "2000000000000114"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000011401"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000011401"
+					item: {
+						count: 1
+						id: "entropic_research:steam_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"2000000000000102"
+				"2000000000000111"
+			]
+			id: "2000000000000103"
+			rewards: [
+				{
+					id: "4000000000010301"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000010301"
+					item: {
+						count: 1
+						id: "entropic_research:steam_turbine"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000103"]
+			id: "2000000000000115"
+			rewards: [
+				{
+					id: "4000000000011501"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000011501"
+					item: {
+						count: 1
+						id: "pipez:energy_pipe"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000103"]
+			id: "2000000000000116"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000011601"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000011601"
+					item: {
+						count: 1
+						id: "entropic_research:steam_boiler"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000011602"
+					item: {
+						count: 1
+						id: "entropic_research:steam_turbine"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000103"]
+			id: "2000000000000104"
+			rewards: [
+				{
+					id: "4000000000010401"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000010401"
+					item: {
+						count: 1
+						id: "entropic_research:fluid_washer"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000104"]
+			id: "2000000000000117"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000011701"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000011701"
+					item: {
+						count: 1
+						id: "entropic_research:copper_dust"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000011702"
+					item: {
+						count: 1
+						id: "entropic_research:tin_dust"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000000104"]
+			id: "2000000000000118"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000011801"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000011801"
+					item: {
+						count: 1
+						id: "minecraft:flint"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000011802"
+					item: {
+						count: 1
+						id: "minecraft:iron_nugget"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000000104"]
+			id: "2000000000000119"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000011901"
+					item: {
+						count: 1
+						id: "entropic_research:silicon_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000011902"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 12L
+					id: "3000000000011901"
+					item: {
+						count: 1
+						id: "entropic_research:silicon_dust"
+					}
+					type: "item"
+				}
+				{
+					count: 12L
+					id: "3000000000011902"
+					item: {
+						count: 1
+						id: "entropic_research:silicon_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000119"]
+			id: "200000000000011A"
+			rewards: [
+				{
+					id: "4000000000011A01"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000011A01"
+					item: {
+						count: 1
+						id: "entropic_research:silicon_plate"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000103"]
+			id: "2000000000000105"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000010501"
+					item: {
+						count: 1
+						id: "pipez:item_pipe"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000010502"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000010501"
+					item: {
+						count: 1
+						id: "entropic_research:item_input_port"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000010502"
+					item: {
+						count: 1
+						id: "entropic_research:item_output_port"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000000105"]
+			id: "200000000000011B"
+			rewards: [
+				{
+					id: "4000000000011B01"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 12L
+					id: "3000000000011B01"
+					item: {
+						count: 1
+						id: "pipez:item_pipe"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000011B02"
+					item: {
+						count: 1
+						id: "pipez:basic_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["200000000000011B"]
+			id: "200000000000011C"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000011C01"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000011C01"
+					item: {
+						count: 1
+						id: "entropic_research:steel_block"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["2000000000000105"]
+			id: "200000000000011D"
+			rewards: [
+				{
+					id: "4000000000011D01"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000011D01"
+					item: {
+						count: 1
+						id: "entropic_research:steel_rod"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000000104"]
+			id: "200000000000011E"
+			rewards: [
+				{
+					id: "4000000000011E01"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000011E01"
+					item: {
+						count: 1
+						id: "entropic_research:iron_rod"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000000104"]
+			id: "200000000000011F"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000011F01"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000011F01"
+					item: {
+						count: 1
+						id: "functionalstorage:storage_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000011F02"
+					item: {
+						count: 1
+						id: "functionalstorage:linking_tool"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000000105"]
+			id: "2000000000000120"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000012001"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000012001"
+					item: {
+						count: 1
+						id: "entropic_research:gold_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000012002"
+					item: {
+						count: 1
+						id: "entropic_research:gold_dust"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["200000000000011A"]
+			id: "2000000000000121"
+			rewards: [
+				{
+					id: "4000000000012101"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000012101"
+					item: {
+						count: 1
+						id: "minecraft:quartz"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3000000000012102"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"200000000000011A"
+				"200000000000011D"
+				"200000000000011E"
+			]
+			icon: {
+				id: "entropic_research:research_bench"
+			}
+			id: "2000000000000122"
+			rewards: [
+				{
+					id: "4000000000012201"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "entropic_research:t1/steel_metallurgy"
+					criterion: ""
+					id: "3000000000012201"
+					type: "advancement"
+				}
+			]
+			x: 9.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000000121"]
+			id: "2000000000000123"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000012301"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000012301"
+					item: {
+						count: 1
+						id: "ars_nouveau:novice_spell_book"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2000000000000122"
+				"2000000000000121"
+			]
+			icon: {
+				id: "entropic_research:steel_plate"
+			}
+			id: "2000000000000106"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000010601"
+					item: {
+						count: 1
+						id: "entropic_research:steel_plate"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000010602"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000010601"
+					item: {
+						count: 1
+						id: "entropic_research:steel_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000010602"
+					item: {
+						count: 1
+						id: "entropic_research:silicon_plate"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "entropic_research:distillation",
+  "fluid_input": {
+    "amount": 1000,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:photoresist_resin"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:lubricant_oil"
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:polymer_pellet"
+      }
+    }
+  ]
+}

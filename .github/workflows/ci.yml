@@ -1,0 +1,67 @@
+name: CI — Beyond Entropy
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mod/**'
+      - 'pack/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'mod/**'
+      - 'pack/**'
+      - '.github/workflows/ci.yml'
+
+jobs:
+  build-mod:
+    name: Build Entropic Research (Mod)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mod
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build mod
+        run: ./gradlew build --stacktrace
+
+      - name: Upload built JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: entropic-research-jar
+          path: mod/build/libs/entropic_research-*.jar
+
+  validate-pack:
+    name: Validate Modpack (Quests, KubeJS, Manifest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check KubeJS JavaScript syntax
+        run: |
+          for f in pack/kubejs/startup_scripts/*.js pack/kubejs/server_scripts/*.js pack/kubejs/client_scripts/*.js; do
+            node --check "$f"
+          done
+
+      - name: Validate FTB Quests, KubeJS rules, and manifest
+        run: python3 pack/scripts/validate-pack.py

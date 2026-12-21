@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:high_energy_synthesis",
+  "duration": 280,
+  "energy_per_tick": 10240,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:nano_processor_t7"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:blue_ice"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:stabilized_plasma_cell"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:cryogenic_quantum_chip"
+      }
+    }
+  ]
+}

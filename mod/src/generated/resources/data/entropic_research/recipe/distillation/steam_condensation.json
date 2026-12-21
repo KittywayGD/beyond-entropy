@@ -1,0 +1,24 @@
+{
+  "type": "entropic_research:distillation",
+  "duration": 100,
+  "energy_per_tick": 80,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "entropic_research:steam"
+  },
+  "fluid_outputs": [
+    {
+      "amount": 1000,
+      "id": "minecraft:water"
+    }
+  ],
+  "item_outputs": [
+    {
+      "chance": 0.25,
+      "item": {
+        "count": 1,
+        "id": "entropic_research:silicon_dust"
+      }
+    }
+  ]
+}

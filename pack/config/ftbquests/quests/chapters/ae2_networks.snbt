@@ -1,0 +1,1571 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "ae2_networks"
+	group: "1000000000000002"
+	icon: {
+		id: "ae2:controller"
+	}
+	id: "2000000000001000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "ae2:controller"
+			}
+			id: "2000000000001001"
+			rewards: [
+				{
+					id: "4000000000100101"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000100101"
+					type: "checkmark"
+				}
+			]
+			x: -10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001001"]
+			id: "2000000000001002"
+			rewards: [
+				{
+					count: 4
+					id: "4000000000100201"
+					item: {
+						count: 1
+						id: "ae2:certus_quartz_crystal"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000100202"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000100201"
+					item: {
+						count: 1
+						id: "ae2:meteorite_compass"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000100202"
+					item: {
+						count: 1
+						id: "ae2:certus_quartz_crystal"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001002"]
+			id: "2000000000001020"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102001"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000102001"
+					item: {
+						count: 1
+						id: "ae2:growth_accelerator"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001002"]
+			id: "2000000000001003"
+			rewards: [
+				{
+					id: "4000000000100301"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000100301"
+					item: {
+						count: 1
+						id: "ae2:charger"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000100302"
+					item: {
+						count: 1
+						id: "ae2:charged_certus_quartz_crystal"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000100303"
+					item: {
+						count: 1
+						id: "ae2:fluix_crystal"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"2000000000001002"
+				"2000000000001003"
+			]
+			id: "2000000000001004"
+			rewards: [
+				{
+					id: "4000000000100401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000100401"
+					item: {
+						count: 1
+						id: "ae2:inscriber"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000100402"
+					item: {
+						count: 1
+						id: "ae2:logic_processor"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000100403"
+					item: {
+						count: 1
+						id: "ae2:calculation_processor"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000100404"
+					item: {
+						count: 1
+						id: "ae2:engineering_processor"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001004"]
+			id: "2000000000001005"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000100501"
+					item: {
+						count: 1
+						id: "ae2:fluix_smart_cable"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000100502"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000100501"
+					item: {
+						count: 1
+						id: "ae2:energy_acceptor"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000100502"
+					item: {
+						count: 1
+						id: "ae2:controller"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000100503"
+					item: {
+						count: 1
+						id: "ae2:fluix_smart_cable"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001005"]
+			id: "2000000000001021"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102101"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000102101"
+					item: {
+						count: 1
+						id: "ae2:quartz_fiber"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001005"]
+			id: "2000000000001022"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102201"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000102201"
+					item: {
+						count: 1
+						id: "ae2:color_applicator"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001005"]
+			id: "2000000000001006"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000100601"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_1k"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000100602"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000100601"
+					item: {
+						count: 1
+						id: "ae2:drive"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000100602"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_4k"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001006"]
+			id: "2000000000001007"
+			rewards: [
+				{
+					id: "4000000000100701"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000100701"
+					item: {
+						count: 1
+						id: "ae2:crafting_terminal"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001006"]
+			id: "2000000000001008"
+			rewards: [
+				{
+					id: "4000000000100801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000100801"
+					item: {
+						count: 1
+						id: "ae2:storage_bus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000100802"
+					item: {
+						count: 1
+						id: "ae2:import_bus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000100803"
+					item: {
+						count: 1
+						id: "ae2:export_bus"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001008"]
+			id: "2000000000001023"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102301"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000102301"
+					item: {
+						count: 1
+						id: "ae2:cell_workbench"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102302"
+					item: {
+						count: 1
+						id: "ae2:io_port"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2000000000001007"]
+			id: "2000000000001024"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000102401"
+					item: {
+						count: 1
+						id: "ae2:wireless_access_point"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102402"
+					item: {
+						count: 1
+						id: "ae2:wireless_crafting_terminal"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000102403"
+					item: {
+						count: 1
+						id: "ae2:wireless_booster"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001006"]
+			id: "2000000000001025"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000102501"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_16k"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102502"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_64k"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001025"]
+			id: "2000000000001013"
+			rewards: [
+				{
+					id: "4000000000101301"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000101301"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_1k"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000101302"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_16k"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"2000000000001006"
+				"2000000000001007"
+			]
+			id: "2000000000001009"
+			rewards: [
+				{
+					count: 8
+					id: "4000000000100901"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000100902"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000100901"
+					item: {
+						count: 1
+						id: "ae2:pattern_encoding_terminal"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000100902"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001009"]
+			id: "2000000000001010"
+			rewards: [
+				{
+					id: "4000000000101001"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000101001"
+					item: {
+						count: 1
+						id: "ae2:4k_crafting_storage"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000101002"
+					item: {
+						count: 1
+						id: "ae2:crafting_accelerator"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000101003"
+					item: {
+						count: 1
+						id: "ae2:crafting_monitor"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -1.75d
+		}
+		{
+			dependencies: ["2000000000001009"]
+			id: "2000000000001011"
+			rewards: [
+				{
+					count: 1
+					id: "4000000000101101"
+					item: {
+						count: 1
+						id: "ae2:molecular_assembler"
+					}
+					type: "item"
+				}
+				{
+					id: "4000000000101102"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000101101"
+					item: {
+						count: 1
+						id: "ae2:pattern_provider"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000101102"
+					item: {
+						count: 1
+						id: "ae2:molecular_assembler"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"2000000000001010"
+				"2000000000001011"
+			]
+			id: "2000000000001012"
+			rewards: [
+				{
+					id: "4000000000101201"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000101201"
+					item: {
+						count: 1
+						id: "ae2:interface"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000101202"
+					item: {
+						count: 1
+						id: "ae2:level_emitter"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001012"]
+			id: "2000000000001026"
+			rewards: [
+				{
+					id: "4000000000102601"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000102601"
+					item: {
+						count: 1
+						id: "ae2:speed_card"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000102602"
+					item: {
+						count: 1
+						id: "ae2:capacity_card"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102603"
+					item: {
+						count: 1
+						id: "ae2:fuzzy_card"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102604"
+					item: {
+						count: 1
+						id: "ae2:redstone_card"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001012"]
+			id: "2000000000001027"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102701"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000102701"
+					item: {
+						count: 1
+						id: "ae2:annihilation_plane"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102702"
+					item: {
+						count: 1
+						id: "ae2:formation_plane"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001010"]
+			id: "2000000000001028"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000102801"
+					item: {
+						count: 1
+						id: "ae2:16k_crafting_storage"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102802"
+					item: {
+						count: 1
+						id: "ae2:64k_crafting_storage"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000001012"]
+			id: "2000000000001014"
+			rewards: [
+				{
+					id: "4000000000101401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000101401"
+					item: {
+						count: 1
+						id: "ae2:fluix_smart_dense_cable"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000101402"
+					item: {
+						count: 1
+						id: "ae2:me_p2p_tunnel"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000101403"
+					item: {
+						count: 1
+						id: "ae2:memory_card"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000001012"]
+			id: "2000000000001029"
+			rewards: [
+				{
+					id: "4000000000102901"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000102901"
+					item: {
+						count: 1
+						id: "ae2:condenser"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102902"
+					item: {
+						count: 1
+						id: "ae2:singularity"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000001029"]
+			id: "2000000000001030"
+			rewards: [
+				{
+					id: "4000000000103001"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000103001"
+					item: {
+						count: 1
+						id: "ae2:quantum_ring"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103002"
+					item: {
+						count: 1
+						id: "ae2:quantum_link"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000103003"
+					item: {
+						count: 1
+						id: "ae2:quantum_entangled_singularity"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2000000000001013"]
+			id: "2000000000001031"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000103101"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000103101"
+					item: {
+						count: 1
+						id: "ae2:spatial_io_port"
+					}
+					type: "item"
+				}
+				{
+					count: 6L
+					id: "3000000000103102"
+					item: {
+						count: 1
+						id: "ae2:spatial_pylon"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103103"
+					item: {
+						count: 1
+						id: "ae2:spatial_storage_cell_2"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2000000000001014"]
+			id: "2000000000001015"
+			rewards: [
+				{
+					id: "4000000000101501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000101501"
+					item: {
+						count: 1
+						id: "extendedae:crystal_assembler"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000101502"
+					item: {
+						count: 1
+						id: "extendedae:ex_inscriber"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["2000000000001015"]
+			id: "2000000000001032"
+			rewards: [
+				{
+					id: "4000000000103201"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000103201"
+					item: {
+						count: 1
+						id: "extendedae:ex_pattern_provider"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103202"
+					item: {
+						count: 1
+						id: "extendedae:ex_drive"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000001015"]
+			id: "2000000000001033"
+			rewards: [
+				{
+					id: "4000000000103301"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000103301"
+					item: {
+						count: 1
+						id: "extendedae:assembler_matrix_frame"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103302"
+					item: {
+						count: 1
+						id: "extendedae:assembler_matrix_crafter"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103303"
+					item: {
+						count: 1
+						id: "extendedae:assembler_matrix_pattern"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103304"
+					item: {
+						count: 1
+						id: "extendedae:assembler_matrix_speed"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001015"]
+			id: "2000000000001034"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000103401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000103401"
+					item: {
+						count: 1
+						id: "extendedae:wireless_connect"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2000000000001014"]
+			id: "2000000000001035"
+			rewards: [
+				{
+					id: "4000000000103501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000103501"
+					item: {
+						count: 1
+						id: "appflux:flux_accessor"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103502"
+					item: {
+						count: 1
+						id: "appflux:fe_16k_cell"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103503"
+					item: {
+						count: 1
+						id: "appflux:induction_card"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2000000000001015"]
+			id: "2000000000001036"
+			rewards: [
+				{
+					id: "4000000000103601"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000103601"
+					item: {
+						count: 1
+						id: "advanced_ae:reaction_chamber"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000103602"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_alloy"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001036"]
+			id: "2000000000001037"
+			rewards: [
+				{
+					id: "4000000000103701"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000103701"
+					item: {
+						count: 1
+						id: "advanced_ae:adv_pattern_provider"
+					}
+					type: "item"
+				}
+			]
+			x: 17.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"2000000000001036"
+				"2000000000001033"
+			]
+			id: "2000000000001016"
+			rewards: [
+				{
+					id: "4000000000101601"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000101601"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_core"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3000000000101602"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_structure"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000101603"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_multi_threader"
+					}
+					type: "item"
+				}
+			]
+			x: 17.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2000000000001014"]
+			id: "2000000000001038"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000103801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000103801"
+					item: {
+						count: 1
+						id: "appliedenhancements:enhanced_interface"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103802"
+					item: {
+						count: 1
+						id: "appliedenhancements:enhanced_import_bus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103803"
+					item: {
+						count: 1
+						id: "appliedenhancements:enhanced_export_bus"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["2000000000001016"]
+			id: "2000000000001039"
+			rewards: [
+				{
+					id: "4000000000103901"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3000000000103901"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103902"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_core"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3000000000103903"
+					item: {
+						count: 1
+						id: "molecularmanipulator:matter_fabrication_casing"
+					}
+					type: "item"
+				}
+			]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001039"]
+			id: "200000000000103A"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000103A01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000103A01"
+					item: {
+						count: 1
+						id: "molecularmanipulator:sequence_wireless_hub"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103A02"
+					item: {
+						count: 1
+						id: "molecularmanipulator:folding_assembler"
+					}
+					type: "item"
+				}
+			]
+			x: 20.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001039"]
+			id: "200000000000103B"
+			rewards: [
+				{
+					id: "4000000000103B01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000103B01"
+					item: {
+						count: 1
+						id: "molecularmanipulator:molecular_center_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103B02"
+					item: {
+						count: 1
+						id: "molecularmanipulator:molecular_manipulator"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103B03"
+					item: {
+						count: 1
+						id: "molecularmanipulator:assembler_matrix_molecular_core"
+					}
+					type: "item"
+				}
+			]
+			x: 20.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001039"]
+			id: "200000000000103C"
+			rewards: [
+				{
+					id: "4000000000103C01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000103C01"
+					item: {
+						count: 1
+						id: "molecularmanipulator:star_marrow_crystal"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000103C02"
+					item: {
+						count: 1
+						id: "molecularmanipulator:star_marrow_alloy_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000103C03"
+					item: {
+						count: 1
+						id: "molecularmanipulator:star_chart_processor"
+					}
+					type: "item"
+				}
+			]
+			x: 22.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"2000000000001039"
+				"200000000000103B"
+			]
+			id: "200000000000103D"
+			rewards: [
+				{
+					id: "4000000000103D01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 4L
+					id: "3000000000103D01"
+					item: {
+						count: 1
+						id: "molecularmanipulator:universal_pattern_matrix"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000103D02"
+					item: {
+						count: 1
+						id: "molecularmanipulator:infinite_crafting_storage"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000103D03"
+					item: {
+						count: 1
+						id: "molecularmanipulator:infinite_parallel_matrix"
+					}
+					type: "item"
+				}
+			]
+			x: 22.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"200000000000103C"
+				"200000000000103D"
+			]
+			id: "200000000000103E"
+			rewards: [
+				{
+					id: "4000000000103E01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000103E01"
+					item: {
+						count: 1
+						id: "molecularmanipulator:omni_computation_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103E02"
+					item: {
+						count: 1
+						id: "molecularmanipulator:event_horizon_singularity_hub"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103E03"
+					item: {
+						count: 1
+						id: "molecularmanipulator:black_hole"
+					}
+					type: "item"
+				}
+			]
+			x: 25.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["200000000000103E"]
+			id: "200000000000103F"
+			rewards: [
+				{
+					id: "4000000000103F01"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3000000000103F01"
+					item: {
+						count: 1
+						id: "molecularmanipulator:transfinite_compute_nexus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103F02"
+					item: {
+						count: 1
+						id: "molecularmanipulator:star_sea_calculation_mainframe"
+					}
+					type: "item"
+				}
+			]
+			x: 27.5d
+			y: 0.0d
+		}
+	]
+}

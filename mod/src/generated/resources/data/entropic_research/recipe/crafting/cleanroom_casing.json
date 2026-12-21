@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "entropic_research:polymer_sheet"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "SQS",
+    "PSP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:cleanroom_casing"
+  }
+}

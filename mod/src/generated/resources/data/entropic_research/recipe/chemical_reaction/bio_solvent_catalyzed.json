@@ -1,0 +1,34 @@
+{
+  "type": "entropic_research:chemical_reaction",
+  "duration": 140,
+  "energy_per_tick": 60,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "minecraft:water"
+  },
+  "fluid_output": {
+    "amount": 1000,
+    "id": "entropic_research:chemical_solvent"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:sugar_cane"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:chemical_catalyst"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:chemical_catalyst"
+      }
+    }
+  ]
+}

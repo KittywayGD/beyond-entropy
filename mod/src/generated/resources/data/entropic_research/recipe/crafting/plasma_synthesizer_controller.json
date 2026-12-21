@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:arcane_processor_t5"
+    },
+    "P": {
+      "item": "entropic_research:plasma_containment_core"
+    },
+    "S": {
+      "item": "entropic_research:shielded_casing"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "APA",
+    "SAS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:plasma_synthesizer_controller"
+  }
+}
