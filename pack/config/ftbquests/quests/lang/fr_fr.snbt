@@ -145,7 +145,7 @@
 	quest.200000000000009F.title: "Tuyaux de fluides et d'énergie"
 	quest.200000000000009F.quest_subtitle: "Eau, Vapeur, Solvant et FE"
 	quest.200000000000009F.quest_desc: [
-		"Utilise les &bFluid Pipes&r pour pomper une source d'eau infinie 2x2 vers Chaudières, Laveurs, Réacteurs et Thermo Generators, et les &cEnergy Pipes&r pour distribuer tes FE."
+		"Utilise une &bPompe à eau&r (posée au-dessus d'une source 2x2 ou entre 2 sources) reliée à des &bFluid Pipes&r pour alimenter Chaudières, Laveurs, Réacteurs et Thermo Generators (Pipez ne pompe pas directement un bloc d'eau sans Pompe !), et les &cEnergy Pipes&r pour distribuer tes FE."
 	]
 
 	quest.20000000000000A0.title: "Upgrades Pipez et Filtrage"
@@ -450,11 +450,11 @@
 	]
 
 	quest.2000000000000113.title: "Source d'eau infinie"
-	quest.2000000000000113.quest_subtitle: "Alimenter la Chaudière sans seaux"
+	quest.2000000000000113.quest_subtitle: "Pompe à eau autonome + Tuyaux Pipez"
 	quest.2000000000000113.quest_desc: [
-		"Creuse une source infinie 2x2 et relie-la à ta Chaudière avec un &bTuyau de fluides Pipez&r."
+		"Fabrique une &bPompe à eau&r d'Entropic Research (zéro FE !) et pose-la &eau-dessus de ton bassin 2x2&r ou &eentre 2 sources d'eau&r."
 		""
-		"&eRappel :&r fais Shift+clic droit avec la &eClé Pipez&r sur l'embout côté eau pour activer l'extraction !"
+		"Relie ensuite la &bPompe à eau&r à ta Chaudière avec un &bTuyau de fluides Pipez&r (ou colle-la directement contre la Chaudière : elle pousse l'eau toute seule !). &eRappel Pipez :&r Shift+clic droit avec la &eClé Pipez&r côté Pompe à eau pour activer l'extraction !"
 	]
 
 	quest.2000000000000114.title: "Capturer la Vapeur"

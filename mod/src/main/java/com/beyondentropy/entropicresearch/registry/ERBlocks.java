@@ -6,6 +6,7 @@ import com.beyondentropy.entropicresearch.machine.crusher.CrusherBlock;
 import com.beyondentropy.entropicresearch.machine.dna.DnaSequencerBlock;
 import com.beyondentropy.entropicresearch.machine.generator.SolidGeneratorBlock;
 import com.beyondentropy.entropicresearch.machine.press.MechanicalPressBlock;
+import com.beyondentropy.entropicresearch.machine.pump.WaterPumpBlock;
 import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlock;
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerBlock;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineBlock;
@@ -90,6 +91,15 @@ public final class ERBlocks {
             () -> new SteamTurbineBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(4.0F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<WaterPumpBlock> WATER_PUMP = registerBlockWithItem(
+            "water_pump",
+            () -> new WaterPumpBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(3.5F, 6.0F)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL))
     );

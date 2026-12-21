@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "entropic_research:firebrick_casing"
+    },
+    "G": {
+      "tag": "c:gears/copper"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    "BGB",
+    "WCW",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:water_pump"
+  }
+}

@@ -178,6 +178,14 @@
 			]
 			tasks: [
 				{
+					id: "3000000000011303"
+					item: {
+						count: 1
+						id: "entropic_research:water_pump"
+					}
+					type: "item"
+				}
+				{
 					count: 8L
 					id: "3000000000011301"
 					item: {

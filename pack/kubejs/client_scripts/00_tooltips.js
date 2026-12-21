@@ -22,6 +22,7 @@ ItemEvents.modifyTooltips(event => {
     event.add([
         'entropic_research:steam_boiler',
         'entropic_research:steam_turbine',
+        'entropic_research:water_pump',
         'entropic_research:fluid_washer'
     ], Text.translate('tooltip.beyond_entropy.tier.t1').gray())
 

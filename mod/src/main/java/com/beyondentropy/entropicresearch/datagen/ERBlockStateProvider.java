@@ -115,6 +115,15 @@ public final class ERBlockStateProvider extends BlockStateProvider {
         );
 
         registerWorkingMachine(
+                ERBlocks.WATER_PUMP.get(),
+                "water_pump",
+                modLoc("block/water_pump_side"),
+                modLoc("block/water_pump_front"),
+                modLoc("block/water_pump_front_on"),
+                modLoc("block/water_pump_top")
+        );
+
+        registerWorkingMachine(
                 ERBlocks.FLUID_WASHER.get(),
                 "fluid_washer",
                 modLoc("block/fluid_washer_side"),

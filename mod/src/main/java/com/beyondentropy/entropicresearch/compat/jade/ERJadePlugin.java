@@ -6,6 +6,7 @@ import com.beyondentropy.entropicresearch.machine.AbstractMachineBlockEntity;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.machine.upgrade.IUpgradeableMachine;
 import com.beyondentropy.entropicresearch.machine.generator.SolidGeneratorBlockEntity;
+import com.beyondentropy.entropicresearch.machine.pump.WaterPumpBlockEntity;
 import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineBlockEntity;
@@ -54,6 +55,7 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, SolidGeneratorBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, SteamBoilerBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, SteamTurbineBlockEntity.class);
+        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, WaterPumpBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, BlastFurnaceControllerBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, DistillationTowerBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, CleanroomBlockEntity.class);
@@ -105,6 +107,10 @@ public final class ERJadePlugin implements IWailaPlugin {
                                 ? SteamBoilerBlockEntity.STEAM_PER_TICK : 0);
             } else if (be instanceof SteamTurbineBlockEntity turbine) {
                 tag.putInt("er_gen_rate", turbine.isActive() ? SteamTurbineBlockEntity.GENERATION_PER_TICK : 0);
+            } else if (be instanceof WaterPumpBlockEntity pump) {
+                tag.putBoolean("er_pump_active", pump.isActive());
+                tag.putInt("er_pump_rate", pump.isActive() ? WaterPumpBlockEntity.WATER_PER_TICK : 0);
+                tag.putInt("er_pump_water", pump.getWaterAmount());
             } else if (be instanceof BlastFurnaceControllerBlockEntity bf) {
                 tag.putBoolean("er_formed", bf.isFormed());
                 tag.putInt("er_temp", bf.getTemperature());
@@ -185,6 +191,21 @@ public final class ERJadePlugin implements IWailaPlugin {
                 int rate = data.getInt("er_steam_rate");
                 tooltip.add(Component.translatable("jade.entropic_research.steam_output", rate)
                         .withStyle(rate > 0 ? ChatFormatting.AQUA : ChatFormatting.GRAY));
+            }
+
+            if (data.contains("er_pump_active")) {
+                boolean active = data.getBoolean("er_pump_active");
+                if (active) {
+                    tooltip.add(Component.translatable(
+                            "jade.entropic_research.water_pump_active",
+                            data.getInt("er_pump_rate"),
+                            data.getInt("er_pump_water"),
+                            WaterPumpBlockEntity.WATER_CAPACITY
+                    ).withStyle(ChatFormatting.AQUA));
+                } else {
+                    tooltip.add(Component.translatable("message.entropic_research.water_pump.no_source")
+                            .withStyle(ChatFormatting.GOLD));
+                }
             }
 
             if (data.contains("er_gen_rate")) {

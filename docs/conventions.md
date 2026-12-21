@@ -7,7 +7,10 @@
 - **Nom d'affichage** : `Entropic Research`
 - **Mod ID** *(modifiable avant le premier build)* : `entropic_research`
 - **Package Java** *(modifiable avant le premier build)* : `com.beyondentropy.entropicresearch`
-- **Versionning** : SemVer `MAJOR.MINOR.PATCH` (ex. `0.1.0-alpha.1` pendant le développement).
+- **Versionning** : SemVer `MAJOR.MINOR.PATCH` partagé entre le mod et le modpack (référence dans `VERSION`, historique dans `CHANGELOG.md`, incrémenté via `pack/scripts/bump-version.sh`) :
+  - `0.1.x` (`PATCH`) : correctifs de bugs, recettes, quêtes, équilibrage.
+  - `0.x.0` (`MINOR`) : nouvelles machines, multiblocks, mécaniques ou jalons majeurs.
+  - `1.0.0` (`MAJOR`) : sortie stable v1 complète.
 
 ## 2. Nomenclature des ressources (`ResourceLocation`)
 

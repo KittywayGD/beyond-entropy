@@ -6,6 +6,7 @@
     "entropic_research:solid_generator",
     "entropic_research:steam_boiler",
     "entropic_research:steam_turbine",
+    "entropic_research:water_pump",
     "entropic_research:fluid_washer",
     "entropic_research:circuit_assembler",
     "entropic_research:chemical_reactor",

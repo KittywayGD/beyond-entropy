@@ -90,6 +90,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
         ProcessingRecipeBuilder.crusher()
                 .input(Items.SAND, 1)
                 .output(ERBlocks.CRUSHED_DUST.get(), 1)
+                .output(ERMaterials.SILICON.requireItem(MaterialForm.DUST).get(), 1, 0.50F)
                 .duration(40)
                 .energyPerTick(20)
                 .save(output, EntropicResearch.id("crushing/crushed_dust_from_sand"));
@@ -344,6 +345,17 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .save(output, EntropicResearch.id("blast_furnace/steel_ingot"));
 
         // --- Machines T1 Vapeur & Fluides ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.WATER_PUMP.get())
+                .define('B', ERMaterials.BRONZE.commonItemTag(MaterialForm.PLATE))
+                .define('G', ERMaterials.COPPER.commonItemTag(MaterialForm.GEAR))
+                .define('W', Items.WATER_BUCKET)
+                .define('C', ERBlocks.FIREBRICK_CASING.get())
+                .pattern("BGB")
+                .pattern("WCW")
+                .pattern("BBB")
+                .unlockedBy("has_bronze_plate", has(ERMaterials.BRONZE.commonItemTag(MaterialForm.PLATE)))
+                .save(output, EntropicResearch.id("crafting/water_pump"));
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.STEAM_BOILER.get())
                 .define('B', ERMaterials.BRONZE.commonItemTag(MaterialForm.PLATE))
                 .define('C', ERBlocks.FIREBRICK_CASING.get())

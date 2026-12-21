@@ -98,6 +98,7 @@ public final class ERCreativeTabs {
                         output.accept(ERBlocks.SOLID_GENERATOR.get());
                         output.accept(ERBlocks.STEAM_BOILER.get());
                         output.accept(ERBlocks.STEAM_TURBINE.get());
+                        output.accept(ERBlocks.WATER_PUMP.get());
                         output.accept(ERBlocks.CRUSHER.get());
                         output.accept(ERBlocks.MECHANICAL_PRESS.get());
                         output.accept(ERBlocks.FLUID_WASHER.get());

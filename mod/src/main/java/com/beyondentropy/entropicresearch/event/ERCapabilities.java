@@ -64,6 +64,11 @@ public final class ERCapabilities {
                 (be, side) -> be.getEnergyStorage(side)
         );
         event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.WATER_PUMP.get(),
+                (be, side) -> be.getFluidHandler(side)
+        );
+        event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.FLUID_WASHER.get(),
                 (be, side) -> be.getAutomationItemHandler(side)

@@ -148,6 +148,14 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Chaudière à vapeur" : "Steam Boiler");
         add(ERBlocks.STEAM_TURBINE.get(),
                 french ? "Turbine à vapeur" : "Steam Turbine");
+        add(ERBlocks.WATER_PUMP.get(),
+                french ? "Pompe à eau" : "Water Pump");
+        add("message.entropic_research.water_pump.active",
+                french ? "Pompe active — Eau : %s / %s mB" : "Pump active — Water: %s / %s mB");
+        add("message.entropic_research.water_pump.no_source",
+                french ? "Placez la Pompe au-dessus d'une source 2x2 ou entre 2 sources d'eau !" : "Place the Pump on top of a 2x2 water pool or between 2 water sources!");
+        add("jade.entropic_research.water_pump_active",
+                french ? "Eau infinie : +%s mB/t (%s / %s mB)" : "Infinite Water: +%s mB/t (%s / %s mB)");
         add(ERBlocks.FLUID_WASHER.get(),
                 french ? "Laveur à fluides" : "Fluid Washer");
         add(ERBlocks.CIRCUIT_ASSEMBLER.get(),

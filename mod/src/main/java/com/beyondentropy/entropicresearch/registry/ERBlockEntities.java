@@ -6,6 +6,7 @@ import com.beyondentropy.entropicresearch.machine.crusher.CrusherBlockEntity;
 import com.beyondentropy.entropicresearch.machine.dna.DnaSequencerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.generator.SolidGeneratorBlockEntity;
 import com.beyondentropy.entropicresearch.machine.press.MechanicalPressBlockEntity;
+import com.beyondentropy.entropicresearch.machine.pump.WaterPumpBlockEntity;
 import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineBlockEntity;
@@ -73,6 +74,15 @@ public final class ERBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             SteamTurbineBlockEntity::new,
                             ERBlocks.STEAM_TURBINE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterPumpBlockEntity>> WATER_PUMP =
+            BLOCK_ENTITIES.register(
+                    "water_pump",
+                    () -> BlockEntityType.Builder.of(
+                            WaterPumpBlockEntity::new,
+                            ERBlocks.WATER_PUMP.get()
                     ).build(null)
             );
 

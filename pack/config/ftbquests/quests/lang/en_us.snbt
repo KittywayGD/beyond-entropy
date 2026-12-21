@@ -145,7 +145,7 @@
 	quest.200000000000009F.title: "Fluid and Energy Pipes"
 	quest.200000000000009F.quest_subtitle: "Water, Steam, Solvent and FE"
 	quest.200000000000009F.quest_desc: [
-		"Use &bFluid Pipes&r to pull infinite water from a 2x2 pool into Boilers, Washers, Reactors, and Thermo Generators, and &cEnergy Pipes&r to distribute FE across your workshop."
+		"Use an Entropic Research &bWater Pump&r (placed above a 2x2 water pool or between 2 water sources) connected to &bFluid Pipes&r to feed Boilers, Washers, Reactors, and Thermo Generators (Pipez cannot pull directly from world water blocks without a pump!), and &cEnergy Pipes&r to distribute FE across your workshop."
 	]
 
 	quest.20000000000000A0.title: "Pipez Upgrades and Filtering"
@@ -450,11 +450,11 @@
 	]
 
 	quest.2000000000000113.title: "Infinite Water Supply"
-	quest.2000000000000113.quest_subtitle: "Piping water automatically"
+	quest.2000000000000113.quest_subtitle: "Autonomous Water Pump + Pipez Fluid Pipes"
 	quest.2000000000000113.quest_desc: [
-		"Dig a 2x2 infinite water pool next to your Boiler and connect a &bPipez Fluid Pipe&r from a water source block into the Boiler."
+		"Craft an Entropic Research &bWater Pump&r (zero FE required!) and place it &eon top of your 2x2 water pool&r or &ebetween 2 water source blocks&r."
 		""
-		"&eRemember:&r Shift-right-click the water-side pipe connector with your &ePipez Wrench&r to enable Extract mode!"
+		"Connect a &bPipez Fluid Pipe&r from the &bWater Pump&r to your Boiler (or place it directly touching the Boiler — it auto-pushes water too!). &ePipez reminder:&r Shift-right-click the pump-side connector with your &ePipez Wrench&r to enable Extract mode!"
 	]
 
 	quest.2000000000000114.title: "Capturing Steam"
