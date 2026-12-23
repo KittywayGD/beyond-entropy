@@ -21,8 +21,8 @@ public final class CircuitAssemblerBlockEntity extends AbstractMachineBlockEntit
     public static final int INPUT_SLOT_0 = 0;
     public static final int INPUT_SLOT_1 = 1;
     public static final int OUTPUT_SLOT = 2;
-    public static final int ENERGY_CAPACITY = 32_000;
-    public static final int MAX_ENERGY_RECEIVE = 512;
+    public static final int ENERGY_CAPACITY = 128_000;
+    public static final int MAX_ENERGY_RECEIVE = 8_192;
 
     public CircuitAssemblerBlockEntity(BlockPos pos, BlockState state) {
         super(

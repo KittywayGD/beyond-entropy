@@ -22,8 +22,8 @@ public final class DnaSequencerBlockEntity extends AbstractMachineBlockEntity<Dn
     public static final int INPUT_SLOT_1 = 1;
     public static final int OUTPUT_SLOT_0 = 2;
     public static final int OUTPUT_SLOT_1 = 3;
-    public static final int ENERGY_CAPACITY = 64_000;
-    public static final int MAX_ENERGY_RECEIVE = 2_048;
+    public static final int ENERGY_CAPACITY = 512_000;
+    public static final int MAX_ENERGY_RECEIVE = 65_536;
 
     public DnaSequencerBlockEntity(BlockPos pos, BlockState state) {
         super(

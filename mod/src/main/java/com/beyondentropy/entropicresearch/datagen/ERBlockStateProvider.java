@@ -40,6 +40,8 @@ public final class ERBlockStateProvider extends BlockStateProvider {
         ModelFile entropicGlass = models().cubeAll("entropic_glass", modLoc("block/entropic_glass")).renderType("cutout");
         simpleBlockWithItem(ERBlocks.ENTROPIC_GLASS.get(), entropicGlass);
         simpleBlockWithItem(ERBlocks.SINGULARITY_STABILIZER_CORE.get(), cubeAll(ERBlocks.SINGULARITY_STABILIZER_CORE.get()));
+        simpleBlockWithItem(ERBlocks.FUSION_MATRIX_CORE.get(), cubeAll(ERBlocks.FUSION_MATRIX_CORE.get()));
+        simpleBlockWithItem(ERBlocks.EXTREME_ASSEMBLY_CORE.get(), cubeAll(ERBlocks.EXTREME_ASSEMBLY_CORE.get()));
         simpleBlockWithItem(ERBlocks.CRUSHED_DUST.get(), cubeAll(ERBlocks.CRUSHED_DUST.get()));
 
         // Tamis entropique 3D (4 pieds en bois + cadre + grille métallique fine à Y=12)
@@ -211,6 +213,24 @@ public final class ERBlockStateProvider extends BlockStateProvider {
                 modLoc("block/entropy_reverser_front"),
                 modLoc("block/entropy_reverser_front_on"),
                 modLoc("block/entropy_reverser_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.FUSION_CHAMBER_CONTROLLER.get(),
+                "fusion_chamber_controller",
+                modLoc("block/fusion_chamber_side"),
+                modLoc("block/fusion_chamber_front"),
+                modLoc("block/fusion_chamber_front_on"),
+                modLoc("block/fusion_chamber_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get(),
+                "extreme_assembler_controller",
+                modLoc("block/extreme_assembler_side"),
+                modLoc("block/extreme_assembler_front"),
+                modLoc("block/extreme_assembler_front_on"),
+                modLoc("block/extreme_assembler_top")
         );
 
         // Banc de recherche orientable

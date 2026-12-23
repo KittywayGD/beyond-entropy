@@ -47,8 +47,8 @@ import org.jetbrains.annotations.Nullable;
  * - Mode automatisé : alimenté en FE (20 FE/t) + entonnoir/tuyau en entrée + coffre/tuyau en dessous/côté.
  */
 public final class EntropicSieveBlockEntity extends BlockEntity implements IUpgradeableMachine {
-    public static final int ENERGY_CAPACITY = 16_000;
-    public static final int ENERGY_MAX_RECEIVE = 256;
+    public static final int ENERGY_CAPACITY = 64_000;
+    public static final int ENERGY_MAX_RECEIVE = 4_096;
 
     private final ItemStackHandler input = new ItemStackHandler(1) {
         @Override
@@ -68,6 +68,7 @@ public final class EntropicSieveBlockEntity extends BlockEntity implements IUpgr
 
     private int progress = 0;
     private int maxProgress = 0;
+    private int activeBatch = 1;
     private MachineState machineState = MachineState.IDLE;
     private final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
     private long lastManualSiftTick = -10L;
@@ -217,19 +218,34 @@ public final class EntropicSieveBlockEntity extends BlockEntity implements IUpgr
         }
 
         maxProgress = upgrades.effectiveDuration(Math.max(1, recipe.durationTicks()));
-        int feCost = upgrades.effectiveEnergy(recipe.energyPerTick());
+        int availableBatch = Math.max(1, Math.min(upgrades.maxParallel(), stack.getCount()));
+        int batch = (progress == 0) ? availableBatch : Math.min(activeBatch, availableBatch);
+        int feCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
         if (!energy.hasEnergy(feCost)) {
-            machineState = MachineState.NO_ENERGY;
-            return;
+            if (progress == 0 && batch > 1) {
+                int affordable = findAffordableBatch(recipe.energyPerTick(), batch);
+                if (affordable > 0) {
+                    batch = affordable;
+                    feCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
+                } else {
+                    machineState = MachineState.NO_ENERGY;
+                    return;
+                }
+            } else {
+                machineState = MachineState.NO_ENERGY;
+                return;
+            }
         }
 
+        activeBatch = batch;
         energy.consumeInternal(feCost);
         progress++;
         machineState = MachineState.WORKING;
 
         if (progress >= maxProgress) {
             progress = 0;
-            int maxExec = upgrades.maxParallel();
+            int maxExec = Math.max(1, activeBatch);
+            activeBatch = 1;
             for (int i = 0; i < maxExec; i++) {
                 if (!pendingOutputs.isEmpty()) {
                     machineState = MachineState.BLOCKED_OUTPUT;
@@ -258,6 +274,15 @@ public final class EntropicSieveBlockEntity extends BlockEntity implements IUpgr
             }
             setChanged();
         }
+    }
+
+    private int findAffordableBatch(int baseEnergyPerTick, int maxBatch) {
+        for (int b = maxBatch; b >= 1; b--) {
+            if (energy.hasEnergy(upgrades.effectiveEnergy(baseEnergyPerTick, b))) {
+                return b;
+            }
+        }
+        return 0;
     }
 
     private void flushPendingOutputs(List<IItemHandler> targets) {
@@ -332,6 +357,7 @@ public final class EntropicSieveBlockEntity extends BlockEntity implements IUpgr
     private void resetProgress() {
         progress = 0;
         maxProgress = 0;
+        activeBatch = 1;
     }
 
     public void dropContents(Level level, BlockPos pos) {
@@ -357,6 +383,7 @@ public final class EntropicSieveBlockEntity extends BlockEntity implements IUpgr
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putInt("Progress", progress);
         tag.putInt("MaxProgress", maxProgress);
+        tag.putInt("ActiveBatch", activeBatch);
         upgrades.save(tag);
         if (!pendingOutputs.isEmpty()) {
             ListTag pendingTag = new ListTag();
@@ -378,6 +405,7 @@ public final class EntropicSieveBlockEntity extends BlockEntity implements IUpgr
         }
         progress = tag.getInt("Progress");
         maxProgress = tag.getInt("MaxProgress");
+        activeBatch = Math.max(1, tag.getInt("ActiveBatch"));
         upgrades.load(tag);
         pendingOutputs.clear();
         if (tag.contains("PendingOutputs", Tag.TAG_LIST)) {

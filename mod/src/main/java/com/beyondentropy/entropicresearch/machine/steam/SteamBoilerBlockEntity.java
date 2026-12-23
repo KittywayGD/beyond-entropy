@@ -188,6 +188,11 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
                 && steamTank.getSpace() >= STEAM_PER_TICK) {
             waterTank.drain(WATER_PER_TICK, IFluidHandler.FluidAction.EXECUTE);
             steamTank.fill(new FluidStack(ERFluids.STEAM_SOURCE.get(), STEAM_PER_TICK), IFluidHandler.FluidAction.EXECUTE);
+            // Sans combustible actif, la vaporisation absorbe rapidement la chaleur résiduelle (évite l'exploit d'énergie gratuite)
+            if (burnTime <= 0) {
+                temperature = Math.max(AMBIENT_TEMP, temperature - 4);
+                setChanged();
+            }
             lit = true;
         }
 

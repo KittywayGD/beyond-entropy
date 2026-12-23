@@ -105,7 +105,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:lubricant_oil', amount: 1000 },
             inputs: [
                 { ingredient: { tag: 'c:storage_blocks/steel' }, count: 16 },
@@ -119,7 +119,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:polymer_sheet' }, count: 32 },
@@ -133,7 +133,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'mekanism:pellet_antimatter' }, count: 4 },
@@ -149,7 +149,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:microprocessor_t4' }, count: 16 },
@@ -165,7 +165,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:arcane_processor_t5' }, count: 16 },
@@ -181,7 +181,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:draconic_genome_strand' }, count: 8 },
@@ -197,7 +197,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:lubricant_oil', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:neural_data_core' }, count: 32 },
@@ -213,7 +213,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:lubricant_oil', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:orbital_alloy_t8' }, count: 16 },
@@ -231,15 +231,15 @@ ServerEvents.recipes(event => {
             type: 'avaritia:shaped_table',
             tier: 4,
             pattern: [
-                'IINNNNNII',
-                'I1TTTTT2I',
-                'NTCCCCCTN',
-                'NTC3E4CTN',
-                'NTCEKECTN',
-                'NTC5E6CTN',
-                'NTCCCCCTN',
-                'I7TTTTT8I',
-                'IINNNNNII'
+                'INNNNNNNI',
+                'N1CNTNC2N',
+                'NN3NNN4NN',
+                'NTNNENNTN',
+                'NTNNKNNTN',
+                'NTNNENNTN',
+                'NN5NNN6NN',
+                'N7CNTNC8N',
+                'INNNNNNNI'
             ],
             key: {
                 I: { item: 'avaritia:infinity_ingot' },

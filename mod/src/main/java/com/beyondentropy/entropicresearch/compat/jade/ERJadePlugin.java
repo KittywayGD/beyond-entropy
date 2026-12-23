@@ -16,6 +16,8 @@ import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomBlockEnt
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
 import com.beyondentropy.entropicresearch.research.ERResearches;
 import com.beyondentropy.entropicresearch.research.ResearchBenchBlock;
@@ -62,6 +64,8 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ConvergenceChamberBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, PlasmaSynthesizerBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, EntropyReverserBlockEntity.class);
+        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, FusionChamberBlockEntity.class);
+        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ExtremeAssemblerBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ResearchBenchBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, EntropicSieveBlockEntity.class);
     }
@@ -143,6 +147,16 @@ public final class ERJadePlugin implements IWailaPlugin {
                 tag.putInt("er_state", reverser.getMachineState().ordinal());
                 tag.putInt("er_progress", reverser.getProgress());
                 tag.putInt("er_max_progress", reverser.getMaxProgress());
+            } else if (be instanceof FusionChamberBlockEntity fusion) {
+                tag.putBoolean("er_formed", fusion.isFormed());
+                tag.putInt("er_state", fusion.getMachineState().ordinal());
+                tag.putInt("er_progress", fusion.getProgress());
+                tag.putInt("er_max_progress", fusion.getMaxProgress());
+            } else if (be instanceof ExtremeAssemblerBlockEntity extreme) {
+                tag.putBoolean("er_formed", extreme.isFormed());
+                tag.putInt("er_state", extreme.getMachineState().ordinal());
+                tag.putInt("er_progress", extreme.getProgress());
+                tag.putInt("er_max_progress", extreme.getMaxProgress());
             } else if (be instanceof ResearchBenchBlockEntity bench) {
                 tag.putInt("er_research_idx", bench.getSelectedIndex());
                 tag.putBoolean("er_researching", bench.isResearching());

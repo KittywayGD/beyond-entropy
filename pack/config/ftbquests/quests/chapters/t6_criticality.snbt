@@ -1174,5 +1174,81 @@
 			x: 5.5d
 			y: 7.0d
 		}
+		{
+			dependencies: ["2000000000000601"]
+			icon: {
+				id: "entropic_research:chemical_reactor"
+			}
+			id: "20000000000F010B"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F010B01"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 32L
+					id: "300000000F010B01"
+					item: {
+						count: 1
+						id: "mekanism:raw_uranium"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "300000000F010B02"
+					item: {
+						count: 1
+						id: "mekanism:fluorite_gem"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 7.0d
+		}
+		{
+			dependencies: ["2000000000000604"]
+			icon: {
+				id: "entropic_research:energy_input_port"
+			}
+			id: "20000000000F010C"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "400000000F010C01"
+					item: {
+						count: 1
+						id: "entropic_research:energy_input_port"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010C02"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "300000000F010C01"
+					item: {
+						count: 1
+						id: "entropic_research:energy_input_port"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.0d
+		}
 	]
 }

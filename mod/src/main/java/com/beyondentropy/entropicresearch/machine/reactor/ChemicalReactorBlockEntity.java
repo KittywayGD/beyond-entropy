@@ -51,8 +51,8 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
     public static final int INPUT_SLOT_1 = 1;
     public static final int OUTPUT_SLOT = 2;
     public static final int FLUID_CAPACITY = 8_000;
-    public static final int ENERGY_CAPACITY = 64_000;
-    public static final int MAX_ENERGY_RECEIVE = 1_024;
+    public static final int ENERGY_CAPACITY = 256_000;
+    public static final int MAX_ENERGY_RECEIVE = 16_384;
     private static final int FLUID_PUSH_RATE = 200;
 
     public static final int DATA_PROGRESS = 0;
@@ -143,6 +143,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
 
     private int progress = 0;
     private int maxProgress = 0;
+    private int activeBatch = 1;
     private MachineState machineState = MachineState.IDLE;
 
     private boolean recipeDirty = true;
@@ -261,18 +262,32 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
             return;
         }
 
-        int energyCost = upgrades.effectiveEnergy(recipe.energyPerTick());
+        int availableBatch = computeParallelBatch(recipe);
+        int batch = (progress == 0) ? availableBatch : Math.min(activeBatch, availableBatch);
+        int energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
         if (!energyStorage.hasEnergy(energyCost)) {
-            updateState(level, pos, state, MachineState.NO_ENERGY);
-            return;
+            if (progress == 0 && batch > 1) {
+                int affordable = findAffordableBatch(recipe.energyPerTick(), batch);
+                if (affordable > 0) {
+                    batch = affordable;
+                    energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
+                } else {
+                    updateState(level, pos, state, MachineState.NO_ENERGY);
+                    return;
+                }
+            } else {
+                updateState(level, pos, state, MachineState.NO_ENERGY);
+                return;
+            }
         }
 
+        activeBatch = batch;
         energyStorage.consumeInternal(energyCost);
         progress++;
         updateState(level, pos, state, MachineState.WORKING);
 
         if (progress >= maxProgress) {
-            int maxExec = upgrades.maxParallel();
+            int maxExec = Math.max(1, activeBatch);
             for (int i = 0; i < maxExec; i++) {
                 MachineRecipeInput in = new MachineRecipeInput(List.of(
                         inventory.getStackInSlot(INPUT_SLOT_0),
@@ -284,10 +299,39 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
                 completeRecipe(level, recipe);
             }
             progress = 0;
+            activeBatch = 1;
             recipeDirty = true;
         }
 
         setChanged();
+    }
+
+    private int computeParallelBatch(ChemicalReactorRecipe recipe) {
+        int available = upgrades.maxParallel();
+        if (available <= 1) return 1;
+        for (IngredientWithCount req : recipe.inputs()) {
+            int total = 0;
+            for (int slot = INPUT_SLOT_0; slot <= INPUT_SLOT_1; slot++) {
+                ItemStack st = inventory.getStackInSlot(slot);
+                if (!st.isEmpty() && req.ingredient().test(st)) {
+                    total += st.getCount();
+                }
+            }
+            available = Math.min(available, total / Math.max(1, req.count()));
+        }
+        if (!recipe.fluidInput().isEmpty()) {
+            available = Math.min(available, inputTank.getFluidAmount() / Math.max(1, recipe.fluidInput().getAmount()));
+        }
+        return Math.max(1, available);
+    }
+
+    private int findAffordableBatch(int baseEnergyPerTick, int maxBatch) {
+        for (int b = maxBatch; b >= 1; b--) {
+            if (energyStorage.hasEnergy(upgrades.effectiveEnergy(baseEnergyPerTick, b))) {
+                return b;
+            }
+        }
+        return 0;
     }
 
     private void pushOutputFluid(Level level, BlockPos pos) {
@@ -401,9 +445,10 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
     }
 
     private void resetProgress() {
-        if (progress != 0 || maxProgress != 0) {
+        if (progress != 0 || maxProgress != 0 || activeBatch != 1) {
             progress = 0;
             maxProgress = 0;
+            activeBatch = 1;
             setChanged();
         }
     }
@@ -440,6 +485,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
         tag.put("OutputTank", outputTank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("Progress", progress);
         tag.putInt("MaxProgress", maxProgress);
+        tag.putInt("ActiveBatch", activeBatch);
         tag.putInt("Energy", energyStorage.getEnergyStored());
         tag.putInt("MachineState", machineState.ordinal());
         upgrades.save(tag);
@@ -459,6 +505,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
         }
         this.progress = tag.getInt("Progress");
         this.maxProgress = tag.getInt("MaxProgress");
+        this.activeBatch = Math.max(1, tag.getInt("ActiveBatch"));
         this.energyStorage.setEnergy(tag.getInt("Energy"));
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.upgrades.load(tag);

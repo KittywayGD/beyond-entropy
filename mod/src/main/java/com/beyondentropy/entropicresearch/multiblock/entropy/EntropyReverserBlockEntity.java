@@ -165,6 +165,7 @@ public final class EntropyReverserBlockEntity extends BlockEntity implements Men
 
     private int progress = 0;
     private int maxProgress = 0;
+    private int activeBatch = 1;
     private int cachedEnergyPct = 0;
     private MachineState machineState = MachineState.IDLE;
     private final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
@@ -290,16 +291,30 @@ public final class EntropyReverserBlockEntity extends BlockEntity implements Men
             return;
         }
 
-        if (!consumeStructureEnergy(level, upgrades.effectiveEnergy(recipe.energyPerTick()))) {
-            updateState(level, pos, state, MachineState.NO_ENERGY);
-            return;
+        int availableBatch = computeParallelBatch(recipe);
+        int batch = (progress == 0) ? availableBatch : Math.min(activeBatch, availableBatch);
+        int energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
+        if (!consumeStructureEnergy(level, energyCost)) {
+            if (progress == 0 && batch > 1) {
+                int affordable = findAffordableBatch(level, recipe.energyPerTick(), batch);
+                if (affordable > 0 && consumeStructureEnergy(level, upgrades.effectiveEnergy(recipe.energyPerTick(), affordable))) {
+                    batch = affordable;
+                } else {
+                    updateState(level, pos, state, MachineState.NO_ENERGY);
+                    return;
+                }
+            } else {
+                updateState(level, pos, state, MachineState.NO_ENERGY);
+                return;
+            }
         }
 
+        activeBatch = batch;
         progress++;
         updateState(level, pos, state, MachineState.WORKING);
 
         if (progress >= maxProgress) {
-            int maxExec = upgrades.maxParallel();
+            int maxExec = Math.max(1, activeBatch);
             for (int i = 0; i < maxExec; i++) {
                 MachineRecipeInput in = new MachineRecipeInput(List.of(
                         inventory.getStackInSlot(INPUT_SLOT_0),
@@ -313,11 +328,51 @@ public final class EntropyReverserBlockEntity extends BlockEntity implements Men
                 completeRecipe(level, recipe);
             }
             progress = 0;
+            activeBatch = 1;
             recipeDirty = true;
             syncPorts(level);
         }
 
         setChanged();
+    }
+
+    private int computeParallelBatch(EntropyReversalRecipe recipe) {
+        int available = upgrades.maxParallel();
+        if (available <= 1) return 1;
+        for (IngredientWithCount req : recipe.inputs()) {
+            int total = 0;
+            for (int slot = INPUT_SLOT_0; slot <= INPUT_SLOT_3; slot++) {
+                ItemStack st = inventory.getStackInSlot(slot);
+                if (!st.isEmpty() && req.ingredient().test(st)) {
+                    total += st.getCount();
+                }
+            }
+            available = Math.min(available, total / Math.max(1, req.count()));
+        }
+        if (!recipe.fluidInput().isEmpty()) {
+            available = Math.min(available, inputTank.getFluidAmount() / Math.max(1, recipe.fluidInput().getAmount()));
+        }
+        return Math.max(1, available);
+    }
+
+    private int findAffordableBatch(Level level, int baseEnergyPerTick, int maxBatch) {
+        long stored = getTotalStructureEnergy(level);
+        for (int b = maxBatch; b >= 1; b--) {
+            if (stored >= upgrades.effectiveEnergy(baseEnergyPerTick, b)) {
+                return b;
+            }
+        }
+        return 0;
+    }
+
+    private long getTotalStructureEnergy(Level level) {
+        long total = 0;
+        for (BlockPos p : structurePositions) {
+            if (level.getBlockEntity(p) instanceof EnergyPortBlockEntity ep) {
+                total += ep.getEnergyStored();
+            }
+        }
+        return total;
     }
 
     @Override
@@ -531,9 +586,10 @@ public final class EntropyReverserBlockEntity extends BlockEntity implements Men
     }
 
     private void resetProgress() {
-        if (progress != 0 || maxProgress != 0) {
+        if (progress != 0 || maxProgress != 0 || activeBatch != 1) {
             progress = 0;
             maxProgress = 0;
+            activeBatch = 1;
             setChanged();
         }
     }
@@ -569,6 +625,7 @@ public final class EntropyReverserBlockEntity extends BlockEntity implements Men
         tag.put("InputTank", inputTank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("Progress", progress);
         tag.putInt("MaxProgress", maxProgress);
+        tag.putInt("ActiveBatch", activeBatch);
         tag.putBoolean("Formed", formed);
         tag.putInt("MachineState", machineState.ordinal());
         upgrades.save(tag);
@@ -581,6 +638,7 @@ public final class EntropyReverserBlockEntity extends BlockEntity implements Men
         if (tag.contains("InputTank")) inputTank.readFromNBT(registries, tag.getCompound("InputTank"));
         this.progress = tag.getInt("Progress");
         this.maxProgress = tag.getInt("MaxProgress");
+        this.activeBatch = Math.max(1, tag.getInt("ActiveBatch"));
         this.formed = tag.getBoolean("Formed");
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.upgrades.load(tag);

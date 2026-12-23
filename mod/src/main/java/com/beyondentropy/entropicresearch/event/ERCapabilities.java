@@ -143,5 +143,15 @@ public final class ERCapabilities {
                 ERBlockEntities.ENTROPIC_SIEVE.get(),
                 (be, side) -> be.getEnergyStorage(side)
         );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.FUSION_CHAMBER.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.EXTREME_ASSEMBLER.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
     }
 }

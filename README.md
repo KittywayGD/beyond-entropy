@@ -6,8 +6,8 @@ De l'île Skyblock initiale jusqu'à l'**Inverseur d'Entropie 7×7×7**, la prog
 
 ## Points clés
 
-- **Mod cœur `Entropic Research`** : générateur Skyblock + île sculptée, Tamis entropique, machines (Broyeur, Presse, Laveur, Chaudière/Turbine vapeur, Assembleur de circuits, Réacteur chimique, Séquenceur ADN, Banc de recherche), **6 multiblocks orientables** (Haut-Fourneau 3×3×3, Tour de distillation 3×5×3, Salle blanche 5×4×5, Chambre de convergence 5×5×5, Synthétiseur à plasma 5×5×5, Inverseur d'Entropie 7×7×7), Constructeur de multiblocks, upgrades universels, intégrations **EMI** et **Jade** natives.
-- **Livre de quêtes bilingue EN / FR** : **552 quêtes** dans **22 chapitres** FTB Quests (T0 → T12 + 8 branches de mods).
+- **Mod cœur `Entropic Research`** : générateur Skyblock + île sculptée, Tamis entropique, machines (Broyeur, Presse, Laveur, Chaudière/Turbine vapeur, Pompe à eau autonome, Assembleur de circuits, Réacteur chimique, Séquenceur ADN, Banc de recherche), **8 multiblocks orientables** (Haut-Fourneau 3×3×3, Tour de distillation 3×5×3, Salle blanche 5×4×5, Chambre de convergence 5×5×5, Synthétiseur à plasma 5×5×5, Chambre de fusion draconique 5×5×5, Assembleur transfini 5×5×5, Inverseur d'Entropie 7×7×7), Constructeur de multiblocks, upgrades universels, intégrations **EMI** et **Jade** natives.
+- **Livre de quêtes bilingue EN / FR** : **578 quêtes** dans **22 chapitres** FTB Quests (T0 → T12 + 8 branches de mods).
 - **13 scripts KubeJS expert** : unification des métaux (`#c:`), boucles Skyblock sans softlock, refonte technomagique inter-mods et post-game créatif verrouillé derrière T12.
 
 ## Structure du monorepo

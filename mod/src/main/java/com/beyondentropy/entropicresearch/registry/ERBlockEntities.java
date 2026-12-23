@@ -16,6 +16,8 @@ import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomBlockEnt
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
@@ -202,6 +204,24 @@ public final class ERBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             EntropyReverserBlockEntity::new,
                             ERBlocks.ENTROPY_REVERSER_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionChamberBlockEntity>> FUSION_CHAMBER =
+            BLOCK_ENTITIES.register(
+                    "fusion_chamber",
+                    () -> BlockEntityType.Builder.of(
+                            FusionChamberBlockEntity::new,
+                            ERBlocks.FUSION_CHAMBER_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExtremeAssemblerBlockEntity>> EXTREME_ASSEMBLER =
+            BLOCK_ENTITIES.register(
+                    "extreme_assembler",
+                    () -> BlockEntityType.Builder.of(
+                            ExtremeAssemblerBlockEntity::new,
+                            ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get()
                     ).build(null)
             );
 

@@ -15,6 +15,8 @@ import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomMenu;
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberMenu;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerMenu;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserMenu;
+import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerMenu;
+import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberMenu;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerMenu;
 import com.beyondentropy.entropicresearch.research.ResearchBenchMenu;
 import net.minecraft.core.registries.Registries;
@@ -72,6 +74,12 @@ public final class ERMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<EntropyReverserMenu>> ENTROPY_REVERSER =
             MENUS.register("entropy_reverser", () -> IMenuTypeExtension.create(EntropyReverserMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<FusionChamberMenu>> FUSION_CHAMBER =
+            MENUS.register("fusion_chamber", () -> IMenuTypeExtension.create(FusionChamberMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ExtremeAssemblerMenu>> EXTREME_ASSEMBLER =
+            MENUS.register("extreme_assembler", () -> IMenuTypeExtension.create(ExtremeAssemblerMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<ResearchBenchMenu>> RESEARCH_BENCH =
             MENUS.register("research_bench", () -> IMenuTypeExtension.create(ResearchBenchMenu::new));

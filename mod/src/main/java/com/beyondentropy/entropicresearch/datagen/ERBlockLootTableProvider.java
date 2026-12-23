@@ -52,6 +52,10 @@ public final class ERBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ERBlocks.ENTROPIC_GLASS.get());
         dropSelf(ERBlocks.SINGULARITY_STABILIZER_CORE.get());
         dropSelf(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get());
+        dropSelf(ERBlocks.FUSION_MATRIX_CORE.get());
+        dropSelf(ERBlocks.FUSION_CHAMBER_CONTROLLER.get());
+        dropSelf(ERBlocks.EXTREME_ASSEMBLY_CORE.get());
+        dropSelf(ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get());
         dropSelf(ERBlocks.RESEARCH_BENCH.get());
         dropSelf(ERBlocks.CRUSHED_DUST.get());
         dropSelf(ERBlocks.ENTROPIC_SIEVE.get());

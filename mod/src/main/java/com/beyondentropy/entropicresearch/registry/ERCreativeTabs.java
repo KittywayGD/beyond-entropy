@@ -120,6 +120,10 @@ public final class ERCreativeTabs {
                         output.accept(ERBlocks.SHIELDED_CASING.get());
                         output.accept(ERBlocks.SHIELDED_GLASS.get());
                         output.accept(ERBlocks.PLASMA_CONTAINMENT_CORE.get());
+                        output.accept(ERBlocks.FUSION_CHAMBER_CONTROLLER.get());
+                        output.accept(ERBlocks.FUSION_MATRIX_CORE.get());
+                        output.accept(ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get());
+                        output.accept(ERBlocks.EXTREME_ASSEMBLY_CORE.get());
                         output.accept(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get());
                         output.accept(ERBlocks.ENTROPIC_CASING.get());
                         output.accept(ERBlocks.ENTROPIC_GLASS.get());

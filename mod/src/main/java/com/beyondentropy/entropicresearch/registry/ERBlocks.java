@@ -16,6 +16,8 @@ import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomControll
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlock;
@@ -374,6 +376,44 @@ public final class ERBlocks {
             () -> new EntropyReverserControllerBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GOLD)
                     .strength(8.0F, 36.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK))
+    );
+
+    public static final DeferredBlock<Block> FUSION_MATRIX_CORE = registerBlockWithItem(
+            "fusion_matrix_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(7.0F, 24.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 15)
+                    .sound(SoundType.AMETHYST))
+    );
+
+    public static final DeferredBlock<FusionChamberControllerBlock> FUSION_CHAMBER_CONTROLLER = registerBlockWithItem(
+            "fusion_chamber_controller",
+            () -> new FusionChamberControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(7.0F, 24.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK))
+    );
+
+    public static final DeferredBlock<Block> EXTREME_ASSEMBLY_CORE = registerBlockWithItem(
+            "extreme_assembly_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(8.0F, 30.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 15)
+                    .sound(SoundType.AMETHYST))
+    );
+
+    public static final DeferredBlock<ExtremeAssemblerControllerBlock> EXTREME_ASSEMBLER_CONTROLLER = registerBlockWithItem(
+            "extreme_assembler_controller",
+            () -> new ExtremeAssemblerControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(8.0F, 30.0F)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.NETHERITE_BLOCK))
     );

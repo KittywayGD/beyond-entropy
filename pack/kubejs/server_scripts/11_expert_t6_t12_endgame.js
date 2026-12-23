@@ -450,6 +450,45 @@ ServerEvents.recipes(event => {
             techLevel: 'draconic',
             totalEnergy: 1000000000
         }).id('beyond_entropy:expert/draconic_reactor_core')
+
+        // Multiblock T9 d'automatisation Draconic Fusion x AE2 (garde les gates Draconic : exige Crafting Core + Injectors + Awakened Core !)
+        event.remove({ id: 'entropic_research:crafting/fusion_matrix_core' })
+        event.custom({
+            type: 'draconicevolution:fusion_crafting',
+            catalyst: { item: 'draconicevolution:crafting_core' },
+            ingredients: [
+                { consume: true, ingredient: { item: 'draconicevolution:basic_crafting_injector' } },
+                { consume: true, ingredient: { item: 'draconicevolution:basic_crafting_injector' } },
+                { consume: true, ingredient: { item: 'draconicevolution:basic_crafting_injector' } },
+                { consume: true, ingredient: { item: 'draconicevolution:basic_crafting_injector' } },
+                { consume: true, ingredient: { item: 'draconicevolution:awakened_core' } },
+                { consume: true, ingredient: { item: 'draconicevolution:awakened_core' } },
+                { consume: true, ingredient: { item: 'entropic_research:draconic_resonance_coil' } },
+                { consume: true, ingredient: { item: 'entropic_research:draconic_resonance_coil' } }
+            ],
+            result: { id: 'entropic_research:fusion_matrix_core', count: 1 },
+            techLevel: 'wyvern',
+            totalEnergy: 250000000
+        }).id('beyond_entropy:expert/t9_fusion_matrix_core')
+
+        event.remove({ id: 'entropic_research:crafting/fusion_chamber_controller' })
+        event.custom({
+            type: 'draconicevolution:fusion_crafting',
+            catalyst: { item: 'entropic_research:fusion_matrix_core' },
+            ingredients: [
+                { consume: true, ingredient: { item: 'draconicevolution:awakened_core' } },
+                { consume: true, ingredient: { item: 'draconicevolution:awakened_core' } },
+                { consume: true, ingredient: { item: 'entropic_research:draconic_singularity_core_t9' } },
+                { consume: true, ingredient: { item: 'entropic_research:draconic_singularity_core_t9' } },
+                { consume: true, ingredient: { item: hasExtAE ? 'extendedae:assembler_matrix_crafter' : (hasAE2 ? 'ae2:molecular_assembler' : 'entropic_research:shielded_casing') } },
+                { consume: true, ingredient: { item: hasAE2 ? 'ae2:pattern_provider' : 'entropic_research:shielded_casing' } },
+                { consume: true, ingredient: { item: 'entropic_research:shielded_casing' } },
+                { consume: true, ingredient: { item: 'entropic_research:shielded_casing' } }
+            ],
+            result: { id: 'entropic_research:fusion_chamber_controller', count: 1 },
+            techLevel: 'wyvern',
+            totalEnergy: 250000000
+        }).id('beyond_entropy:expert/t9_fusion_chamber_controller')
     }
 
     // =========================================================================
@@ -601,7 +640,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 1000 },
             inputs: [
                 { ingredient: { item: 'avaritia:neutron_ingot' }, count: 1 },
@@ -647,19 +686,20 @@ ServerEvents.recipes(event => {
             type: 'avaritia:shaped_table',
             tier: 4,
             pattern: [
-                'NMKBTBKMN',
+                'NMWBTBWMN',
                 'MC12345CM',
-                'K6QAEAQ7K',
-                'B8OPLPO9B',
-                'TRUXSXURT',
-                'B8OPLPO9B',
-                'K6QAEAQ7K',
+                'W6QAEAQ7W',
+                'M8OPLPO9M',
+                'KRUXSXURK',
+                'M8OPLPO9M',
+                'W6QAEAQ7W',
                 'MC54321CM',
-                'NMKBTBKMN'
+                'NMWBTBWMN'
             ],
             key: {
                 N: { item: 'avaritia:neutron_ingot' },
                 M: { item: 'avaritia:crystal_matrix_ingot' },
+                W: { item: hasDraconic ? 'draconicevolution:awakened_core' : 'entropic_research:draconic_resonance_coil' },
                 K: { item: hasDraconic ? 'draconicevolution:chaotic_core' : 'entropic_research:draconic_singularity_core_t9' },
                 B: { item: hasBotania ? 'botania:gaia_ingot' : 'entropic_research:convergence_core_t5' },
                 T: { item: 'entropic_research:eternal_convergence_matrix_t10' },
@@ -694,9 +734,9 @@ ServerEvents.recipes(event => {
             tier: 4,
             pattern: [
                 'NNNNNNNNN',
-                'NHXXGXXHN',
-                'NXCKXKCNX',
-                'NHXXGXXHN',
+                'NHCXGXCHN',
+                'NXCKCKCNX',
+                'NHCXGXCHN',
                 'NNNNNNNNN'
             ],
             key: {
@@ -710,21 +750,78 @@ ServerEvents.recipes(event => {
             result: { id: 'avaritia:infinity_ingot', count: 1 }
         }).id('beyond_entropy:expert/avaritia_infinity_ingot_expert')
 
+        // --- T10 MULTIBLOCK D'AUTOMATISATION AVARITIA 9x9 x AE2 (garde les gates : exige Extreme Crafting Table + Transfinite Logic Cube !) ---
+        event.remove({ id: 'entropic_research:crafting/extreme_assembly_core' })
+        event.custom({
+            type: 'avaritia:shaped_table',
+            tier: 4,
+            pattern: [
+                'NNMMMMMNN',
+                'N TAAAT N',
+                'M TCTCT M',
+                'M AQPQA M',
+                'M CPXPC M',
+                'M AQPQA M',
+                'M TCTCT M',
+                'N TAAAT N',
+                'NNMMMMMNN'
+            ],
+            key: {
+                N: { item: 'avaritia:neutron_ingot' },
+                M: { item: 'avaritia:crystal_matrix' },
+                T: { item: 'entropic_research:transfinite_logic_cube' },
+                A: { item: hasExtAE ? 'extendedae:assembler_matrix_crafter' : (hasAE2 ? 'ae2:molecular_assembler' : 'entropic_research:shielded_casing') },
+                C: { item: 'entropic_research:draconic_singularity_core_t9' },
+                Q: { item: hasAdvAE ? 'advanced_ae:quantum_core' : 'entropic_research:singularity_conduit_t6' },
+                P: { item: hasAE2 ? 'ae2:pattern_provider' : 'entropic_research:cleanroom_casing' },
+                X: { item: 'avaritia:extreme_crafting_table' }
+            },
+            result: { id: 'entropic_research:extreme_assembly_core', count: 1 }
+        }).id('beyond_entropy:expert/t10_extreme_assembly_core')
+
+        event.remove({ id: 'entropic_research:crafting/extreme_assembler_controller' })
+        event.custom({
+            type: 'avaritia:shaped_table',
+            tier: 4,
+            pattern: [
+                'SSMMMMMSS',
+                'S TAAAT S',
+                'M TCTCT M',
+                'M AQPQA M',
+                'M CPKPC M',
+                'M AQPQA M',
+                'M TCTCT M',
+                'S TAAAT S',
+                'SSMMMMMSS'
+            ],
+            key: {
+                S: { item: 'entropic_research:shielded_casing' },
+                M: { item: hasOmni ? 'molecularmanipulator:star_marrow_crystal_block' : 'avaritia:crystal_matrix' },
+                T: { item: 'entropic_research:transfinite_logic_cube' },
+                A: { item: hasExtAE ? 'extendedae:assembler_matrix_crafter' : (hasAE2 ? 'ae2:molecular_assembler' : 'entropic_research:cleanroom_casing') },
+                C: { item: 'entropic_research:draconic_singularity_core_t9' },
+                Q: { item: hasAdvAE ? 'advanced_ae:quantum_core' : 'entropic_research:singularity_conduit_t6' },
+                P: { item: hasAE2 ? 'ae2:pattern_provider' : 'entropic_research:cleanroom_casing' },
+                K: { item: 'entropic_research:extreme_assembly_core' }
+            },
+            result: { id: 'entropic_research:extreme_assembler_controller', count: 1 }
+        }).id('beyond_entropy:expert/t10_extreme_assembler_controller')
+
         // --- T12 ENTROPY REVERSER CONTROLLER & SINGULARITY STABILIZER CORE (9x9 Extreme Crafting) ---
         event.remove({ id: 'entropic_research:crafting/entropy_reverser_controller' })
         event.custom({
             type: 'avaritia:shaped_table',
             tier: 4,
             pattern: [
-                'IIIIIIIII',
-                'ICRRRRRCI',
-                'IRHSHSHRI',
-                'IRSDEDSRI',
-                'IRSEXESRI',
-                'IRSDEDSRI',
-                'IRHSHSHRI',
-                'ICRRRRRCI',
-                'IIIIIIIII'
+                '  IIIII  ',
+                ' RCRRRCR ',
+                'RRHEDEHRR',
+                'RRRRSRRRR',
+                'IRRRXRRRI',
+                'RRRRSRRRR',
+                'RRHEDEHRR',
+                ' RCRRRCR ',
+                '  IIIII  '
             ],
             key: {
                 I: { item: 'avaritia:infinity_ingot' },
@@ -745,13 +842,13 @@ ServerEvents.recipes(event => {
             tier: 4,
             pattern: [
                 '  INNNI  ',
-                ' ICCCCCI ',
-                'ICHHHHHCI',
-                'NCHSXSHCN',
-                'NCHXKXHCN',
-                'NCHSXSHCN',
-                'ICHHHHHCI',
-                ' ICCCCCI ',
+                ' NCCCCCN ',
+                'NCCHHHCCN',
+                'NCEEXEECN',
+                'NCHSKSHCN',
+                'NCEEXEECN',
+                'NCCHHHCCN',
+                ' NCCCCCN ',
                 '  INNNI  '
             ],
             key: {
@@ -759,6 +856,7 @@ ServerEvents.recipes(event => {
                 N: { item: 'avaritia:neutron' },
                 C: { item: 'entropic_research:entropic_casing' },
                 H: { item: 'entropic_research:event_horizon_shard' },
+                E: { item: 'entropic_research:draconic_singularity_core_t9' },
                 S: { item: 'entropic_research:chronos_stabilizer_t11' },
                 X: { item: 'entropic_research:entropic_inversion_cell' },
                 K: { item: hasDraconic ? 'draconicevolution:chaotic_core' : 'avaritia:infinity_catalyst' }
@@ -780,18 +878,19 @@ ServerEvents.recipes(event => {
                 type: 'avaritia:shaped_table',
                 tier: 4,
                 pattern: [
-                    'IIIIIIIII',
-                    'IZZZZZZZI',
-                    'IZBBBBBZI',
-                    'IZBHHHBZI',
-                    'IZBHBHBZI',
-                    'IZBHHHBZI',
-                    'IZBBBBBZI',
-                    'IZZZZZZZI',
-                    'IIIIIIIII'
+                    '  IIIII  ',
+                    ' ZNNNNNZ ',
+                    ' NNNHNNN ',
+                    'INNBBBNNI',
+                    'INNBBBNNI',
+                    'INNBBBNNI',
+                    ' NNNHNNN ',
+                    ' ZNNNNNZ ',
+                    '  IIIII  '
                 ],
                 key: {
                     I: { item: 'avaritia:infinity_ingot' },
+                    N: { item: 'avaritia:neutron_ingot' },
                     Z: { item: 'entropic_research:zero_entropy_crystal' },
                     B: { item: 'botania:mana_tablet' },
                     H: { item: 'entropic_research:heart_of_beyond_entropy' }
@@ -824,18 +923,19 @@ ServerEvents.recipes(event => {
                     type: 'avaritia:shaped_table',
                     tier: 4,
                     pattern: [
-                        'IIIIIIIII',
-                        'IZZZZZZZI',
-                        'IZBBBBBZI',
-                        'IZBHHHBZI',
-                        'IZBHBHBZI',
-                        'IZBHHHBZI',
-                        'IZBBBBBZI',
-                        'IZZZZZZZI',
-                        'IIIIIIIII'
+                        '  IIIII  ',
+                        ' ZNNNNNZ ',
+                        ' NNNHNNN ',
+                        'INNBBBNNI',
+                        'INNBBBNNI',
+                        'INNBBBNNI',
+                        ' NNNHNNN ',
+                        ' ZNNNNNZ ',
+                        '  IIIII  '
                     ],
                     key: {
                         I: { item: 'avaritia:infinity_ingot' },
+                        N: { item: 'avaritia:neutron_ingot' },
                         Z: { item: 'entropic_research:zero_entropy_crystal' },
                         B: { item: baseItem },
                         H: { item: 'entropic_research:heart_of_beyond_entropy' }

@@ -881,5 +881,90 @@
 			x: -3.0d
 			y: 5.5d
 		}
+		{
+			dependencies: ["20000000000E0001"]
+			icon: {
+				id: "entropic_research:crusher"
+			}
+			id: "20000000000F0103"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "400000000F010301"
+					item: {
+						count: 1
+						id: "entropic_research:crushed_dust"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010302"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 3L
+					id: "300000000F010301"
+					item: {
+						count: 1
+						id: "entropic_research:crusher"
+					}
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "300000000F010302"
+					item: {
+						count: 1
+						id: "entropic_research:crushed_dust"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 5.5d
+		}
+		{
+			dependencies: ["20000000000F0103"]
+			icon: {
+				id: "minecraft:blast_furnace"
+			}
+			id: "20000000000F0104"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F010401"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "300000000F010401"
+					item: {
+						count: 1
+						id: "entropic_research:iron_plate"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "300000000F010402"
+					item: {
+						count: 1
+						id: "entropic_research:copper_plate"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 5.5d
+		}
 	]
 }

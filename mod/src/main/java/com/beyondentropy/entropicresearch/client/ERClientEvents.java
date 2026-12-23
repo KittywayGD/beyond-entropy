@@ -15,6 +15,8 @@ import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomScreen;
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberScreen;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerScreen;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserScreen;
+import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerScreen;
+import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberScreen;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerScreen;
 import com.beyondentropy.entropicresearch.registry.ERMenus;
 import com.beyondentropy.entropicresearch.research.ResearchBenchScreen;
@@ -44,6 +46,8 @@ public final class ERClientEvents {
         event.register(ERMenus.CONVERGENCE_CHAMBER.get(), ConvergenceChamberScreen::new);
         event.register(ERMenus.PLASMA_SYNTHESIZER.get(), PlasmaSynthesizerScreen::new);
         event.register(ERMenus.ENTROPY_REVERSER.get(), EntropyReverserScreen::new);
+        event.register(ERMenus.FUSION_CHAMBER.get(), FusionChamberScreen::new);
+        event.register(ERMenus.EXTREME_ASSEMBLER.get(), ExtremeAssemblerScreen::new);
         event.register(ERMenus.RESEARCH_BENCH.get(), ResearchBenchScreen::new);
     }
 }

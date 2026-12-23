@@ -209,17 +209,17 @@ public final class ERLanguageProvider extends LanguageProvider {
         add(ERItems.SINGULARITY_ORBITAL.get(),
                 french ? "Singularité orbitale (T10)" : "Orbital Singularity (T10)");
         add("tooltip.entropic_research.upgrade.speed",
-                french ? "+75% vitesse par module (max 4 = x4.0), +35% FE/t" : "+75% speed per module (max 4 = x4.0), +35% FE/t");
+                french ? "+75% vitesse par module (max 4 = x4.0), +75% FE/t" : "+75% speed per module (max 4 = x4.0), +75% FE/t");
         add("tooltip.entropic_research.upgrade.efficiency",
-                french ? "-18.75% FE/t par module (max 4 = -75% FE/t)" : "-18.75% FE/t per module (max 4 = -75% FE/t)");
+                french ? "-12.5% FE/t par module (max 4 = -50% FE/t)" : "-12.5% FE/t per module (max 4 = -50% FE/t)");
         add("tooltip.entropic_research.upgrade.parallel_t1",
-                french ? "Traitement parallèle x2 par cycle" : "x2 parallel batch processing per cycle");
+                french ? "Traitement parallèle x2 par cycle (FE proportionnel au lot)" : "x2 parallel batch processing per cycle (scales FE per batch)");
         add("tooltip.entropic_research.upgrade.parallel_t2",
-                french ? "Traitement parallèle x4 par cycle" : "x4 parallel batch processing per cycle");
+                french ? "Traitement parallèle x4 par cycle (FE proportionnel au lot)" : "x4 parallel batch processing per cycle (scales FE per batch)");
         add("tooltip.entropic_research.upgrade.parallel_t3",
-                french ? "Traitement parallèle x8 par cycle" : "x8 parallel batch processing per cycle");
+                french ? "Traitement parallèle x8 par cycle (FE proportionnel au lot)" : "x8 parallel batch processing per cycle (scales FE per batch)");
         add("tooltip.entropic_research.upgrade.parallel_t4",
-                french ? "Traitement parallèle x16 par cycle" : "x16 parallel batch processing per cycle");
+                french ? "Traitement parallèle x16 par cycle (FE proportionnel au lot)" : "x16 parallel batch processing per cycle (scales FE per batch)");
         add("tooltip.entropic_research.upgrade.usage",
                 french ? "Clic droit sur une machine/contrôleur pour installer (Maj + clic droit main vide pour retirer)" : "Right-click any machine/controller to install (Shift + empty-hand right-click to remove)");
         add("message.entropic_research.upgrade.installed",
@@ -276,6 +276,14 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Noyau stabilisateur de singularité" : "Singularity Stabilizer Core");
         add(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get(),
                 french ? "Contrôleur d'Inverseur d'Entropie" : "Entropy Reverser Controller");
+        add(ERBlocks.FUSION_MATRIX_CORE.get(),
+                french ? "Noyau matriciel de fusion draconique" : "Draconic Fusion Matrix Core");
+        add(ERBlocks.FUSION_CHAMBER_CONTROLLER.get(),
+                french ? "Contrôleur de chambre de fusion draconique" : "Draconic Fusion Chamber Controller");
+        add(ERBlocks.EXTREME_ASSEMBLY_CORE.get(),
+                french ? "Noyau d'assemblage transfini" : "Transfinite Assembly Core");
+        add(ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get(),
+                french ? "Contrôleur d'assembleur transfini" : "Transfinite Extreme Assembler Controller");
         add(ERBlocks.RESEARCH_BENCH.get(),
                 french ? "Banc de recherche" : "Research Bench");
         add(ERBlocks.CRUSHED_DUST.get(),
@@ -360,12 +368,20 @@ public final class ERLanguageProvider extends LanguageProvider {
                         : "5x5x5 chamber with a floating Arcane Focus Core at center (Y=3). Merges T4 Tech + Botania + Ars Nouveau + FE!");
         add("emi.entropic_research.multiblock.note.plasma_synthesizer",
                 french
-                        ? "Chambre blindée 5x5x5 avec Noyau de confinement plasma au centre (Y=3). Haute énergie (2 048–8 192 FE/t) pour T6 Nucléaire & Antimatière !"
-                        : "5x5x5 radiation-shielded chamber with Plasma Containment Core at center (Y=3). High-energy (2,048–8,192 FE/t) for T6 Nuclear & Antimatter!");
+                        ? "Chambre blindée 5x5x5 avec Noyau de confinement plasma au centre (Y=3). Haute énergie (16k–786k FE/t) pour T6–T11 !"
+                        : "5x5x5 radiation-shielded chamber with Plasma Containment Core at center (Y=3). High-energy (16k–786k FE/t) for T6–T11!");
         add("emi.entropic_research.multiblock.note.entropy_reverser",
                 french
-                        ? "Monument chanfreiné 7x7x7 (T12) avec Noyau stabilisateur au centre (Y=4). 16 384–32 768 FE/t pour forger le Cœur de Beyond Entropy !"
-                        : "7x7x7 chamfered monument (T12) with Singularity Stabilizer Core at center (Y=4). 16,384–32,768 FE/t to forge the Heart of Beyond Entropy!");
+                        ? "Monument chanfreiné 7x7x7 (T12) avec Noyau stabilisateur au centre (Y=4). 1–2 MFE/t pour forger le Cœur de Beyond Entropy !"
+                        : "7x7x7 chamfered monument (T12) with Singularity Stabilizer Core at center (Y=4). 1–2 MFE/t to forge the Heart of Beyond Entropy!");
+        add("emi.entropic_research.multiblock.note.fusion_chamber",
+                french
+                        ? "Multiblock 5x5x5 (T9) automatisant Draconic Fusion : collez un Pattern Provider AE2 sur le Contrôleur (18 entrées + auto-retour) + Ports FE !"
+                        : "5x5x5 multiblock (T9) automating Draconic Fusion: attach an AE2 Pattern Provider directly to the Controller (18 inputs + auto-return) + Energy Ports!");
+        add("emi.entropic_research.multiblock.note.extreme_assembler",
+                french
+                        ? "Multiblock 5x5x5 (T10) automatisant toutes les tables Re:Avaritia (3x3 à 9x9) : collez un Pattern Provider AE2 sur le Contrôleur (36 entrées + auto-retour) !"
+                        : "5x5x5 multiblock (T10) automating all Re:Avaritia tables (3x3 to 9x9): attach an AE2 Pattern Provider directly to the Controller (36 inputs + auto-return)!");
         add("emi.entropic_research.multiblock.note.mek_dynamic_tank",
                 french
                         ? "Mekanism — Modèle 3x3x3 (extensible jusqu'à 18x18x18). Arêtes en Dynamic Tank, faces en verre/valves, intérieur vide."
@@ -444,6 +460,8 @@ public final class ERLanguageProvider extends LanguageProvider {
         add(MachineState.NO_ENERGY.translationKey(), french ? "Énergie / chauffe insuff." : "Low Energy / Heat");
         add("tooltip.entropic_research.energy", french ? "Énergie : %s / %s FE" : "Energy: %s / %s FE");
         add("tooltip.entropic_research.energy_pct", french ? "Charge ports FE : %s%%" : "Energy Port Charge: %s%%");
+        add("tooltip.entropic_research.target_filter",
+                french ? "Filtre de sortie optionnel : verrouille une recette précise" : "Optional Output Filter: locks a specific recipe");
         add("tooltip.entropic_research.temperature", french ? "Température : %s / %s °C" : "Temperature: %s / %s °C");
         add("tooltip.entropic_research.water", french ? "Eau : %s / %s mB" : "Water: %s / %s mB");
         add("tooltip.entropic_research.steam", french ? "Vapeur : %s / %s mB" : "Steam: %s / %s mB");

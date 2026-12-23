@@ -109,6 +109,7 @@ public final class BlastFurnaceControllerBlockEntity extends BlockEntity impleme
     private boolean preheatRequested = false;
     private int progress = 0;
     private int maxProgress = 0;
+    private int activeBatch = 1;
     private MachineState machineState = MachineState.IDLE;
     private final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
 
@@ -268,11 +269,19 @@ public final class BlastFurnaceControllerBlockEntity extends BlockEntity impleme
             return;
         }
 
+        int availableBatch = computeParallelBatch(recipe);
+        int batch = (progress == 0) ? availableBatch : Math.min(activeBatch, availableBatch);
+        activeBatch = batch;
+        // Le parallélisme consomme un surcroît proportionnel de combustible lorsqu'il est actif
+        if (burnTime > 0 && batch > 1) {
+            burnTime = Math.max(0, burnTime - (batch - 1));
+        }
+
         progress++;
         updateState(level, pos, state, MachineState.WORKING, true);
 
         if (progress >= maxProgress) {
-            int maxExec = upgrades.maxParallel();
+            int maxExec = Math.max(1, activeBatch);
             for (int i = 0; i < maxExec; i++) {
                 MachineRecipeInput in = new MachineRecipeInput(List.of(
                         inventory.getStackInSlot(INPUT_SLOT_0),
@@ -284,11 +293,28 @@ public final class BlastFurnaceControllerBlockEntity extends BlockEntity impleme
                 completeRecipe(level, recipe);
             }
             progress = 0;
+            activeBatch = 1;
             recipeDirty = true;
             pushToOutputPorts(level);
         }
 
         setChanged();
+    }
+
+    private int computeParallelBatch(BlastFurnaceRecipe recipe) {
+        int available = upgrades.maxParallel();
+        if (available <= 1) return 1;
+        for (IngredientWithCount req : recipe.inputs()) {
+            int total = 0;
+            for (int slot = INPUT_SLOT_0; slot <= INPUT_SLOT_1; slot++) {
+                ItemStack st = inventory.getStackInSlot(slot);
+                if (!st.isEmpty() && req.ingredient().test(st)) {
+                    total += st.getCount();
+                }
+            }
+            available = Math.min(available, total / Math.max(1, req.count()));
+        }
+        return Math.max(1, available);
     }
 
     @Override
@@ -452,9 +478,10 @@ public final class BlastFurnaceControllerBlockEntity extends BlockEntity impleme
     }
 
     private void resetProgress() {
-        if (progress != 0 || maxProgress != 0) {
+        if (progress != 0 || maxProgress != 0 || activeBatch != 1) {
             progress = 0;
             maxProgress = 0;
+            activeBatch = 1;
             setChanged();
         }
     }
@@ -491,6 +518,7 @@ public final class BlastFurnaceControllerBlockEntity extends BlockEntity impleme
         tag.putInt("MaxBurnTime", maxBurnTime);
         tag.putInt("Progress", progress);
         tag.putInt("MaxProgress", maxProgress);
+        tag.putInt("ActiveBatch", activeBatch);
         tag.putBoolean("Formed", formed);
         tag.putInt("MachineState", machineState.ordinal());
         upgrades.save(tag);
@@ -507,6 +535,7 @@ public final class BlastFurnaceControllerBlockEntity extends BlockEntity impleme
         this.maxBurnTime = tag.getInt("MaxBurnTime");
         this.progress = tag.getInt("Progress");
         this.maxProgress = tag.getInt("MaxProgress");
+        this.activeBatch = Math.max(1, tag.getInt("ActiveBatch"));
         this.formed = tag.getBoolean("Formed");
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.upgrades.load(tag);

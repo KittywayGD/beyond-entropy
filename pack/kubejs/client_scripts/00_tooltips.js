@@ -146,10 +146,26 @@ ItemEvents.modifyTooltips(event => {
     ], Text.translate('tooltip.beyond_entropy.tier.t9').red())
 
     event.add([
+        'entropic_research:fusion_chamber_controller',
+        'entropic_research:fusion_matrix_core'
+    ], [
+        Text.translate('tooltip.beyond_entropy.tier.t9').red(),
+        Text.translate('tooltip.beyond_entropy.multiblock.fusion_chamber').gold()
+    ])
+
+    event.add([
         'entropic_research:neutronium_wafer',
         'entropic_research:transfinite_logic_cube',
         'entropic_research:eternal_convergence_matrix_t10'
     ], Text.translate('tooltip.beyond_entropy.tier.t10').lightPurple())
+
+    event.add([
+        'entropic_research:extreme_assembler_controller',
+        'entropic_research:extreme_assembly_core'
+    ], [
+        Text.translate('tooltip.beyond_entropy.tier.t10').lightPurple(),
+        Text.translate('tooltip.beyond_entropy.multiblock.extreme_assembler').gold()
+    ])
 
     event.add([
         'entropic_research:event_horizon_shard',

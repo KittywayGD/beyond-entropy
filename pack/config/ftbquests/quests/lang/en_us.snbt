@@ -401,7 +401,7 @@
 	quest.20000000000E0001.quest_desc: [
 		"Craft a &6Stone Block Generator&r from Cobblegen Galore to replace noisy manual cobble farming."
 		"Place a &bWater&r source on one side, &cLava&r on the opposite side, and a Chest or Drawer directly on top: it pushes Cobblestone automatically!"
-		"Pro Tip: once you place &eGravel&r, &eSand&r, &eCrushed Dust&r, or &eEnd Stone&r directly &aunderneath&r the generator as a modifier, it produces that block directly for your Entropic Sieves!"
+		"Pro Tip: pipe its Cobblestone directly into a &eCrusher&r chain (Cobble -> Gravel -> Sand -> Crushed Dust) for your Entropic Sieves, or place &eEnd Stone&r &aunderneath&r once unlocked to generate End Stone directly!"
 	]
 
 	quest.20000000000E0002.title: "Scaling Primary Production"
@@ -3815,5 +3815,197 @@
 	quest.2000000000008016.quest_subtitle: "Mastering Science and Arcana side by side"
 	quest.2000000000008016.quest_desc: [
 		"Hold &d4 Gaia Spirit Ingots&r, an &dArchmage Spell Book&r, and Antimatter — the ultimate proof that industry and magic are one in Beyond Entropy!"
+	]
+
+	quest.20000000000F0101.title: "AE2 & Multiblock Automation Guide"
+	quest.20000000000F0101.quest_subtitle: "Ports vs Direct Pattern Providers"
+	quest.20000000000F0101.quest_desc: [
+		"Every &eEntropic Research&r multiblock can be automated with universal &bItem/Fluid/Energy Ports&r placed anywhere on its casing shell."
+		""
+		"In &cTier 9&r and &dTier 10&r, the two dedicated AE2 automation multiblocks (&cDraconic Fusion Chamber&r and &dTransfinite Extreme Assembler&r) go even further: you can attach an &bAE2 Pattern Provider&r &adirectly onto the Controller&r! They expose 18 or 36 unordered input slots, accept full Processing Patterns, and auto-return finished outputs right back into your ME Network."
+	]
+
+	quest.20000000000F0102.title: "FE Economy, Upgrades & Parallel Scaling"
+	quest.20000000000F0102.quest_subtitle: "Know the exact math before overclocking"
+	quest.20000000000F0102.quest_desc: [
+		"Universal &eEntropic Research&r upgrades work on every mono-block machine and multiblock controller (right-click to install, Shift + empty-hand right-click to remove):"
+		"- &bSpeed (max 4)&r: +75% speed and +75% FE/t per module (4 modules = 4.0x speed at 4.0x FE/t)."
+		"- &aEfficiency (max 4)&r: -12.5% FE/t per module (4 modules = -50% FE/t). Combine 4 Speed + 4 Efficiency for 4.0x speed at only 2.0x FE/t!"
+		"- &dParallel Mk.I-IV (x2/x4/x8/x16)&r: multiplies throughput AND scales FE/t proportionally per batch. Stack multiple &cEnergy Input Ports&r (100 MFE / 8 MFE/t each) on endgame multiblocks!"
+	]
+
+	quest.20000000000F0103.title: "Automated Crushing Cascade"
+	quest.20000000000F0103.quest_subtitle: "Cobble -> Gravel -> Sand -> Crushed Dust"
+	quest.20000000000F0103.quest_desc: [
+		"Since &6Cobblegen Galore&r feeds raw Cobblestone (and later End Stone), chaining &e3 Crushers&r in series is the backbone of your Skyblock resource loop:"
+		"1. &7Cobblestone&r -> &7Gravel&r (Iron, Copper, Tin, Coal, Osmium, Lead, Diamond)"
+		"2. &7Gravel&r -> &eSand&r (Gold, Quartz, Certus Quartz, Sky Dust, Salt)"
+		"3. &eSand&r -> &fCrushed Dust&r + &b50% Silicon Dust&r (Redstone, Clay, Glowstone, Blaze, Source Gem)!"
+	]
+
+	quest.20000000000F0104.title: "Plated Smelting (Iron Furnaces)"
+	quest.20000000000F0104.quest_subtitle: "Upgrade your furnaces with ER Plates"
+	quest.20000000000F0104.quest_desc: [
+		"In Expert mode, &6Iron Furnaces&r require &eEntropic Research Plates&r (Copper, Iron, Gold) instead of raw ingots."
+		"Use your &eMechanical Press&r (1 ingot -> 1 plate) to craft Copper and Iron Furnaces early: they smelt crushed dusts far faster than vanilla furnaces."
+	]
+
+	quest.20000000000F0105.title: "Continuous Steam Power Loop"
+	quest.20000000000F0105.quest_subtitle: "1 Water Pump feeds up to 10 Boilers!"
+	quest.20000000000F0105.quest_desc: [
+		"Place a &bWater Pump&r over your 2x2 infinite water pool (100 mB/t for 0 FE) and pipe water into your &6Steam Boilers&r (10 mB/t each)."
+		"Keep Boilers continuously fueled: each Boiler outputs 40 mB/t of Steam -> 1 &eSteam Turbine&r = &a160 FE/t&r (4x a Solid Generator per coal). Note that Boilers rapidly lose residual heat once fuel runs out!"
+	]
+
+	quest.20000000000F0106.title: "Into the Nether (Netherite & Bosses)"
+	quest.20000000000F0106.quest_subtitle: "Normal Nether terrain awaits!"
+	quest.20000000000F0106.quest_desc: [
+		"Unlike the void Overworld, the &cNether&r generates full terrain, Fortresses, Bastions, &eAncient Debris&r, and &cCataclysm&r bosses (Ignis & Netherite Monstrosity)."
+		"Note: Ancient Debris is no longer sifted from T0 Soul Sand — build a Nether portal when ready to mine Netherite and gather Blaze Rods!"
+	]
+
+	quest.20000000000F0107.title: "Balanced Overclocking (4+4 Combo)"
+	quest.20000000000F0107.quest_subtitle: "4x speed for only 2x FE/t!"
+	quest.20000000000F0107.quest_desc: [
+		"Installing 4 &bSpeed Upgrades&r alone multiplies speed by 4.0x AND energy draw by 4.0x."
+		"Always pair them with 4 &aEfficiency Upgrades&r (-50% FE/t): you keep &e4.0x speed&r while cutting power draw in half (2.0x FE/t = 50% total FE saved per craft!)."
+	]
+
+	quest.20000000000F0108.title: "Gated Mekanism Power Transition"
+	quest.20000000000F0108.quest_subtitle: "Stepping up from Steam to Powah & Mekanism"
+	quest.20000000000F0108.quest_desc: [
+		"Early &bMekanism Generators&r (Heat, Solar, Wind, Gas-Burning) are now gated behind &eSteel Plates, Electric Motors, Infused Alloys, and Control Circuits&r so they complement — rather than skip — ER Steam and Powah."
+		"Combine &ePowah! Thermo/Magmator&r with &bMekanism Wind/Gas-Burning&r to easily power T3–T5 factories!"
+	]
+
+	quest.20000000000F0109.title: "Skyblock Chemical Uranium Leaching"
+	quest.20000000000F0109.quest_subtitle: "Renewable T3+ Nuclear Ore Synthesis"
+	quest.20000000000F0109.quest_desc: [
+		"Nuclear ores no longer drop from T0 Gravel sieving! Instead, synthesize &aRaw Uranium&r renewably in your &eChemical Reactor&r:"
+		"- &f2x Raw Lead&r + &e2x Glowstone Dust&r + &b250 mB Chemical Solvent&r -> &a2x Raw Uranium&r."
+		"Automate a small line now so you have plenty of Uranium stockpiled for &bTier 6 Fission&r!"
+	]
+
+	quest.20000000000F010A.title: "Skyblock Chemical Fluorite Synthesis"
+	quest.20000000000F010A.quest_subtitle: "Essential precursor for Hydrofluoric Acid"
+	quest.20000000000F010A.quest_desc: [
+		"Like Uranium, &bFluorite&r is now synthesized cleanly in your &eChemical Reactor&r:"
+		"- &f4x Nether Quartz&r + &92x Lapis Lazuli&r + &b250 mB Chemical Solvent&r -> &b4x Fluorite&r."
+		"You will need lots of Fluorite in &bTier 6&r to produce Hydrofluoric Acid and Uranium Hexafluoride for Fissile Fuel!"
+	]
+
+	quest.20000000000F010B.title: "Nuclear Feedstock Supply Line"
+	quest.20000000000F010B.quest_subtitle: "Feeding your Fission Reactor in Skyblock"
+	quest.20000000000F010B.quest_desc: [
+		"Need massive &aUranium&r and &bFluorite&r for your Fission Reactor? Scale up the T3 &eChemical Reactor&r syntheses (with Speed/Parallel upgrades) or breed &6Uranium / Fluorite Productive Bees&r!"
+		"Check EMI on &aRaw Uranium&r and &bFluorite&r to review every renewable pathway."
+	]
+
+	quest.20000000000F010C.title: "High-Voltage Multiblock Energy Ports"
+	quest.20000000000F010C.quest_subtitle: "100 MFE buffer & 8 MFE/t per port!"
+	quest.20000000000F010C.quest_desc: [
+		"From &bTier 6&r onward, ER multiblocks scale up to &e65k–786k FE/t&r (and &61–2 MFE/t&r in Tier 12), and Parallel upgrades multiply FE/t per batch!"
+		"Each &cEnergy Input Port&r stores &a100 MFE&r and accepts up to &a8 MFE/t&r. You can place &emultiple Energy Input Ports&r anywhere on a multiblock casing to pool buffer and throughput!"
+	]
+
+	quest.20000000000F010D.title: "Automating Draconic Fusion with AE2"
+	quest.20000000000F010D.quest_subtitle: "Say goodbye to 12-injector spaghetti!"
+	quest.20000000000F010D.quest_desc: [
+		"Once you have forged your first &6Awakened Cores&r manually on your Draconic Fusion setup, you can unlock an &eEntropic Research 5x5x5 Multiblock&r built specifically for AE2: the &cDraconic Fusion Chamber&r!"
+		"It executes &aevery Draconic Fusion recipe&r (Draconium, Wyvern, Draconic & Chaotic) inside one compact multiblock with 18 unordered input slots, direct AE2 Pattern Provider attachment, auto-return, and ER Upgrades."
+	]
+
+	quest.20000000000F010E.title: "Step 1: Draconic Fusion Matrix Core"
+	quest.20000000000F010E.quest_subtitle: "Forged in Wyvern-tier Fusion Crafting (250 MFE)"
+	quest.20000000000F010E.quest_desc: [
+		"Fuse a &6Draconic Fusion Crafting Core&r with &e4 Basic Crafting Injectors&r, &62 Awakened Cores&r, and &c2 Draconic Resonance Coils&r in Fusion Crafting to create the &cDraconic Fusion Matrix Core&r."
+		"This core floats at the exact center &e(Y=3)&r of the 5x5x5 Fusion Chamber."
+	]
+
+	quest.20000000000F010F.title: "Step 2: Build the Draconic Fusion Chamber (5x5x5)"
+	quest.20000000000F010F.quest_subtitle: "Check the 3D preview in EMI & use the Multiblock Builder!"
+	quest.20000000000F010F.quest_desc: [
+		"Craft the &cDraconic Fusion Chamber Controller&r in Fusion Crafting (requires a Fusion Matrix Core, Awakened Cores, Draconic Singularity Cores T9, and an AE2 Assembler / Pattern Provider)."
+		"Assemble the &e5x5x5&r structure using &8Shielded Casings&r, &5Arcane Casing&r corner pillars, &bShielded Glass&r windows, the &cFusion Matrix Core&r in the center, and at least &c2 Energy Input Ports&r. Tip: use your &6Multiblock Builder&r on the Controller!"
+	]
+
+	quest.20000000000F0110.title: "Step 3: Direct AE2 Pattern Provider Hookup"
+	quest.20000000000F0110.quest_subtitle: "1 block against the Controller = full autocrafting!"
+	quest.20000000000F0110.quest_desc: [
+		"Place an &bAE2 Pattern Provider&r &adirectly touching the Fusion Chamber Controller&r and load standard &eProcessing Patterns&r (include both the Catalyst and all Fusion ingredients in any order!)."
+		"Finished items are &aauto-pushed right back into the Pattern Provider&r. Add &c2–4 Energy Input Ports&r fed by Flux Networks so 2 GFE &cChaotic Core&r crafts run without stalling!"
+	]
+
+	quest.20000000000F0111.title: "Step 4: Mass-Produce Chaotic Cores"
+	quest.20000000000F0111.quest_subtitle: "Upgrades & Optional Output Filter"
+	quest.20000000000F0111.quest_desc: [
+		"Install &b4 Speed + 4 Efficiency Upgrades&r (and a &dParallel Upgrade&r if your power grid allows!) directly on the Fusion Chamber Controller to craft &cChaotic Cores&r in just seconds."
+		"Tip: if you dedicate a chamber to a single recipe, drop a sample output item into the blue &bTarget Filter&r slot in the GUI to lock recipe matching!"
+	]
+
+	quest.20000000000F0112.title: "Automating Re:Avaritia (3x3 to 9x9) with AE2"
+	quest.20000000000F0112.quest_subtitle: "Meet the Transfinite Extreme Assembler (5x5x5)"
+	quest.20000000000F0112.quest_desc: [
+		"Tired of manually clicking 81-slot 9x9 Extreme Crafting grids? Now that you have &dTransfinite Logic Cubes&r and your &eExtreme Crafting Table&r, you can forge the &bTransfinite Extreme Assembler&r multiblock!"
+		"It runs &aall Re:Avaritia table recipes (Tiers 1–4, shaped & shapeless)&r directly from &bAE2 Processing Patterns&r with 36 unordered input slots, auto-return, and full ER Upgrade support."
+	]
+
+	quest.20000000000F0113.title: "Step 1: Transfinite Assembly Core (9x9)"
+	quest.20000000000F0113.quest_subtitle: "Gated behind your first Extreme Crafting Table"
+	quest.20000000000F0113.quest_desc: [
+		"Craft the &bTransfinite Assembly Core&r in your &eExtreme Crafting Table&r (requires an Extreme Crafting Table, Neutronium, Crystal Matrix, Transfinite Logic Cubes, Quantum Cores, and AE2 Pattern Providers / Assembler Matrix Crafters)."
+		"This core sits at the center &e(Y=3)&r of the 5x5x5 Transfinite Extreme Assembler."
+	]
+
+	quest.20000000000F0114.title: "Step 2: Build the Transfinite Extreme Assembler (5x5x5)"
+	quest.20000000000F0114.quest_subtitle: "100% buildable in T10 — zero T11 materials needed!"
+	quest.20000000000F0114.quest_desc: [
+		"Craft the &bTransfinite Extreme Assembler Controller&r in 9x9 Extreme Crafting, then assemble the &e5x5x5&r structure: &8Shielded Casings&r, &fCleanroom Casing&r corner pillars, &5Arcane Glass&r windows, the &bTransfinite Assembly Core&r at center, and &cEnergy Input Ports&r."
+		"Use the &eEMI 3D Preview&r and your &6Multiblock Builder&r to deploy it in one click!"
+	]
+
+	quest.20000000000F0115.title: "Step 3: 9x9 Processing Patterns & Target Filter"
+	quest.20000000000F0115.quest_subtitle: "36 input slots handle even the 26-item Infinity Catalyst!"
+	quest.20000000000F0115.quest_desc: [
+		"Attach an &bAE2 Pattern Provider&r directly to the &bExtreme Assembler Controller&r (or use Blocking Mode if sharing one assembler across multiple 9x9 recipes)."
+		"Encode any Avaritia 3x3–9x9 recipe as a &eProcessing Pattern&r by summing identical items (e.g. 24x Neutron Ingot, 6x Infinity Catalyst). Power scales by table tier: &a16k / 65k / 196k / 524k FE/t&r."
+	]
+
+	quest.20000000000F0116.title: "Step 4: Automated Crystal Matrix & Singularities"
+	quest.20000000000F0116.quest_subtitle: "Your T11 Infinity factory starts here!"
+	quest.20000000000F0116.quest_desc: [
+		"Teach your AE2 + Extreme Assembler setup to autocraft &bCrystal Matrix Ingots&r (Tier 2), &eEndest Pearls&r, and &dEternal Singularities&r, paired with active &6Neutronium Amplification&r in the Plasma Synthesizer."
+		"With both the &cFusion Chamber&r and &bExtreme Assembler&r online, T11–T12 becomes pure factory engineering!"
+	]
+
+	quest.20000000000F0117.title: "Singularity Hub: Collection vs Duplication Rules"
+	quest.20000000000F0117.quest_subtitle: "What can (and cannot) be duplicated in T11"
+	quest.20000000000F0117.quest_desc: [
+		"Your &5Event Horizon Singularity Hub&r continuously harvests &a256 of every raw ore & log per second&r to feed your base with unlimited primary materials."
+		"However, &csignature T9–T12 items are blacklisted from duplication&r (Infinity, Neutronium, Crystal Matrix, Chaotic/Awakened Cores, Chaos Shards, Antimatter, Gaia, Cataclysm trophies, Supernovas & T10–T12 components). Use your &cFusion Chamber&r and &bExtreme Assembler&r to scale them cleanly!"
+	]
+
+	quest.20000000000F0118.title: "Full AE2 Infinity Ingot Pipeline"
+	quest.20000000000F0118.quest_subtitle: "Chain Fusion -> Plasma -> Extreme Assembler!"
+	quest.20000000000F0118.quest_desc: [
+		"Connect all three endgame multiblocks to AE2 Pattern Providers:"
+		"1. &cDraconic Fusion Chamber&r -> Awakened & Chaotic Cores"
+		"2. &bPlasma Synthesizer&r -> Event Horizon Shards & Inversion Cells"
+		"3. &6Transfinite Extreme Assembler&r -> Infinity Catalysts & Infinity Ingots!"
+		"With the rebalanced T12 curve (~116 Infinity Ingots total for the full campaign), a well-oiled AE2 pipeline clears T12 smoothly."
+	]
+
+	quest.20000000000F0119.title: "Powering the Entropy Reverser (1–2 MFE/t)"
+	quest.20000000000F0119.quest_subtitle: "Put your Mekanism Fusion & Draconic Reactor to work!"
+	quest.20000000000F0119.quest_desc: [
+		"Forging &bZero Entropy Crystals&r requires &e1,048,576 FE/t&r and the &6Heart of Beyond Entropy&r draws &e2,097,152 FE/t&r (before Speed/Parallel upgrades!)."
+		"Install &c2–4 Energy Input Ports&r (8 MFE/t each) directly on the 7x7x7 casing and feed them via &dFlux Points&r backed by Mekanism Fusion or a Draconic Reactor. Note: &eEntropic Glass&r now crafts 8 blocks per Event Horizon Shard!"
+	]
+
+	quest.20000000000F011A.title: "Automating Archives & Creative Artifacts"
+	quest.20000000000F011A.quest_subtitle: "Your Transfinite Extreme Assembler shines in T12!"
+	quest.20000000000F011A.quest_desc: [
+		"Both the &6Omniversal Archive&r (combining all 8 Branch Singularities) and every &dPost-Game Creative Item&r are 9x9 Extreme Crafting recipes — meaning your &bTransfinite Extreme Assembler&r can autocraft them straight from AE2!"
+		"Each Creative artifact now requires &e2 Hearts of Beyond Entropy, 4 Zero Entropy Crystals, 16 Infinity Ingots, and 9 base items&r: challenging, automated, and genuinely achievable."
 	]
 }

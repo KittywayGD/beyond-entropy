@@ -58,6 +58,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
 
     protected int progress = 0;
     protected int maxProgress = 0;
+    protected int activeBatch = 1;
     protected MachineState machineState = MachineState.IDLE;
 
     private boolean recipeDirty = true;
@@ -189,22 +190,21 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
             return;
         }
 
-        int batch = computeParallelBatch(recipe);
-        if (batch <= 0) {
+        int availableBatch = computeParallelBatch(recipe);
+        if (availableBatch <= 0) {
             updateMachineState(level, pos, state, MachineState.BLOCKED_OUTPUT);
             return;
         }
 
         this.maxProgress = upgrades.effectiveDuration(recipe.durationTicks());
-
+        int batch = (this.progress == 0) ? availableBatch : Math.min(this.activeBatch, availableBatch);
         int energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
         if (!energyStorage.hasEnergy(energyCost)) {
-            // Si le batch complet dépasse le buffer/énergie dispo, tente de tourner en batch 1
-            if (batch > 1) {
-                int singleCost = upgrades.effectiveEnergy(recipe.energyPerTick(), 1);
-                if (energyStorage.hasEnergy(singleCost)) {
-                    batch = 1;
-                    energyCost = singleCost;
+            if (this.progress == 0 && batch > 1) {
+                int affordable = findAffordableBatch(recipe.energyPerTick(), batch);
+                if (affordable > 0) {
+                    batch = affordable;
+                    energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
                 } else {
                     updateMachineState(level, pos, state, MachineState.NO_ENERGY);
                     return;
@@ -215,12 +215,13 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
             }
         }
 
+        this.activeBatch = batch;
         energyStorage.consumeInternal(energyCost);
         this.progress++;
         updateMachineState(level, pos, state, MachineState.WORKING);
 
         if (this.progress >= this.maxProgress) {
-            int maxExec = upgrades.maxParallel();
+            int maxExec = Math.max(1, this.activeBatch);
             for (int i = 0; i < maxExec; i++) {
                 if (!recipe.matches(buildRecipeInput(), level) || !canInsertAllOutputs(recipe.outputs())) {
                     break;
@@ -228,10 +229,20 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
                 completeRecipe(level, recipe);
             }
             this.progress = 0;
+            this.activeBatch = 1;
             this.recipeDirty = true;
         }
 
         setChanged();
+    }
+
+    private int findAffordableBatch(int baseEnergyPerTick, int maxBatch) {
+        for (int b = maxBatch; b >= 1; b--) {
+            if (energyStorage.hasEnergy(upgrades.effectiveEnergy(baseEnergyPerTick, b))) {
+                return b;
+            }
+        }
+        return 0;
     }
 
     private int computeParallelBatch(R recipe) {
@@ -379,9 +390,10 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
     }
 
     private void resetProgress() {
-        if (this.progress != 0 || this.maxProgress != 0) {
+        if (this.progress != 0 || this.maxProgress != 0 || this.activeBatch != 1) {
             this.progress = 0;
             this.maxProgress = 0;
+            this.activeBatch = 1;
             setChanged();
         }
     }
@@ -416,6 +428,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
         tag.put("Inventory", inventory.serializeNBT(registries));
         tag.putInt("Progress", progress);
         tag.putInt("MaxProgress", maxProgress);
+        tag.putInt("ActiveBatch", activeBatch);
         tag.putInt("Energy", energyStorage.getEnergyStored());
         tag.putInt("MachineState", machineState.ordinal());
         upgrades.save(tag);
@@ -429,6 +442,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
         }
         this.progress = tag.getInt("Progress");
         this.maxProgress = tag.getInt("MaxProgress");
+        this.activeBatch = Math.max(1, tag.getInt("ActiveBatch"));
         this.energyStorage.setEnergy(tag.getInt("Energy"));
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.upgrades.load(tag);

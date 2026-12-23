@@ -49,8 +49,8 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
     public static final int OUTPUT_SLOT_0 = 1;
     public static final int OUTPUT_SLOT_1 = 2;
     public static final int FLUID_CAPACITY = 8_000;
-    public static final int ENERGY_CAPACITY = 32_000;
-    public static final int MAX_ENERGY_RECEIVE = 512;
+    public static final int ENERGY_CAPACITY = 64_000;
+    public static final int MAX_ENERGY_RECEIVE = 4_096;
 
     public static final int DATA_PROGRESS = 0;
     public static final int DATA_MAX_PROGRESS = 1;
@@ -95,6 +95,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
 
     private int progress = 0;
     private int maxProgress = 0;
+    private int activeBatch = 1;
     private MachineState machineState = MachineState.IDLE;
 
     private boolean recipeDirty = true;
@@ -206,18 +207,32 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
             return;
         }
 
-        int energyCost = upgrades.effectiveEnergy(recipe.energyPerTick());
+        int availableBatch = computeParallelBatch(recipe);
+        int batch = (progress == 0) ? availableBatch : Math.min(activeBatch, availableBatch);
+        int energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
         if (!energyStorage.hasEnergy(energyCost)) {
-            updateState(level, pos, state, MachineState.NO_ENERGY);
-            return;
+            if (progress == 0 && batch > 1) {
+                int affordable = findAffordableBatch(recipe.energyPerTick(), batch);
+                if (affordable > 0) {
+                    batch = affordable;
+                    energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
+                } else {
+                    updateState(level, pos, state, MachineState.NO_ENERGY);
+                    return;
+                }
+            } else {
+                updateState(level, pos, state, MachineState.NO_ENERGY);
+                return;
+            }
         }
 
+        activeBatch = batch;
         energyStorage.consumeInternal(energyCost);
         progress++;
         updateState(level, pos, state, MachineState.WORKING);
 
         if (progress >= maxProgress) {
-            int maxExec = upgrades.maxParallel();
+            int maxExec = Math.max(1, activeBatch);
             for (int i = 0; i < maxExec; i++) {
                 MachineRecipeInput in = new MachineRecipeInput(List.of(inventory.getStackInSlot(INPUT_SLOT)));
                 if (!recipe.matches(in, level) || !recipe.matchesFluid(fluidTank.getFluid()) || !canAcceptAllOutputs(recipe.outputs())) {
@@ -226,10 +241,33 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
                 completeRecipe(level, recipe);
             }
             progress = 0;
+            activeBatch = 1;
             recipeDirty = true;
         }
 
         setChanged();
+    }
+
+    private int computeParallelBatch(FluidWashingRecipe recipe) {
+        int available = upgrades.maxParallel();
+        if (available <= 1) return 1;
+        ItemStack st = inventory.getStackInSlot(INPUT_SLOT);
+        for (IngredientWithCount req : recipe.inputs()) {
+            available = Math.min(available, st.getCount() / Math.max(1, req.count()));
+        }
+        if (!recipe.fluidInput().isEmpty()) {
+            available = Math.min(available, fluidTank.getFluidAmount() / Math.max(1, recipe.fluidInput().getAmount()));
+        }
+        return Math.max(1, available);
+    }
+
+    private int findAffordableBatch(int baseEnergyPerTick, int maxBatch) {
+        for (int b = maxBatch; b >= 1; b--) {
+            if (energyStorage.hasEnergy(upgrades.effectiveEnergy(baseEnergyPerTick, b))) {
+                return b;
+            }
+        }
+        return 0;
     }
 
     @Nullable
@@ -336,9 +374,10 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
     }
 
     private void resetProgress() {
-        if (progress != 0 || maxProgress != 0) {
+        if (progress != 0 || maxProgress != 0 || activeBatch != 1) {
             progress = 0;
             maxProgress = 0;
+            activeBatch = 1;
             setChanged();
         }
     }
@@ -374,6 +413,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
         tag.put("FluidTank", fluidTank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("Progress", progress);
         tag.putInt("MaxProgress", maxProgress);
+        tag.putInt("ActiveBatch", activeBatch);
         tag.putInt("Energy", energyStorage.getEnergyStored());
         tag.putInt("MachineState", machineState.ordinal());
         upgrades.save(tag);
@@ -390,6 +430,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
         }
         this.progress = tag.getInt("Progress");
         this.maxProgress = tag.getInt("MaxProgress");
+        this.activeBatch = Math.max(1, tag.getInt("ActiveBatch"));
         this.energyStorage.setEnergy(tag.getInt("Energy"));
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.upgrades.load(tag);

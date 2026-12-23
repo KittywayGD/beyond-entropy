@@ -15,8 +15,8 @@ import org.jetbrains.annotations.Nullable;
  * Port d'entrée FE réutilisable pour tous les multiblocks électriques (T3–T10, MACH-10).
  */
 public final class EnergyPortBlockEntity extends BlockEntity {
-    public static final int CAPACITY = 4_000_000;
-    public static final int MAX_RECEIVE = 131_072;
+    public static final int CAPACITY = 100_000_000;
+    public static final int MAX_RECEIVE = 8_000_000;
 
     private final MachineEnergyStorage energyStorage = new MachineEnergyStorage(
             CAPACITY,

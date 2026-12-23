@@ -574,5 +574,218 @@
 			x: 5.0d
 			y: 4.75d
 		}
+		{
+			dependencies: ["2000000000000904"]
+			icon: {
+				id: "draconicevolution:crafting_core"
+			}
+			id: "20000000000F010D"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F010D01"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000F010D01"
+					type: "checkmark"
+				}
+			]
+			x: -5.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["20000000000F010D"]
+			icon: {
+				id: "entropic_research:fusion_matrix_core"
+			}
+			id: "20000000000F010E"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "400000000F010E01"
+					item: {
+						count: 1
+						id: "entropic_research:shielded_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010E02"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000F010E01"
+					item: {
+						count: 1
+						id: "entropic_research:fusion_matrix_core"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -5.0d
+		}
+		{
+			dependencies: [
+				"20000000000F010E"
+				"2000000000000909"
+			]
+			icon: {
+				id: "entropic_research:fusion_chamber_controller"
+			}
+			id: "20000000000F010F"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "400000000F010F01"
+					item: {
+						count: 1
+						id: "entropic_research:shielded_glass"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010F02"
+					type: "xp"
+					xp: 2500
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "300000000F010F01"
+					item: {
+						count: 1
+						id: "entropic_research:fusion_chamber_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 20L
+					id: "300000000F010F02"
+					item: {
+						count: 1
+						id: "entropic_research:arcane_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 38L
+					id: "300000000F010F03"
+					item: {
+						count: 1
+						id: "entropic_research:shielded_casing"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["20000000000F010F"]
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+			id: "20000000000F0110"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "400000000F011001"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F011002"
+					type: "xp"
+					xp: 2200
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "300000000F011001"
+					item: {
+						count: 1
+						id: "ae2:pattern_provider"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000F011002"
+					item: {
+						count: 1
+						id: "entropic_research:energy_input_port"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["20000000000F0110"]
+			icon: {
+				id: "draconicevolution:chaotic_core"
+			}
+			id: "20000000000F0111"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "400000000F011101"
+					item: {
+						count: 1
+						id: "entropic_research:speed_upgrade"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "400000000F011102"
+					item: {
+						count: 1
+						id: "entropic_research:efficiency_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F011103"
+					type: "xp"
+					xp: 2500
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "300000000F011101"
+					item: {
+						count: 1
+						id: "draconicevolution:chaotic_core"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -5.0d
+		}
 	]
 }

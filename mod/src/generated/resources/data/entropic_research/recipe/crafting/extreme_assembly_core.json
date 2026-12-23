@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "entropic_research:fusion_matrix_core"
+    },
+    "N": {
+      "item": "entropic_research:neutronium_wafer"
+    },
+    "T": {
+      "item": "entropic_research:transfinite_logic_cube"
+    }
+  },
+  "pattern": [
+    "NTN",
+    "TFT",
+    "NTN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:extreme_assembly_core"
+  }
+}

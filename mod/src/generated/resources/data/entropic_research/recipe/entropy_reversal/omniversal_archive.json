@@ -1,7 +1,7 @@
 {
   "type": "entropic_research:entropy_reversal",
   "duration": 600,
-  "energy_per_tick": 32768,
+  "energy_per_tick": 1048576,
   "fluid_input": {
     "amount": 4000,
     "id": "entropic_research:chemical_solvent"

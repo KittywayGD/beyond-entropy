@@ -1,6 +1,6 @@
 {
   "type": "entropic_research:arcane_convergence",
-  "energy_per_tick": 640,
+  "energy_per_tick": 2048,
   "fluid_input": {
     "amount": 500,
     "id": "entropic_research:photoresist_resin"

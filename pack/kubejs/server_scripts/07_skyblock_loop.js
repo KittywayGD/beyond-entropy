@@ -113,7 +113,7 @@ ServerEvents.recipes(event => {
     event.custom({
         type: 'entropic_research:arcane_convergence',
         duration: 220,
-        energy_per_tick: 640,
+        energy_per_tick: 2048,
         fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
         inputs: [
             { ingredient: { item: 'minecraft:bone_block' }, count: 1 },
@@ -128,7 +128,7 @@ ServerEvents.recipes(event => {
     event.custom({
         type: 'entropic_research:arcane_convergence',
         duration: 180,
-        energy_per_tick: 512,
+        energy_per_tick: 1536,
         fluid_input: { id: 'entropic_research:photoresist_resin', amount: 250 },
         inputs: [
             { ingredient: { item: 'minecraft:sculk_catalyst' }, count: 1 },
@@ -212,22 +212,50 @@ ServerEvents.recipes(event => {
         outputs: dirtDrops
     }).id('beyond_entropy:skyblock/sieve_dirt')
 
-    // Gravier : Fer, Cuivre, Étain, Charbon, Silex, Lapis, Diamant, Émeraude + Osmium, Plomb, Uranium, Fluorite (Mekanism)
+    // Gravier : Fer, Cuivre, Étain, Charbon, Silex, Lapis, Diamant, Émeraude + Osmium, Plomb (Mekanism)
+    // (Uranium & Fluorite déplacés vers la synthèse chimique T3+ pour éviter l'abondance nucléaire dès T0)
     const gravelDrops = [
-        { item: { id: 'minecraft:raw_iron', count: 1 }, chance: 0.45 },
-        { item: { id: 'minecraft:raw_copper', count: 1 }, chance: 0.45 },
-        { item: { id: 'entropic_research:raw_tin', count: 1 }, chance: 0.35 },
-        { item: { id: 'minecraft:coal', count: 1 }, chance: 0.40 },
-        { item: { id: 'minecraft:flint', count: 1 }, chance: 0.35 },
-        { item: { id: 'minecraft:lapis_lazuli', count: 1 }, chance: 0.18 },
-        { item: { id: 'minecraft:diamond', count: 1 }, chance: 0.07 },
-        { item: { id: 'minecraft:emerald', count: 1 }, chance: 0.05 }
+        { item: { id: 'minecraft:raw_iron', count: 1 }, chance: 0.30 },
+        { item: { id: 'minecraft:raw_copper', count: 1 }, chance: 0.30 },
+        { item: { id: 'entropic_research:raw_tin', count: 1 }, chance: 0.25 },
+        { item: { id: 'minecraft:coal', count: 1 }, chance: 0.30 },
+        { item: { id: 'minecraft:flint', count: 1 }, chance: 0.25 },
+        { item: { id: 'minecraft:lapis_lazuli', count: 1 }, chance: 0.12 },
+        { item: { id: 'minecraft:diamond', count: 1 }, chance: 0.025 },
+        { item: { id: 'minecraft:emerald', count: 1 }, chance: 0.02 }
     ]
     if (hasMek) {
-        gravelDrops.push({ item: { id: 'mekanism:raw_osmium', count: 1 }, chance: 0.35 })
-        gravelDrops.push({ item: { id: 'mekanism:raw_lead', count: 1 }, chance: 0.25 })
-        gravelDrops.push({ item: { id: 'mekanism:raw_uranium', count: 1 }, chance: 0.18 })
-        gravelDrops.push({ item: { id: 'mekanism:fluorite_gem', count: 1 }, chance: 0.22 })
+        gravelDrops.push({ item: { id: 'mekanism:raw_osmium', count: 1 }, chance: 0.22 })
+        gravelDrops.push({ item: { id: 'mekanism:raw_lead', count: 1 }, chance: 0.16 })
+
+        // Voies renouvelables T3+ au Réacteur chimique pour l'Uranium et la Fluorite (zéro softlock Skyblock)
+        event.custom({
+            type: 'entropic_research:chemical_reaction',
+            duration: 140,
+            energy_per_tick: 120,
+            fluid_input: { id: 'entropic_research:chemical_solvent', amount: 250 },
+            inputs: [
+                { ingredient: { item: 'mekanism:raw_lead' }, count: 2 },
+                { ingredient: { item: 'minecraft:glowstone_dust' }, count: 2 }
+            ],
+            outputs: [
+                { item: { id: 'mekanism:raw_uranium', count: 2 } }
+            ]
+        }).id('beyond_entropy:skyblock/chemical_uranium_leaching')
+
+        event.custom({
+            type: 'entropic_research:chemical_reaction',
+            duration: 120,
+            energy_per_tick: 100,
+            fluid_input: { id: 'entropic_research:chemical_solvent', amount: 250 },
+            inputs: [
+                { ingredient: { item: 'minecraft:quartz' }, count: 4 },
+                { ingredient: { item: 'minecraft:lapis_lazuli' }, count: 2 }
+            ],
+            outputs: [
+                { item: { id: 'mekanism:fluorite_gem', count: 4 } }
+            ]
+        }).id('beyond_entropy:skyblock/chemical_fluorite_synthesis')
     }
     event.remove({ id: 'entropic_research:sieving/gravel' })
     event.custom({
@@ -366,24 +394,16 @@ ServerEvents.recipes(event => {
             D: 'cobblegengalore:block_gen_diamond'
         }).id('beyond_entropy:skyblock/cobblegen_netherite')
 
-        // Blocs Skyblock bonus générables une fois le bloc modificateur obtenu
+        // End Stone renouvelable une fois obtenue (Gravier / Sable / Poussière passent par le Broyeur T0-T1)
         event.remove({ id: 'cobblegengalore:blockgen/end_stone' })
-        var skyblockGens = [
-            ['gravel', 'minecraft:gravel'],
-            ['sand', 'minecraft:sand'],
-            ['crushed_dust', 'entropic_research:crushed_dust'],
-            ['end_stone', 'minecraft:end_stone']
-        ];
-        skyblockGens.forEach(entry => {
-            event.custom({
-                type: 'cobblegengalore:blockgen',
-                result: { id: entry[1], count: 1 },
-                speed: 2,
-                left: { Name: 'minecraft:water' },
-                right: { Name: 'minecraft:lava' },
-                modifier: { Name: entry[1] }
-            }).id('beyond_entropy:skyblock/blockgen_' + entry[0])
-        })
+        event.custom({
+            type: 'cobblegengalore:blockgen',
+            result: { id: 'minecraft:end_stone', count: 1 },
+            speed: 1,
+            left: { Name: 'minecraft:water' },
+            right: { Name: 'minecraft:lava' },
+            modifier: { Name: 'minecraft:end_stone' }
+        }).id('beyond_entropy:skyblock/blockgen_end_stone')
 
         console.info('[Beyond Entropy] Cobblegen Galore T0-T5 integration & Skyblock blockgen recipes applied.')
     }

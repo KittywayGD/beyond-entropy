@@ -1,7 +1,7 @@
 {
   "type": "entropic_research:entropy_reversal",
   "duration": 800,
-  "energy_per_tick": 32768,
+  "energy_per_tick": 2097152,
   "fluid_input": {
     "amount": 8000,
     "id": "entropic_research:photoresist_resin"

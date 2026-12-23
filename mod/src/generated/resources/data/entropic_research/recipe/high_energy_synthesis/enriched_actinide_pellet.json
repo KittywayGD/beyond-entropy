@@ -1,5 +1,6 @@
 {
   "type": "entropic_research:high_energy_synthesis",
+  "energy_per_tick": 16384,
   "fluid_input": {
     "amount": 500,
     "id": "entropic_research:chemical_solvent"

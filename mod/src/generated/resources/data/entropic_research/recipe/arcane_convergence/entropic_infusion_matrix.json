@@ -1,7 +1,7 @@
 {
   "type": "entropic_research:arcane_convergence",
   "duration": 280,
-  "energy_per_tick": 800,
+  "energy_per_tick": 3072,
   "fluid_input": {
     "amount": 500,
     "id": "entropic_research:chemical_solvent"

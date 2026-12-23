@@ -499,6 +499,60 @@ ServerEvents.recipes(event => {
             M: 'entropic_research:microprocessor_t4',
             C: hasPowah ? 'powah:crystal_spirited' : 'mekanism:elite_control_circuit'
         }).id('beyond_entropy:expert/mek_digital_miner')
+
+        // Mekanism Generators early (T2-T3) : empêche Wind / Solar / Gas-Burning de rendre obsolètes Vapeur ER & Powah
+        if (Platform.isLoaded('mekanismgenerators')) {
+            event.remove({ id: 'mekanismgenerators:generator/heat' })
+            event.shaped('mekanismgenerators:heat_generator', [
+                'SSS',
+                'BFB',
+                'CRC'
+            ], {
+                S: '#c:plates/steel',
+                B: '#c:plates/bronze',
+                F: 'entropic_research:solid_generator',
+                C: 'entropic_research:copper_coil',
+                R: 'mekanism:ingot_osmium'
+            }).id('beyond_entropy:expert/mek_heat_generator')
+
+            event.remove({ id: 'mekanismgenerators:generator/solar' })
+            event.shaped('mekanismgenerators:solar_generator', [
+                'PPP',
+                'ABA',
+                'SCS'
+            ], {
+                P: 'mekanismgenerators:solar_panel',
+                A: 'mekanism:alloy_infused',
+                B: 'entropic_research:basic_circuit',
+                S: '#c:plates/steel',
+                C: 'entropic_research:copper_coil'
+            }).id('beyond_entropy:expert/mek_solar_generator')
+
+            event.remove({ id: 'mekanismgenerators:generator/wind' })
+            event.shaped('mekanismgenerators:wind_generator', [
+                ' S ',
+                'SMS',
+                'ABA'
+            ], {
+                S: '#c:plates/steel',
+                M: 'entropic_research:electric_motor',
+                A: 'mekanism:alloy_infused',
+                B: 'mekanism:basic_control_circuit'
+            }).id('beyond_entropy:expert/mek_wind_generator')
+
+            event.remove({ id: 'mekanismgenerators:generator/gas_burning' })
+            event.shaped('mekanismgenerators:gas_burning_generator', [
+                'PAP',
+                'ECE',
+                'PBP'
+            ], {
+                P: 'entropic_research:polymer_sheet',
+                A: 'mekanism:alloy_infused',
+                E: 'mekanism:electrolytic_core',
+                C: 'mekanism:steel_casing',
+                B: 'mekanism:advanced_control_circuit'
+            }).id('beyond_entropy:expert/mek_gas_burning_generator')
+        }
     }
 
     // =========================================================================

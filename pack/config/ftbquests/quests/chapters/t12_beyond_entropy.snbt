@@ -332,5 +332,58 @@
 			x: 8.0d
 			y: 2.5d
 		}
+		{
+			dependencies: ["2000000000000C04"]
+			icon: {
+				id: "entropic_research:energy_input_port"
+			}
+			id: "20000000000F0119"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F011901"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "300000000F011901"
+					item: {
+						count: 1
+						id: "entropic_research:energy_input_port"
+					}
+					type: "item"
+				}
+			]
+			x: -4.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000000C06"]
+			icon: {
+				id: "entropic_research:extreme_assembler_controller"
+			}
+			id: "20000000000F011A"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F011A01"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000F011A01"
+					type: "checkmark"
+				}
+			]
+			x: 0.5d
+			y: -4.5d
+		}
 	]
 }

@@ -36,7 +36,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:arcane_convergence',
             duration: 200,
-            energy_per_tick: 512,
+            energy_per_tick: 1024,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 250 },
             inputs: [
                 { ingredient: { item: 'entropic_research:etched_wafer' }, count: 2 },
@@ -52,7 +52,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:arcane_convergence',
             duration: 240,
-            energy_per_tick: 640,
+            energy_per_tick: 2048,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 500 },
             inputs: [
                 { ingredient: { item: 'entropic_research:microprocessor_t4' }, count: 2 },
@@ -68,7 +68,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:arcane_convergence',
             duration: 280,
-            energy_per_tick: 800,
+            energy_per_tick: 3072,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
             inputs: [
                 { ingredient: { item: 'entropic_research:arcane_processor_t5' }, count: 2 },
@@ -84,7 +84,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:arcane_convergence',
             duration: 360,
-            energy_per_tick: 1024,
+            energy_per_tick: 4096,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 1000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:arcane_processor_t5' }, count: 2 },
@@ -113,7 +113,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:arcane_convergence',
             duration: 200,
-            energy_per_tick: 640,
+            energy_per_tick: 2048,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
             inputs: [
                 { ingredient: { item: 'mekanism:elite_control_circuit' }, count: 2 },
@@ -130,7 +130,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:arcane_convergence',
             duration: 180,
-            energy_per_tick: 512,
+            energy_per_tick: 2048,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 500 },
             inputs: [
                 { ingredient: { item: 'powah:crystal_spirited' }, count: 2 },

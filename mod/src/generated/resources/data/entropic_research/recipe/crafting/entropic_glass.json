@@ -10,12 +10,12 @@
     }
   },
   "pattern": [
+    "GGG",
     "GHG",
-    "HGH",
-    "GHG"
+    "GGG"
   ],
   "result": {
-    "count": 4,
+    "count": 8,
     "id": "entropic_research:entropic_glass"
   }
 }

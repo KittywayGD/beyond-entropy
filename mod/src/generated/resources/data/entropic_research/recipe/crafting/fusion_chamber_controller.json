@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:chaotic_flux_stabilizer"
+    },
+    "F": {
+      "item": "entropic_research:fusion_matrix_core"
+    },
+    "S": {
+      "item": "entropic_research:shielded_casing"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "CFC",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:fusion_chamber_controller"
+  }
+}

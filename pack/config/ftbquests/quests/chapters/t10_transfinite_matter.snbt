@@ -644,5 +644,215 @@
 			x: -10.0d
 			y: 4.75d
 		}
+		{
+			dependencies: ["2000000000000A07"]
+			icon: {
+				id: "avaritia:extreme_crafting_table"
+			}
+			id: "20000000000F0112"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F011201"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000F011201"
+					type: "checkmark"
+				}
+			]
+			x: -5.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["20000000000F0112"]
+			icon: {
+				id: "entropic_research:extreme_assembly_core"
+			}
+			id: "20000000000F0113"
+			optional: true
+			rewards: [
+				{
+					count: 20
+					id: "400000000F011301"
+					item: {
+						count: 1
+						id: "entropic_research:cleanroom_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F011302"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "300000000F011301"
+					item: {
+						count: 1
+						id: "entropic_research:extreme_assembly_core"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["20000000000F0113"]
+			icon: {
+				id: "entropic_research:extreme_assembler_controller"
+			}
+			id: "20000000000F0114"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "400000000F011401"
+					item: {
+						count: 1
+						id: "entropic_research:arcane_glass"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F011402"
+					type: "xp"
+					xp: 3500
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "300000000F011401"
+					item: {
+						count: 1
+						id: "entropic_research:extreme_assembler_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 38L
+					id: "300000000F011402"
+					item: {
+						count: 1
+						id: "entropic_research:shielded_casing"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["20000000000F0114"]
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+			id: "20000000000F0115"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "400000000F011501"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F011502"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "300000000F011501"
+					item: {
+						count: 1
+						id: "ae2:pattern_provider"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000F011502"
+					item: {
+						count: 1
+						id: "entropic_research:speed_upgrade"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000F011503"
+					item: {
+						count: 1
+						id: "entropic_research:efficiency_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["20000000000F0115"]
+			icon: {
+				id: "avaritia:crystal_matrix_ingot"
+			}
+			id: "20000000000F0116"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "400000000F011601"
+					item: {
+						count: 1
+						id: "avaritia:neutron_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F011602"
+					type: "xp"
+					xp: 3500
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 32L
+					id: "300000000F011601"
+					item: {
+						count: 1
+						id: "avaritia:crystal_matrix_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000F011602"
+					item: {
+						count: 1
+						id: "avaritia:eternal_singularity"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -5.0d
+		}
 	]
 }

@@ -6,6 +6,8 @@ import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomBlockEnt
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import java.util.ArrayList;
@@ -191,6 +193,54 @@ public final class MultiblockBlueprints {
                         new BlockPos(5, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.ENTROPIC_CASING.get().defaultBlockState()
+        ));
+
+        // 7. Chambre de Fusion Draconique 5x5x5 (T9 — Automatisation Draconic Evolution x AE2)
+        put(map, fromERPattern(
+                "fusion_chamber",
+                ERBlocks.FUSION_CHAMBER_CONTROLLER.get(),
+                FusionChamberBlockEntity.PATTERN,
+                Map.of(
+                        'S', ERBlocks.SHIELDED_CASING.get().defaultBlockState(),
+                        'A', ERBlocks.ARCANE_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
+                        'F', ERBlocks.FUSION_MATRIX_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'S', FusionChamberBlockEntity::isValidSolidWall,
+                        'A', FusionChamberBlockEntity::isValidArcanePillar,
+                        'G', FusionChamberBlockEntity::isValidWindowOrWall,
+                        'F', s -> s.is(ERBlocks.FUSION_MATRIX_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(1, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.SHIELDED_CASING.get().defaultBlockState()
+        ));
+
+        // 8. Assembleur Transfini 5x5x5 (T10 — Automatisation Re:Avaritia 9x9 x AE2)
+        put(map, fromERPattern(
+                "extreme_assembler",
+                ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get(),
+                ExtremeAssemblerBlockEntity.PATTERN,
+                Map.of(
+                        'S', ERBlocks.SHIELDED_CASING.get().defaultBlockState(),
+                        'W', ERBlocks.CLEANROOM_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.ARCANE_GLASS.get().defaultBlockState(),
+                        'X', ERBlocks.EXTREME_ASSEMBLY_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'S', ExtremeAssemblerBlockEntity::isValidSolidWall,
+                        'W', ExtremeAssemblerBlockEntity::isValidPrecisionPillar,
+                        'G', ExtremeAssemblerBlockEntity::isValidWindowOrWall,
+                        'X', s -> s.is(ERBlocks.EXTREME_ASSEMBLY_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(1, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.SHIELDED_CASING.get().defaultBlockState()
         ));
     }
 

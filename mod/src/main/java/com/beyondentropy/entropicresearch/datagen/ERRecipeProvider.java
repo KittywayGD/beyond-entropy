@@ -116,14 +116,14 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .save(output, EntropicResearch.id("sieving/dirt"));
 
         SieveRecipeBuilder.of(Items.GRAVEL)
-                .drop(Items.RAW_IRON, 0.45F)
-                .drop(Items.RAW_COPPER, 0.45F)
-                .drop(ERMaterials.TIN.requireItem(MaterialForm.RAW).get(), 0.35F)
-                .drop(Items.COAL, 0.40F)
-                .drop(Items.FLINT, 0.35F)
-                .drop(Items.LAPIS_LAZULI, 0.18F)
-                .drop(Items.DIAMOND, 0.06F)
-                .drop(Items.EMERALD, 0.04F)
+                .drop(Items.RAW_IRON, 0.30F)
+                .drop(Items.RAW_COPPER, 0.30F)
+                .drop(ERMaterials.TIN.requireItem(MaterialForm.RAW).get(), 0.25F)
+                .drop(Items.COAL, 0.30F)
+                .drop(Items.FLINT, 0.25F)
+                .drop(Items.LAPIS_LAZULI, 0.12F)
+                .drop(Items.DIAMOND, 0.025F)
+                .drop(Items.EMERALD, 0.02F)
                 .save(output, EntropicResearch.id("sieving/gravel"));
 
         SieveRecipeBuilder.of(Items.SAND)
@@ -147,12 +147,11 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .save(output, EntropicResearch.id("sieving/crushed_dust"));
 
         SieveRecipeBuilder.of(Items.SOUL_SAND)
-                .drop(Items.QUARTZ, 2, 0.65F)
-                .drop(Items.GLOWSTONE_DUST, 0.35F)
-                .drop(Items.NETHER_WART, 0.25F)
-                .drop(Items.BLAZE_POWDER, 0.25F)
-                .drop(Items.GHAST_TEAR, 0.12F)
-                .drop(Items.ANCIENT_DEBRIS, 0.03F)
+                .drop(Items.QUARTZ, 2, 0.55F)
+                .drop(Items.GLOWSTONE_DUST, 0.30F)
+                .drop(Items.NETHER_WART, 0.22F)
+                .drop(Items.BLAZE_POWDER, 0.20F)
+                .drop(Items.GHAST_TEAR, 0.08F)
                 .save(output, EntropicResearch.id("sieving/soul_sand"));
 
         // Constructeur de multiblocks T1 -> Endgame (assemble automatiquement les multiblocks depuis l'inventaire)
@@ -800,7 +799,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 250))
                 .output(ERItems.ARCANE_SUBSTRATE.get(), 2)
                 .duration(200)
-                .energyPerTick(512)
+                .energyPerTick(1024)
                 .save(output, EntropicResearch.id("arcane_convergence/arcane_substrate"));
 
         ConvergenceRecipeBuilder.convergence()
@@ -810,7 +809,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 500))
                 .output(ERItems.ARCANE_PROCESSOR_T5.get(), 2)
                 .duration(240)
-                .energyPerTick(640)
+                .energyPerTick(2048)
                 .save(output, EntropicResearch.id("arcane_convergence/arcane_processor_t5"));
 
         ConvergenceRecipeBuilder.convergence()
@@ -820,7 +819,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500))
                 .output(ERItems.ENTROPIC_INFUSION_MATRIX.get(), 1)
                 .duration(280)
-                .energyPerTick(800)
+                .energyPerTick(3072)
                 .save(output, EntropicResearch.id("arcane_convergence/entropic_infusion_matrix"));
 
         ConvergenceRecipeBuilder.convergence()
@@ -830,7 +829,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 1000))
                 .output(ERItems.CONVERGENCE_CORE_T5.get(), 1)
                 .duration(360)
-                .energyPerTick(1024)
+                .energyPerTick(4096)
                 .save(output, EntropicResearch.id("arcane_convergence/convergence_core_t5"));
 
         // =====================================================================
@@ -884,7 +883,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500))
                 .output(ERItems.ENRICHED_ACTINIDE_PELLET.get(), 2)
                 .duration(200)
-                .energyPerTick(2048)
+                .energyPerTick(16384)
                 .save(output, EntropicResearch.id("high_energy_synthesis/enriched_actinide_pellet"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -894,7 +893,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 500))
                 .output(ERItems.STABILIZED_PLASMA_CELL.get(), 2)
                 .duration(240)
-                .energyPerTick(4096)
+                .energyPerTick(24576)
                 .save(output, EntropicResearch.id("high_energy_synthesis/stabilized_plasma_cell"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -904,7 +903,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 500))
                 .output(ERItems.ANTIMATTER_CATALYST.get(), 2)
                 .duration(280)
-                .energyPerTick(6144)
+                .energyPerTick(40960)
                 .save(output, EntropicResearch.id("high_energy_synthesis/antimatter_catalyst"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -914,7 +913,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 1000))
                 .output(ERItems.SINGULARITY_CONDUIT_T6.get(), 1)
                 .duration(360)
-                .energyPerTick(8192)
+                .energyPerTick(65536)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_conduit_t6"));
 
         // =====================================================================
@@ -929,7 +928,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500))
                 .output(ERItems.NANOCARBON_LATTICE.get(), 2)
                 .duration(240)
-                .energyPerTick(4096)
+                .energyPerTick(65536)
                 .save(output, EntropicResearch.id("high_energy_synthesis/nanocarbon_lattice"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -939,7 +938,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 500))
                 .output(ERItems.PHOTONIC_WAFER_T7.get(), 2)
                 .duration(260)
-                .energyPerTick(6144)
+                .energyPerTick(98304)
                 .save(output, EntropicResearch.id("high_energy_synthesis/photonic_wafer_t7"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -949,7 +948,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 500))
                 .output(ERItems.NANO_PROCESSOR_T7.get(), 2)
                 .duration(300)
-                .energyPerTick(8192)
+                .energyPerTick(131072)
                 .save(output, EntropicResearch.id("high_energy_synthesis/nano_processor_t7"));
 
         // T8 Orbital Horizons
@@ -960,7 +959,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 500))
                 .output(ERItems.ORBITAL_ALLOY_T8.get(), 4)
                 .duration(260)
-                .energyPerTick(8192)
+                .energyPerTick(131072)
                 .save(output, EntropicResearch.id("high_energy_synthesis/orbital_alloy_t8"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -970,7 +969,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500))
                 .output(ERItems.CRYOGENIC_QUANTUM_CHIP.get(), 2)
                 .duration(280)
-                .energyPerTick(10240)
+                .energyPerTick(163840)
                 .save(output, EntropicResearch.id("high_energy_synthesis/cryogenic_quantum_chip"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -980,7 +979,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 1000))
                 .output(ERItems.STELLAR_NAVIGATION_CORE_T8.get(), 1)
                 .duration(320)
-                .energyPerTick(12288)
+                .energyPerTick(196608)
                 .save(output, EntropicResearch.id("high_energy_synthesis/stellar_navigation_core_t8"));
 
         // T9 Draconic Singularity
@@ -991,7 +990,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 1000))
                 .output(ERItems.DRACONIC_RESONANCE_COIL.get(), 2)
                 .duration(320)
-                .energyPerTick(12288)
+                .energyPerTick(262144)
                 .save(output, EntropicResearch.id("high_energy_synthesis/draconic_resonance_coil"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1001,7 +1000,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 1000))
                 .output(ERItems.CHAOTIC_FLUX_STABILIZER.get(), 2)
                 .duration(360)
-                .energyPerTick(16384)
+                .energyPerTick(327680)
                 .save(output, EntropicResearch.id("high_energy_synthesis/chaotic_flux_stabilizer"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1011,7 +1010,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 1000))
                 .output(ERItems.DRACONIC_SINGULARITY_CORE_T9.get(), 1)
                 .duration(400)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/draconic_singularity_core_t9"));
 
         // T10 Transfinite Matter
@@ -1022,7 +1021,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 1000))
                 .output(ERItems.NEUTRONIUM_WAFER.get(), 2)
                 .duration(360)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/neutronium_wafer"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1032,7 +1031,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 1000))
                 .output(ERItems.TRANSFINITE_LOGIC_CUBE.get(), 2)
                 .duration(400)
-                .energyPerTick(20480)
+                .energyPerTick(458752)
                 .save(output, EntropicResearch.id("high_energy_synthesis/transfinite_logic_cube"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1042,7 +1041,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 2000))
                 .output(ERItems.ETERNAL_CONVERGENCE_MATRIX_T10.get(), 1)
                 .duration(440)
-                .energyPerTick(24576)
+                .energyPerTick(524288)
                 .save(output, EntropicResearch.id("high_energy_synthesis/eternal_convergence_matrix_t10"));
 
         // T11 Event Horizon
@@ -1053,7 +1052,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 2000))
                 .output(ERItems.EVENT_HORIZON_SHARD.get(), 2)
                 .duration(440)
-                .energyPerTick(24576)
+                .energyPerTick(524288)
                 .save(output, EntropicResearch.id("high_energy_synthesis/event_horizon_shard"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1063,7 +1062,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 2000))
                 .output(ERItems.ENTROPIC_INVERSION_CELL.get(), 2)
                 .duration(480)
-                .energyPerTick(28672)
+                .energyPerTick(655360)
                 .save(output, EntropicResearch.id("high_energy_synthesis/entropic_inversion_cell"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1073,8 +1072,49 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 2000))
                 .output(ERItems.CHRONOS_STABILIZER_T11.get(), 1)
                 .duration(520)
-                .energyPerTick(32768)
+                .energyPerTick(786432)
                 .save(output, EntropicResearch.id("high_energy_synthesis/chronos_stabilizer_t11"));
+
+        // T9-T10 Multiblocks d'automatisation AE2 (Draconic Fusion & Avaritia 9x9 — recettes expert gatées par KubeJS 11)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.FUSION_MATRIX_CORE.get())
+                .define('R', ERItems.DRACONIC_RESONANCE_COIL.get())
+                .define('D', ERItems.DRACONIC_SINGULARITY_CORE_T9.get())
+                .define('P', ERBlocks.PLASMA_CONTAINMENT_CORE.get())
+                .pattern("RDR")
+                .pattern("DPD")
+                .pattern("RDR")
+                .unlockedBy("has_draconic_singularity", has(ERItems.DRACONIC_SINGULARITY_CORE_T9.get()))
+                .save(output, EntropicResearch.id("crafting/fusion_matrix_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.FUSION_CHAMBER_CONTROLLER.get())
+                .define('S', ERBlocks.SHIELDED_CASING.get())
+                .define('C', ERItems.CHAOTIC_FLUX_STABILIZER.get())
+                .define('F', ERBlocks.FUSION_MATRIX_CORE.get())
+                .pattern("SCS")
+                .pattern("CFC")
+                .pattern("SCS")
+                .unlockedBy("has_draconic_singularity", has(ERItems.DRACONIC_SINGULARITY_CORE_T9.get()))
+                .save(output, EntropicResearch.id("crafting/fusion_chamber_controller"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.EXTREME_ASSEMBLY_CORE.get())
+                .define('T', ERItems.TRANSFINITE_LOGIC_CUBE.get())
+                .define('N', ERItems.NEUTRONIUM_WAFER.get())
+                .define('F', ERBlocks.FUSION_MATRIX_CORE.get())
+                .pattern("NTN")
+                .pattern("TFT")
+                .pattern("NTN")
+                .unlockedBy("has_transfinite_logic_cube", has(ERItems.TRANSFINITE_LOGIC_CUBE.get()))
+                .save(output, EntropicResearch.id("crafting/extreme_assembly_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get())
+                .define('S', ERBlocks.SHIELDED_CASING.get())
+                .define('T', ERItems.TRANSFINITE_LOGIC_CUBE.get())
+                .define('X', ERBlocks.EXTREME_ASSEMBLY_CORE.get())
+                .pattern("STS")
+                .pattern("TXT")
+                .pattern("STS")
+                .unlockedBy("has_transfinite_logic_cube", has(ERItems.TRANSFINITE_LOGIC_CUBE.get()))
+                .save(output, EntropicResearch.id("crafting/extreme_assembler_controller"));
 
         // T12 Beyond Entropy — Inverseur d'Entropie 7x7x7 & Finale
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ENTROPIC_CASING.get(), 4)
@@ -1088,12 +1128,12 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .unlockedBy("has_chronos_stabilizer_t11", has(ERItems.CHRONOS_STABILIZER_T11.get()))
                 .save(output, EntropicResearch.id("crafting/entropic_casing"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ENTROPIC_GLASS.get(), 4)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ENTROPIC_GLASS.get(), 8)
                 .define('G', ERBlocks.SHIELDED_GLASS.get())
                 .define('H', ERItems.EVENT_HORIZON_SHARD.get())
+                .pattern("GGG")
                 .pattern("GHG")
-                .pattern("HGH")
-                .pattern("GHG")
+                .pattern("GGG")
                 .unlockedBy("has_chronos_stabilizer_t11", has(ERItems.CHRONOS_STABILIZER_T11.get()))
                 .save(output, EntropicResearch.id("crafting/entropic_glass"));
 
@@ -1125,7 +1165,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 4000))
                 .output(ERItems.ZERO_ENTROPY_CRYSTAL.get(), 1)
                 .duration(600)
-                .energyPerTick(32768)
+                .energyPerTick(1048576)
                 .save(output, EntropicResearch.id("entropy_reversal/zero_entropy_crystal"));
 
         EntropyReversalRecipeBuilder.create()
@@ -1136,7 +1176,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 4000))
                 .output(ERItems.OMNIVERSAL_ARCHIVE.get(), 1)
                 .duration(600)
-                .energyPerTick(32768)
+                .energyPerTick(1048576)
                 .save(output, EntropicResearch.id("entropy_reversal/omniversal_archive"));
 
         EntropyReversalRecipeBuilder.create()
@@ -1147,7 +1187,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 8000))
                 .output(ERItems.HEART_OF_BEYOND_ENTROPY.get(), 1)
                 .duration(800)
-                .energyPerTick(32768)
+                .energyPerTick(2097152)
                 .save(output, EntropicResearch.id("entropy_reversal/heart_of_beyond_entropy"));
 
         // =========================================================================
@@ -1338,7 +1378,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 1000))
                 .output(ERItems.SINGULARITY_METALLURGY.get(), 1)
                 .duration(240)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_metallurgy"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1348,7 +1388,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 2000))
                 .output(ERItems.SINGULARITY_CHEMISTRY.get(), 1)
                 .duration(240)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_chemistry"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1358,7 +1398,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 2000))
                 .output(ERItems.SINGULARITY_MICROELECTRONICS.get(), 1)
                 .duration(240)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_microelectronics"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1368,7 +1408,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.PHOTORESIST_SOURCE.get(), 2000))
                 .output(ERItems.SINGULARITY_ARCANA.get(), 1)
                 .duration(240)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_arcana"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1378,7 +1418,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 2000))
                 .output(ERItems.SINGULARITY_GENETICS.get(), 1)
                 .duration(240)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_genetics"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1388,7 +1428,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 2000))
                 .output(ERItems.SINGULARITY_SIMULATION.get(), 1)
                 .duration(240)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_simulation"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1398,7 +1438,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 2000))
                 .output(ERItems.SINGULARITY_NUCLEAR.get(), 1)
                 .duration(240)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_nuclear"));
 
         PlasmaSynthesisRecipeBuilder.create()
@@ -1408,7 +1448,7 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .fluidInput(new net.neoforged.neoforge.fluids.FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 2000))
                 .output(ERItems.SINGULARITY_ORBITAL.get(), 1)
                 .duration(240)
-                .energyPerTick(16384)
+                .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_orbital"));
     }
 

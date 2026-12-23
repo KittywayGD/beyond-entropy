@@ -23,6 +23,30 @@ ServerEvents.recipes(event => {
             B: 'minecraft:blast_furnace',
             R: 'minecraft:redstone_block'
         }).id('beyond_entropy:t1/ad_astra_etrionic_blast_furnace_gate')
-        console.info('[Beyond Entropy] Ad Astra early steel bypass gated behind T1 Blast Furnace & T2 coils.')
+
+        // Aligne aussi le Coal Generator Ad Astra sur les plaques de bronze/acier T1
+        event.remove({ output: 'ad_astra:coal_generator' })
+        event.shaped('ad_astra:coal_generator', [
+            'BBB',
+            'SFS',
+            'SRS'
+        ], {
+            B: '#c:plates/bronze',
+            S: '#c:plates/steel',
+            F: 'entropic_research:solid_generator',
+            R: 'minecraft:redstone'
+        }).id('beyond_entropy:t1/ad_astra_coal_generator_gate')
+        console.info('[Beyond Entropy] Ad Astra early steel & coal generator gates applied.')
+    }
+
+    // --- Iron Furnaces (T0 -> T2) : aligne les fours rapides sur les plaques métalliques ER ---
+    if (Platform.isLoaded('ironfurnaces')) {
+        event.replaceInput({ mod: 'ironfurnaces' }, '#c:ingots/iron', '#c:plates/iron')
+        event.replaceInput({ mod: 'ironfurnaces' }, 'minecraft:iron_ingot', '#c:plates/iron')
+        event.replaceInput({ mod: 'ironfurnaces' }, '#c:ingots/copper', '#c:plates/copper')
+        event.replaceInput({ mod: 'ironfurnaces' }, 'minecraft:copper_ingot', '#c:plates/copper')
+        event.replaceInput({ mod: 'ironfurnaces' }, '#c:ingots/gold', '#c:plates/gold')
+        event.replaceInput({ mod: 'ironfurnaces' }, 'minecraft:gold_ingot', '#c:plates/gold')
+        console.info('[Beyond Entropy] Iron Furnaces plate gating applied.')
     }
 })

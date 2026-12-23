@@ -7,9 +7,9 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Conteneur léger et persisté des upgrades installés sur une machine ou un contrôleur multiblock.
- * - Vitesse : jusqu'à 4 (1.75x / 2.5x / 3.25x / 4.0x), coût FE +35% par niveau.
- * - Efficacité : jusqu'à 4 (-18.75% FE par niveau, jusqu'à -75% FE/t).
- * - Parallélisme : 1 module actif (Mk.I = x2, Mk.II = x4, Mk.III = x8, Mk.IV = x16 lots par cycle).
+ * - Vitesse : jusqu'à 4 (1.75x / 2.5x / 3.25x / 4.0x), coût FE +75% par niveau (4.0x à 4 modules).
+ * - Efficacité : jusqu'à 4 (-12.5% FE par niveau, jusqu'à -50% FE/t).
+ * - Parallélisme : 1 module actif (Mk.I = x2, Mk.II = x4, Mk.III = x8, Mk.IV = x16 lots par cycle, FE proportionnel au lot).
  */
 public final class MachineUpgradeContainer {
     public static final int MAX_SPEED = 4;
@@ -46,8 +46,8 @@ public final class MachineUpgradeContainer {
     }
 
     public float energyMultiplier() {
-        float speedPenalty = 1.0f + 0.35f * speedCount;
-        float effDiscount = Math.max(0.25f, 1.0f - 0.1875f * efficiencyCount);
+        float speedPenalty = 1.0f + 0.75f * speedCount;
+        float effDiscount = Math.max(0.50f, 1.0f - 0.125f * efficiencyCount);
         return speedPenalty * effDiscount;
     }
 

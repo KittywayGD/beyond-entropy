@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "entropic_research:block/fusion_chamber_front_on",
+    "side": "entropic_research:block/fusion_chamber_side",
+    "top": "entropic_research:block/fusion_chamber_top"
+  }
+}

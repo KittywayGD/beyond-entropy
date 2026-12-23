@@ -5,45 +5,38 @@
   },
   "outputs": [
     {
-      "chance": 0.65,
+      "chance": 0.55,
       "item": {
         "count": 2,
         "id": "minecraft:quartz"
       }
     },
     {
-      "chance": 0.35,
+      "chance": 0.3,
       "item": {
         "count": 1,
         "id": "minecraft:glowstone_dust"
       }
     },
     {
-      "chance": 0.25,
+      "chance": 0.22,
       "item": {
         "count": 1,
         "id": "minecraft:nether_wart"
       }
     },
     {
-      "chance": 0.25,
+      "chance": 0.2,
       "item": {
         "count": 1,
         "id": "minecraft:blaze_powder"
       }
     },
     {
-      "chance": 0.12,
+      "chance": 0.08,
       "item": {
         "count": 1,
         "id": "minecraft:ghast_tear"
-      }
-    },
-    {
-      "chance": 0.03,
-      "item": {
-        "count": 1,
-        "id": "minecraft:ancient_debris"
       }
     }
   ]

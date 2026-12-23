@@ -706,5 +706,53 @@
 			x: 6.5d
 			y: 1.0d
 		}
+		{
+			dependencies: ["20000000000000A6"]
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+			id: "20000000000F0101"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F010101"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000F010101"
+					type: "checkmark"
+				}
+			]
+			x: -2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["20000000000F0101"]
+			icon: {
+				id: "entropic_research:speed_upgrade"
+			}
+			id: "20000000000F0102"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F010201"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "300000000F010201"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: 5.0d
+		}
 	]
 }

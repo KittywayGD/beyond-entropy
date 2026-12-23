@@ -24,7 +24,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 200,
-            energy_per_tick: 2048,
+            energy_per_tick: 16384,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
             inputs: [
                 { ingredient: { item: 'mekanism:pellet_plutonium' }, count: 2 },
@@ -40,7 +40,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 240,
-            energy_per_tick: 4096,
+            energy_per_tick: 24576,
             fluid_input: { id: 'entropic_research:lubricant_oil', amount: 500 },
             inputs: [
                 { ingredient: { item: 'entropic_research:enriched_actinide_pellet' }, count: 2 },
@@ -56,7 +56,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 280,
-            energy_per_tick: 6144,
+            energy_per_tick: 40960,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 500 },
             inputs: [
                 { ingredient: { item: 'mekanism:pellet_antimatter' }, count: 1 },
@@ -72,7 +72,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 360,
-            energy_per_tick: 8192,
+            energy_per_tick: 65536,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 1000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:antimatter_catalyst' }, count: 2 },
@@ -88,7 +88,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 320,
-            energy_per_tick: 8192,
+            energy_per_tick: 65536,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 500 },
             inputs: [
                 { ingredient: { item: 'mekanism:pellet_antimatter' }, count: 1 },

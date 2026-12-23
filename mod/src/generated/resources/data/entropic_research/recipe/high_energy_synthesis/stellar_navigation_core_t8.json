@@ -1,7 +1,7 @@
 {
   "type": "entropic_research:high_energy_synthesis",
   "duration": 320,
-  "energy_per_tick": 12288,
+  "energy_per_tick": 196608,
   "fluid_input": {
     "amount": 1000,
     "id": "entropic_research:photoresist_resin"

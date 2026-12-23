@@ -16,8 +16,8 @@ import org.jetbrains.annotations.Nullable;
 public final class MechanicalPressBlockEntity extends AbstractMachineBlockEntity<MechanicalPressRecipe> {
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT = 1;
-    public static final int ENERGY_CAPACITY = 16_000;
-    public static final int MAX_ENERGY_RECEIVE = 256;
+    public static final int ENERGY_CAPACITY = 64_000;
+    public static final int MAX_ENERGY_RECEIVE = 4_096;
 
     public MechanicalPressBlockEntity(BlockPos pos, BlockState state) {
         super(

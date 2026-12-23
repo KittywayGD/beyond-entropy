@@ -20,8 +20,8 @@ public final class CrusherBlockEntity extends AbstractMachineBlockEntity<Crusher
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT_PRIMARY = 1;
     public static final int OUTPUT_SLOT_SECONDARY = 2;
-    public static final int ENERGY_CAPACITY = 16_000;
-    public static final int MAX_ENERGY_RECEIVE = 256;
+    public static final int ENERGY_CAPACITY = 64_000;
+    public static final int MAX_ENERGY_RECEIVE = 4_096;
 
     public CrusherBlockEntity(BlockPos pos, BlockState state) {
         super(

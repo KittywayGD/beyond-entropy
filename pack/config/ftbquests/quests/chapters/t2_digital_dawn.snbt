@@ -1051,5 +1051,88 @@
 			x: 7.0d
 			y: 6.5d
 		}
+		{
+			dependencies: ["20000000000E0202"]
+			icon: {
+				id: "entropic_research:efficiency_upgrade"
+			}
+			id: "20000000000F0107"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "400000000F010701"
+					item: {
+						count: 1
+						id: "entropic_research:efficiency_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010702"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "300000000F010701"
+					item: {
+						count: 1
+						id: "entropic_research:speed_upgrade"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000F010702"
+					item: {
+						count: 1
+						id: "entropic_research:efficiency_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 6.5d
+		}
+		{
+			dependencies: ["20000000000E0203"]
+			icon: {
+				id: "mekanismgenerators:wind_generator"
+			}
+			id: "20000000000F0108"
+			optional: true
+			rewards: [
+				{
+					id: "400000000F010801"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "300000000F010801"
+					item: {
+						count: 1
+						id: "mekanismgenerators:heat_generator"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000F010802"
+					item: {
+						count: 1
+						id: "mekanismgenerators:wind_generator"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 6.5d
+		}
 	]
 }

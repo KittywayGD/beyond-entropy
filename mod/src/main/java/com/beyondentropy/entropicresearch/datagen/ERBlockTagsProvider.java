@@ -67,7 +67,11 @@ public final class ERBlockTagsProvider extends BlockTagsProvider {
                 .add(ERBlocks.ENTROPIC_CASING.get())
                 .add(ERBlocks.ENTROPIC_GLASS.get())
                 .add(ERBlocks.SINGULARITY_STABILIZER_CORE.get())
-                .add(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get());
+                .add(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get())
+                .add(ERBlocks.FUSION_MATRIX_CORE.get())
+                .add(ERBlocks.FUSION_CHAMBER_CONTROLLER.get())
+                .add(ERBlocks.EXTREME_ASSEMBLY_CORE.get())
+                .add(ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ERBlocks.RESEARCH_BENCH.get())
@@ -110,7 +114,11 @@ public final class ERBlockTagsProvider extends BlockTagsProvider {
                 .add(ERBlocks.ENTROPIC_CASING.get())
                 .add(ERBlocks.ENTROPIC_GLASS.get())
                 .add(ERBlocks.SINGULARITY_STABILIZER_CORE.get())
-                .add(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get());
+                .add(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get())
+                .add(ERBlocks.FUSION_MATRIX_CORE.get())
+                .add(ERBlocks.FUSION_CHAMBER_CONTROLLER.get())
+                .add(ERBlocks.EXTREME_ASSEMBLY_CORE.get())
+                .add(ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get());
 
         for (MaterialEntry material : ERMaterials.all()) {
             material.blocks().forEach((form, blockHolder) -> {

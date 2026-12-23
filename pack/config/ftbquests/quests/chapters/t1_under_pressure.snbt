@@ -830,5 +830,106 @@
 			x: 12.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["2000000000000102"]
+			icon: {
+				id: "entropic_research:water_pump"
+			}
+			id: "20000000000F0105"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "400000000F010501"
+					item: {
+						count: 1
+						id: "pipez:fluid_pipe"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010502"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "300000000F010501"
+					item: {
+						count: 1
+						id: "entropic_research:water_pump"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "300000000F010502"
+					item: {
+						count: 1
+						id: "entropic_research:steam_boiler"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "300000000F010503"
+					item: {
+						count: 1
+						id: "entropic_research:steam_turbine"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2000000000000121"]
+			icon: {
+				id: "minecraft:ancient_debris"
+			}
+			id: "20000000000F0106"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "400000000F010601"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010602"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 10L
+					id: "300000000F010601"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000F010602"
+					item: {
+						count: 1
+						id: "minecraft:flint_and_steel"
+					}
+					type: "item"
+				}
+			]
+			x: 9.5d
+			y: 4.5d
+		}
 	]
 }

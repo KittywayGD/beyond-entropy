@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "entropic_research:draconic_singularity_core_t9"
+    },
+    "P": {
+      "item": "entropic_research:plasma_containment_core"
+    },
+    "R": {
+      "item": "entropic_research:draconic_resonance_coil"
+    }
+  },
+  "pattern": [
+    "RDR",
+    "DPD",
+    "RDR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:fusion_matrix_core"
+  }
+}

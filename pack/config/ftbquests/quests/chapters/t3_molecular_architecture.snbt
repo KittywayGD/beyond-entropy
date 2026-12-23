@@ -1226,5 +1226,81 @@
 			x: 9.5d
 			y: 6.25d
 		}
+		{
+			dependencies: ["2000000000000303"]
+			icon: {
+				id: "mekanism:raw_uranium"
+			}
+			id: "20000000000F0109"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "400000000F010901"
+					item: {
+						count: 1
+						id: "mekanism:raw_uranium"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010902"
+					type: "xp"
+					xp: 750
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "300000000F010901"
+					item: {
+						count: 1
+						id: "mekanism:raw_uranium"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 6.25d
+		}
+		{
+			dependencies: ["2000000000000303"]
+			icon: {
+				id: "mekanism:fluorite_gem"
+			}
+			id: "20000000000F010A"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "400000000F010A01"
+					item: {
+						count: 1
+						id: "mekanism:fluorite_gem"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000F010A02"
+					type: "xp"
+					xp: 750
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 16L
+					id: "300000000F010A01"
+					item: {
+						count: 1
+						id: "mekanism:fluorite_gem"
+					}
+					type: "item"
+				}
+			]
+			x: -0.5d
+			y: 6.25d
+		}
 	]
 }

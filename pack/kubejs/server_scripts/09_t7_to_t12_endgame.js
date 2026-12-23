@@ -20,7 +20,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 240,
-            energy_per_tick: 4096,
+            energy_per_tick: 65536,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
             inputs: [
                 { ingredient: { item: 'mekanism:hdpe_sheet' }, count: 4 },
@@ -41,7 +41,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 260,
-            energy_per_tick: 8192,
+            energy_per_tick: 131072,
             fluid_input: { id: 'entropic_research:lubricant_oil', amount: 500 },
             inputs: [
                 { ingredient: { item: 'ad_astra:desh_ingot' }, count: 2 },
@@ -57,7 +57,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 280,
-            energy_per_tick: 10240,
+            energy_per_tick: 163840,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
             inputs: [
                 { ingredient: { item: 'entropic_research:nano_processor_t7' }, count: 2 },
@@ -78,7 +78,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 320,
-            energy_per_tick: 12288,
+            energy_per_tick: 262144,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 1000 },
             inputs: [
                 { ingredient: { item: 'draconicevolution:awakened_draconium_ingot' }, count: 4 },
@@ -94,7 +94,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 360,
-            energy_per_tick: 16384,
+            energy_per_tick: 327680,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 1000 },
             inputs: [
                 { ingredient: { item: 'draconicevolution:chaos_shard' }, count: 2 },
@@ -110,7 +110,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 400,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 1000 },
             inputs: [
                 { ingredient: { item: 'draconicevolution:chaotic_core' }, count: 1 },
@@ -131,7 +131,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 360,
-            energy_per_tick: 16384,
+            energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:lubricant_oil', amount: 1000 },
             inputs: [
                 { ingredient: { item: 'avaritia:neutron_ingot' }, count: 2 },
@@ -147,7 +147,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 400,
-            energy_per_tick: 20480,
+            energy_per_tick: 458752,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 1000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:neutronium_wafer' }, count: 2 },
@@ -163,7 +163,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 440,
-            energy_per_tick: 24576,
+            energy_per_tick: 524288,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:transfinite_logic_cube' }, count: 2 },
@@ -182,7 +182,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 440,
-            energy_per_tick: 24576,
+            energy_per_tick: 524288,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'avaritia:infinity_catalyst' }, count: 1 },
@@ -198,7 +198,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 480,
-            energy_per_tick: 28672,
+            energy_per_tick: 655360,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'avaritia:infinity_ingot' }, count: 2 },
@@ -217,12 +217,12 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:entropy_reversal',
             duration: 600,
-            energy_per_tick: 32768,
+            energy_per_tick: 1048576,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 4000 },
             inputs: [
-                { ingredient: { item: 'entropic_research:chronos_stabilizer_t11' }, count: 2 },
-                { ingredient: { item: 'avaritia:infinity_ingot' }, count: 4 },
-                { ingredient: { item: 'avaritia:eternal_singularity' }, count: 2 },
+                { ingredient: { item: 'entropic_research:chronos_stabilizer_t11' }, count: 1 },
+                { ingredient: { item: 'avaritia:infinity_ingot' }, count: 2 },
+                { ingredient: { item: 'avaritia:eternal_singularity' }, count: 1 },
                 { ingredient: { item: 'entropic_research:entropic_inversion_cell' }, count: 2 }
             ],
             outputs: [
@@ -234,12 +234,12 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'entropic_research:entropy_reversal',
             duration: 800,
-            energy_per_tick: 32768,
+            energy_per_tick: 2097152,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 8000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:zero_entropy_crystal' }, count: 2 },
                 { ingredient: { item: 'entropic_research:omniversal_archive' }, count: 2 },
-                { ingredient: { item: 'avaritia:infinity_ingot' }, count: 8 },
+                { ingredient: { item: 'avaritia:infinity_ingot' }, count: 4 },
                 { ingredient: { item: 'entropic_research:chronos_stabilizer_t11' }, count: 2 }
             ],
             outputs: [
