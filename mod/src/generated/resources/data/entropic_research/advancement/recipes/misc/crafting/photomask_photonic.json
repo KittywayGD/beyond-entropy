@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_nanocarbon_lattice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:nanocarbon_lattice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/photomask_photonic"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_nanocarbon_lattice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/photomask_photonic"
+    ]
+  }
+}

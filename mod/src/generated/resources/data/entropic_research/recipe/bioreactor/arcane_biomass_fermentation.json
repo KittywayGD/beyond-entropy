@@ -1,0 +1,50 @@
+{
+  "type": "entropic_research:bioreactor_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:genetic_matrix"
+    }
+  },
+  "duration": 160,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:chemical_solvent"
+    },
+    {
+      "amount": 1000,
+      "id": "minecraft:water"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 1500,
+      "id": "entropic_research:arcane_biomass"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:arcane_mycelium_culture"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:honeycomb"
+      }
+    }
+  ],
+  "min_tier": 3,
+  "outputs": [
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "entropic_research:mutagenic_enzyme"
+      }
+    }
+  ]
+}

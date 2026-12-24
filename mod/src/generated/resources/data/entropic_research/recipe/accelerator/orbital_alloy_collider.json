@@ -1,0 +1,50 @@
+{
+  "type": "entropic_research:particle_acceleration",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:transmutation_catalyst"
+    }
+  },
+  "duration": 260,
+  "energy_per_tick": 131072,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:liquid_helium"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:liquid_nitrogen"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:nitrogen_gas"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:exotic_isotope"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "c:ingots/superconductor_alloy"
+      }
+    }
+  ],
+  "min_tier": 4,
+  "outputs": [
+    {
+      "item": {
+        "count": 8,
+        "id": "entropic_research:orbital_alloy_t8"
+      }
+    }
+  ]
+}

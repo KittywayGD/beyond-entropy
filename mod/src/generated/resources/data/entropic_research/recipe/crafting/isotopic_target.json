@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:enriched_actinide_pellet"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "V": {
+      "item": "entropic_research:vacuum_chamber"
+    }
+  },
+  "pattern": [
+    "TAT",
+    "AVA",
+    "TAT"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:isotopic_target"
+  }
+}

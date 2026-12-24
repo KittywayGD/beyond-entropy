@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.compat.emi;
 
+import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import com.beyondentropy.entropicresearch.recipe.BlastFurnaceRecipe;
 import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
 import com.beyondentropy.entropicresearch.recipe.IngredientWithCount;
@@ -13,13 +14,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Affichage EMI du Haut-Fourneau multiblock avec température minimale requise (°C).
+ * Affichage EMI du Haut-Fourneau multiblock avec température minimale requise (°C) et grade structurel optionnel.
  */
 public final class BlastFurnaceEmiRecipe extends BasicEmiRecipe {
     private final BlastFurnaceRecipe recipe;
 
     public BlastFurnaceEmiRecipe(ResourceLocation id, BlastFurnaceRecipe recipe) {
-        super(EREmiPlugin.BLAST_FURNACE_CATEGORY, id, 140, 46);
+        super(EREmiPlugin.BLAST_FURNACE_CATEGORY, id, 150, recipe.minTier() != StructuralTier.NONE ? 56 : 46);
         this.recipe = recipe;
 
         List<EmiIngredient> mappedInputs = new ArrayList<>();
@@ -55,5 +56,18 @@ public final class BlastFurnaceEmiRecipe extends BasicEmiRecipe {
         int tempColor = recipe.minTemperature() >= 1200 ? 0xFFD84315 : 0xFFE65100;
         widgets.addText(Component.literal("≥ " + recipe.minTemperature() + " °C"), 8, 31, tempColor, false);
         widgets.addText(Component.literal(seconds), 86, 31, 0xFF404040, false);
+
+        if (recipe.minTier() != StructuralTier.NONE) {
+            widgets.addText(
+                    Component.translatable(
+                            "emi.entropic_research.min_tier",
+                            Component.translatable(recipe.minTier().translationKey())
+                    ),
+                    8,
+                    43,
+                    recipe.minTier().color(),
+                    false
+            );
+        }
     }
 }

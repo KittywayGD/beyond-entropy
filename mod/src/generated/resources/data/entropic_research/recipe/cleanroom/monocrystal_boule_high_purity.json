@@ -1,0 +1,36 @@
+{
+  "type": "entropic_research:cleanroom_fabrication",
+  "duration": 180,
+  "energy_per_tick": 320,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:purified_coolant"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:high_purity_silicon_ingot"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:chemical_catalyst"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:monocrystal_silicon_boule"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:chemical_catalyst"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_quantum_capacitor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:quantum_capacitor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/spacetime_anchor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_quantum_capacitor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/spacetime_anchor"
+    ]
+  }
+}

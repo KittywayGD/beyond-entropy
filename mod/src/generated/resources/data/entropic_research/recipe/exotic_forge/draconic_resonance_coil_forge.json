@@ -1,0 +1,44 @@
+{
+  "type": "entropic_research:exotic_forging",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:graviton_crucible"
+    }
+  },
+  "duration": 260,
+  "energy_per_tick": 262144,
+  "fluid_inputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:quark_plasma"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:liquid_helium"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:exotic_alloy_ingot"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:superconducting_coil"
+      }
+    }
+  ],
+  "min_tier": 5,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:draconic_resonance_coil"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "type": "entropic_research:petrochemical_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:catalytic_membrane"
+    }
+  },
+  "duration": 200,
+  "energy_per_tick": 384,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:etching_acid"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:chemical_solvent"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 8,
+      "ingredient": {
+        "item": "minecraft:sand"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:raw_iron"
+      }
+    }
+  ],
+  "min_tier": 2,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:titanium_dust"
+      }
+    },
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:silicon_dust"
+      }
+    }
+  ]
+}

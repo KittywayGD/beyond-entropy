@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t4/cleanroom_formed",
+  "criteria": {
+    "formed_photolithography_unit": {
+      "conditions": {
+        "multiblock_id": "photolithography_unit"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.photolithography_unit_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:photolithography_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.photolithography_unit_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_photolithography_unit"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

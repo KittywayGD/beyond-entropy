@@ -20,6 +20,7 @@ elif [ -d "$INSTANCE_DIR/.minecraft" ] && [ -f "$INSTANCE_DIR/mmc-pack.json" ]; 
 fi
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MOD_JAR="$(ls -t "$REPO_ROOT"/mod/build/libs/entropic_research-*.jar 2>/dev/null | head -n 1 || true)"
+RUSTOPT_JAR="$(ls -t "$REPO_ROOT"/rustopt/build/libs/rustopt-*.jar 2>/dev/null | head -n 1 || true)"
 
 if [ -z "$MOD_JAR" ]; then
     echo "Erreur : aucun jar trouvé dans mod/build/libs/. Lance d'abord : ./mod/gradlew -p mod build" >&2
@@ -31,6 +32,14 @@ mkdir -p "$INSTANCE_DIR/mods" "$INSTANCE_DIR/config" "$INSTANCE_DIR/defaultconfi
 rm -f "$INSTANCE_DIR"/mods/entropic_research-*.jar
 cp "$MOD_JAR" "$INSTANCE_DIR/mods/"
 echo "[OK] Mod copié : $(basename "$MOD_JAR")"
+
+if [ -n "$RUSTOPT_JAR" ]; then
+    rm -f "$INSTANCE_DIR"/mods/rustopt-*.jar
+    cp "$RUSTOPT_JAR" "$INSTANCE_DIR/mods/"
+    echo "[OK] Mod copié : $(basename "$RUSTOPT_JAR")"
+else
+    echo "[WARN] Aucun jar trouvé dans rustopt/build/libs/ (optionnel : ./rustopt/gradlew -p rustopt build)"
+fi
 
 cp -r "$REPO_ROOT"/pack/kubejs/. "$INSTANCE_DIR/kubejs/"
 echo "[OK] KubeJS synchronisé (scripts + langues EN/FR)"

@@ -1,19 +1,26 @@
 package com.beyondentropy.entropicresearch.registry;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.recipe.BioreactorRecipe;
 import com.beyondentropy.entropicresearch.recipe.BlastFurnaceRecipe;
 import com.beyondentropy.entropicresearch.recipe.ChemicalReactorRecipe;
 import com.beyondentropy.entropicresearch.recipe.CircuitAssemblerRecipe;
 import com.beyondentropy.entropicresearch.recipe.CleanroomRecipe;
 import com.beyondentropy.entropicresearch.recipe.ConvergenceRecipe;
 import com.beyondentropy.entropicresearch.recipe.CrusherRecipe;
+import com.beyondentropy.entropicresearch.recipe.CryogenicRecipe;
 import com.beyondentropy.entropicresearch.recipe.DistillationRecipe;
 import com.beyondentropy.entropicresearch.recipe.DnaSequencingRecipe;
 import com.beyondentropy.entropicresearch.recipe.EntropyReversalRecipe;
+import com.beyondentropy.entropicresearch.recipe.ExoticForgeRecipe;
 import com.beyondentropy.entropicresearch.recipe.FluidWashingRecipe;
 import com.beyondentropy.entropicresearch.recipe.MechanicalPressRecipe;
+import com.beyondentropy.entropicresearch.recipe.ParticleAcceleratorRecipe;
+import com.beyondentropy.entropicresearch.recipe.PetrochemicalRecipe;
+import com.beyondentropy.entropicresearch.recipe.PhotolithographyRecipe;
 import com.beyondentropy.entropicresearch.recipe.PlasmaSynthesisRecipe;
 import com.beyondentropy.entropicresearch.recipe.ProcessingRecipeSerializer;
+import com.beyondentropy.entropicresearch.recipe.QuantumStabilizerRecipe;
 import com.beyondentropy.entropicresearch.recipe.SieveRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -93,6 +100,48 @@ public final class ERRecipes {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CleanroomRecipe>> CLEANROOM_SERIALIZER =
             RECIPE_SERIALIZERS.register("cleanroom_fabrication", CleanroomRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<PetrochemicalRecipe>> PETROCHEMICAL_TYPE =
+            RECIPE_TYPES.register("petrochemical_processing", () -> RecipeType.simple(EntropicResearch.id("petrochemical_processing")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PetrochemicalRecipe>> PETROCHEMICAL_SERIALIZER =
+            RECIPE_SERIALIZERS.register("petrochemical_processing", PetrochemicalRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<PhotolithographyRecipe>> PHOTOLITHOGRAPHY_TYPE =
+            RECIPE_TYPES.register("photolithography", () -> RecipeType.simple(EntropicResearch.id("photolithography")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PhotolithographyRecipe>> PHOTOLITHOGRAPHY_SERIALIZER =
+            RECIPE_SERIALIZERS.register("photolithography", PhotolithographyRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CryogenicRecipe>> CRYOGENIC_TYPE =
+            RECIPE_TYPES.register("cryogenic_processing", () -> RecipeType.simple(EntropicResearch.id("cryogenic_processing")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CryogenicRecipe>> CRYOGENIC_SERIALIZER =
+            RECIPE_SERIALIZERS.register("cryogenic_processing", CryogenicRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<BioreactorRecipe>> BIOREACTOR_TYPE =
+            RECIPE_TYPES.register("bioreactor_processing", () -> RecipeType.simple(EntropicResearch.id("bioreactor_processing")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BioreactorRecipe>> BIOREACTOR_SERIALIZER =
+            RECIPE_SERIALIZERS.register("bioreactor_processing", BioreactorRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ParticleAcceleratorRecipe>> PARTICLE_ACCELERATOR_TYPE =
+            RECIPE_TYPES.register("particle_acceleration", () -> RecipeType.simple(EntropicResearch.id("particle_acceleration")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ParticleAcceleratorRecipe>> PARTICLE_ACCELERATOR_SERIALIZER =
+            RECIPE_SERIALIZERS.register("particle_acceleration", ParticleAcceleratorRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ExoticForgeRecipe>> EXOTIC_FORGE_TYPE =
+            RECIPE_TYPES.register("exotic_forging", () -> RecipeType.simple(EntropicResearch.id("exotic_forging")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ExoticForgeRecipe>> EXOTIC_FORGE_SERIALIZER =
+            RECIPE_SERIALIZERS.register("exotic_forging", ExoticForgeRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<QuantumStabilizerRecipe>> QUANTUM_STABILIZER_TYPE =
+            RECIPE_TYPES.register("quantum_stabilization", () -> RecipeType.simple(EntropicResearch.id("quantum_stabilization")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<QuantumStabilizerRecipe>> QUANTUM_STABILIZER_SERIALIZER =
+            RECIPE_SERIALIZERS.register("quantum_stabilization", QuantumStabilizerRecipe.Serializer::new);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<ConvergenceRecipe>> CONVERGENCE_TYPE =
             RECIPE_TYPES.register("arcane_convergence", () -> RecipeType.simple(EntropicResearch.id("arcane_convergence")));

@@ -1,0 +1,50 @@
+{
+  "type": "entropic_research:photolithography",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:photomask_transfinite"
+    }
+  },
+  "duration": 260,
+  "energy_per_tick": 196608,
+  "fluid_inputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:etching_acid"
+    },
+    {
+      "amount": 1000,
+      "id": "entropic_research:purified_coolant"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:chemical_solvent"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:photonic_wafer_t7"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:orbital_alloy_t8"
+      }
+    }
+  ],
+  "min_tier": 6,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:neutronium_wafer"
+      }
+    }
+  ]
+}

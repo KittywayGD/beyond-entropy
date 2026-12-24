@@ -102,5 +102,75 @@ ServerEvents.recipes(event => {
 
         console.info('[Beyond Entropy] T6 High-Energy Plasma & Nuclear Criticality recipes applied.')
     }
+
+    // 4. Phase C — Synergies Bioréacteur technomagique (Botania x Ars Nouveau x Productive Bees)
+    if (Platform.isLoaded('botania') && Platform.isLoaded('ars_nouveau')) {
+        event.custom({
+            type: 'entropic_research:bioreactor_processing',
+            duration: 160,
+            energy_per_tick: 2048,
+            min_tier: 3,
+            catalyst: { ingredient: { item: 'entropic_research:genetic_matrix' } },
+            inputs: [
+                { ingredient: { item: 'ars_nouveau:magebloom_fiber' }, count: 4 },
+                { ingredient: { item: 'botania:mana_powder' }, count: 4 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:chemical_solvent', amount: 500 },
+                { id: 'minecraft:water', amount: 1000 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:arcane_biomass', amount: 2500 }
+            ],
+            outputs: [
+                { item: { id: 'entropic_research:mutagenic_enzyme', count: 2 } }
+            ]
+        }).id('beyond_entropy:phase_c/bioreactor_arcane_biomass_technomagic')
+
+        event.custom({
+            type: 'entropic_research:bioreactor_processing',
+            duration: 200,
+            energy_per_tick: 8192,
+            min_tier: 3,
+            catalyst: { ingredient: { item: 'entropic_research:genetic_matrix' } },
+            inputs: [
+                { ingredient: { item: 'botania:manasteel_ingot' }, count: 2 },
+                { ingredient: { item: 'ars_nouveau:source_gem' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:arcane_biomass', amount: 500 },
+                { id: 'entropic_research:purified_coolant', amount: 250 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:chemical_solvent', amount: 250 }
+            ],
+            outputs: [
+                { item: { id: 'entropic_research:bioactive_composite', count: 6 } }
+            ]
+        }).id('beyond_entropy:phase_c/bioreactor_bioactive_composite_technomagic')
+    }
+
+    if (Platform.isLoaded('productivebees')) {
+        event.custom({
+            type: 'entropic_research:bioreactor_processing',
+            duration: 160,
+            energy_per_tick: 4096,
+            min_tier: 3,
+            catalyst: { ingredient: { item: 'entropic_research:genetic_matrix' } },
+            inputs: [
+                { ingredient: { item: 'productivebees:wax' }, count: 4 },
+                { ingredient: { item: 'productivebees:honey_treat' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:arcane_biomass', amount: 500 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:chemical_solvent', amount: 250 }
+            ],
+            outputs: [
+                { item: { id: 'entropic_research:stabilized_enzyme', count: 6 } }
+            ]
+        }).id('beyond_entropy:phase_c/bioreactor_stabilized_enzyme_bees')
+    }
     // Note : la recette unique du Fusion Reactor Controller est définie dans 11_expert_t6_t12_endgame.js.
 })

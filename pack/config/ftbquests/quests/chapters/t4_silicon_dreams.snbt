@@ -909,5 +909,139 @@
 			x: 7.5d
 			y: 5.75d
 		}
+		{
+			dependencies: ["2000000000000408"]
+			id: "20000000000B0401"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "400000000B040101"
+					item: {
+						count: 1
+						id: "entropic_research:polished_wafer"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000B040102"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					id: "300000000B040101"
+					item: {
+						count: 1
+						id: "entropic_research:purified_coolant_bucket"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "300000000B040102"
+					item: {
+						count: 1
+						id: "entropic_research:polished_wafer"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 5.75d
+		}
+		{
+			dependencies: ["20000000000B0401"]
+			id: "20000000000B0402"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "400000000B040201"
+					item: {
+						count: 1
+						id: "entropic_research:ceramic_composite_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000B040202"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "300000000B040201"
+					item: {
+						count: 1
+						id: "entropic_research:photolithography_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000B040202"
+					item: {
+						count: 1
+						id: "entropic_research:photolithography_core"
+					}
+					type: "item"
+				}
+				{
+					advancement: "entropic_research:t4/photolithography_unit_formed"
+					criterion: ""
+					id: "300000000B040203"
+					type: "advancement"
+				}
+			]
+			x: 2.5d
+			y: 5.75d
+		}
+		{
+			dependencies: ["20000000000B0402"]
+			id: "20000000000B0403"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "400000000B040301"
+					item: {
+						count: 1
+						id: "entropic_research:microprocessor_t4"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000B040302"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "300000000B040301"
+					item: {
+						count: 1
+						id: "entropic_research:photomask_arcane"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "300000000B040302"
+					item: {
+						count: 1
+						id: "entropic_research:etched_wafer"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 5.75d
+		}
 	]
 }

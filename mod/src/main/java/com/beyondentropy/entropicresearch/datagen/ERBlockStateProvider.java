@@ -28,6 +28,17 @@ public final class ERBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ERBlocks.CLEANROOM_CASING.get(), cubeAll(ERBlocks.CLEANROOM_CASING.get()));
         ModelFile cleanroomGlass = models().cubeAll("cleanroom_glass", modLoc("block/cleanroom_glass")).renderType("cutout");
         simpleBlockWithItem(ERBlocks.CLEANROOM_GLASS.get(), cleanroomGlass);
+        simpleBlockWithItem(ERBlocks.REINFORCED_ALLOY_CASING.get(), cubeAll(ERBlocks.REINFORCED_ALLOY_CASING.get()));
+        simpleBlockWithItem(ERBlocks.CERAMIC_COMPOSITE_CASING.get(), cubeAll(ERBlocks.CERAMIC_COMPOSITE_CASING.get()));
+        simpleBlockWithItem(ERBlocks.PETROCHEMICAL_CORE.get(), cubeAll(ERBlocks.PETROCHEMICAL_CORE.get()));
+        simpleBlockWithItem(ERBlocks.PHOTOLITHOGRAPHY_CORE.get(), cubeAll(ERBlocks.PHOTOLITHOGRAPHY_CORE.get()));
+        simpleBlockWithItem(ERBlocks.SUPERCONDUCTING_CASING.get(), cubeAll(ERBlocks.SUPERCONDUCTING_CASING.get()));
+        simpleBlockWithItem(ERBlocks.CRYOGENIC_CORE.get(), cubeAll(ERBlocks.CRYOGENIC_CORE.get()));
+        simpleBlockWithItem(ERBlocks.BIOREACTOR_CORE.get(), cubeAll(ERBlocks.BIOREACTOR_CORE.get()));
+        simpleBlockWithItem(ERBlocks.ACCELERATOR_CORE.get(), cubeAll(ERBlocks.ACCELERATOR_CORE.get()));
+        simpleBlockWithItem(ERBlocks.DRACONIC_CASING.get(), cubeAll(ERBlocks.DRACONIC_CASING.get()));
+        simpleBlockWithItem(ERBlocks.EXOTIC_FORGE_CORE.get(), cubeAll(ERBlocks.EXOTIC_FORGE_CORE.get()));
+        simpleBlockWithItem(ERBlocks.QUANTUM_STABILIZER_CORE.get(), cubeAll(ERBlocks.QUANTUM_STABILIZER_CORE.get()));
         simpleBlockWithItem(ERBlocks.ARCANE_CASING.get(), cubeAll(ERBlocks.ARCANE_CASING.get()));
         ModelFile arcaneGlass = models().cubeAll("arcane_glass", modLoc("block/arcane_glass")).renderType("cutout");
         simpleBlockWithItem(ERBlocks.ARCANE_GLASS.get(), arcaneGlass);
@@ -186,6 +197,69 @@ public final class ERBlockStateProvider extends BlockStateProvider {
                 modLoc("block/cleanroom_front"),
                 modLoc("block/cleanroom_front_on"),
                 modLoc("block/cleanroom_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.PETROCHEMICAL_CONTROLLER.get(),
+                "petrochemical_controller",
+                modLoc("block/petrochemical_side"),
+                modLoc("block/petrochemical_front"),
+                modLoc("block/petrochemical_front_on"),
+                modLoc("block/petrochemical_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get(),
+                "photolithography_controller",
+                modLoc("block/photolithography_side"),
+                modLoc("block/photolithography_front"),
+                modLoc("block/photolithography_front_on"),
+                modLoc("block/photolithography_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.CRYOGENIC_CONTROLLER.get(),
+                "cryogenic_controller",
+                modLoc("block/cryogenic_side"),
+                modLoc("block/cryogenic_front"),
+                modLoc("block/cryogenic_front_on"),
+                modLoc("block/cryogenic_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.BIOREACTOR_CONTROLLER.get(),
+                "bioreactor_controller",
+                modLoc("block/bioreactor_side"),
+                modLoc("block/bioreactor_front"),
+                modLoc("block/bioreactor_front_on"),
+                modLoc("block/bioreactor_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.ACCELERATOR_CONTROLLER.get(),
+                "accelerator_controller",
+                modLoc("block/accelerator_side"),
+                modLoc("block/accelerator_front"),
+                modLoc("block/accelerator_front_on"),
+                modLoc("block/accelerator_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.EXOTIC_FORGE_CONTROLLER.get(),
+                "exotic_forge_controller",
+                modLoc("block/exotic_forge_side"),
+                modLoc("block/exotic_forge_front"),
+                modLoc("block/exotic_forge_front_on"),
+                modLoc("block/exotic_forge_top")
+        );
+
+        registerWorkingMachine(
+                ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get(),
+                "quantum_stabilizer_controller",
+                modLoc("block/quantum_stabilizer_side"),
+                modLoc("block/quantum_stabilizer_front"),
+                modLoc("block/quantum_stabilizer_front_on"),
+                modLoc("block/quantum_stabilizer_top")
         );
 
         registerWorkingMachine(

@@ -787,5 +787,126 @@
 			x: 5.0d
 			y: -5.0d
 		}
+		{
+			dependencies: ["2000000000000909"]
+			icon: {
+				id: "entropic_research:exotic_forge_controller"
+			}
+			id: "20000000000D0901"
+			rewards: [
+				{
+					count: 2
+					id: "400000000D090101"
+					item: {
+						count: 1
+						id: "entropic_research:quark_plasma_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000D090102"
+					type: "xp"
+					xp: 2500
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "entropic_research:t9/exotic_forge_formed"
+					criterion: ""
+					id: "300000000D090101"
+					type: "advancement"
+				}
+				{
+					id: "300000000D090102"
+					item: {
+						count: 1
+						id: "entropic_research:exotic_forge_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "300000000D090103"
+					item: {
+						count: 1
+						id: "entropic_research:exotic_forge_core"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000D090104"
+					item: {
+						count: 1
+						id: "entropic_research:graviton_crucible"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["20000000000D0901"]
+			icon: {
+				id: "entropic_research:draconic_casing"
+			}
+			id: "20000000000D0902"
+			rewards: [
+				{
+					count: 4
+					id: "400000000D090201"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000D090202"
+					type: "xp"
+					xp: 2800
+				}
+			]
+			tasks: [
+				{
+					id: "300000000D090201"
+					item: {
+						count: 1
+						id: "entropic_research:quark_plasma_bucket"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "300000000D090202"
+					item: {
+						count: 1
+						id: "entropic_research:exotic_alloy_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "300000000D090203"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000D090204"
+					item: {
+						count: 1
+						id: "entropic_research:chaotic_matrix"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 6.75d
+		}
 	]
 }

@@ -1,0 +1,50 @@
+{
+  "type": "entropic_research:photolithography",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:photomask_photonic"
+    }
+  },
+  "duration": 220,
+  "energy_per_tick": 32768,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:photoresist_resin"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:purified_coolant"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:chemical_solvent"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:etched_wafer"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:nanocarbon_lattice"
+      }
+    }
+  ],
+  "min_tier": 4,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:photonic_wafer_t7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "entropic_research:cryogenic_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:heat_exchanger"
+    }
+  },
+  "duration": 80,
+  "energy_per_tick": 512,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "entropic_research:nitrogen_gas"
+  },
+  "fluid_outputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:liquid_nitrogen"
+    }
+  ],
+  "min_tier": 3
+}

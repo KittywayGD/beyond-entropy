@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "entropic_research:photomask_arcane"
+    },
+    "N": {
+      "item": "entropic_research:nanocarbon_lattice"
+    },
+    "Q": {
+      "item": "entropic_research:quantum_coil"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    }
+  },
+  "pattern": [
+    "TQT",
+    "NMN",
+    "TQT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:photomask_photonic"
+  }
+}

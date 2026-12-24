@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t8/interplanetary_logistics",
+  "criteria": {
+    "formed_exotic_matter_forge": {
+      "conditions": {
+        "multiblock_id": "exotic_matter_forge"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.exotic_forge_formed.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:exotic_forge_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.exotic_forge_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_exotic_matter_forge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

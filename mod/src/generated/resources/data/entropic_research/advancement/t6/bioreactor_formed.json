@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t6/plasma_synthesizer_formed",
+  "criteria": {
+    "formed_technomagic_bioreactor": {
+      "conditions": {
+        "multiblock_id": "technomagic_bioreactor"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.bioreactor_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:bioreactor_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.bioreactor_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_technomagic_bioreactor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:chemical_catalyst"
+    },
+    "P": {
+      "item": "entropic_research:polymer_sheet"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "PQP",
+    "QCQ",
+    "PQP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:catalytic_membrane"
+  }
+}

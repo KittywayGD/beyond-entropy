@@ -1,0 +1,46 @@
+{
+  "type": "entropic_research:petrochemical_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:catalytic_membrane"
+    }
+  },
+  "duration": 160,
+  "energy_per_tick": 280,
+  "fluid_inputs": [
+    {
+      "amount": 1000,
+      "id": "minecraft:water"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:lubricant_oil"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:purified_coolant"
+    },
+    {
+      "amount": 250,
+      "id": "entropic_research:chemical_solvent"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:polymer_pellet"
+      }
+    }
+  ],
+  "min_tier": 2
+}

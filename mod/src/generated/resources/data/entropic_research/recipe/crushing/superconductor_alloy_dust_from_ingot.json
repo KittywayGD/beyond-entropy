@@ -1,0 +1,19 @@
+{
+  "type": "entropic_research:crushing",
+  "duration": 80,
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/superconductor_alloy"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:superconductor_alloy_dust"
+      }
+    }
+  ]
+}

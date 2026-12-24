@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/superconductor_alloy"
+    },
+    "R": {
+      "tag": "c:rods/superconductor_alloy"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PRP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:superconductor_alloy_gear"
+  }
+}

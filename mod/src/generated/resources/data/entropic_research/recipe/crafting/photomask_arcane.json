@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "E": {
+      "item": "entropic_research:engineering_polymer"
+    },
+    "L": {
+      "item": "entropic_research:lithography_lens"
+    },
+    "M": {
+      "item": "entropic_research:lithography_mask"
+    }
+  },
+  "pattern": [
+    "EAE",
+    "LML",
+    "EAE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:photomask_arcane"
+  }
+}

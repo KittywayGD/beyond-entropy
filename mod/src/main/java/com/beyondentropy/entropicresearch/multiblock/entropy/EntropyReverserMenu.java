@@ -89,6 +89,12 @@ public final class EntropyReverserMenu extends AbstractContainerMenu {
         return max > 0 ? Math.min(maxPixels, (progress * maxPixels) / max) : 0;
     }
 
+    public int getProgressPct() {
+        int progress = data.get(EntropyReverserBlockEntity.DATA_PROGRESS);
+        int max = data.get(EntropyReverserBlockEntity.DATA_MAX_PROGRESS);
+        return max > 0 ? Math.min(100, (progress * 100) / max) : 0;
+    }
+
     public int getInputFluid() {
         return data.get(EntropyReverserBlockEntity.DATA_IN_FLUID);
     }

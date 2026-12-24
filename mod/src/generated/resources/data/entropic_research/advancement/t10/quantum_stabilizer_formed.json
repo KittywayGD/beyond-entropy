@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t10/transfinite_computation",
+  "criteria": {
+    "formed_quantum_stabilizer": {
+      "conditions": {
+        "multiblock_id": "quantum_stabilizer"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.quantum_stabilizer_formed.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:quantum_stabilizer_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.quantum_stabilizer_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_quantum_stabilizer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -3,6 +3,8 @@
     "#c:storage_blocks/tin",
     "#c:storage_blocks/bronze",
     "#c:storage_blocks/cast_iron",
-    "#c:storage_blocks/steel"
+    "#c:storage_blocks/steel",
+    "#c:storage_blocks/titanium",
+    "#c:storage_blocks/superconductor_alloy"
   ]
 }

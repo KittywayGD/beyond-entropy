@@ -1250,5 +1250,109 @@
 			x: 3.0d
 			y: 7.0d
 		}
+		{
+			dependencies: ["2000000000000601"]
+			icon: {
+				id: "entropic_research:bioreactor_controller"
+			}
+			id: "20000000000C0601"
+			rewards: [
+				{
+					count: 2
+					id: "400000000C060101"
+					item: {
+						count: 1
+						id: "entropic_research:arcane_biomass_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C060102"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "entropic_research:t6/bioreactor_formed"
+					criterion: ""
+					id: "300000000C060101"
+					type: "advancement"
+				}
+				{
+					id: "300000000C060102"
+					item: {
+						count: 1
+						id: "entropic_research:bioreactor_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "300000000C060103"
+					item: {
+						count: 1
+						id: "entropic_research:bioreactor_core"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000C060104"
+					item: {
+						count: 1
+						id: "entropic_research:genetic_matrix"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 9.0d
+		}
+		{
+			dependencies: ["20000000000C0601"]
+			icon: {
+				id: "entropic_research:bioactive_composite"
+			}
+			id: "20000000000C0602"
+			rewards: [
+				{
+					count: 4
+					id: "400000000C060201"
+					item: {
+						count: 1
+						id: "entropic_research:bioactive_composite"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C060202"
+					type: "xp"
+					xp: 1100
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "300000000C060201"
+					item: {
+						count: 1
+						id: "entropic_research:stabilized_enzyme"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "300000000C060202"
+					item: {
+						count: 1
+						id: "entropic_research:bioactive_composite"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
 	]
 }

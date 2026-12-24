@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:arcane_processor_t5"
+    },
+    "I": {
+      "item": "entropic_research:multilayer_insulation"
+    },
+    "K": {
+      "item": "entropic_research:cryogenic_tank"
+    },
+    "X": {
+      "item": "entropic_research:heat_exchanger"
+    }
+  },
+  "pattern": [
+    "IXI",
+    "KAK",
+    "IXI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:cryogenic_core"
+  }
+}

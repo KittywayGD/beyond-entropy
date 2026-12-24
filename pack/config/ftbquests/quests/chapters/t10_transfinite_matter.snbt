@@ -854,5 +854,126 @@
 			x: 5.0d
 			y: -5.0d
 		}
+		{
+			dependencies: ["2000000000000A0C"]
+			icon: {
+				id: "entropic_research:quantum_stabilizer_controller"
+			}
+			id: "20000000000D0A01"
+			rewards: [
+				{
+					count: 2
+					id: "400000000D0A0101"
+					item: {
+						count: 1
+						id: "entropic_research:temporal_fluid_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000D0A0102"
+					type: "xp"
+					xp: 3500
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "entropic_research:t10/quantum_stabilizer_formed"
+					criterion: ""
+					id: "300000000D0A0101"
+					type: "advancement"
+				}
+				{
+					id: "300000000D0A0102"
+					item: {
+						count: 1
+						id: "entropic_research:quantum_stabilizer_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "300000000D0A0103"
+					item: {
+						count: 1
+						id: "entropic_research:quantum_stabilizer_core"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000D0A0104"
+					item: {
+						count: 1
+						id: "entropic_research:spacetime_anchor"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 6.75d
+		}
+		{
+			dependencies: ["20000000000D0A01"]
+			icon: {
+				id: "entropic_research:degenerate_matter"
+			}
+			id: "20000000000D0A02"
+			rewards: [
+				{
+					count: 2
+					id: "400000000D0A0201"
+					item: {
+						count: 1
+						id: "entropic_research:degenerate_matter"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000D0A0202"
+					type: "xp"
+					xp: 3800
+				}
+			]
+			tasks: [
+				{
+					id: "300000000D0A0201"
+					item: {
+						count: 1
+						id: "entropic_research:temporal_fluid_bucket"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000D0A0202"
+					item: {
+						count: 1
+						id: "entropic_research:degenerate_matter"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "300000000D0A0203"
+					item: {
+						count: 1
+						id: "entropic_research:quantum_containment_chamber"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "300000000D0A0204"
+					item: {
+						count: 1
+						id: "entropic_research:quantum_capacitor"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.75d
+		}
 	]
 }

@@ -142,4 +142,50 @@ ServerEvents.recipes(event => {
             ]
         }).id('beyond_entropy:t5/convergence_powah_nitro')
     }
+
+    // 4. Phase C — Synergies Centrale cryogénique (Ad Astra Ice Shards & AdvancedAE Quantum Processors)
+    if (Platform.isLoaded('ad_astra')) {
+        event.custom({
+            type: 'entropic_research:cryogenic_processing',
+            duration: 120,
+            energy_per_tick: 1024,
+            min_tier: 3,
+            catalyst: { ingredient: { item: 'entropic_research:heat_exchanger' } },
+            inputs: [
+                { ingredient: { item: 'ad_astra:ice_shard' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:purified_coolant', amount: 500 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:liquid_nitrogen', amount: 1500 },
+                { id: 'entropic_research:purified_coolant', amount: 250 }
+            ],
+            outputs: []
+        }).id('beyond_entropy:phase_c/cryo_liquid_nitrogen_ice_shard')
+    }
+
+    if (Platform.isLoaded('advanced_ae')) {
+        event.custom({
+            type: 'entropic_research:cryogenic_processing',
+            duration: 180,
+            energy_per_tick: 32768,
+            min_tier: 4,
+            catalyst: { ingredient: { item: 'entropic_research:superconducting_coil' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:nano_processor_t7' }, count: 2 },
+                { ingredient: { item: 'advanced_ae:quantum_processor' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:liquid_helium', amount: 500 },
+                { id: 'entropic_research:liquid_nitrogen', amount: 500 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:nitrogen_gas', amount: 500 }
+            ],
+            outputs: [
+                { item: { id: 'entropic_research:cryogenic_quantum_chip', count: 6 } }
+            ]
+        }).id('beyond_entropy:phase_c/cryo_quantum_chip_advanced_ae')
+    }
 })

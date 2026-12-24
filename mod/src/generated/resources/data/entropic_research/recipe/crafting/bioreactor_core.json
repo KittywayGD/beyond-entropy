@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "entropic_research:arcane_focus_core"
+    },
+    "G": {
+      "item": "entropic_research:genetic_matrix"
+    },
+    "P": {
+      "item": "entropic_research:precision_pump"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    }
+  },
+  "pattern": [
+    "TPT",
+    "GFG",
+    "TPT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:bioreactor_core"
+  }
+}

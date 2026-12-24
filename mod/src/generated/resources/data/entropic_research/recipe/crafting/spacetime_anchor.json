@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "entropic_research:draconic_singularity_core_t9"
+    },
+    "G": {
+      "item": "entropic_research:graviton_crucible"
+    },
+    "K": {
+      "item": "entropic_research:quantum_capacitor"
+    },
+    "M": {
+      "item": "entropic_research:chaotic_matrix"
+    }
+  },
+  "pattern": [
+    "KMK",
+    "GDG",
+    "KMK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:spacetime_anchor"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_catalytic_bed": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:catalytic_bed"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/petrochemical_core"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_catalytic_bed"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/petrochemical_core"
+    ]
+  }
+}

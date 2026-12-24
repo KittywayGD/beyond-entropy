@@ -1,0 +1,28 @@
+{
+  "type": "entropic_research:blast_furnace",
+  "duration": 200,
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "c:ingots/silicon"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:quartz"
+      }
+    }
+  ],
+  "min_temperature": 1500,
+  "min_tier": 2,
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:high_purity_silicon_ingot"
+      }
+    }
+  ]
+}

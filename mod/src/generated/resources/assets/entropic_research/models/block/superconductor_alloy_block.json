@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "entropic_research:block/superconductor_alloy_block"
+  }
+}

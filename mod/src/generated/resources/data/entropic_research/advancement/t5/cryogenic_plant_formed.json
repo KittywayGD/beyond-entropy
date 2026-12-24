@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t5/convergence_chamber_formed",
+  "criteria": {
+    "formed_cryogenic_plant": {
+      "conditions": {
+        "multiblock_id": "cryogenic_plant"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.cryogenic_plant_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:cryogenic_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.cryogenic_plant_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_cryogenic_plant"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

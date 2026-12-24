@@ -4,21 +4,16 @@ import com.beyondentropy.entropicresearch.EntropicResearch;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlockEntity;
 import com.beyondentropy.entropicresearch.machine.MachineState;
-import com.beyondentropy.entropicresearch.machine.upgrade.IUpgradeableMachine;
 import com.beyondentropy.entropicresearch.machine.generator.SolidGeneratorBlockEntity;
 import com.beyondentropy.entropicresearch.machine.pump.WaterPumpBlockEntity;
 import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineBlockEntity;
+import com.beyondentropy.entropicresearch.machine.upgrade.IUpgradeableMachine;
 import com.beyondentropy.entropicresearch.machine.washer.FluidWasherBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControllerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
+import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import com.beyondentropy.entropicresearch.research.ERResearches;
 import com.beyondentropy.entropicresearch.research.ResearchBenchBlock;
 import com.beyondentropy.entropicresearch.research.ResearchBenchBlockEntity;
@@ -41,9 +36,9 @@ import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
 /**
- * Plugin Jade d'Entropic Research (ART-11) :
- * Affiche en direct l'état diagnostique, la progression, la température, la formation multiblock
- * et la production FE/vapeur quand on regarde n'importe quelle machine du mod.
+ * Plugin Jade d'Entropic Research (ART-11 / Phase A.5) :
+ * Affiche en direct l'état diagnostique, la progression, la température, la formation multiblock,
+ * le grade structurel ({@link StructuralTier}) et la production FE/vapeur.
  */
 @WailaPlugin
 public final class ERJadePlugin implements IWailaPlugin {
@@ -52,20 +47,13 @@ public final class ERJadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, AbstractMachineBlockEntity.class);
+        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, AbstractMultiblockControllerBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, FluidWasherBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ChemicalReactorBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, SolidGeneratorBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, SteamBoilerBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, SteamTurbineBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, WaterPumpBlockEntity.class);
-        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, BlastFurnaceControllerBlockEntity.class);
-        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, DistillationTowerBlockEntity.class);
-        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, CleanroomBlockEntity.class);
-        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ConvergenceChamberBlockEntity.class);
-        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, PlasmaSynthesizerBlockEntity.class);
-        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, EntropyReverserBlockEntity.class);
-        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, FusionChamberBlockEntity.class);
-        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ExtremeAssemblerBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ResearchBenchBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, EntropicSieveBlockEntity.class);
     }
@@ -88,7 +76,9 @@ public final class ERJadePlugin implements IWailaPlugin {
         @Override
         public void appendServerData(CompoundTag tag, BlockAccessor accessor) {
             BlockEntity be = accessor.getBlockEntity();
-            if (be instanceof AbstractMachineBlockEntity<?> machine) {
+            if (be instanceof IMultiblockController multiblock) {
+                multiblock.appendJadeData(tag);
+            } else if (be instanceof AbstractMachineBlockEntity<?> machine) {
                 tag.putInt("er_state", machine.getMachineState().ordinal());
                 tag.putInt("er_progress", machine.getProgress());
                 tag.putInt("er_max_progress", machine.getMaxProgress());
@@ -115,48 +105,6 @@ public final class ERJadePlugin implements IWailaPlugin {
                 tag.putBoolean("er_pump_active", pump.isActive());
                 tag.putInt("er_pump_rate", pump.isActive() ? WaterPumpBlockEntity.WATER_PER_TICK : 0);
                 tag.putInt("er_pump_water", pump.getWaterAmount());
-            } else if (be instanceof BlastFurnaceControllerBlockEntity bf) {
-                tag.putBoolean("er_formed", bf.isFormed());
-                tag.putInt("er_temp", bf.getTemperature());
-                tag.putInt("er_max_temp", BlastFurnaceControllerBlockEntity.MAX_TEMP);
-                tag.putInt("er_state", bf.getMachineState().ordinal());
-                tag.putInt("er_progress", bf.getProgress());
-                tag.putInt("er_max_progress", bf.getMaxProgress());
-            } else if (be instanceof DistillationTowerBlockEntity tower) {
-                tag.putBoolean("er_formed", tower.isFormed());
-                tag.putInt("er_state", tower.getMachineState().ordinal());
-                tag.putInt("er_progress", tower.getProgress());
-                tag.putInt("er_max_progress", tower.getMaxProgress());
-            } else if (be instanceof CleanroomBlockEntity cleanroom) {
-                tag.putBoolean("er_formed", cleanroom.isFormed());
-                tag.putInt("er_state", cleanroom.getMachineState().ordinal());
-                tag.putInt("er_progress", cleanroom.getProgress());
-                tag.putInt("er_max_progress", cleanroom.getMaxProgress());
-            } else if (be instanceof ConvergenceChamberBlockEntity chamber) {
-                tag.putBoolean("er_formed", chamber.isFormed());
-                tag.putInt("er_state", chamber.getMachineState().ordinal());
-                tag.putInt("er_progress", chamber.getProgress());
-                tag.putInt("er_max_progress", chamber.getMaxProgress());
-            } else if (be instanceof PlasmaSynthesizerBlockEntity plasma) {
-                tag.putBoolean("er_formed", plasma.isFormed());
-                tag.putInt("er_state", plasma.getMachineState().ordinal());
-                tag.putInt("er_progress", plasma.getProgress());
-                tag.putInt("er_max_progress", plasma.getMaxProgress());
-            } else if (be instanceof EntropyReverserBlockEntity reverser) {
-                tag.putBoolean("er_formed", reverser.isFormed());
-                tag.putInt("er_state", reverser.getMachineState().ordinal());
-                tag.putInt("er_progress", reverser.getProgress());
-                tag.putInt("er_max_progress", reverser.getMaxProgress());
-            } else if (be instanceof FusionChamberBlockEntity fusion) {
-                tag.putBoolean("er_formed", fusion.isFormed());
-                tag.putInt("er_state", fusion.getMachineState().ordinal());
-                tag.putInt("er_progress", fusion.getProgress());
-                tag.putInt("er_max_progress", fusion.getMaxProgress());
-            } else if (be instanceof ExtremeAssemblerBlockEntity extreme) {
-                tag.putBoolean("er_formed", extreme.isFormed());
-                tag.putInt("er_state", extreme.getMachineState().ordinal());
-                tag.putInt("er_progress", extreme.getProgress());
-                tag.putInt("er_max_progress", extreme.getMaxProgress());
             } else if (be instanceof ResearchBenchBlockEntity bench) {
                 tag.putInt("er_research_idx", bench.getSelectedIndex());
                 tag.putBoolean("er_researching", bench.isResearching());
@@ -190,6 +138,16 @@ public final class ERJadePlugin implements IWailaPlugin {
                 tooltip.add(Component.translatable(
                         formed ? "jade.entropic_research.formed" : "jade.entropic_research.incomplete"
                 ).withStyle(formed ? ChatFormatting.GREEN : ChatFormatting.RED));
+            }
+
+            if (data.contains("er_tier")) {
+                StructuralTier tier = StructuralTier.byLevel(data.getInt("er_tier"));
+                if (tier != StructuralTier.NONE) {
+                    tooltip.add(Component.translatable(
+                            "jade.entropic_research.structural_tier",
+                            Component.translatable(tier.translationKey())
+                    ).withStyle(ChatFormatting.AQUA));
+                }
             }
 
             if (data.contains("er_temp")) {
@@ -242,10 +200,16 @@ public final class ERJadePlugin implements IWailaPlugin {
                     case WORKING -> ChatFormatting.GREEN;
                     case BLOCKED_OUTPUT -> ChatFormatting.GOLD;
                     case NO_ENERGY -> ChatFormatting.RED;
+                    case BOOTING -> ChatFormatting.AQUA;
                     case IDLE -> ChatFormatting.GRAY;
                 };
                 tooltip.add(Component.translatable("jade.entropic_research.status",
                         Component.translatable(state.translationKey())).withStyle(color));
+            }
+
+            if (data.contains("er_boot_pct")) {
+                tooltip.add(Component.translatable("jade.entropic_research.booting", data.getInt("er_boot_pct"))
+                        .withStyle(ChatFormatting.AQUA));
             }
 
             if (data.contains("er_max_progress")) {

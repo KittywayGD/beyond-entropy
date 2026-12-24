@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "entropic_research:block/bioreactor_front_on",
+    "side": "entropic_research:block/bioreactor_side",
+    "top": "entropic_research:block/bioreactor_top"
+  }
+}

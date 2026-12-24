@@ -1,0 +1,49 @@
+{
+  "type": "entropic_research:bioreactor_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:genetic_matrix"
+    }
+  },
+  "energy_per_tick": 24576,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:arcane_biomass"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:liquid_nitrogen"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:nitrogen_gas"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:bioactive_composite"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:coal_block"
+      }
+    }
+  ],
+  "min_tier": 4,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:nanocarbon_lattice"
+      }
+    }
+  ]
+}

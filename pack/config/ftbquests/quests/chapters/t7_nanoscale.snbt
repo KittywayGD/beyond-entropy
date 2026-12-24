@@ -510,5 +510,109 @@
 			x: 2.5d
 			y: 4.75d
 		}
+		{
+			dependencies: ["200000000000070D"]
+			icon: {
+				id: "entropic_research:accelerator_controller"
+			}
+			id: "20000000000C0701"
+			rewards: [
+				{
+					count: 4
+					id: "400000000C070101"
+					item: {
+						count: 1
+						id: "entropic_research:isotopic_target"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C070102"
+					type: "xp"
+					xp: 1400
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "entropic_research:t7/particle_accelerator_formed"
+					criterion: ""
+					id: "300000000C070101"
+					type: "advancement"
+				}
+				{
+					id: "300000000C070102"
+					item: {
+						count: 1
+						id: "entropic_research:accelerator_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000C070103"
+					item: {
+						count: 1
+						id: "entropic_research:accelerator_core"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000C070104"
+					item: {
+						count: 1
+						id: "entropic_research:transmutation_catalyst"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["20000000000C0701"]
+			icon: {
+				id: "entropic_research:exotic_isotope"
+			}
+			id: "20000000000C0702"
+			rewards: [
+				{
+					count: 4
+					id: "400000000C070201"
+					item: {
+						count: 1
+						id: "entropic_research:exotic_isotope"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C070202"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "300000000C070201"
+					item: {
+						count: 1
+						id: "entropic_research:exotic_isotope"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000C070202"
+					item: {
+						count: 1
+						id: "entropic_research:superconducting_magnet"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 6.75d
+		}
 	]
 }

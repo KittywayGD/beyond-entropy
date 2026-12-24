@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:industrial_steel_casing"
+    },
+    "E": {
+      "item": "entropic_research:engineering_polymer"
+    },
+    "H": {
+      "item": "entropic_research:high_temp_seal"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SHS",
+    "ECE",
+    "SHS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:reinforced_alloy_casing"
+  }
+}

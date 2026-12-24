@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t3/distillation_tower_formed",
+  "criteria": {
+    "formed_petrochemical_complex": {
+      "conditions": {
+        "multiblock_id": "petrochemical_complex"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.petrochemical_complex_formed.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:petrochemical_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.petrochemical_complex_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_petrochemical_complex"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

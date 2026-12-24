@@ -1302,5 +1302,166 @@
 			x: -0.5d
 			y: 6.25d
 		}
+		{
+			dependencies: ["2000000000000308"]
+			id: "20000000000B0301"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "400000000B030101"
+					item: {
+						count: 1
+						id: "entropic_research:industrial_steel_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000B030102"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					id: "300000000B030101"
+					item: {
+						count: 1
+						id: "entropic_research:petrochemical_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "300000000B030102"
+					item: {
+						count: 1
+						id: "entropic_research:petrochemical_core"
+					}
+					type: "item"
+				}
+				{
+					advancement: "entropic_research:t3/petrochemical_complex_formed"
+					criterion: ""
+					id: "300000000B030103"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 8.5d
+		}
+		{
+			dependencies: ["20000000000B0301"]
+			id: "20000000000B0302"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "400000000B030201"
+					item: {
+						count: 1
+						id: "entropic_research:engineering_polymer"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000B030202"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [
+				{
+					id: "300000000B030201"
+					item: {
+						count: 1
+						id: "entropic_research:catalytic_bed"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000B030202"
+					item: {
+						count: 1
+						id: "entropic_research:catalytic_membrane"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000B030203"
+					item: {
+						count: 1
+						id: "entropic_research:etching_acid_bucket"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "300000000B030204"
+					item: {
+						count: 1
+						id: "entropic_research:engineering_polymer"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 8.5d
+		}
+		{
+			dependencies: ["20000000000B0302"]
+			id: "20000000000B0303"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "400000000B030301"
+					item: {
+						count: 1
+						id: "entropic_research:titanium_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000B030302"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 16L
+					id: "300000000B030301"
+					item: {
+						count: 1
+						id: "entropic_research:reinforced_alloy_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000B030302"
+					item: {
+						count: 1
+						id: "entropic_research:titanium_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000B030303"
+					item: {
+						count: 1
+						id: "entropic_research:high_purity_silicon_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 8.5d
+		}
 	]
 }

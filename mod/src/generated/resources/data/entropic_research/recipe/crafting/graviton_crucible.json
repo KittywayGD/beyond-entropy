@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "entropic_research:stellar_emitter"
+    },
+    "I": {
+      "item": "entropic_research:exotic_isotope"
+    },
+    "M": {
+      "item": "entropic_research:superconducting_magnet"
+    },
+    "O": {
+      "item": "entropic_research:orbital_alloy_t8"
+    }
+  },
+  "pattern": [
+    "OMO",
+    "EIE",
+    "OMO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:graviton_crucible"
+  }
+}

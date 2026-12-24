@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:superconducting_casing"
+    },
+    "K": {
+      "item": "entropic_research:accelerator_core"
+    },
+    "M": {
+      "item": "entropic_research:superconducting_magnet"
+    },
+    "N": {
+      "item": "entropic_research:nano_processor_t7"
+    }
+  },
+  "pattern": [
+    "CNC",
+    "MKM",
+    "CNC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:accelerator_controller"
+  }
+}

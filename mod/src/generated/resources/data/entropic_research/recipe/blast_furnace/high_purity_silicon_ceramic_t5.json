@@ -1,0 +1,27 @@
+{
+  "type": "entropic_research:blast_furnace",
+  "duration": 180,
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "c:dusts/silicon"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "c:dusts/titanium"
+      }
+    }
+  ],
+  "min_temperature": 2000,
+  "min_tier": 3,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:high_purity_silicon_ingot"
+      }
+    }
+  ]
+}

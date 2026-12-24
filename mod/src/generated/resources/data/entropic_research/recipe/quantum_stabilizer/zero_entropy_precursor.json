@@ -1,0 +1,44 @@
+{
+  "type": "entropic_research:quantum_stabilization",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:spacetime_anchor"
+    }
+  },
+  "duration": 440,
+  "energy_per_tick": 1048576,
+  "fluid_inputs": [
+    {
+      "amount": 4000,
+      "id": "entropic_research:temporal_fluid"
+    },
+    {
+      "amount": 2000,
+      "id": "entropic_research:quark_plasma"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:stabilized_spacetime_defect"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:degenerate_matter"
+      }
+    }
+  ],
+  "min_tier": 6,
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:zero_entropy_crystal"
+      }
+    }
+  ]
+}

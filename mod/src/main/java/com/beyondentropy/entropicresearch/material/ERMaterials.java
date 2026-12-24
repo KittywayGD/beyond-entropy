@@ -73,6 +73,22 @@ public final class ERMaterials {
             MaterialForm.DUST, MaterialForm.INGOT, MaterialForm.PLATE
     );
 
+    // --- Phase B (T3-T6) : Métallurgie haute température & revêtements évolutifs ---
+    public static final MaterialEntry TITANIUM = register(
+            "titanium", "Titanium", "Titane", 3, MapColor.COLOR_LIGHT_BLUE,
+            MaterialForm.INGOT, MaterialForm.NUGGET, MaterialForm.DUST,
+            MaterialForm.PLATE, MaterialForm.ROD, MaterialForm.GEAR,
+            MaterialForm.STORAGE_BLOCK
+    );
+
+    // --- Phase C (T6-T9) : Cryogénie, supraconductivité & physique des particules ---
+    public static final MaterialEntry SUPERCONDUCTOR_ALLOY = register(
+            "superconductor_alloy", "Superconducting Alloy", "Alliage supraconducteur", 3, MapColor.COLOR_CYAN,
+            MaterialForm.INGOT, MaterialForm.NUGGET, MaterialForm.DUST,
+            MaterialForm.PLATE, MaterialForm.ROD, MaterialForm.GEAR,
+            MaterialForm.STORAGE_BLOCK
+    );
+
     private ERMaterials() {}
 
     private static MaterialEntry register(

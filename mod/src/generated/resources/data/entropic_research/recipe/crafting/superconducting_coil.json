@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:copper_coil"
+    },
+    "I": {
+      "item": "entropic_research:multilayer_insulation"
+    },
+    "R": {
+      "tag": "c:rods/superconductor_alloy"
+    }
+  },
+  "pattern": [
+    "RIR",
+    "ICI",
+    "RIR"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:superconducting_coil"
+  }
+}

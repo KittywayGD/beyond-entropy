@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:superconducting_casing"
+    },
+    "G": {
+      "item": "entropic_research:graviton_crucible"
+    },
+    "N": {
+      "item": "entropic_research:stellar_navigation_core_t8"
+    },
+    "X": {
+      "item": "entropic_research:exotic_forge_core"
+    }
+  },
+  "pattern": [
+    "CNC",
+    "GXG",
+    "CNC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:exotic_forge_controller"
+  }
+}

@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.recipe;
 
+import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -15,6 +16,7 @@ public final class BlastFurnaceRecipeBuilder {
     private final List<ChanceOutput> outputs = new ArrayList<>();
     private int durationTicks = 160;
     private int minTemperature = 900;
+    private StructuralTier minTier = StructuralTier.NONE;
 
     public static BlastFurnaceRecipeBuilder create() {
         return new BlastFurnaceRecipeBuilder();
@@ -45,8 +47,13 @@ public final class BlastFurnaceRecipeBuilder {
         return this;
     }
 
+    public BlastFurnaceRecipeBuilder minTier(StructuralTier tier) {
+        this.minTier = tier;
+        return this;
+    }
+
     public void save(RecipeOutput output, ResourceLocation id) {
-        BlastFurnaceRecipe recipe = new BlastFurnaceRecipe(inputs, outputs, durationTicks, minTemperature);
+        BlastFurnaceRecipe recipe = new BlastFurnaceRecipe(inputs, outputs, durationTicks, minTemperature, minTier);
         output.accept(id, recipe, null);
     }
 }

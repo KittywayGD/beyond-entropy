@@ -1,0 +1,40 @@
+{
+  "type": "entropic_research:cryogenic_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:catalytic_membrane"
+    }
+  },
+  "duration": 200,
+  "energy_per_tick": 4096,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "entropic_research:liquid_nitrogen"
+  },
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:liquid_helium"
+    },
+    {
+      "amount": 1000,
+      "id": "entropic_research:nitrogen_gas"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:glowstone_dust"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "minecraft:quartz"
+      }
+    }
+  ],
+  "min_tier": 3
+}

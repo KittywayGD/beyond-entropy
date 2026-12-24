@@ -1,0 +1,57 @@
+# Beyond Entropy — Configuration RustOpt
+# Optimisée pour Skyblock expert technomagique (AE2, Productive Bees, Ars Nouveau, Botania, Mekanism, Draconic Evolution)
+
+[general]
+	enabled = true
+	minEntitiesThreshold = 256
+	rayonThreads = 0
+
+[physics]
+	spatialCellSize = 2.0
+	pushStrength = 0.05
+	velocityDamping = 0.0
+	maxImpulse = 1.5
+	enableCrammingDamage = true
+
+[compat]
+	enableNuclearRadiationAccel = true
+	enableAe2Accel = true
+	ae2CacheRefreshIntervalTicks = 1
+
+[clientRender]
+	enableClientRenderAccel = true
+	entityCulling = true
+	entityMaxDistance = 96.0
+	shadowMaxDistance = 16.0
+	minAngularSize = 0.008
+	closeProtectDistance = 8.0
+	maxEntitiesPerCell = 20
+	blockEntityCulling = true
+	blockEntityMaxDistance = 64.0
+	particleCulling = true
+	particleMaxDistance = 48.0
+	maxParticlesPerFrame = 1500
+	hudEnabledByDefault = false
+	hudPosition = "TOP_LEFT"
+
+[chunkLoading]
+	enableChunkPrioritizer = true
+	soloMaxChunksPerTick = 16
+	directionalLookBias = 1.5
+	immediateChunkRadius = 3.0
+
+[aiThrottle]
+	enableAiThrottle = true
+	nearDistance = 32.0
+	farDistance = 64.0
+	midIntervalTicks = 2
+	farIntervalTicks = 4
+	# Protège les mobs utilitaires d'automatisation (Starbuncles/Drygmys/Whirlisprigs Ars Nouveau, abeilles Productive Bees)
+	protectedNamespaces = ["ars_nouveau", "productivebees"]
+
+[itemMerge]
+	enableItemXpMerge = true
+	minEntityCount = 16
+	# Rayon modéré pour préserver les crafts au sol (Botania Mana Pool / Runic Altar, AE2 Fluix, Productive Bees centrifuge)
+	itemMergeRadius = 0.75
+	xpMergeRadius = 1.5

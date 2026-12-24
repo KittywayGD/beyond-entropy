@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.multiblock.port;
 
+import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,12 +12,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Port générique d'entrée ou de sortie d'items pour tous les multiblocks (MACH-10).
+ * Port générique d'entrée ou de sortie d'items pour tous les multiblocks (MACH-10 / Phase A.5).
+ * En mode ITEM_OUTPUT, pousse automatiquement ses sorties vers les inventaires / Pattern Providers AE2 adjacents.
  */
 public final class MultiblockPortBlockEntity extends BlockEntity {
     public enum PortMode {
@@ -54,6 +58,44 @@ public final class MultiblockPortBlockEntity extends BlockEntity {
 
     public IItemHandler getExternalItemHandler(@Nullable Direction side) {
         return externalHandler;
+    }
+
+    public void serverTick(Level level, BlockPos pos) {
+        if (level.isClientSide || mode != PortMode.ITEM_OUTPUT) {
+            return;
+        }
+        if ((level.getGameTime() % 8L) != 0L) {
+            return;
+        }
+        boolean hasAny = false;
+        for (int s = 0; s < SLOT_COUNT; s++) {
+            if (!inventory.getStackInSlot(s).isEmpty()) {
+                hasAny = true;
+                break;
+            }
+        }
+        if (!hasAny) {
+            return;
+        }
+        for (Direction dir : Direction.values()) {
+            BlockPos adj = pos.relative(dir);
+            BlockEntity adjBe = level.getBlockEntity(adj);
+            if (adjBe instanceof MultiblockPortBlockEntity || adjBe instanceof IMultiblockController) {
+                continue;
+            }
+            IItemHandler target = level.getCapability(Capabilities.ItemHandler.BLOCK, adj, dir.getOpposite());
+            if (target == null) {
+                continue;
+            }
+            for (int slot = 0; slot < SLOT_COUNT; slot++) {
+                ItemStack stack = inventory.getStackInSlot(slot);
+                if (stack.isEmpty()) continue;
+                ItemStack rem = ItemHandlerHelper.insertItemStacked(target, stack.copy(), false);
+                if (rem.getCount() != stack.getCount()) {
+                    inventory.setStackInSlot(slot, rem);
+                }
+            }
+        }
     }
 
     public void dropContents(Level level, BlockPos pos) {

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/superconductor_alloy"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "entropic_research:superconductor_alloy_ingot"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:ceramic_composite_casing"
+    },
+    "I": {
+      "item": "entropic_research:multilayer_insulation"
+    },
+    "P": {
+      "tag": "c:plates/superconductor_alloy"
+    },
+    "S": {
+      "item": "entropic_research:superconducting_coil"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "SCS",
+    "PIP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:superconducting_casing"
+  }
+}

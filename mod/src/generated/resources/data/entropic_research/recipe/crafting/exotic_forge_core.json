@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "entropic_research:stellar_emitter"
+    },
+    "M": {
+      "item": "entropic_research:superconducting_magnet"
+    },
+    "S": {
+      "item": "entropic_research:singularity_conduit_t6"
+    },
+    "V": {
+      "item": "entropic_research:vacuum_chamber"
+    }
+  },
+  "pattern": [
+    "EME",
+    "VSV",
+    "EME"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:exotic_forge_core"
+  }
+}

@@ -11,14 +11,21 @@ import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlock;
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerBlock;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineBlock;
 import com.beyondentropy.entropicresearch.machine.washer.FluidWasherBlock;
+import com.beyondentropy.entropicresearch.multiblock.accelerator.ParticleAcceleratorControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.bioreactor.BioreactorControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.cryogenic.CryogenicControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.exoticforge.ExoticForgeControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.petrochemical.PetrochemicalControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.photolithography.PhotolithographyControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumStabilizerControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
@@ -255,6 +262,178 @@ public final class ERBlocks {
                     .strength(4.5F, 8.0F)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL))
+    );
+
+    // Phase B — Revêtements structurels évolutifs (T3 / T5) & Multiblocks Pétrochimie / Photolithographie
+    public static final DeferredBlock<Block> REINFORCED_ALLOY_CASING = registerBlockWithItem(
+            "reinforced_alloy_casing",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(5.0F, 10.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<Block> CERAMIC_COMPOSITE_CASING = registerBlockWithItem(
+            "ceramic_composite_casing",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(5.5F, 12.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE))
+    );
+
+    public static final DeferredBlock<Block> PETROCHEMICAL_CORE = registerBlockWithItem(
+            "petrochemical_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(5.0F, 10.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 9)
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<PetrochemicalControllerBlock> PETROCHEMICAL_CONTROLLER = registerBlockWithItem(
+            "petrochemical_controller",
+            () -> new PetrochemicalControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(5.0F, 10.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<Block> PHOTOLITHOGRAPHY_CORE = registerBlockWithItem(
+            "photolithography_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(5.0F, 12.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 14)
+                    .sound(SoundType.AMETHYST))
+    );
+
+    public static final DeferredBlock<PhotolithographyControllerBlock> PHOTOLITHOGRAPHY_CONTROLLER = registerBlockWithItem(
+            "photolithography_controller",
+            () -> new PhotolithographyControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(5.0F, 12.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    // Phase C — Revêtement supraconducteur T7 & Multiblocks Cryogénie / Bioréacteur / Accélérateur
+    public static final DeferredBlock<Block> SUPERCONDUCTING_CASING = registerBlockWithItem(
+            "superconducting_casing",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(6.0F, 16.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK))
+    );
+
+    public static final DeferredBlock<Block> CRYOGENIC_CORE = registerBlockWithItem(
+            "cryogenic_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.ICE)
+                    .strength(5.5F, 12.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 11)
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<CryogenicControllerBlock> CRYOGENIC_CONTROLLER = registerBlockWithItem(
+            "cryogenic_controller",
+            () -> new CryogenicControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(5.5F, 12.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<Block> BIOREACTOR_CORE = registerBlockWithItem(
+            "bioreactor_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.EMERALD)
+                    .strength(5.5F, 14.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 12)
+                    .sound(SoundType.AMETHYST))
+    );
+
+    public static final DeferredBlock<BioreactorControllerBlock> BIOREACTOR_CONTROLLER = registerBlockWithItem(
+            "bioreactor_controller",
+            () -> new BioreactorControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(5.5F, 14.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<Block> ACCELERATOR_CORE = registerBlockWithItem(
+            "accelerator_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(6.5F, 20.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 15)
+                    .sound(SoundType.NETHERITE_BLOCK))
+    );
+
+    public static final DeferredBlock<ParticleAcceleratorControllerBlock> ACCELERATOR_CONTROLLER = registerBlockWithItem(
+            "accelerator_controller",
+            () -> new ParticleAcceleratorControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(6.5F, 20.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK))
+    );
+
+    // Phase D — Revêtement draconique T9 & Multiblocks Forge de matière exotique / Stabilisateur quantique
+    public static final DeferredBlock<Block> DRACONIC_CASING = registerBlockWithItem(
+            "draconic_casing",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(7.0F, 26.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK))
+    );
+
+    public static final DeferredBlock<Block> EXOTIC_FORGE_CORE = registerBlockWithItem(
+            "exotic_forge_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .strength(7.0F, 26.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 15)
+                    .sound(SoundType.NETHERITE_BLOCK))
+    );
+
+    public static final DeferredBlock<ExoticForgeControllerBlock> EXOTIC_FORGE_CONTROLLER = registerBlockWithItem(
+            "exotic_forge_controller",
+            () -> new ExoticForgeControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(7.0F, 26.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK))
+    );
+
+    public static final DeferredBlock<Block> QUANTUM_STABILIZER_CORE = registerBlockWithItem(
+            "quantum_stabilizer_core",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(8.0F, 34.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> 15)
+                    .sound(SoundType.AMETHYST))
+    );
+
+    public static final DeferredBlock<QuantumStabilizerControllerBlock> QUANTUM_STABILIZER_CONTROLLER = registerBlockWithItem(
+            "quantum_stabilizer_controller",
+            () -> new QuantumStabilizerControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(8.0F, 34.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK))
     );
 
     public static final DeferredBlock<Block> ARCANE_CASING = registerBlockWithItem(

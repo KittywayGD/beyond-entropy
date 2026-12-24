@@ -24,12 +24,6 @@ public abstract class AbstractProcessingRecipe implements Recipe<MachineRecipeIn
             int durationTicks,
             int energyPerTick
     ) {
-        if (inputs.isEmpty()) {
-            throw new IllegalArgumentException("Processing recipe must have at least one input");
-        }
-        if (outputs.isEmpty()) {
-            throw new IllegalArgumentException("Processing recipe must have at least one output");
-        }
         if (durationTicks <= 0) {
             throw new IllegalArgumentException("durationTicks must be > 0");
         }
@@ -86,7 +80,7 @@ public abstract class AbstractProcessingRecipe implements Recipe<MachineRecipeIn
 
     @Override
     public ItemStack assemble(MachineRecipeInput input, HolderLookup.Provider registries) {
-        return outputs.getFirst().stack().copy();
+        return outputs.isEmpty() ? ItemStack.EMPTY : outputs.getFirst().stack().copy();
     }
 
     @Override
@@ -96,7 +90,7 @@ public abstract class AbstractProcessingRecipe implements Recipe<MachineRecipeIn
 
     @Override
     public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return outputs.getFirst().stack().copy();
+        return outputs.isEmpty() ? ItemStack.EMPTY : outputs.getFirst().stack().copy();
     }
 
     @Override

@@ -57,6 +57,14 @@ pack/options.txt
 *.swo
 *~
 
+# === Rust / RustOpt Native Artifacts ===
+rustopt/rust-core/target/
+rustopt/src/main/resources/natives/
+rustopt/run/
+rustopt/repo/
+rustopt/dist-natives/
+rustopt/downloaded-natives/
+
 # === OS ===
 .DS_Store
 Thumbs.db

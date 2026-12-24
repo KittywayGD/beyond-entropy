@@ -1,0 +1,43 @@
+{
+  "type": "entropic_research:quantum_stabilization",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:spacetime_anchor"
+    }
+  },
+  "duration": 280,
+  "fluid_inputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:temporal_fluid"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:quark_plasma"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:exotic_alloy_ingot"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:chaotic_matrix"
+      }
+    }
+  ],
+  "min_tier": 5,
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:degenerate_matter"
+      }
+    }
+  ]
+}

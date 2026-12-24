@@ -1,0 +1,29 @@
+{
+  "type": "entropic_research:cleanroom_fabrication",
+  "duration": 140,
+  "fluid_input": {
+    "amount": 250,
+    "id": "entropic_research:purified_coolant"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:silicon_wafer"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "entropic_research:engineering_polymer"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:polished_wafer"
+      }
+    }
+  ]
+}

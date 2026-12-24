@@ -1,0 +1,50 @@
+{
+  "type": "entropic_research:photolithography",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:photomask_arcane"
+    }
+  },
+  "duration": 180,
+  "energy_per_tick": 1024,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:photoresist_resin"
+    },
+    {
+      "amount": 250,
+      "id": "entropic_research:etching_acid"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 250,
+      "id": "entropic_research:chemical_solvent"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "item": "entropic_research:polished_wafer"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:engineering_polymer"
+      }
+    }
+  ],
+  "min_tier": 3,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:arcane_substrate"
+      }
+    }
+  ]
+}

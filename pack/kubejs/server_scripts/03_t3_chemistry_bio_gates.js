@@ -35,4 +35,49 @@ ServerEvents.recipes(event => {
         event.replaceInput({ id: 'hostilenetworks:framework' }, 'minecraft:smooth_stone', 'entropic_research:polymer_sheet')
         console.info('[Beyond Entropy] Hostile Neural Networks T3 framework integration applied.')
     }
+
+    // =========================================================================
+    // 5. Phase B — Synergies Complexe pétrochimique (Mekanism HDPE & Ad Astra Fuel)
+    // =========================================================================
+    if (Platform.isLoaded('mekanism')) {
+        event.custom({
+            type: 'entropic_research:petrochemical_processing',
+            duration: 180,
+            energy_per_tick: 384,
+            min_tier: 2,
+            catalyst: { ingredient: { item: 'entropic_research:catalytic_bed' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:engineering_polymer' }, count: 2 },
+                { ingredient: { item: 'mekanism:substrate' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:cracked_hydrocarbon', amount: 500 },
+                { id: 'entropic_research:chemical_solvent', amount: 250 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:lubricant_oil', amount: 250 }
+            ],
+            outputs: [
+                { item: { id: 'mekanism:hdpe_pellet', count: 8 } }
+            ]
+        }).id('beyond_entropy:phase_b/petrochemical_mek_hdpe')
+    }
+
+    if (Platform.isLoaded('ad_astra')) {
+        event.custom({
+            type: 'entropic_research:petrochemical_processing',
+            duration: 160,
+            energy_per_tick: 320,
+            min_tier: 2,
+            catalyst: { ingredient: { item: 'entropic_research:catalytic_bed' } },
+            fluid_inputs: [
+                { id: 'entropic_research:cracked_hydrocarbon', amount: 1000 },
+                { id: 'entropic_research:chemical_solvent', amount: 500 }
+            ],
+            fluid_outputs: [
+                { id: 'ad_astra:fuel', amount: 1000 },
+                { id: 'entropic_research:lubricant_oil', amount: 250 }
+            ]
+        }).id('beyond_entropy:phase_b/petrochemical_ad_astra_fuel')
+    }
 })

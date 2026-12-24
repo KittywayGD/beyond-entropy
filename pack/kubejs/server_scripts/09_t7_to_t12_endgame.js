@@ -248,5 +248,165 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t12/heart_of_beyond_entropy')
     }
 
-    console.info('[Beyond Entropy] T7 -> T12 Endgame progression recipes applied.')
+    // =========================================================================
+    // PHASE C — Synergies Accélérateur de particules 7x3x7 (Mekanism Polonium -> Antimatière & Ad Astra)
+    // =========================================================================
+    if (hasMek) {
+        event.custom({
+            type: 'entropic_research:particle_acceleration',
+            duration: 240,
+            energy_per_tick: 98304,
+            min_tier: 4,
+            catalyst: { ingredient: { item: 'entropic_research:transmutation_catalyst' } },
+            inputs: [
+                { ingredient: { item: 'mekanism:pellet_polonium' }, count: 4 },
+                { ingredient: { item: 'entropic_research:isotopic_target' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:liquid_helium', amount: 500 },
+                { id: 'entropic_research:liquid_nitrogen', amount: 500 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:nitrogen_gas', amount: 500 }
+            ],
+            outputs: [
+                { item: { id: 'mekanism:pellet_antimatter', count: 2 } },
+                { item: { id: 'entropic_research:exotic_isotope', count: 1 } }
+            ]
+        }).id('beyond_entropy:phase_c/accelerator_polonium_antimatter')
+    }
+
+    if (hasAdAstra) {
+        event.custom({
+            type: 'entropic_research:particle_acceleration',
+            duration: 240,
+            energy_per_tick: 131072,
+            min_tier: 4,
+            catalyst: { ingredient: { item: 'entropic_research:transmutation_catalyst' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:exotic_isotope' }, count: 2 },
+                { ingredient: { item: 'ad_astra:calorite_ingot' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:liquid_helium', amount: 500 },
+                { id: 'entropic_research:liquid_nitrogen', amount: 500 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:nitrogen_gas', amount: 500 }
+            ],
+            outputs: [
+                { item: { id: 'entropic_research:orbital_alloy_t8', count: 12 } }
+            ]
+        }).id('beyond_entropy:phase_c/accelerator_orbital_alloy_calorite')
+    }
+
+    // =========================================================================
+    // PHASE D — Synergies Forge de matière exotique (T8–T9) & Stabilisateur quantique (T10–T11)
+    // =========================================================================
+    if (hasDraconic) {
+        event.custom({
+            type: 'entropic_research:exotic_forging',
+            duration: 240,
+            energy_per_tick: 262144,
+            min_tier: 5,
+            catalyst: { ingredient: { item: 'entropic_research:graviton_crucible' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:exotic_alloy_ingot' }, count: 2 },
+                { ingredient: { item: 'draconicevolution:awakened_draconium_ingot' }, count: 4 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:quark_plasma', amount: 1000 }
+            ],
+            fluid_outputs: [],
+            outputs: [
+                { item: { id: 'entropic_research:chaotic_matrix', count: 4 } }
+            ]
+        }).id('beyond_entropy:phase_d/exotic_forge_chaotic_matrix_draconic')
+
+        event.custom({
+            type: 'entropic_research:exotic_forging',
+            duration: 280,
+            energy_per_tick: 327680,
+            min_tier: 5,
+            catalyst: { ingredient: { item: 'entropic_research:graviton_crucible' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:chaotic_matrix' }, count: 2 },
+                { ingredient: { item: 'draconicevolution:chaos_shard' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:quark_plasma', amount: 1000 },
+                { id: 'entropic_research:liquid_helium', amount: 500 }
+            ],
+            fluid_outputs: [],
+            outputs: [
+                { item: { id: 'draconicevolution:chaotic_core', count: 2 } }
+            ]
+        }).id('beyond_entropy:phase_d/exotic_forge_chaotic_core_boost')
+    }
+
+    if (hasAvaritia) {
+        event.custom({
+            type: 'entropic_research:quantum_stabilization',
+            duration: 280,
+            energy_per_tick: 458752,
+            min_tier: 5,
+            catalyst: { ingredient: { item: 'entropic_research:spacetime_anchor' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:degenerate_matter' }, count: 2 },
+                { ingredient: { item: 'avaritia:crystal_matrix_ingot' }, count: 4 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:temporal_fluid', amount: 1000 },
+                { id: 'entropic_research:quark_plasma', amount: 500 }
+            ],
+            fluid_outputs: [],
+            outputs: [
+                { item: { id: 'avaritia:neutron_ingot', count: 8 } }
+            ]
+        }).id('beyond_entropy:phase_d/quantum_stabilizer_neutron_boost')
+
+        event.custom({
+            type: 'entropic_research:quantum_stabilization',
+            duration: 360,
+            energy_per_tick: 786432,
+            min_tier: 6,
+            catalyst: { ingredient: { item: 'entropic_research:spacetime_anchor' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:stabilized_spacetime_defect' }, count: 2 },
+                { ingredient: { item: 'avaritia:eternal_singularity' }, count: 1 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:temporal_fluid', amount: 2000 },
+                { id: 'entropic_research:quark_plasma', amount: 1000 }
+            ],
+            fluid_outputs: [],
+            outputs: [
+                { item: { id: 'avaritia:infinity_catalyst', count: 2 } }
+            ]
+        }).id('beyond_entropy:phase_d/quantum_stabilizer_infinity_catalyst')
+    }
+
+    if (hasOmni) {
+        event.custom({
+            type: 'entropic_research:quantum_stabilization',
+            duration: 280,
+            energy_per_tick: 458752,
+            min_tier: 5,
+            catalyst: { ingredient: { item: 'entropic_research:spacetime_anchor' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:degenerate_matter' }, count: 2 },
+                { ingredient: { item: 'entropic_research:exotic_alloy_ingot' }, count: 4 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:temporal_fluid', amount: 1000 },
+                { id: 'entropic_research:liquid_helium', amount: 500 }
+            ],
+            fluid_outputs: [],
+            outputs: [
+                { item: { id: 'molecularmanipulator:star_marrow_crystal', count: 4 } }
+            ]
+        }).id('beyond_entropy:phase_d/quantum_stabilizer_star_marrow')
+    }
+
+    console.info('[Beyond Entropy] T7 -> T12 Endgame + Phase C/D progression recipes applied.')
 })

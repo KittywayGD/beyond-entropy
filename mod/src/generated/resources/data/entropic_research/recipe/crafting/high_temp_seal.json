@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "E": {
+      "item": "entropic_research:engineering_polymer"
+    },
+    "S": {
+      "tag": "c:rods/steel"
+    }
+  },
+  "pattern": [
+    "EBE",
+    "BSB",
+    "EBE"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:high_temp_seal"
+  }
+}

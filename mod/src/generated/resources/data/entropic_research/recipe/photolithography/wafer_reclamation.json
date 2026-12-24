@@ -1,0 +1,51 @@
+{
+  "type": "entropic_research:photolithography",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:lithography_mask"
+    }
+  },
+  "duration": 140,
+  "energy_per_tick": 320,
+  "fluid_inputs": [
+    {
+      "amount": 250,
+      "id": "entropic_research:etching_acid"
+    },
+    {
+      "amount": 250,
+      "id": "entropic_research:purified_coolant"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 250,
+      "id": "entropic_research:chemical_solvent"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:etched_wafer"
+      }
+    }
+  ],
+  "min_tier": 3,
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:silicon_wafer"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "entropic_research:high_purity_silicon_ingot"
+      }
+    }
+  ]
+}

@@ -145,6 +145,61 @@ public final class ERCapabilities {
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.CLEANROOM.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.PETROCHEMICAL_COMPLEX.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.PHOTOLITHOGRAPHY_UNIT.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.CRYOGENIC_PLANT.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.TECHNOMAGIC_BIOREACTOR.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.PARTICLE_ACCELERATOR.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.EXOTIC_MATTER_FORGE.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.QUANTUM_STABILIZER.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.CONVERGENCE_CHAMBER.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.PLASMA_SYNTHESIZER.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.ENTROPY_REVERSER.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.FUSION_CHAMBER.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
         );

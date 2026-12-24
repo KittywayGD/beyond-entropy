@@ -5,12 +5,19 @@ import com.beyondentropy.entropicresearch.advancement.MultiblockFormedTrigger;
 import com.beyondentropy.entropicresearch.advancement.ResearchCompletedTrigger;
 import com.beyondentropy.entropicresearch.material.ERMaterials;
 import com.beyondentropy.entropicresearch.material.MaterialForm;
+import com.beyondentropy.entropicresearch.multiblock.accelerator.ParticleAcceleratorBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.bioreactor.BioreactorBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.cryogenic.CryogenicPlantBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.exoticforge.ExoticForgeBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.petrochemical.PetrochemicalComplexBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.photolithography.PhotolithographyUnitBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumStabilizerBlockEntity;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERItems;
 import com.beyondentropy.entropicresearch.research.ERResearches;
@@ -192,6 +199,24 @@ public final class ERAdvancementProvider extends AdvancementProvider {
                     )
                     .save(saver, EntropicResearch.id("t3/distillation_tower_formed").toString());
 
+            Advancement.Builder.advancement()
+                    .parent(distillationFormed)
+                    .display(new DisplayInfo(
+                            new ItemStack(ERBlocks.PETROCHEMICAL_CONTROLLER.get()),
+                            Component.translatable("advancement.entropic_research.petrochemical_complex_formed.title"),
+                            Component.translatable("advancement.entropic_research.petrochemical_complex_formed.desc"),
+                            Optional.empty(),
+                            AdvancementType.GOAL,
+                            true,
+                            true,
+                            false
+                    ))
+                    .addCriterion(
+                            "formed_petrochemical_complex",
+                            MultiblockFormedTrigger.TriggerInstance.of(PetrochemicalComplexBlockEntity.MULTIBLOCK_ID)
+                    )
+                    .save(saver, EntropicResearch.id("t3/petrochemical_complex_formed").toString());
+
             AdvancementHolder cleanroomFormed = Advancement.Builder.advancement()
                     .parent(distillationFormed)
                     .display(new DisplayInfo(
@@ -209,6 +234,24 @@ public final class ERAdvancementProvider extends AdvancementProvider {
                             MultiblockFormedTrigger.TriggerInstance.of(CleanroomBlockEntity.MULTIBLOCK_ID)
                     )
                     .save(saver, EntropicResearch.id("t4/cleanroom_formed").toString());
+
+            Advancement.Builder.advancement()
+                    .parent(cleanroomFormed)
+                    .display(new DisplayInfo(
+                            new ItemStack(ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get()),
+                            Component.translatable("advancement.entropic_research.photolithography_unit_formed.title"),
+                            Component.translatable("advancement.entropic_research.photolithography_unit_formed.desc"),
+                            Optional.empty(),
+                            AdvancementType.GOAL,
+                            true,
+                            true,
+                            false
+                    ))
+                    .addCriterion(
+                            "formed_photolithography_unit",
+                            MultiblockFormedTrigger.TriggerInstance.of(PhotolithographyUnitBlockEntity.MULTIBLOCK_ID)
+                    )
+                    .save(saver, EntropicResearch.id("t4/photolithography_unit_formed").toString());
 
             AdvancementHolder siliconResearch = Advancement.Builder.advancement()
                     .parent(cleanroomFormed)
@@ -246,6 +289,24 @@ public final class ERAdvancementProvider extends AdvancementProvider {
                     )
                     .save(saver, EntropicResearch.id("t5/convergence_chamber_formed").toString());
 
+            Advancement.Builder.advancement()
+                    .parent(convergenceFormed)
+                    .display(new DisplayInfo(
+                            new ItemStack(ERBlocks.CRYOGENIC_CONTROLLER.get()),
+                            Component.translatable("advancement.entropic_research.cryogenic_plant_formed.title"),
+                            Component.translatable("advancement.entropic_research.cryogenic_plant_formed.desc"),
+                            Optional.empty(),
+                            AdvancementType.GOAL,
+                            true,
+                            true,
+                            false
+                    ))
+                    .addCriterion(
+                            "formed_cryogenic_plant",
+                            MultiblockFormedTrigger.TriggerInstance.of(CryogenicPlantBlockEntity.MULTIBLOCK_ID)
+                    )
+                    .save(saver, EntropicResearch.id("t5/cryogenic_plant_formed").toString());
+
             AdvancementHolder arcaneResearch = Advancement.Builder.advancement()
                     .parent(convergenceFormed)
                     .display(new DisplayInfo(
@@ -281,6 +342,24 @@ public final class ERAdvancementProvider extends AdvancementProvider {
                             MultiblockFormedTrigger.TriggerInstance.of(PlasmaSynthesizerBlockEntity.MULTIBLOCK_ID)
                     )
                     .save(saver, EntropicResearch.id("t6/plasma_synthesizer_formed").toString());
+
+            Advancement.Builder.advancement()
+                    .parent(plasmaFormed)
+                    .display(new DisplayInfo(
+                            new ItemStack(ERBlocks.BIOREACTOR_CONTROLLER.get()),
+                            Component.translatable("advancement.entropic_research.bioreactor_formed.title"),
+                            Component.translatable("advancement.entropic_research.bioreactor_formed.desc"),
+                            Optional.empty(),
+                            AdvancementType.GOAL,
+                            true,
+                            true,
+                            false
+                    ))
+                    .addCriterion(
+                            "formed_technomagic_bioreactor",
+                            MultiblockFormedTrigger.TriggerInstance.of(BioreactorBlockEntity.MULTIBLOCK_ID)
+                    )
+                    .save(saver, EntropicResearch.id("t6/bioreactor_formed").toString());
 
             AdvancementHolder highEnergyResearch = Advancement.Builder.advancement()
                     .parent(plasmaFormed)
@@ -318,6 +397,24 @@ public final class ERAdvancementProvider extends AdvancementProvider {
                     )
                     .save(saver, EntropicResearch.id("t7/nanoscale_photonics").toString());
 
+            Advancement.Builder.advancement()
+                    .parent(nanoResearch)
+                    .display(new DisplayInfo(
+                            new ItemStack(ERBlocks.ACCELERATOR_CONTROLLER.get()),
+                            Component.translatable("advancement.entropic_research.particle_accelerator_formed.title"),
+                            Component.translatable("advancement.entropic_research.particle_accelerator_formed.desc"),
+                            Optional.empty(),
+                            AdvancementType.CHALLENGE,
+                            true,
+                            true,
+                            false
+                    ))
+                    .addCriterion(
+                            "formed_particle_accelerator",
+                            MultiblockFormedTrigger.TriggerInstance.of(ParticleAcceleratorBlockEntity.MULTIBLOCK_ID)
+                    )
+                    .save(saver, EntropicResearch.id("t7/particle_accelerator_formed").toString());
+
             AdvancementHolder orbitalResearch = Advancement.Builder.advancement()
                     .parent(nanoResearch)
                     .display(new DisplayInfo(
@@ -335,6 +432,24 @@ public final class ERAdvancementProvider extends AdvancementProvider {
                             ResearchCompletedTrigger.TriggerInstance.of(ERResearches.INTERPLANETARY_LOGISTICS.id())
                     )
                     .save(saver, EntropicResearch.id("t8/interplanetary_logistics").toString());
+
+            Advancement.Builder.advancement()
+                    .parent(orbitalResearch)
+                    .display(new DisplayInfo(
+                            new ItemStack(ERBlocks.EXOTIC_FORGE_CONTROLLER.get()),
+                            Component.translatable("advancement.entropic_research.exotic_forge_formed.title"),
+                            Component.translatable("advancement.entropic_research.exotic_forge_formed.desc"),
+                            Optional.empty(),
+                            AdvancementType.CHALLENGE,
+                            true,
+                            true,
+                            false
+                    ))
+                    .addCriterion(
+                            "formed_exotic_matter_forge",
+                            MultiblockFormedTrigger.TriggerInstance.of(ExoticForgeBlockEntity.MULTIBLOCK_ID)
+                    )
+                    .save(saver, EntropicResearch.id("t9/exotic_forge_formed").toString());
 
             AdvancementHolder draconicResearch = Advancement.Builder.advancement()
                     .parent(orbitalResearch)
@@ -371,6 +486,24 @@ public final class ERAdvancementProvider extends AdvancementProvider {
                             ResearchCompletedTrigger.TriggerInstance.of(ERResearches.TRANSFINITE_COMPUTATION.id())
                     )
                     .save(saver, EntropicResearch.id("t10/transfinite_computation").toString());
+
+            Advancement.Builder.advancement()
+                    .parent(transfiniteResearch)
+                    .display(new DisplayInfo(
+                            new ItemStack(ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get()),
+                            Component.translatable("advancement.entropic_research.quantum_stabilizer_formed.title"),
+                            Component.translatable("advancement.entropic_research.quantum_stabilizer_formed.desc"),
+                            Optional.empty(),
+                            AdvancementType.CHALLENGE,
+                            true,
+                            true,
+                            false
+                    ))
+                    .addCriterion(
+                            "formed_quantum_stabilizer",
+                            MultiblockFormedTrigger.TriggerInstance.of(QuantumStabilizerBlockEntity.MULTIBLOCK_ID)
+                    )
+                    .save(saver, EntropicResearch.id("t10/quantum_stabilizer_formed").toString());
 
             AdvancementHolder horizonResearch = Advancement.Builder.advancement()
                     .parent(transfiniteResearch)

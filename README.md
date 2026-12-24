@@ -2,12 +2,12 @@
 
 Modpack **Skyblock expert technomagique** pour **Minecraft 1.21.1 (NeoForge)**, articulé autour du mod maison **Entropic Research** (`entropic_research`).
 
-De l'île Skyblock initiale jusqu'à l'**Inverseur d'Entropie 7×7×7**, la progression **T0 → T12** relie industrie, microélectronique en salle blanche, pétrochimie, magie (**Botania** & **Ars Nouveau**), bio-génétique (**Productive Bees** & **Hostile Neural Networks**), nucléaire (**Mekanism**), conquête spatiale (**Ad Astra**), **Draconic Evolution**, **Avaritia** et **OmniSequence: Transfinite** — sans Create ni GregTech.
+De l'île Skyblock initiale jusqu'au **Monument Inverseur d'Entropie 9×9×9**, la progression **T0 → T12** relie industrie, microélectronique en salle blanche, pétrochimie, magie (**Botania** & **Ars Nouveau**), bio-génétique (**Productive Bees** & **Hostile Neural Networks**), nucléaire (**Mekanism**), conquête spatiale (**Ad Astra**), **Draconic Evolution**, **Avaritia** et **OmniSequence: Transfinite** — sans Create ni GregTech.
 
 ## Points clés
 
-- **Mod cœur `Entropic Research`** : générateur Skyblock + île sculptée, Tamis entropique, machines (Broyeur, Presse, Laveur, Chaudière/Turbine vapeur, Pompe à eau autonome, Assembleur de circuits, Réacteur chimique, Séquenceur ADN, Banc de recherche), **8 multiblocks orientables** (Haut-Fourneau 3×3×3, Tour de distillation 3×5×3, Salle blanche 5×4×5, Chambre de convergence 5×5×5, Synthétiseur à plasma 5×5×5, Chambre de fusion draconique 5×5×5, Assembleur transfini 5×5×5, Inverseur d'Entropie 7×7×7), Constructeur de multiblocks, upgrades universels, intégrations **EMI** et **Jade** natives.
-- **Livre de quêtes bilingue EN / FR** : **578 quêtes** dans **22 chapitres** FTB Quests (T0 → T12 + 8 branches de mods).
+- **Mod cœur `Entropic Research`** : générateur Skyblock + île sculptée, Tamis entropique, machines (Broyeur, Presse, Laveur, Chaudière/Turbine vapeur, Pompe à eau autonome, Assembleur de circuits, Réacteur chimique, Séquenceur ADN, Banc de recherche), **15 multiblocks orientables évolutifs** (Haut-Fourneau 3×3×3, Tour de distillation 3×5×3, Complexe pétrochimique 5×5×5, Salle blanche 5×4×5, Unité de photolithographie 5×4×5, Chambre de convergence 5×5×5, Centrale cryogénique 5×5×5, Synthétiseur à plasma 5×5×5, Bioréacteur technomagique 5×5×5, Accélérateur de particules toroïdal 7×3×7, Forge de matière exotique 5×5×5, Chambre de fusion draconique 5×5×5, Assembleur transfini 5×5×5, Stabilisateur quantique 7×5×7, Inverseur d'Entropie 9×9×9), système de **6 grades structurels** (`T1 → T11`) améliorables sur place, Constructeur de multiblocks, upgrades universels, intégrations **EMI** et **Jade** natives.
+- **Livre de quêtes bilingue EN / FR** : **598 quêtes** dans **22 chapitres** FTB Quests (T0 → T12 + 8 branches de mods).
 - **13 scripts KubeJS expert** : unification des métaux (`#c:`), boucles Skyblock sans softlock, refonte technomagique inter-mods et post-game créatif verrouillé derrière T12.
 
 ## Structure du monorepo
@@ -17,6 +17,7 @@ beyond-entropy/
 ├── Modpack-TODO.md       # Feuille de route et document de conception
 ├── docs/                 # Conventions et audit de progression T0–T12
 ├── mod/                  # Mod maison : Entropic Research (NeoForge 1.21.1 / Java 21)
+├── rustopt/              # Mod d'optimisation natif Rust SIMD + Rayon (Beyond Entropy Edition)
 └── pack/                 # Modpack : KubeJS, configs, FTB Quests EN/FR, manifeste et scripts
 ```
 
@@ -30,10 +31,13 @@ beyond-entropy/
 
 ## Démarrage rapide
 
-### 1. Compiler le mod maison (JDK 21 requis)
+### 1. Compiler les mods maison (JDK 21 + Rust `cargo` requis pour RustOpt)
 
 ```bash
 cd mod
+./gradlew build
+
+cd ../rustopt
 ./gradlew build
 ```
 

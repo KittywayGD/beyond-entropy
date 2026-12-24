@@ -5,6 +5,7 @@ import com.beyondentropy.entropicresearch.fluid.ERFluids;
 import com.beyondentropy.entropicresearch.material.ERMaterials;
 import com.beyondentropy.entropicresearch.material.MaterialEntry;
 import com.beyondentropy.entropicresearch.material.MaterialForm;
+import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import com.beyondentropy.entropicresearch.recipe.BlastFurnaceRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.ChemicalReactorRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.CleanroomRecipeBuilder;
@@ -12,6 +13,7 @@ import com.beyondentropy.entropicresearch.recipe.ConvergenceRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.DistillationRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.EntropyReversalRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.FluidWashingRecipeBuilder;
+import com.beyondentropy.entropicresearch.recipe.MultiblockRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.PlasmaSynthesisRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.ProcessingRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.SieveRecipeBuilder;
@@ -342,6 +344,43 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .duration(240)
                 .minTemperature(1200)
                 .save(output, EntropicResearch.id("blast_furnace/steel_ingot"));
+
+        // Recettes évoluées du Haut-Fourneau (Grades structurels T3 & T5 — Phase B)
+        BlastFurnaceRecipeBuilder.create()
+                .input(ERMaterials.TITANIUM.commonItemTag(MaterialForm.DUST), 1)
+                .input(ItemTags.COALS, 2)
+                .output(ERMaterials.TITANIUM.requireItem(MaterialForm.INGOT).get(), 1)
+                .duration(220)
+                .minTemperature(1400)
+                .minTier(StructuralTier.T3_REINFORCED)
+                .save(output, EntropicResearch.id("blast_furnace/titanium_ingot"));
+
+        BlastFurnaceRecipeBuilder.create()
+                .input(ERMaterials.SILICON.commonItemTag(MaterialForm.INGOT), 2)
+                .input(Items.QUARTZ, 2)
+                .output(ERItems.HIGH_PURITY_SILICON_INGOT.get(), 2)
+                .duration(200)
+                .minTemperature(1500)
+                .minTier(StructuralTier.T3_REINFORCED)
+                .save(output, EntropicResearch.id("blast_furnace/high_purity_silicon"));
+
+        BlastFurnaceRecipeBuilder.create()
+                .input(ERMaterials.IRON.commonItemTag(MaterialForm.INGOT), 2)
+                .input(ItemTags.COALS, 2)
+                .output(ERMaterials.STEEL.requireItem(MaterialForm.INGOT).get(), 2)
+                .duration(160)
+                .minTemperature(1400)
+                .minTier(StructuralTier.T3_REINFORCED)
+                .save(output, EntropicResearch.id("blast_furnace/direct_steel_t3"));
+
+        BlastFurnaceRecipeBuilder.create()
+                .input(ERMaterials.SILICON.commonItemTag(MaterialForm.DUST), 4)
+                .input(ERMaterials.TITANIUM.commonItemTag(MaterialForm.DUST), 1)
+                .output(ERItems.HIGH_PURITY_SILICON_INGOT.get(), 4)
+                .duration(180)
+                .minTemperature(2000)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("blast_furnace/high_purity_silicon_ceramic_t5"));
 
         // --- Machines T1 Vapeur & Fluides ---
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.WATER_PUMP.get())
@@ -746,6 +785,923 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .duration(200)
                 .energyPerTick(400)
                 .save(output, EntropicResearch.id("cleanroom/microprocessor_t4"));
+
+        // =====================================================================
+        // PHASE B — REVÊTEMENTS ÉVOLUTIFS, COMPLEXE PÉTROCHIMIQUE (T3-T5) & PHOTOLITHOGRAPHIE (T4-T10)
+        // =====================================================================
+        // Composants pétrochimiques & mécaniques multi-usages
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.CATALYTIC_BED.get())
+                .define('S', ERMaterials.STEEL.commonItemTag(MaterialForm.PLATE))
+                .define('C', ERItems.CHEMICAL_CATALYST.get())
+                .define('P', ERItems.POLYMER_SHEET.get())
+                .pattern("SPS")
+                .pattern("CCC")
+                .pattern("SPS")
+                .unlockedBy("has_chemical_catalyst", has(ERItems.CHEMICAL_CATALYST.get()))
+                .save(output, EntropicResearch.id("crafting/catalytic_bed"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.CATALYTIC_MEMBRANE.get())
+                .define('P', ERItems.POLYMER_SHEET.get())
+                .define('C', ERItems.CHEMICAL_CATALYST.get())
+                .define('Q', Items.QUARTZ)
+                .pattern("PQP")
+                .pattern("QCQ")
+                .pattern("PQP")
+                .unlockedBy("has_polymer_sheet", has(ERItems.POLYMER_SHEET.get()))
+                .save(output, EntropicResearch.id("crafting/catalytic_membrane"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.HIGH_TEMP_SEAL.get(), 4)
+                .define('E', ERItems.ENGINEERING_POLYMER.get())
+                .define('S', ERMaterials.STEEL.commonItemTag(MaterialForm.ROD))
+                .define('B', ERMaterials.BRONZE.commonItemTag(MaterialForm.PLATE))
+                .pattern("EBE")
+                .pattern("BSB")
+                .pattern("EBE")
+                .unlockedBy("has_engineering_polymer", has(ERItems.ENGINEERING_POLYMER.get()))
+                .save(output, EntropicResearch.id("crafting/high_temp_seal"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.HEAT_EXCHANGER.get(), 2)
+                .define('C', ERMaterials.COPPER.commonItemTag(MaterialForm.PLATE))
+                .define('S', ERMaterials.STEEL.commonItemTag(MaterialForm.ROD))
+                .define('H', ERItems.HIGH_TEMP_SEAL.get())
+                .define('P', ERItems.PRECISION_PUMP.get())
+                .pattern("CHC")
+                .pattern("SPS")
+                .pattern("CHC")
+                .unlockedBy("has_high_temp_seal", has(ERItems.HIGH_TEMP_SEAL.get()))
+                .save(output, EntropicResearch.id("crafting/heat_exchanger"));
+
+        // Revêtements structurels évolutifs (Grade T3 Alliage renforcé & Grade T5 Composite céramique)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.REINFORCED_ALLOY_CASING.get(), 4)
+                .define('S', ERMaterials.STEEL.commonItemTag(MaterialForm.PLATE))
+                .define('H', ERItems.HIGH_TEMP_SEAL.get())
+                .define('E', ERItems.ENGINEERING_POLYMER.get())
+                .define('C', ERBlocks.INDUSTRIAL_STEEL_CASING.get())
+                .pattern("SHS")
+                .pattern("ECE")
+                .pattern("SHS")
+                .unlockedBy("has_high_temp_seal", has(ERItems.HIGH_TEMP_SEAL.get()))
+                .save(output, EntropicResearch.id("crafting/reinforced_alloy_casing"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.CERAMIC_COMPOSITE_CASING.get(), 4)
+                .define('T', ERMaterials.TITANIUM.commonItemTag(MaterialForm.PLATE))
+                .define('X', ERItems.HEAT_EXCHANGER.get())
+                .define('E', ERItems.ENGINEERING_POLYMER.get())
+                .define('C', ERBlocks.REINFORCED_ALLOY_CASING.get())
+                .pattern("TXT")
+                .pattern("ECE")
+                .pattern("TXT")
+                .unlockedBy("has_titanium_plate", has(ERMaterials.TITANIUM.commonItemTag(MaterialForm.PLATE)))
+                .save(output, EntropicResearch.id("crafting/ceramic_composite_casing"));
+
+        // Complexe pétrochimique 5x5x5 (T3–T5)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.PETROCHEMICAL_CORE.get())
+                .define('S', ERBlocks.INDUSTRIAL_STEEL_CASING.get())
+                .define('B', ERItems.CATALYTIC_BED.get())
+                .define('M', ERItems.CATALYTIC_MEMBRANE.get())
+                .define('P', ERItems.PRECISION_PUMP.get())
+                .pattern("SBS")
+                .pattern("PMP")
+                .pattern("SBS")
+                .unlockedBy("has_catalytic_bed", has(ERItems.CATALYTIC_BED.get()))
+                .save(output, EntropicResearch.id("crafting/petrochemical_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.PETROCHEMICAL_CONTROLLER.get())
+                .define('C', ERBlocks.INDUSTRIAL_STEEL_CASING.get())
+                .define('K', ERBlocks.PETROCHEMICAL_CORE.get())
+                .define('N', ERItems.NEURAL_DATA_CORE.get())
+                .define('R', ERBlocks.CHEMICAL_REACTOR.get())
+                .pattern("CNC")
+                .pattern("RKR")
+                .pattern("CNC")
+                .unlockedBy("has_petrochemical_core", has(ERBlocks.PETROCHEMICAL_CORE.get()))
+                .save(output, EntropicResearch.id("crafting/petrochemical_controller"));
+
+        // 6 procédés pétrochimiques multi-fluides avec catalyseurs dédiés & recyclage
+        MultiblockRecipeBuilder.petrochemical()
+                .fluidInput(ERFluids.LUBRICANT_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.STEAM_SOURCE.get(), 1000)
+                .catalyst(ERItems.CATALYTIC_BED.get())
+                .fluidOutput(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 1000)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500)
+                .output(ERItems.POLYMER_PELLET.get(), 2)
+                .duration(160)
+                .energyPerTick(240)
+                .minTier(StructuralTier.T3_REINFORCED)
+                .save(output, EntropicResearch.id("petrochemical/hydrocracking_lubricant"));
+
+        MultiblockRecipeBuilder.petrochemical()
+                .input(ERItems.POLYMER_PELLET.get(), 4)
+                .input(ItemTags.COALS, 2)
+                .fluidInput(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 500)
+                .fluidInput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
+                .catalyst(ERItems.CATALYTIC_BED.get())
+                .output(ERItems.ENGINEERING_POLYMER.get(), 4)
+                .fluidOutput(ERFluids.LUBRICANT_SOURCE.get(), 250)
+                .duration(180)
+                .energyPerTick(320)
+                .minTier(StructuralTier.T3_REINFORCED)
+                .save(output, EntropicResearch.id("petrochemical/engineering_polymer"));
+
+        MultiblockRecipeBuilder.petrochemical()
+                .input(Items.REDSTONE, 4)
+                .input(Items.QUARTZ, 2)
+                .fluidInput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500)
+                .fluidInput(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 500)
+                .catalyst(ERItems.CATALYTIC_MEMBRANE.get())
+                .fluidOutput(ERFluids.ETCHING_ACID_SOURCE.get(), 1000)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
+                .duration(180)
+                .energyPerTick(320)
+                .minTier(StructuralTier.T3_REINFORCED)
+                .save(output, EntropicResearch.id("petrochemical/etching_acid"));
+
+        MultiblockRecipeBuilder.petrochemical()
+                .input(Items.SAND, 8)
+                .input(Items.RAW_IRON, 2)
+                .fluidInput(ERFluids.ETCHING_ACID_SOURCE.get(), 500)
+                .fluidInput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500)
+                .catalyst(ERItems.CATALYTIC_MEMBRANE.get())
+                .output(ERMaterials.TITANIUM.requireItem(MaterialForm.DUST).get(), 4)
+                .output(ERMaterials.SILICON.requireItem(MaterialForm.DUST).get(), 4)
+                .duration(200)
+                .energyPerTick(384)
+                .minTier(StructuralTier.T3_REINFORCED)
+                .save(output, EntropicResearch.id("petrochemical/titanium_leaching"));
+
+        MultiblockRecipeBuilder.petrochemical()
+                .input(Items.LAPIS_LAZULI, 2)
+                .input(ERItems.POLYMER_PELLET.get(), 2)
+                .fluidInput(Fluids.WATER, 1000)
+                .fluidInput(ERFluids.LUBRICANT_SOURCE.get(), 500)
+                .catalyst(ERItems.CATALYTIC_MEMBRANE.get())
+                .fluidOutput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 1000)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
+                .duration(160)
+                .energyPerTick(280)
+                .minTier(StructuralTier.T3_REINFORCED)
+                .save(output, EntropicResearch.id("petrochemical/purified_coolant"));
+
+        MultiblockRecipeBuilder.petrochemical()
+                .input(ERItems.ENGINEERING_POLYMER.get(), 2)
+                .input(Items.AMETHYST_SHARD, 2)
+                .fluidInput(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.ETCHING_ACID_SOURCE.get(), 500)
+                .catalyst(ERItems.CATALYTIC_BED.get())
+                .fluidOutput(ERFluids.PHOTORESIST_SOURCE.get(), 2000)
+                .fluidOutput(ERFluids.LUBRICANT_SOURCE.get(), 500)
+                .duration(200)
+                .energyPerTick(512)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("petrochemical/high_density_photoresist_t5"));
+
+        // Synergies Salle blanche (silicium haute pureté -> 2x Boules + polissage de wafers au caloporteur)
+        CleanroomRecipeBuilder.create()
+                .input(ERItems.HIGH_PURITY_SILICON_INGOT.get(), 4)
+                .input(ERItems.CHEMICAL_CATALYST.get(), 1)
+                .fluidInput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 500)
+                .output(ERItems.MONOCRYSTAL_SILICON_BOULE.get(), 2)
+                .output(ERItems.CHEMICAL_CATALYST.get(), 1)
+                .duration(180)
+                .energyPerTick(320)
+                .save(output, EntropicResearch.id("cleanroom/monocrystal_boule_high_purity"));
+
+        CleanroomRecipeBuilder.create()
+                .input(ERItems.MONOCRYSTAL_SILICON_BOULE.get(), 1)
+                .input(ERMaterials.TITANIUM.commonItemTag(MaterialForm.PLATE), 1)
+                .fluidInput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 500)
+                .output(ERItems.POLISHED_WAFER.get(), 12)
+                .duration(180)
+                .energyPerTick(320)
+                .save(output, EntropicResearch.id("cleanroom/polished_wafer_from_boule"));
+
+        CleanroomRecipeBuilder.create()
+                .input(ERItems.SILICON_WAFER.get(), 4)
+                .input(ERItems.ENGINEERING_POLYMER.get(), 1)
+                .fluidInput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 250)
+                .output(ERItems.POLISHED_WAFER.get(), 4)
+                .duration(140)
+                .energyPerTick(240)
+                .save(output, EntropicResearch.id("cleanroom/polish_raw_wafers"));
+
+        // Unité de photolithographie 5x4x5 (T4 → T10) & famille de photomasques non consommés
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.PHOTOLITHOGRAPHY_CORE.get())
+                .define('L', ERItems.LITHOGRAPHY_LENS.get())
+                .define('T', ERMaterials.TITANIUM.commonItemTag(MaterialForm.PLATE))
+                .define('X', ERItems.HEAT_EXCHANGER.get())
+                .define('M', ERItems.MICROPROCESSOR_T4.get())
+                .pattern("TLT")
+                .pattern("XMX")
+                .pattern("TLT")
+                .unlockedBy("has_lithography_lens", has(ERItems.LITHOGRAPHY_LENS.get()))
+                .save(output, EntropicResearch.id("crafting/photolithography_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get())
+                .define('C', ERBlocks.CLEANROOM_CASING.get())
+                .define('H', ERItems.HIGH_TEMP_SEAL.get())
+                .define('M', ERItems.MICROPROCESSOR_T4.get())
+                .define('K', ERBlocks.PHOTOLITHOGRAPHY_CORE.get())
+                .pattern("CMC")
+                .pattern("HKH")
+                .pattern("CMC")
+                .unlockedBy("has_photolithography_core", has(ERBlocks.PHOTOLITHOGRAPHY_CORE.get()))
+                .save(output, EntropicResearch.id("crafting/photolithography_controller"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.PHOTOMASK_ARCANE.get())
+                .define('M', ERItems.LITHOGRAPHY_MASK.get())
+                .define('E', ERItems.ENGINEERING_POLYMER.get())
+                .define('A', Items.AMETHYST_SHARD)
+                .define('L', ERItems.LITHOGRAPHY_LENS.get())
+                .pattern("EAE")
+                .pattern("LML")
+                .pattern("EAE")
+                .unlockedBy("has_microprocessor_t4", has(ERItems.MICROPROCESSOR_T4.get()))
+                .save(output, EntropicResearch.id("crafting/photomask_arcane"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.PHOTOMASK_PHOTONIC.get())
+                .define('M', ERItems.PHOTOMASK_ARCANE.get())
+                .define('N', ERItems.NANOCARBON_LATTICE.get())
+                .define('Q', ERItems.QUANTUM_COIL.get())
+                .define('T', ERMaterials.TITANIUM.commonItemTag(MaterialForm.PLATE))
+                .pattern("TQT")
+                .pattern("NMN")
+                .pattern("TQT")
+                .unlockedBy("has_nanocarbon_lattice", has(ERItems.NANOCARBON_LATTICE.get()))
+                .save(output, EntropicResearch.id("crafting/photomask_photonic"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.PHOTOMASK_TRANSFINITE.get())
+                .define('M', ERItems.PHOTOMASK_PHOTONIC.get())
+                .define('O', ERItems.ORBITAL_ALLOY_T8.get())
+                .define('E', ERItems.STELLAR_EMITTER.get())
+                .define('D', ERItems.DRACONIC_SINGULARITY_CORE_T9.get())
+                .pattern("OEO")
+                .pattern("DMD")
+                .pattern("OEO")
+                .unlockedBy("has_draconic_singularity", has(ERItems.DRACONIC_SINGULARITY_CORE_T9.get()))
+                .save(output, EntropicResearch.id("crafting/photomask_transfinite"));
+
+        // Recettes évolutives de l'Unité de photolithographie (T5 -> T7 -> T11) + recyclage de solvant/wafers
+        MultiblockRecipeBuilder.photolithography()
+                .input(ERItems.POLISHED_WAFER.get(), 4)
+                .fluidInput(ERFluids.PHOTORESIST_SOURCE.get(), 500)
+                .fluidInput(ERFluids.ETCHING_ACID_SOURCE.get(), 250)
+                .catalyst(ERItems.LITHOGRAPHY_MASK.get())
+                .output(ERItems.ETCHED_WAFER.get(), 4)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
+                .duration(160)
+                .energyPerTick(480)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("photolithography/etched_wafer_precision"));
+
+        MultiblockRecipeBuilder.photolithography()
+                .input(ERItems.POLISHED_WAFER.get(), 4)
+                .input(ERItems.ENGINEERING_POLYMER.get(), 2)
+                .fluidInput(ERFluids.PHOTORESIST_SOURCE.get(), 500)
+                .fluidInput(ERFluids.ETCHING_ACID_SOURCE.get(), 250)
+                .catalyst(ERItems.PHOTOMASK_ARCANE.get())
+                .output(ERItems.ARCANE_SUBSTRATE.get(), 4)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
+                .duration(180)
+                .energyPerTick(1024)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("photolithography/arcane_substrate_litho"));
+
+        MultiblockRecipeBuilder.photolithography()
+                .input(ERItems.ETCHED_WAFER.get(), 4)
+                .input(ERItems.NANOCARBON_LATTICE.get(), 2)
+                .fluidInput(ERFluids.PHOTORESIST_SOURCE.get(), 500)
+                .fluidInput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 500)
+                .catalyst(ERItems.PHOTOMASK_PHOTONIC.get())
+                .output(ERItems.PHOTONIC_WAFER_T7.get(), 4)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500)
+                .duration(220)
+                .energyPerTick(32768)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("photolithography/photonic_wafer_t7_litho"));
+
+        MultiblockRecipeBuilder.photolithography()
+                .input(ERItems.PHOTONIC_WAFER_T7.get(), 4)
+                .input(ERItems.ORBITAL_ALLOY_T8.get(), 4)
+                .fluidInput(ERFluids.ETCHING_ACID_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 1000)
+                .catalyst(ERItems.PHOTOMASK_TRANSFINITE.get())
+                .output(ERItems.NEUTRONIUM_WAFER.get(), 4)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500)
+                .duration(260)
+                .energyPerTick(196608)
+                .minTier(StructuralTier.T11_TRANSFINITE)
+                .save(output, EntropicResearch.id("photolithography/neutronium_wafer_t10_litho"));
+
+        MultiblockRecipeBuilder.photolithography()
+                .input(ERItems.ETCHED_WAFER.get(), 2)
+                .fluidInput(ERFluids.ETCHING_ACID_SOURCE.get(), 250)
+                .fluidInput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 250)
+                .catalyst(ERItems.LITHOGRAPHY_MASK.get())
+                .output(ERItems.SILICON_WAFER.get(), 2)
+                .output(ERItems.HIGH_PURITY_SILICON_INGOT.get(), 1, 0.50F)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
+                .duration(140)
+                .energyPerTick(320)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("photolithography/wafer_reclamation"));
+
+        // =====================================================================
+        // PHASE C (T5–T8) — Centrale cryogénique 5x5x5, Bioréacteur technomagique 5x5x5
+        //                   & Accélérateur de particules toroïdal 7x3x7
+        // =====================================================================
+        TagKey<Item> titaniumPlateTag = ERMaterials.TITANIUM.commonItemTag(MaterialForm.PLATE);
+        TagKey<Item> titaniumIngotTag = ERMaterials.TITANIUM.commonItemTag(MaterialForm.INGOT);
+        TagKey<Item> goldPlateTag = ERMaterials.GOLD.commonItemTag(MaterialForm.PLATE);
+        TagKey<Item> superPlateTag = ERMaterials.SUPERCONDUCTOR_ALLOY.commonItemTag(MaterialForm.PLATE);
+        TagKey<Item> superIngotTag = ERMaterials.SUPERCONDUCTOR_ALLOY.commonItemTag(MaterialForm.INGOT);
+        TagKey<Item> superRodTag = ERMaterials.SUPERCONDUCTOR_ALLOY.commonItemTag(MaterialForm.ROD);
+        TagKey<Item> superGearTag = ERMaterials.SUPERCONDUCTOR_ALLOY.commonItemTag(MaterialForm.GEAR);
+
+        // --- C.1 : Composants & Blocs Cryogénie (T5-T7) ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.MULTILAYER_INSULATION.get(), 2)
+                .define('G', goldPlateTag)
+                .define('E', ERItems.ENGINEERING_POLYMER.get())
+                .define('H', ERItems.HIGH_TEMP_SEAL.get())
+                .pattern("GEG")
+                .pattern("EHE")
+                .pattern("GEG")
+                .unlockedBy("has_engineering_polymer", has(ERItems.ENGINEERING_POLYMER.get()))
+                .save(output, EntropicResearch.id("crafting/multilayer_insulation"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.CRYOGENIC_TANK.get(), 2)
+                .define('T', titaniumPlateTag)
+                .define('I', ERItems.MULTILAYER_INSULATION.get())
+                .define('P', ERItems.PRECISION_PUMP.get())
+                .pattern("TIT")
+                .pattern("IPI")
+                .pattern("TIT")
+                .unlockedBy("has_multilayer_insulation", has(ERItems.MULTILAYER_INSULATION.get()))
+                .save(output, EntropicResearch.id("crafting/cryogenic_tank"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.CRYOGENIC_CORE.get())
+                .define('K', ERItems.CRYOGENIC_TANK.get())
+                .define('X', ERItems.HEAT_EXCHANGER.get())
+                .define('I', ERItems.MULTILAYER_INSULATION.get())
+                .define('A', ERItems.ARCANE_PROCESSOR_T5.get())
+                .pattern("IXI")
+                .pattern("KAK")
+                .pattern("IXI")
+                .unlockedBy("has_cryogenic_tank", has(ERItems.CRYOGENIC_TANK.get()))
+                .save(output, EntropicResearch.id("crafting/cryogenic_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.CRYOGENIC_CONTROLLER.get())
+                .define('C', ERBlocks.CERAMIC_COMPOSITE_CASING.get())
+                .define('K', ERItems.CRYOGENIC_TANK.get())
+                .define('A', ERItems.ARCANE_PROCESSOR_T5.get())
+                .define('Q', ERBlocks.CRYOGENIC_CORE.get())
+                .pattern("CAC")
+                .pattern("KQK")
+                .pattern("CAC")
+                .unlockedBy("has_cryogenic_core", has(ERBlocks.CRYOGENIC_CORE.get()))
+                .save(output, EntropicResearch.id("crafting/cryogenic_controller"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.SUPERCONDUCTING_COIL.get(), 2)
+                .define('R', superRodTag)
+                .define('C', ERItems.COPPER_COIL.get())
+                .define('I', ERItems.MULTILAYER_INSULATION.get())
+                .pattern("RIR")
+                .pattern("ICI")
+                .pattern("RIR")
+                .unlockedBy("has_superconductor_alloy", has(superIngotTag))
+                .save(output, EntropicResearch.id("crafting/superconducting_coil"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.SUPERCONDUCTING_CASING.get(), 4)
+                .define('P', superPlateTag)
+                .define('C', ERBlocks.CERAMIC_COMPOSITE_CASING.get())
+                .define('S', ERItems.SUPERCONDUCTING_COIL.get())
+                .define('I', ERItems.MULTILAYER_INSULATION.get())
+                .pattern("PIP")
+                .pattern("SCS")
+                .pattern("PIP")
+                .unlockedBy("has_superconducting_coil", has(ERItems.SUPERCONDUCTING_COIL.get()))
+                .save(output, EntropicResearch.id("crafting/superconducting_casing"));
+
+        // Recettes de la Centrale cryogénique (boucle fermée N2, alliage supraconducteur, Hélium liquide, puces quantiques)
+        MultiblockRecipeBuilder.cryogenic()
+                .input(Items.BLUE_ICE, 2)
+                .fluidInput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 500)
+                .catalyst(ERItems.HEAT_EXCHANGER.get())
+                .fluidOutput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 1000)
+                .fluidOutput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 250)
+                .duration(160)
+                .energyPerTick(1024)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("cryogenic/liquid_nitrogen_from_air"));
+
+        MultiblockRecipeBuilder.cryogenic()
+                .fluidInput(ERFluids.NITROGEN_GAS_SOURCE.get(), 1000)
+                .catalyst(ERItems.HEAT_EXCHANGER.get())
+                .fluidOutput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 1000)
+                .duration(80)
+                .energyPerTick(512)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("cryogenic/recondense_nitrogen_gas"));
+
+        MultiblockRecipeBuilder.cryogenic()
+                .input(titaniumIngotTag, 2)
+                .input(Items.GOLD_INGOT, 2)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.HEAT_EXCHANGER.get())
+                .output(ERMaterials.SUPERCONDUCTOR_ALLOY.requireItem(MaterialForm.INGOT).get(), 2)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(180)
+                .energyPerTick(2048)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("cryogenic/superconductor_alloy_quench"));
+
+        MultiblockRecipeBuilder.cryogenic()
+                .input(Items.GLOWSTONE_DUST, 4)
+                .input(Items.QUARTZ, 4)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 1000)
+                .catalyst(ERItems.CATALYTIC_MEMBRANE.get())
+                .fluidOutput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 500)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 1000)
+                .duration(200)
+                .energyPerTick(4096)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("cryogenic/liquid_helium_distillation"));
+
+        MultiblockRecipeBuilder.cryogenic()
+                .input(ERItems.NANO_PROCESSOR_T7.get(), 2)
+                .input(superPlateTag, 2)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 500)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.SUPERCONDUCTING_COIL.get())
+                .output(ERItems.CRYOGENIC_QUANTUM_CHIP.get(), 4)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(200)
+                .energyPerTick(32768)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("cryogenic/cryogenic_quantum_chip_cryo"));
+
+        // --- C.2 : Bioréacteur technomagique 5x5x5 (T6-T7) ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.GENETIC_MATRIX.get())
+                .define('D', ERItems.DNA_SAMPLE_SEQUENCED.get())
+                .define('M', ERItems.ARCANE_MYCELIUM_CULTURE.get())
+                .define('N', ERItems.NEURAL_DATA_CORE.get())
+                .define('E', ERItems.ENGINEERING_POLYMER.get())
+                .pattern("EME")
+                .pattern("DND")
+                .pattern("EME")
+                .unlockedBy("has_arcane_mycelium", has(ERItems.ARCANE_MYCELIUM_CULTURE.get()))
+                .save(output, EntropicResearch.id("crafting/genetic_matrix"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.BIOREACTOR_CORE.get())
+                .define('G', ERItems.GENETIC_MATRIX.get())
+                .define('F', ERBlocks.ARCANE_FOCUS_CORE.get())
+                .define('P', ERItems.PRECISION_PUMP.get())
+                .define('T', titaniumPlateTag)
+                .pattern("TPT")
+                .pattern("GFG")
+                .pattern("TPT")
+                .unlockedBy("has_genetic_matrix", has(ERItems.GENETIC_MATRIX.get()))
+                .save(output, EntropicResearch.id("crafting/bioreactor_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.BIOREACTOR_CONTROLLER.get())
+                .define('A', ERBlocks.ARCANE_CASING.get())
+                .define('G', ERItems.GENETIC_MATRIX.get())
+                .define('C', ERItems.CONVERGENCE_CORE_T5.get())
+                .define('B', ERBlocks.BIOREACTOR_CORE.get())
+                .pattern("ACA")
+                .pattern("GBG")
+                .pattern("ACA")
+                .unlockedBy("has_bioreactor_core", has(ERBlocks.BIOREACTOR_CORE.get()))
+                .save(output, EntropicResearch.id("crafting/bioreactor_controller"));
+
+        MultiblockRecipeBuilder.bioreactor()
+                .input(ERItems.ARCANE_MYCELIUM_CULTURE.get(), 2)
+                .input(Items.HONEYCOMB, 4)
+                .fluidInput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500)
+                .fluidInput(Fluids.WATER, 1000)
+                .catalyst(ERItems.GENETIC_MATRIX.get())
+                .output(ERItems.MUTAGENIC_ENZYME.get(), 1, 0.50F)
+                .fluidOutput(ERFluids.ARCANE_BIOMASS_SOURCE.get(), 1500)
+                .duration(160)
+                .energyPerTick(2048)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("bioreactor/arcane_biomass_fermentation"));
+
+        MultiblockRecipeBuilder.bioreactor()
+                .input(ERItems.MUTAGENIC_ENZYME.get(), 2)
+                .input(ERItems.ARCANE_SUBSTRATE.get(), 2)
+                .fluidInput(ERFluids.ARCANE_BIOMASS_SOURCE.get(), 500)
+                .catalyst(ERItems.GENETIC_MATRIX.get())
+                .output(ERItems.STABILIZED_ENZYME.get(), 4)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
+                .duration(180)
+                .energyPerTick(4096)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("bioreactor/stabilized_enzyme_culture"));
+
+        MultiblockRecipeBuilder.bioreactor()
+                .input(ERItems.STABILIZED_ENZYME.get(), 2)
+                .input(ERItems.ENGINEERING_POLYMER.get(), 2)
+                .fluidInput(ERFluids.ARCANE_BIOMASS_SOURCE.get(), 500)
+                .fluidInput(ERFluids.PURIFIED_COOLANT_SOURCE.get(), 250)
+                .catalyst(ERItems.GENETIC_MATRIX.get())
+                .output(ERItems.BIOACTIVE_COMPOSITE.get(), 4)
+                .fluidOutput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
+                .duration(200)
+                .energyPerTick(8192)
+                .minTier(StructuralTier.T5_CERAMIC)
+                .save(output, EntropicResearch.id("bioreactor/bioactive_composite"));
+
+        MultiblockRecipeBuilder.bioreactor()
+                .input(ERItems.STABILIZED_ENZYME.get(), 2)
+                .input(ERItems.BIOACTIVE_COMPOSITE.get(), 2)
+                .fluidInput(ERFluids.ARCANE_BIOMASS_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.GENETIC_MATRIX.get())
+                .output(ERItems.DRACONIC_GENOME_STRAND.get(), 4)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(220)
+                .energyPerTick(16384)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("bioreactor/draconic_genome_amplification"));
+
+        MultiblockRecipeBuilder.bioreactor()
+                .input(ERItems.BIOACTIVE_COMPOSITE.get(), 4)
+                .input(Items.COAL_BLOCK, 2)
+                .fluidInput(ERFluids.ARCANE_BIOMASS_SOURCE.get(), 500)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.GENETIC_MATRIX.get())
+                .output(ERItems.NANOCARBON_LATTICE.get(), 4)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(200)
+                .energyPerTick(24576)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("bioreactor/nanocarbon_bio_lattice"));
+
+        // --- C.3 : Accélérateur de particules toroïdal 7x3x7 (T7-T8) ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.VACUUM_CHAMBER.get(), 2)
+                .define('P', superPlateTag)
+                .define('K', ERItems.CRYOGENIC_TANK.get())
+                .define('I', ERItems.MULTILAYER_INSULATION.get())
+                .define('G', ERBlocks.SHIELDED_GLASS.get())
+                .pattern("PGP")
+                .pattern("IKI")
+                .pattern("PGP")
+                .unlockedBy("has_superconductor_alloy", has(superIngotTag))
+                .save(output, EntropicResearch.id("crafting/vacuum_chamber"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.SUPERCONDUCTING_MAGNET.get(), 2)
+                .define('S', ERItems.SUPERCONDUCTING_COIL.get())
+                .define('G', superGearTag)
+                .define('B', ERItems.BIOACTIVE_COMPOSITE.get())
+                .define('Q', ERItems.QUANTUM_COIL.get())
+                .pattern("SBS")
+                .pattern("GQG")
+                .pattern("SBS")
+                .unlockedBy("has_superconducting_coil", has(ERItems.SUPERCONDUCTING_COIL.get()))
+                .save(output, EntropicResearch.id("crafting/superconducting_magnet"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.ISOTOPIC_TARGET.get(), 4)
+                .define('A', ERItems.ENRICHED_ACTINIDE_PELLET.get())
+                .define('V', ERItems.VACUUM_CHAMBER.get())
+                .define('T', titaniumPlateTag)
+                .pattern("TAT")
+                .pattern("AVA")
+                .pattern("TAT")
+                .unlockedBy("has_vacuum_chamber", has(ERItems.VACUUM_CHAMBER.get()))
+                .save(output, EntropicResearch.id("crafting/isotopic_target"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.TRANSMUTATION_CATALYST.get())
+                .define('A', ERItems.ANTIMATTER_CATALYST.get())
+                .define('M', ERItems.SUPERCONDUCTING_MAGNET.get())
+                .define('E', ERItems.STABILIZED_ENZYME.get())
+                .define('N', ERItems.NANO_PROCESSOR_T7.get())
+                .pattern("EME")
+                .pattern("ANA")
+                .pattern("EME")
+                .unlockedBy("has_superconducting_magnet", has(ERItems.SUPERCONDUCTING_MAGNET.get()))
+                .save(output, EntropicResearch.id("crafting/transmutation_catalyst"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ACCELERATOR_CORE.get(), 2)
+                .define('M', ERItems.SUPERCONDUCTING_MAGNET.get())
+                .define('V', ERItems.VACUUM_CHAMBER.get())
+                .define('C', ERBlocks.SUPERCONDUCTING_CASING.get())
+                .define('S', ERItems.SINGULARITY_CONDUIT_T6.get())
+                .pattern("MVM")
+                .pattern("CSC")
+                .pattern("MVM")
+                .unlockedBy("has_superconducting_magnet", has(ERItems.SUPERCONDUCTING_MAGNET.get()))
+                .save(output, EntropicResearch.id("crafting/accelerator_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ACCELERATOR_CONTROLLER.get())
+                .define('C', ERBlocks.SUPERCONDUCTING_CASING.get())
+                .define('M', ERItems.SUPERCONDUCTING_MAGNET.get())
+                .define('N', ERItems.NANO_PROCESSOR_T7.get())
+                .define('K', ERBlocks.ACCELERATOR_CORE.get())
+                .pattern("CNC")
+                .pattern("MKM")
+                .pattern("CNC")
+                .unlockedBy("has_accelerator_core", has(ERBlocks.ACCELERATOR_CORE.get()))
+                .save(output, EntropicResearch.id("crafting/accelerator_controller"));
+
+        MultiblockRecipeBuilder.particleAccelerator()
+                .input(ERItems.ISOTOPIC_TARGET.get(), 2)
+                .input(ERItems.BIOACTIVE_COMPOSITE.get(), 2)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 500)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.TRANSMUTATION_CATALYST.get())
+                .output(ERItems.EXOTIC_ISOTOPE.get(), 2)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(240)
+                .energyPerTick(65536)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("accelerator/exotic_isotope_synthesis"));
+
+        MultiblockRecipeBuilder.particleAccelerator()
+                .input(ERItems.EXOTIC_ISOTOPE.get(), 2)
+                .input(ERItems.STABILIZED_PLASMA_CELL.get(), 2)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 500)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.TRANSMUTATION_CATALYST.get())
+                .output(ERItems.ANTIMATTER_CATALYST.get(), 4)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(240)
+                .energyPerTick(98304)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("accelerator/antimatter_catalyst_beam"));
+
+        MultiblockRecipeBuilder.particleAccelerator()
+                .input(ERItems.EXOTIC_ISOTOPE.get(), 2)
+                .input(superIngotTag, 4)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 500)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.TRANSMUTATION_CATALYST.get())
+                .output(ERItems.ORBITAL_ALLOY_T8.get(), 8)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(260)
+                .energyPerTick(131072)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("accelerator/orbital_alloy_collider"));
+
+        MultiblockRecipeBuilder.particleAccelerator()
+                .input(ERItems.EXOTIC_ISOTOPE.get(), 2)
+                .input(ERItems.SUPERCONDUCTING_MAGNET.get(), 2)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 500)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.TRANSMUTATION_CATALYST.get())
+                .output(ERItems.STELLAR_EMITTER.get(), 4)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(240)
+                .energyPerTick(131072)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("accelerator/stellar_emitter_beam"));
+
+        MultiblockRecipeBuilder.particleAccelerator()
+                .input(ERItems.EXOTIC_ISOTOPE.get(), 4)
+                .input(ERItems.DRACONIC_SINGULARITY_CORE_T9.get(), 1)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 1000)
+                .catalyst(ERItems.TRANSMUTATION_CATALYST.get())
+                .output(ERItems.EVENT_HORIZON_SHARD.get(), 4)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 1000)
+                .duration(320)
+                .energyPerTick(262144)
+                .minTier(StructuralTier.T11_TRANSFINITE)
+                .save(output, EntropicResearch.id("accelerator/event_horizon_precursor"));
+
+        // =====================================================================
+        // PHASE D (T8–T12) — Forge de matière exotique 5x5x5, Revêtement T9 Draconique
+        //                    & Stabilisateur quantique chanfreiné 7x5x7
+        // =====================================================================
+        // --- D.1 : Composants & Blocs Forge de matière exotique (T8-T9) ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.GRAVITON_CRUCIBLE.get())
+                .define('I', ERItems.EXOTIC_ISOTOPE.get())
+                .define('E', ERItems.STELLAR_EMITTER.get())
+                .define('M', ERItems.SUPERCONDUCTING_MAGNET.get())
+                .define('O', ERItems.ORBITAL_ALLOY_T8.get())
+                .pattern("OMO")
+                .pattern("EIE")
+                .pattern("OMO")
+                .unlockedBy("has_exotic_isotope", has(ERItems.EXOTIC_ISOTOPE.get()))
+                .save(output, EntropicResearch.id("crafting/graviton_crucible"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.EXOTIC_FORGE_CORE.get())
+                .define('M', ERItems.SUPERCONDUCTING_MAGNET.get())
+                .define('E', ERItems.STELLAR_EMITTER.get())
+                .define('V', ERItems.VACUUM_CHAMBER.get())
+                .define('S', ERItems.SINGULARITY_CONDUIT_T6.get())
+                .pattern("EME")
+                .pattern("VSV")
+                .pattern("EME")
+                .unlockedBy("has_stellar_emitter", has(ERItems.STELLAR_EMITTER.get()))
+                .save(output, EntropicResearch.id("crafting/exotic_forge_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.EXOTIC_FORGE_CONTROLLER.get())
+                .define('C', ERBlocks.SUPERCONDUCTING_CASING.get())
+                .define('G', ERItems.GRAVITON_CRUCIBLE.get())
+                .define('N', ERItems.STELLAR_NAVIGATION_CORE_T8.get())
+                .define('X', ERBlocks.EXOTIC_FORGE_CORE.get())
+                .pattern("CNC")
+                .pattern("GXG")
+                .pattern("CNC")
+                .unlockedBy("has_exotic_forge_core", has(ERBlocks.EXOTIC_FORGE_CORE.get()))
+                .save(output, EntropicResearch.id("crafting/exotic_forge_controller"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.DRACONIC_CASING.get(), 4)
+                .define('A', ERItems.EXOTIC_ALLOY_INGOT.get())
+                .define('C', ERBlocks.SUPERCONDUCTING_CASING.get())
+                .define('R', ERItems.DRACONIC_RESONANCE_COIL.get())
+                .define('E', ERItems.STELLAR_EMITTER.get())
+                .pattern("AEA")
+                .pattern("RCR")
+                .pattern("AEA")
+                .unlockedBy("has_exotic_alloy_ingot", has(ERItems.EXOTIC_ALLOY_INGOT.get()))
+                .save(output, EntropicResearch.id("crafting/draconic_casing"));
+
+        MultiblockRecipeBuilder.exoticForge()
+                .input(ERItems.EXOTIC_ISOTOPE.get(), 2)
+                .input(ERItems.ORBITAL_ALLOY_T8.get(), 2)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 1000)
+                .catalyst(ERItems.GRAVITON_CRUCIBLE.get())
+                .fluidOutput(ERFluids.QUARK_PLASMA_SOURCE.get(), 1000)
+                .duration(200)
+                .energyPerTick(131072)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("exotic_forge/quark_plasma_ignition"));
+
+        MultiblockRecipeBuilder.exoticForge()
+                .input(ERItems.ORBITAL_ALLOY_T8.get(), 2)
+                .input(superIngotTag, 4)
+                .fluidInput(ERFluids.QUARK_PLASMA_SOURCE.get(), 500)
+                .fluidInput(ERFluids.LIQUID_NITROGEN_SOURCE.get(), 500)
+                .catalyst(ERItems.GRAVITON_CRUCIBLE.get())
+                .output(ERItems.EXOTIC_ALLOY_INGOT.get(), 4)
+                .fluidOutput(ERFluids.NITROGEN_GAS_SOURCE.get(), 500)
+                .duration(220)
+                .energyPerTick(196608)
+                .minTier(StructuralTier.T7_SUPERCONDUCTING)
+                .save(output, EntropicResearch.id("exotic_forge/exotic_alloy_ingot"));
+
+        MultiblockRecipeBuilder.exoticForge()
+                .input(ERItems.EXOTIC_ALLOY_INGOT.get(), 2)
+                .input(ERItems.DRACONIC_RESONANCE_COIL.get(), 1)
+                .fluidInput(ERFluids.QUARK_PLASMA_SOURCE.get(), 1000)
+                .catalyst(ERItems.GRAVITON_CRUCIBLE.get())
+                .output(ERItems.CHAOTIC_MATRIX.get(), 2)
+                .duration(260)
+                .energyPerTick(262144)
+                .minTier(StructuralTier.T9_DRACONIC)
+                .save(output, EntropicResearch.id("exotic_forge/chaotic_matrix"));
+
+        MultiblockRecipeBuilder.exoticForge()
+                .input(ERItems.EXOTIC_ALLOY_INGOT.get(), 4)
+                .input(ERItems.SUPERCONDUCTING_COIL.get(), 4)
+                .fluidInput(ERFluids.QUARK_PLASMA_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 500)
+                .catalyst(ERItems.GRAVITON_CRUCIBLE.get())
+                .output(ERItems.DRACONIC_RESONANCE_COIL.get(), 4)
+                .duration(260)
+                .energyPerTick(262144)
+                .minTier(StructuralTier.T9_DRACONIC)
+                .save(output, EntropicResearch.id("exotic_forge/draconic_resonance_coil_forge"));
+
+        MultiblockRecipeBuilder.exoticForge()
+                .input(ERItems.CHAOTIC_MATRIX.get(), 2)
+                .input(ERItems.CRYOGENIC_QUANTUM_CHIP.get(), 2)
+                .fluidInput(ERFluids.QUARK_PLASMA_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 500)
+                .catalyst(ERItems.GRAVITON_CRUCIBLE.get())
+                .output(ERItems.CHAOTIC_FLUX_STABILIZER.get(), 4)
+                .duration(280)
+                .energyPerTick(327680)
+                .minTier(StructuralTier.T9_DRACONIC)
+                .save(output, EntropicResearch.id("exotic_forge/chaotic_flux_stabilizer_forge"));
+
+        // --- D.2 : Composants & Blocs Stabilisateur quantique 7x5x7 (T10-T11) ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.QUANTUM_CONTAINMENT_CHAMBER.get(), 2)
+                .define('A', ERItems.EXOTIC_ALLOY_INGOT.get())
+                .define('V', ERItems.VACUUM_CHAMBER.get())
+                .define('M', ERItems.CHAOTIC_MATRIX.get())
+                .define('G', ERBlocks.SHIELDED_GLASS.get())
+                .pattern("AGA")
+                .pattern("VMV")
+                .pattern("AGA")
+                .unlockedBy("has_chaotic_matrix", has(ERItems.CHAOTIC_MATRIX.get()))
+                .save(output, EntropicResearch.id("crafting/quantum_containment_chamber"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.QUANTUM_CAPACITOR.get(), 2)
+                .define('A', ERItems.EXOTIC_ALLOY_INGOT.get())
+                .define('S', ERItems.SUPERCONDUCTING_COIL.get())
+                .define('Q', ERItems.CRYOGENIC_QUANTUM_CHIP.get())
+                .define('C', ERItems.CHAOTIC_FLUX_STABILIZER.get())
+                .pattern("ASA")
+                .pattern("QCQ")
+                .pattern("ASA")
+                .unlockedBy("has_chaotic_flux_stabilizer", has(ERItems.CHAOTIC_FLUX_STABILIZER.get()))
+                .save(output, EntropicResearch.id("crafting/quantum_capacitor"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERItems.SPACETIME_ANCHOR.get())
+                .define('G', ERItems.GRAVITON_CRUCIBLE.get())
+                .define('K', ERItems.QUANTUM_CAPACITOR.get())
+                .define('D', ERItems.DRACONIC_SINGULARITY_CORE_T9.get())
+                .define('M', ERItems.CHAOTIC_MATRIX.get())
+                .pattern("KMK")
+                .pattern("GDG")
+                .pattern("KMK")
+                .unlockedBy("has_quantum_capacitor", has(ERItems.QUANTUM_CAPACITOR.get()))
+                .save(output, EntropicResearch.id("crafting/spacetime_anchor"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.QUANTUM_STABILIZER_CORE.get())
+                .define('H', ERItems.QUANTUM_CONTAINMENT_CHAMBER.get())
+                .define('K', ERItems.QUANTUM_CAPACITOR.get())
+                .define('D', ERItems.DRACONIC_SINGULARITY_CORE_T9.get())
+                .define('C', ERBlocks.DRACONIC_CASING.get())
+                .pattern("CKC")
+                .pattern("HDH")
+                .pattern("CKC")
+                .unlockedBy("has_quantum_containment_chamber", has(ERItems.QUANTUM_CONTAINMENT_CHAMBER.get()))
+                .save(output, EntropicResearch.id("crafting/quantum_stabilizer_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get())
+                .define('C', ERBlocks.DRACONIC_CASING.get())
+                .define('S', ERItems.SPACETIME_ANCHOR.get())
+                .define('E', ERItems.ETERNAL_CONVERGENCE_MATRIX_T10.get())
+                .define('Q', ERBlocks.QUANTUM_STABILIZER_CORE.get())
+                .pattern("CEC")
+                .pattern("SQS")
+                .pattern("CEC")
+                .unlockedBy("has_quantum_stabilizer_core", has(ERBlocks.QUANTUM_STABILIZER_CORE.get()))
+                .save(output, EntropicResearch.id("crafting/quantum_stabilizer_controller"));
+
+        MultiblockRecipeBuilder.quantumStabilizer()
+                .input(ERItems.CHAOTIC_MATRIX.get(), 2)
+                .input(ERItems.EXOTIC_ISOTOPE.get(), 2)
+                .fluidInput(ERFluids.QUARK_PLASMA_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 1000)
+                .catalyst(ERItems.SPACETIME_ANCHOR.get())
+                .fluidOutput(ERFluids.TEMPORAL_FLUID_SOURCE.get(), 1500)
+                .duration(240)
+                .energyPerTick(327680)
+                .minTier(StructuralTier.T9_DRACONIC)
+                .save(output, EntropicResearch.id("quantum_stabilizer/temporal_fluid_condensation"));
+
+        MultiblockRecipeBuilder.quantumStabilizer()
+                .input(ERItems.EXOTIC_ALLOY_INGOT.get(), 4)
+                .input(ERItems.CHAOTIC_MATRIX.get(), 2)
+                .fluidInput(ERFluids.TEMPORAL_FLUID_SOURCE.get(), 1000)
+                .fluidInput(ERFluids.QUARK_PLASMA_SOURCE.get(), 500)
+                .catalyst(ERItems.SPACETIME_ANCHOR.get())
+                .output(ERItems.DEGENERATE_MATTER.get(), 2)
+                .duration(280)
+                .energyPerTick(458752)
+                .minTier(StructuralTier.T9_DRACONIC)
+                .save(output, EntropicResearch.id("quantum_stabilizer/degenerate_matter"));
+
+        MultiblockRecipeBuilder.quantumStabilizer()
+                .input(ERItems.DEGENERATE_MATTER.get(), 2)
+                .input(ERItems.NEUTRONIUM_WAFER.get(), 2)
+                .fluidInput(ERFluids.TEMPORAL_FLUID_SOURCE.get(), 1000)
+                .catalyst(ERItems.SPACETIME_ANCHOR.get())
+                .output(ERItems.TRANSFINITE_LOGIC_CUBE.get(), 4)
+                .duration(300)
+                .energyPerTick(458752)
+                .minTier(StructuralTier.T9_DRACONIC)
+                .save(output, EntropicResearch.id("quantum_stabilizer/transfinite_logic_cube_quantum"));
+
+        MultiblockRecipeBuilder.quantumStabilizer()
+                .input(ERItems.DEGENERATE_MATTER.get(), 2)
+                .input(ERItems.QUANTUM_CONTAINMENT_CHAMBER.get(), 1)
+                .fluidInput(ERFluids.TEMPORAL_FLUID_SOURCE.get(), 1500)
+                .fluidInput(ERFluids.LIQUID_HELIUM_SOURCE.get(), 1000)
+                .catalyst(ERItems.SPACETIME_ANCHOR.get())
+                .output(ERItems.STABILIZED_SPACETIME_DEFECT.get(), 2)
+                .duration(320)
+                .energyPerTick(655360)
+                .minTier(StructuralTier.T11_TRANSFINITE)
+                .save(output, EntropicResearch.id("quantum_stabilizer/stabilized_spacetime_defect"));
+
+        MultiblockRecipeBuilder.quantumStabilizer()
+                .input(ERItems.STABILIZED_SPACETIME_DEFECT.get(), 2)
+                .input(ERItems.QUANTUM_CAPACITOR.get(), 2)
+                .fluidInput(ERFluids.TEMPORAL_FLUID_SOURCE.get(), 2000)
+                .fluidInput(ERFluids.QUARK_PLASMA_SOURCE.get(), 1000)
+                .catalyst(ERItems.SPACETIME_ANCHOR.get())
+                .output(ERItems.CHRONOS_STABILIZER_T11.get(), 2)
+                .duration(360)
+                .energyPerTick(786432)
+                .minTier(StructuralTier.T11_TRANSFINITE)
+                .save(output, EntropicResearch.id("quantum_stabilizer/chronos_stabilizer_t11_accelerated"));
+
+        MultiblockRecipeBuilder.quantumStabilizer()
+                .input(ERItems.STABILIZED_SPACETIME_DEFECT.get(), 4)
+                .input(ERItems.DEGENERATE_MATTER.get(), 4)
+                .fluidInput(ERFluids.TEMPORAL_FLUID_SOURCE.get(), 4000)
+                .fluidInput(ERFluids.QUARK_PLASMA_SOURCE.get(), 2000)
+                .catalyst(ERItems.SPACETIME_ANCHOR.get())
+                .output(ERItems.ZERO_ENTROPY_CRYSTAL.get(), 2)
+                .duration(440)
+                .energyPerTick(1048576)
+                .minTier(StructuralTier.T11_TRANSFINITE)
+                .save(output, EntropicResearch.id("quantum_stabilizer/zero_entropy_precursor"));
 
         // =====================================================================
         // T5 — ARCANA : Chambre de convergence arcanique (5x5x5) & composants T5

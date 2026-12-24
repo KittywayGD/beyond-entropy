@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "entropic_research:multilayer_insulation"
+    },
+    "P": {
+      "item": "entropic_research:precision_pump"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    }
+  },
+  "pattern": [
+    "TIT",
+    "IPI",
+    "TIT"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:cryogenic_tank"
+  }
+}

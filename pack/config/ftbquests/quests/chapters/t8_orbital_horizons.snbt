@@ -586,5 +586,95 @@
 			x: 5.5d
 			y: 4.75d
 		}
+		{
+			dependencies: ["200000000000080B"]
+			icon: {
+				id: "entropic_research:cryogenic_quantum_chip"
+			}
+			id: "20000000000C0801"
+			rewards: [
+				{
+					count: 4
+					id: "400000000C080101"
+					item: {
+						count: 1
+						id: "entropic_research:cryogenic_quantum_chip"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C080102"
+					type: "xp"
+					xp: 1800
+				}
+			]
+			tasks: [
+				{
+					id: "300000000C080101"
+					item: {
+						count: 1
+						id: "entropic_research:superconducting_coil"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "300000000C080102"
+					item: {
+						count: 1
+						id: "entropic_research:cryogenic_quantum_chip"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "300000000C080103"
+					item: {
+						count: 1
+						id: "entropic_research:orbital_alloy_t8"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 6.75d
+		}
+		{
+			dependencies: ["20000000000C0801"]
+			icon: {
+				id: "entropic_research:superconducting_casing"
+			}
+			id: "20000000000C0802"
+			rewards: [
+				{
+					count: 1
+					id: "400000000C080201"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t3"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C080202"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 16L
+					id: "300000000C080201"
+					item: {
+						count: 1
+						id: "entropic_research:superconducting_casing"
+					}
+					type: "item"
+				}
+			]
+			x: 5.5d
+			y: 6.75d
+		}
 	]
 }

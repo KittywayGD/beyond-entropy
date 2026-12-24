@@ -1,0 +1,33 @@
+{
+  "type": "entropic_research:cryogenic_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:heat_exchanger"
+    }
+  },
+  "duration": 160,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:purified_coolant"
+  },
+  "fluid_outputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:liquid_nitrogen"
+    },
+    {
+      "amount": 250,
+      "id": "entropic_research:purified_coolant"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:blue_ice"
+      }
+    }
+  ],
+  "min_tier": 3
+}

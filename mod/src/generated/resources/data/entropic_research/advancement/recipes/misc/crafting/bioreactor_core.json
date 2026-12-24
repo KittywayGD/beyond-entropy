@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_genetic_matrix": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:genetic_matrix"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/bioreactor_core"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_genetic_matrix"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/bioreactor_core"
+    ]
+  }
+}

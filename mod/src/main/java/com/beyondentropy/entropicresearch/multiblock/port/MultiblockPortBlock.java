@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.multiblock.port;
 
+import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -12,6 +13,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -47,6 +50,23 @@ public final class MultiblockPortBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new MultiblockPortBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level,
+            BlockState state,
+            BlockEntityType<T> type
+    ) {
+        if (level.isClientSide || mode != MultiblockPortBlockEntity.PortMode.ITEM_OUTPUT) {
+            return null;
+        }
+        return createTickerHelper(
+                type,
+                ERBlockEntities.MULTIBLOCK_PORT.get(),
+                (lvl, pos, blockState, be) -> be.serverTick(lvl, pos)
+        );
     }
 
     @Override

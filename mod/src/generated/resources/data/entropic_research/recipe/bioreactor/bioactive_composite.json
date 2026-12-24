@@ -1,0 +1,49 @@
+{
+  "type": "entropic_research:bioreactor_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:genetic_matrix"
+    }
+  },
+  "energy_per_tick": 8192,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:arcane_biomass"
+    },
+    {
+      "amount": 250,
+      "id": "entropic_research:purified_coolant"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 250,
+      "id": "entropic_research:chemical_solvent"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:stabilized_enzyme"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:engineering_polymer"
+      }
+    }
+  ],
+  "min_tier": 3,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:bioactive_composite"
+      }
+    }
+  ]
+}

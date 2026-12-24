@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/isotopic_target"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vacuum_chamber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:vacuum_chamber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vacuum_chamber"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/isotopic_target"
+    ]
+  }
+}

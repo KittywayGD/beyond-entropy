@@ -1,0 +1,30 @@
+{
+  "parent": "entropic_research:t7/nanoscale_photonics",
+  "criteria": {
+    "formed_particle_accelerator": {
+      "conditions": {
+        "multiblock_id": "particle_accelerator"
+      },
+      "trigger": "entropic_research:multiblock_formed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.entropic_research.particle_accelerator_formed.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "entropic_research:accelerator_controller"
+    },
+    "title": {
+      "translate": "advancement.entropic_research.particle_accelerator_formed.title"
+    }
+  },
+  "requirements": [
+    [
+      "formed_particle_accelerator"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

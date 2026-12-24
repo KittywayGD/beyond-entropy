@@ -46,7 +46,7 @@
 			]
 			tasks: [
 				{
-					count: 80L
+					count: 128L
 					id: "30000000000C0201"
 					item: {
 						count: 1
@@ -60,6 +60,15 @@
 					item: {
 						count: 1
 						id: "entropic_research:entropic_glass"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "30000000000C0203"
+					item: {
+						count: 1
+						id: "entropic_research:draconic_casing"
 					}
 					type: "item"
 				}

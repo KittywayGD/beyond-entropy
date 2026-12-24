@@ -119,6 +119,50 @@ public final class ERItems {
     public static final DeferredItem<Item> QUANTUM_COIL = ITEMS.registerSimpleItem("quantum_coil");
     public static final DeferredItem<Item> STELLAR_EMITTER = ITEMS.registerSimpleItem("stellar_emitter");
 
+    // Phase B — Pétrochimie avancée & Microélectronique évolutive (T3-T10)
+    public static final DeferredItem<Item> CATALYTIC_BED = ITEMS.register(
+            "catalytic_bed", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> CATALYTIC_MEMBRANE = ITEMS.register(
+            "catalytic_membrane", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> HIGH_TEMP_SEAL = ITEMS.registerSimpleItem("high_temp_seal");
+    public static final DeferredItem<Item> HEAT_EXCHANGER = ITEMS.registerSimpleItem("heat_exchanger");
+    public static final DeferredItem<Item> ENGINEERING_POLYMER = ITEMS.registerSimpleItem("engineering_polymer");
+    public static final DeferredItem<Item> HIGH_PURITY_SILICON_INGOT = ITEMS.registerSimpleItem("high_purity_silicon_ingot");
+    public static final DeferredItem<Item> POLISHED_WAFER = ITEMS.registerSimpleItem("polished_wafer");
+    public static final DeferredItem<Item> PHOTOMASK_ARCANE = ITEMS.register(
+            "photomask_arcane", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> PHOTOMASK_PHOTONIC = ITEMS.register(
+            "photomask_photonic", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> PHOTOMASK_TRANSFINITE = ITEMS.register(
+            "photomask_transfinite", () -> new Item(new Item.Properties().stacksTo(1)));
+
+    // Phase C — Cryogénie, Bio-technomagie & Accélérateur de particules (T5-T8)
+    public static final DeferredItem<Item> CRYOGENIC_TANK = ITEMS.registerSimpleItem("cryogenic_tank");
+    public static final DeferredItem<Item> MULTILAYER_INSULATION = ITEMS.registerSimpleItem("multilayer_insulation");
+    public static final DeferredItem<Item> SUPERCONDUCTING_COIL = ITEMS.registerSimpleItem("superconducting_coil");
+    public static final DeferredItem<Item> GENETIC_MATRIX = ITEMS.register(
+            "genetic_matrix", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> STABILIZED_ENZYME = ITEMS.registerSimpleItem("stabilized_enzyme");
+    public static final DeferredItem<Item> BIOACTIVE_COMPOSITE = ITEMS.registerSimpleItem("bioactive_composite");
+    public static final DeferredItem<Item> VACUUM_CHAMBER = ITEMS.registerSimpleItem("vacuum_chamber");
+    public static final DeferredItem<Item> SUPERCONDUCTING_MAGNET = ITEMS.registerSimpleItem("superconducting_magnet");
+    public static final DeferredItem<Item> ISOTOPIC_TARGET = ITEMS.registerSimpleItem("isotopic_target");
+    public static final DeferredItem<Item> TRANSMUTATION_CATALYST = ITEMS.register(
+            "transmutation_catalyst", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> EXOTIC_ISOTOPE = ITEMS.registerSimpleItem("exotic_isotope");
+
+    // Phase D — Forge de matière exotique & Stabilisateur quantique (T8-T12)
+    public static final DeferredItem<Item> EXOTIC_ALLOY_INGOT = ITEMS.registerSimpleItem("exotic_alloy_ingot");
+    public static final DeferredItem<Item> GRAVITON_CRUCIBLE = ITEMS.register(
+            "graviton_crucible", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> CHAOTIC_MATRIX = ITEMS.registerSimpleItem("chaotic_matrix");
+    public static final DeferredItem<Item> QUANTUM_CONTAINMENT_CHAMBER = ITEMS.registerSimpleItem("quantum_containment_chamber");
+    public static final DeferredItem<Item> QUANTUM_CAPACITOR = ITEMS.registerSimpleItem("quantum_capacitor");
+    public static final DeferredItem<Item> SPACETIME_ANCHOR = ITEMS.register(
+            "spacetime_anchor", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> DEGENERATE_MATTER = ITEMS.registerSimpleItem("degenerate_matter");
+    public static final DeferredItem<Item> STABILIZED_SPACETIME_DEFECT = ITEMS.registerSimpleItem("stabilized_spacetime_defect");
+
     // Extraits bio-génétiques ADN (Séquenceur ADN T3-T8)
     public static final DeferredItem<Item> MUTAGENIC_ENZYME = ITEMS.registerSimpleItem("mutagenic_enzyme");
     public static final DeferredItem<Item> ARCANE_MYCELIUM_CULTURE = ITEMS.registerSimpleItem("arcane_mycelium_culture");

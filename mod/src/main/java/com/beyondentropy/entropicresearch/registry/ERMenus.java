@@ -10,14 +10,21 @@ import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorMenu;
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerMenu;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineMenu;
 import com.beyondentropy.entropicresearch.machine.washer.FluidWasherMenu;
+import com.beyondentropy.entropicresearch.multiblock.accelerator.ParticleAcceleratorMenu;
+import com.beyondentropy.entropicresearch.multiblock.bioreactor.BioreactorMenu;
 import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceMenu;
 import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomMenu;
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberMenu;
+import com.beyondentropy.entropicresearch.multiblock.cryogenic.CryogenicMenu;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerMenu;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserMenu;
+import com.beyondentropy.entropicresearch.multiblock.exoticforge.ExoticForgeMenu;
 import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerMenu;
 import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberMenu;
+import com.beyondentropy.entropicresearch.multiblock.petrochemical.PetrochemicalMenu;
+import com.beyondentropy.entropicresearch.multiblock.photolithography.PhotolithographyMenu;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerMenu;
+import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumStabilizerMenu;
 import com.beyondentropy.entropicresearch.research.ResearchBenchMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -65,6 +72,27 @@ public final class ERMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<CleanroomMenu>> CLEANROOM =
             MENUS.register("cleanroom", () -> IMenuTypeExtension.create(CleanroomMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<PetrochemicalMenu>> PETROCHEMICAL_COMPLEX =
+            MENUS.register("petrochemical_complex", () -> IMenuTypeExtension.create(PetrochemicalMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<PhotolithographyMenu>> PHOTOLITHOGRAPHY_UNIT =
+            MENUS.register("photolithography_unit", () -> IMenuTypeExtension.create(PhotolithographyMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<CryogenicMenu>> CRYOGENIC_PLANT =
+            MENUS.register("cryogenic_plant", () -> IMenuTypeExtension.create(CryogenicMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<BioreactorMenu>> TECHNOMAGIC_BIOREACTOR =
+            MENUS.register("technomagic_bioreactor", () -> IMenuTypeExtension.create(BioreactorMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ParticleAcceleratorMenu>> PARTICLE_ACCELERATOR =
+            MENUS.register("particle_accelerator", () -> IMenuTypeExtension.create(ParticleAcceleratorMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ExoticForgeMenu>> EXOTIC_MATTER_FORGE =
+            MENUS.register("exotic_matter_forge", () -> IMenuTypeExtension.create(ExoticForgeMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<QuantumStabilizerMenu>> QUANTUM_STABILIZER =
+            MENUS.register("quantum_stabilizer", () -> IMenuTypeExtension.create(QuantumStabilizerMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<ConvergenceChamberMenu>> CONVERGENCE_CHAMBER =
             MENUS.register("convergence_chamber", () -> IMenuTypeExtension.create(ConvergenceChamberMenu::new));

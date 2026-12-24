@@ -1,0 +1,27 @@
+{
+  "type": "entropic_research:blast_furnace",
+  "duration": 220,
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "c:dusts/titanium"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "minecraft:coals"
+      }
+    }
+  ],
+  "min_temperature": 1400,
+  "min_tier": 2,
+  "outputs": [
+    {
+      "item": {
+        "count": 1,
+        "id": "entropic_research:titanium_ingot"
+      }
+    }
+  ]
+}

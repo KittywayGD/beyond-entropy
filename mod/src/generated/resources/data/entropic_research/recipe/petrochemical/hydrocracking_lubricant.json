@@ -1,0 +1,40 @@
+{
+  "type": "entropic_research:petrochemical_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:catalytic_bed"
+    }
+  },
+  "duration": 160,
+  "energy_per_tick": 240,
+  "fluid_inputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:lubricant_oil"
+    },
+    {
+      "amount": 1000,
+      "id": "entropic_research:steam"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:cracked_hydrocarbon"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:chemical_solvent"
+    }
+  ],
+  "min_tier": 2,
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:polymer_pellet"
+      }
+    }
+  ]
+}

@@ -5,6 +5,8 @@
     "#c:gears/steel",
     "#c:gears/copper",
     "#c:gears/iron",
-    "#c:gears/gold"
+    "#c:gears/gold",
+    "#c:gears/titanium",
+    "#c:gears/superconductor_alloy"
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "entropic_research:catalytic_bed"
+    },
+    "M": {
+      "item": "entropic_research:catalytic_membrane"
+    },
+    "P": {
+      "item": "entropic_research:precision_pump"
+    },
+    "S": {
+      "item": "entropic_research:industrial_steel_casing"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "PMP",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:petrochemical_core"
+  }
+}

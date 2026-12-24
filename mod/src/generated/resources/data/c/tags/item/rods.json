@@ -6,6 +6,8 @@
     "#c:rods/steel",
     "#c:rods/copper",
     "#c:rods/iron",
-    "#c:rods/gold"
+    "#c:rods/gold",
+    "#c:rods/titanium",
+    "#c:rods/superconductor_alloy"
   ]
 }

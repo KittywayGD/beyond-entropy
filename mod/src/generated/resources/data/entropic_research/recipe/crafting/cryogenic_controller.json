@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:arcane_processor_t5"
+    },
+    "C": {
+      "item": "entropic_research:ceramic_composite_casing"
+    },
+    "K": {
+      "item": "entropic_research:cryogenic_tank"
+    },
+    "Q": {
+      "item": "entropic_research:cryogenic_core"
+    }
+  },
+  "pattern": [
+    "CAC",
+    "KQK",
+    "CAC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:cryogenic_controller"
+  }
+}

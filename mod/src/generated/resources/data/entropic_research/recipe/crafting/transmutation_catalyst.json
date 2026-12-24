@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:antimatter_catalyst"
+    },
+    "E": {
+      "item": "entropic_research:stabilized_enzyme"
+    },
+    "M": {
+      "item": "entropic_research:superconducting_magnet"
+    },
+    "N": {
+      "item": "entropic_research:nano_processor_t7"
+    }
+  },
+  "pattern": [
+    "EME",
+    "ANA",
+    "EME"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:transmutation_catalyst"
+  }
+}

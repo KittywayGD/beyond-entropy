@@ -1,0 +1,50 @@
+{
+  "type": "entropic_research:cryogenic_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:superconducting_coil"
+    }
+  },
+  "duration": 200,
+  "energy_per_tick": 32768,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:liquid_helium"
+    },
+    {
+      "amount": 500,
+      "id": "entropic_research:liquid_nitrogen"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:nitrogen_gas"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:nano_processor_t7"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "c:plates/superconductor_alloy"
+      }
+    }
+  ],
+  "min_tier": 4,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:cryogenic_quantum_chip"
+      }
+    }
+  ]
+}

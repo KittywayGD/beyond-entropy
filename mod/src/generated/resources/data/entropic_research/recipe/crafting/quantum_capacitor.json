@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:exotic_alloy_ingot"
+    },
+    "C": {
+      "item": "entropic_research:chaotic_flux_stabilizer"
+    },
+    "Q": {
+      "item": "entropic_research:cryogenic_quantum_chip"
+    },
+    "S": {
+      "item": "entropic_research:superconducting_coil"
+    }
+  },
+  "pattern": [
+    "ASA",
+    "QCQ",
+    "ASA"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:quantum_capacitor"
+  }
+}

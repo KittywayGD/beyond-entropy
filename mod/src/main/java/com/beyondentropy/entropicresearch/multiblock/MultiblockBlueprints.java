@@ -1,14 +1,21 @@
 package com.beyondentropy.entropicresearch.multiblock;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.multiblock.accelerator.ParticleAcceleratorBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.bioreactor.BioreactorBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.cryogenic.CryogenicPlantBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.exoticforge.ExoticForgeBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.petrochemical.PetrochemicalComplexBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.photolithography.PhotolithographyUnitBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumStabilizerBlockEntity;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -57,16 +64,13 @@ public final class MultiblockBlueprints {
     }
 
     private static void registerEntropicResearch(Map<Block, MultiblockBlueprint> map) {
-        // 1. Haut-Fourneau 3x3x3
-        Predicate<BlockState> bfWall = s -> s.is(ERBlocks.FIREBRICK_CASING.get())
-                || s.is(ERBlocks.ITEM_INPUT_PORT.get())
-                || s.is(ERBlocks.ITEM_OUTPUT_PORT.get());
+        // 1. Haut-Fourneau 3x3x3 (évolutif T1 -> T3 Alliage renforcé -> T5 Céramique)
         put(map, fromERPattern(
                 "blast_furnace",
                 ERBlocks.BLAST_FURNACE_CONTROLLER.get(),
                 BlastFurnaceControllerBlockEntity.PATTERN,
                 Map.of('F', ERBlocks.FIREBRICK_CASING.get().defaultBlockState()),
-                Map.of('F', bfWall),
+                Map.of('F', BlastFurnaceControllerBlockEntity::isValidWallBlock),
                 Map.of(
                         new BlockPos(0, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
                         new BlockPos(2, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState()
@@ -169,33 +173,36 @@ public final class MultiblockBlueprints {
                 ERBlocks.SHIELDED_CASING.get().defaultBlockState()
         ));
 
-        // 6. Inverseur d'Entropie 7x7x7 (T12 Beyond Entropy)
+        // 6. Monolithe Inverseur d'Entropie 13x13x13 (T12 Beyond Entropy — 4 pylônes internes + singularité 3D colossale)
         put(map, fromERPattern(
                 "entropy_reverser",
                 ERBlocks.ENTROPY_REVERSER_CONTROLLER.get(),
                 EntropyReverserBlockEntity.PATTERN,
                 Map.of(
                         'E', ERBlocks.ENTROPIC_CASING.get().defaultBlockState(),
-                        'S', ERBlocks.ENTROPIC_CASING.get().defaultBlockState(),
+                        'P', ERBlocks.DRACONIC_CASING.get().defaultBlockState(),
                         'G', ERBlocks.ENTROPIC_GLASS.get().defaultBlockState(),
                         'K', ERBlocks.SINGULARITY_STABILIZER_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'E', EntropyReverserBlockEntity::isValidSolidWall,
-                        'S', EntropyReverserBlockEntity::isValidSolidWall,
+                        'P', EntropyReverserBlockEntity::isValidPylonBlock,
                         'G', EntropyReverserBlockEntity::isValidWindowOrWall,
                         'K', s -> s.is(ERBlocks.SINGULARITY_STABILIZER_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(5, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(7, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.ENTROPIC_CASING.get().defaultBlockState()
         ));
 
-        // 7. Chambre de Fusion Draconique 5x5x5 (T9 — Automatisation Draconic Evolution x AE2)
+        // 7. Cathédrale de Fusion Draconique 9x9x9 (T9 — Automatisation Draconic Evolution x AE2)
         put(map, fromERPattern(
                 "fusion_chamber",
                 ERBlocks.FUSION_CHAMBER_CONTROLLER.get(),
@@ -213,8 +220,10 @@ public final class MultiblockBlueprints {
                         'F', s -> s.is(ERBlocks.FUSION_MATRIX_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(1, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(5, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 8), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(5, 1, 8), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.SHIELDED_CASING.get().defaultBlockState()
         ));
@@ -241,6 +250,195 @@ public final class MultiblockBlueprints {
                         new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.SHIELDED_CASING.get().defaultBlockState()
+        ));
+
+        // 9. Complexe pétrochimique 5x5x5 (Phase B, T3–T5)
+        put(map, fromERPattern(
+                "petrochemical_complex",
+                ERBlocks.PETROCHEMICAL_CONTROLLER.get(),
+                PetrochemicalComplexBlockEntity.PATTERN,
+                Map.of(
+                        'S', ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
+                        'K', ERBlocks.PETROCHEMICAL_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'S', PetrochemicalComplexBlockEntity::isValidSolidWall,
+                        'G', PetrochemicalComplexBlockEntity::isValidWindowOrWall,
+                        'K', s -> s.is(ERBlocks.PETROCHEMICAL_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState()
+        ));
+
+        // 10. Unité de photolithographie 5x4x5 (Phase B, T4–T10)
+        put(map, fromERPattern(
+                "photolithography_unit",
+                ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get(),
+                PhotolithographyUnitBlockEntity.PATTERN,
+                Map.of(
+                        'W', ERBlocks.CLEANROOM_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
+                        'L', ERBlocks.PHOTOLITHOGRAPHY_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'W', PhotolithographyUnitBlockEntity::isValidSolidWall,
+                        'G', PhotolithographyUnitBlockEntity::isValidWindowOrWall,
+                        'L', s -> s.is(ERBlocks.PHOTOLITHOGRAPHY_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 4), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 4), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.CLEANROOM_CASING.get().defaultBlockState()
+        ));
+
+        // 11. Centrale cryogénique 5x5x5 (Phase C, T5–T8)
+        put(map, fromERPattern(
+                "cryogenic_plant",
+                ERBlocks.CRYOGENIC_CONTROLLER.get(),
+                CryogenicPlantBlockEntity.PATTERN,
+                Map.of(
+                        'W', ERBlocks.CERAMIC_COMPOSITE_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
+                        'Q', ERBlocks.CRYOGENIC_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'W', CryogenicPlantBlockEntity::isValidSolidWall,
+                        'G', CryogenicPlantBlockEntity::isValidWindowOrWall,
+                        'Q', s -> s.is(ERBlocks.CRYOGENIC_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.CERAMIC_COMPOSITE_CASING.get().defaultBlockState()
+        ));
+
+        // 12. Bioréacteur technomagique 5x5x5 (Phase C, T6–T7)
+        put(map, fromERPattern(
+                "technomagic_bioreactor",
+                ERBlocks.BIOREACTOR_CONTROLLER.get(),
+                BioreactorBlockEntity.PATTERN,
+                Map.of(
+                        'W', ERBlocks.ARCANE_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.ARCANE_GLASS.get().defaultBlockState(),
+                        'B', ERBlocks.BIOREACTOR_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'W', BioreactorBlockEntity::isValidSolidWall,
+                        'G', BioreactorBlockEntity::isValidWindowOrWall,
+                        'B', s -> s.is(ERBlocks.BIOREACTOR_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.ARCANE_CASING.get().defaultBlockState()
+        ));
+
+        // 13. Accélérateur de particules Synchrotron 13x5x13 (Phase C, T7–T8)
+        put(map, fromERPattern(
+                "particle_accelerator",
+                ERBlocks.ACCELERATOR_CONTROLLER.get(),
+                ParticleAcceleratorBlockEntity.PATTERN,
+                Map.of(
+                        'W', ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
+                        'M', ERBlocks.ACCELERATOR_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'W', ParticleAcceleratorBlockEntity::isValidSolidWall,
+                        'G', ParticleAcceleratorBlockEntity::isValidWindowOrWall,
+                        'M', s -> s.is(ERBlocks.ACCELERATOR_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 6), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(12, 1, 6), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(5, 1, 12), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(7, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState()
+        ));
+
+        // 14. Forge de matière exotique 5x5x5 (Phase D, T8–T9)
+        put(map, fromERPattern(
+                "exotic_matter_forge",
+                ERBlocks.EXOTIC_FORGE_CONTROLLER.get(),
+                ExoticForgeBlockEntity.PATTERN,
+                Map.of(
+                        'W', ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
+                        'X', ERBlocks.EXOTIC_FORGE_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'W', ExoticForgeBlockEntity::isValidSolidWall,
+                        'G', ExoticForgeBlockEntity::isValidWindowOrWall,
+                        'X', s -> s.is(ERBlocks.EXOTIC_FORGE_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState()
+        ));
+
+        // 15. Observatoire / Stabilisateur quantique 11x9x11 (Phase D, T10–T11)
+        put(map, fromERPattern(
+                "quantum_stabilizer",
+                ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get(),
+                QuantumStabilizerBlockEntity.PATTERN,
+                Map.of(
+                        'W', ERBlocks.DRACONIC_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.ENTROPIC_GLASS.get().defaultBlockState(),
+                        'Q', ERBlocks.QUANTUM_STABILIZER_CORE.get().defaultBlockState()
+                ),
+                Map.of(
+                        'W', QuantumStabilizerBlockEntity::isValidSolidWall,
+                        'G', QuantumStabilizerBlockEntity::isValidWindowOrWall,
+                        'Q', s -> s.is(ERBlocks.QUANTUM_STABILIZER_CORE.get())
+                ),
+                Map.of(
+                        new BlockPos(3, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(7, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 5), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(10, 1, 5), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 10), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 10), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                ),
+                ERBlocks.DRACONIC_CASING.get().defaultBlockState()
         ));
     }
 

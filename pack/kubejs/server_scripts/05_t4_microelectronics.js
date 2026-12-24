@@ -13,7 +13,63 @@ ServerEvents.recipes(event => {
             '#c:gems/diamond'
         ]).id('beyond_entropy:compat/ae2_printed_engineering_from_wafer')
 
+        // Synergie Phase B : 1 Wafer poli -> 8 Printed Silicon !
+        event.shapeless('8x ae2:printed_silicon', ['entropic_research:polished_wafer'])
+            .id('beyond_entropy:phase_b/ae2_printed_silicon_from_polished_wafer')
+
         console.info('[Beyond Entropy] T4 Wafer -> AE2 Printed Circuit shortcuts applied.')
+    }
+
+    // Phase B — Photolithographie arcanique (T5) enrichie avec Ars Nouveau & Botania
+    if (Platform.isLoaded('botania') && Platform.isLoaded('ars_nouveau')) {
+        event.remove({ id: 'entropic_research:photolithography/arcane_substrate_litho' })
+        event.custom({
+            type: 'entropic_research:photolithography',
+            duration: 180,
+            energy_per_tick: 1024,
+            min_tier: 3,
+            catalyst: { ingredient: { item: 'entropic_research:photomask_arcane' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:polished_wafer' }, count: 4 },
+                { ingredient: { item: 'ars_nouveau:source_gem' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:photoresist_resin', amount: 500 },
+                { id: 'entropic_research:etching_acid', amount: 250 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:chemical_solvent', amount: 250 }
+            ],
+            outputs: [
+                { item: { id: 'entropic_research:arcane_substrate', count: 4 } }
+            ]
+        }).id('beyond_entropy:phase_b/photolithography_arcane_substrate')
+    }
+
+    // Phase B — Photolithographie neutronium (T10) enrichie avec Re:Avaritia (Grade T11)
+    if (Platform.isLoaded('avaritia')) {
+        event.remove({ id: 'entropic_research:photolithography/neutronium_wafer_t10_litho' })
+        event.custom({
+            type: 'entropic_research:photolithography',
+            duration: 240,
+            energy_per_tick: 196608,
+            min_tier: 6,
+            catalyst: { ingredient: { item: 'entropic_research:photomask_transfinite' } },
+            inputs: [
+                { ingredient: { item: 'entropic_research:photonic_wafer_t7' }, count: 4 },
+                { ingredient: { item: 'avaritia:neutron_ingot' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:etching_acid', amount: 1000 },
+                { id: 'entropic_research:purified_coolant', amount: 1000 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:chemical_solvent', amount: 500 }
+            ],
+            outputs: [
+                { item: { id: 'entropic_research:neutronium_wafer', count: 4 } }
+            ]
+        }).id('beyond_entropy:phase_b/photolithography_neutronium_wafer_t10')
     }
     // Note : la recette complète d'extendedae:crystal_assembler (Machine Frame T5 + Microprocesseur T4 + Lentille de lithographie)
     // est définie en une seule source de vérité dans 10_expert_t1_t5_crossmod.js.

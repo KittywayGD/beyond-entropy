@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "entropic_research:draconic_singularity_core_t9"
+    },
+    "E": {
+      "item": "entropic_research:stellar_emitter"
+    },
+    "M": {
+      "item": "entropic_research:photomask_photonic"
+    },
+    "O": {
+      "item": "entropic_research:orbital_alloy_t8"
+    }
+  },
+  "pattern": [
+    "OEO",
+    "DMD",
+    "OEO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:photomask_transfinite"
+  }
+}

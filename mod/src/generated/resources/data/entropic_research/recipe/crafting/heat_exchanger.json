@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "H": {
+      "item": "entropic_research:high_temp_seal"
+    },
+    "P": {
+      "item": "entropic_research:precision_pump"
+    },
+    "S": {
+      "tag": "c:rods/steel"
+    }
+  },
+  "pattern": [
+    "CHC",
+    "SPS",
+    "CHC"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:heat_exchanger"
+  }
+}

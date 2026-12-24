@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_multilayer_insulation": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:multilayer_insulation"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/cryogenic_tank"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_multilayer_insulation"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/cryogenic_tank"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_high_temp_seal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:high_temp_seal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/heat_exchanger"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_high_temp_seal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/heat_exchanger"
+    ]
+  }
+}

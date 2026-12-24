@@ -1034,5 +1034,108 @@
 			x: 6.0d
 			y: 6.75d
 		}
+		{
+			dependencies: ["200000000000051A"]
+			icon: {
+				id: "entropic_research:cryogenic_controller"
+			}
+			id: "20000000000C0501"
+			rewards: [
+				{
+					count: 4
+					id: "400000000C050101"
+					item: {
+						count: 1
+						id: "entropic_research:multilayer_insulation"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C050102"
+					type: "xp"
+					xp: 800
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "entropic_research:t5/cryogenic_plant_formed"
+					criterion: ""
+					id: "300000000C050101"
+					type: "advancement"
+				}
+				{
+					id: "300000000C050102"
+					item: {
+						count: 1
+						id: "entropic_research:cryogenic_controller"
+					}
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "300000000C050103"
+					item: {
+						count: 1
+						id: "entropic_research:cryogenic_core"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 8.5d
+		}
+		{
+			dependencies: ["20000000000C0501"]
+			icon: {
+				id: "entropic_research:superconductor_alloy_ingot"
+			}
+			id: "20000000000C0502"
+			rewards: [
+				{
+					count: 4
+					id: "400000000C050201"
+					item: {
+						count: 1
+						id: "entropic_research:superconducting_casing"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C050202"
+					type: "xp"
+					xp: 900
+				}
+			]
+			tasks: [
+				{
+					id: "300000000C050201"
+					item: {
+						count: 1
+						id: "entropic_research:liquid_nitrogen_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "300000000C050202"
+					item: {
+						count: 1
+						id: "entropic_research:liquid_helium_bucket"
+					}
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "300000000C050203"
+					item: {
+						count: 1
+						id: "entropic_research:superconductor_alloy_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 8.5d
+		}
 	]
 }

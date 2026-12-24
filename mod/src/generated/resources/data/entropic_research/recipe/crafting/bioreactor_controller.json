@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:arcane_casing"
+    },
+    "B": {
+      "item": "entropic_research:bioreactor_core"
+    },
+    "C": {
+      "item": "entropic_research:convergence_core_t5"
+    },
+    "G": {
+      "item": "entropic_research:genetic_matrix"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "GBG",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:bioreactor_controller"
+  }
+}

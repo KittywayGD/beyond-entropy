@@ -24,8 +24,8 @@ public final class FluidPortBlockEntity extends BlockEntity {
         FLUID_OUTPUT
     }
 
-    public static final int CAPACITY = 16_000;
-    private static final int PUSH_RATE = 400;
+    public static final int CAPACITY = 32_000;
+    private static final int PUSH_RATE = 2_000;
 
     private final FluidPortMode mode;
     private final FluidTank tank = new FluidTank(CAPACITY) {

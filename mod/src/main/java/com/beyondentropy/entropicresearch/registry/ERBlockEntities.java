@@ -11,14 +11,21 @@ import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlockEn
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineBlockEntity;
 import com.beyondentropy.entropicresearch.machine.washer.FluidWasherBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.accelerator.ParticleAcceleratorBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.bioreactor.BioreactorBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.cryogenic.CryogenicPlantBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.exoticforge.ExoticForgeBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.extreme.ExtremeAssemblerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.fusion.FusionChamberBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.petrochemical.PetrochemicalComplexBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.photolithography.PhotolithographyUnitBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumStabilizerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
@@ -177,6 +184,69 @@ public final class ERBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             CleanroomBlockEntity::new,
                             ERBlocks.CLEANROOM_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PetrochemicalComplexBlockEntity>> PETROCHEMICAL_COMPLEX =
+            BLOCK_ENTITIES.register(
+                    "petrochemical_complex",
+                    () -> BlockEntityType.Builder.of(
+                            PetrochemicalComplexBlockEntity::new,
+                            ERBlocks.PETROCHEMICAL_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PhotolithographyUnitBlockEntity>> PHOTOLITHOGRAPHY_UNIT =
+            BLOCK_ENTITIES.register(
+                    "photolithography_unit",
+                    () -> BlockEntityType.Builder.of(
+                            PhotolithographyUnitBlockEntity::new,
+                            ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CryogenicPlantBlockEntity>> CRYOGENIC_PLANT =
+            BLOCK_ENTITIES.register(
+                    "cryogenic_plant",
+                    () -> BlockEntityType.Builder.of(
+                            CryogenicPlantBlockEntity::new,
+                            ERBlocks.CRYOGENIC_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BioreactorBlockEntity>> TECHNOMAGIC_BIOREACTOR =
+            BLOCK_ENTITIES.register(
+                    "technomagic_bioreactor",
+                    () -> BlockEntityType.Builder.of(
+                            BioreactorBlockEntity::new,
+                            ERBlocks.BIOREACTOR_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ParticleAcceleratorBlockEntity>> PARTICLE_ACCELERATOR =
+            BLOCK_ENTITIES.register(
+                    "particle_accelerator",
+                    () -> BlockEntityType.Builder.of(
+                            ParticleAcceleratorBlockEntity::new,
+                            ERBlocks.ACCELERATOR_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExoticForgeBlockEntity>> EXOTIC_MATTER_FORGE =
+            BLOCK_ENTITIES.register(
+                    "exotic_matter_forge",
+                    () -> BlockEntityType.Builder.of(
+                            ExoticForgeBlockEntity::new,
+                            ERBlocks.EXOTIC_FORGE_CONTROLLER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuantumStabilizerBlockEntity>> QUANTUM_STABILIZER =
+            BLOCK_ENTITIES.register(
+                    "quantum_stabilizer",
+                    () -> BlockEntityType.Builder.of(
+                            QuantumStabilizerBlockEntity::new,
+                            ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get()
                     ).build(null)
             );
 

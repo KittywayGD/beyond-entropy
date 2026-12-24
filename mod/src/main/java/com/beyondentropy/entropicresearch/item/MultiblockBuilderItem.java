@@ -1,15 +1,11 @@
 package com.beyondentropy.entropicresearch.item;
 
 import com.beyondentropy.entropicresearch.advancement.ERTriggers;
+import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprint;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprints;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockPattern;
-import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.cleanroom.CleanroomBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.convergence.ConvergenceChamberBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.distillation.DistillationTowerBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.entropy.EntropyReverserBlockEntity;
-import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +25,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -39,10 +36,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
- * Constructeur de multiblocks (T1 → Endgame) :
+ * Constructeur de multiblocks (T1 → Endgame, Phase A + A.5) :
  * - Clic droit sur un Contrôleur / Ancre : assemble automatiquement le multiblock depuis l'inventaire (ou gratuit en Créatif).
+ * - Clic droit avec un revêtement de grade structurel supérieur en main secondaire : améliore la structure sur place
+ *   sans la démonter et restitue les anciens blocs au joueur.
  * - Maj + Clic droit : scanne et projette des particules de guidage + liste exacte des blocs manquants sans rien poser.
  */
 public final class MultiblockBuilderItem extends Item {
@@ -233,13 +233,18 @@ public final class MultiblockBuilderItem extends Item {
                                 .withStyle(ChatFormatting.GREEN),
                         false
                 );
-            } else {
-                player.displayClientMessage(
-                        Component.translatable("message.entropic_research.builder_already_complete")
-                                .withStyle(ChatFormatting.GREEN),
-                        false
-                );
+                return;
             }
+            // Structure déjà complète : tenter une amélioration structurelle sur place si le joueur tient un bloc de grade supérieur en main secondaire
+            if (tryInPlaceTierUpgrade(level, player, anchorPos, anchorState, facing, blueprint, creative)) {
+                return;
+            }
+            triggerEntropicValidation(level, player, anchorPos, anchorState);
+            player.displayClientMessage(
+                    Component.translatable("message.entropic_research.builder_already_complete")
+                            .withStyle(ChatFormatting.GREEN),
+                    false
+            );
             return;
         }
 
@@ -270,6 +275,93 @@ public final class MultiblockBuilderItem extends Item {
                     false
             );
         }
+    }
+
+    /**
+     * Remplace sur place les revêtements de grade inférieur par le bloc de grade supérieur tenu en main secondaire,
+     * sans démonter la structure et en restituant les anciens blocs au joueur (Section 6).
+     */
+    private boolean tryInPlaceTierUpgrade(
+            ServerLevel level,
+            Player player,
+            BlockPos anchorPos,
+            BlockState anchorState,
+            Direction facing,
+            MultiblockBlueprint blueprint,
+            boolean creative
+    ) {
+        ItemStack offhand = player.getOffhandItem();
+        if (!(offhand.getItem() instanceof BlockItem blockItem)) {
+            return false;
+        }
+        Block targetBlock = blockItem.getBlock();
+        BlockState targetState = targetBlock.defaultBlockState();
+        StructuralTier targetTier = StructuralTier.ofBlock(targetState);
+        if (targetTier == StructuralTier.NONE) {
+            return false;
+        }
+
+        int upgraded = 0;
+        int remainingNeeded = 0;
+        for (MultiblockBlueprint.Slot slot : blueprint.slots()) {
+            if (slot.requireAir() || slot.validExisting() == null || !slot.validExisting().test(targetState)) {
+                continue;
+            }
+            BlockPos wp = blueprint.toWorldPos(anchorPos, facing, slot.x(), slot.y(), slot.z());
+            BlockState existing = level.getBlockState(wp);
+            if (existing.is(targetBlock)) {
+                continue;
+            }
+            StructuralTier currentTier = StructuralTier.ofBlock(existing);
+            // Ne jamais remplacer des ports (NONE) ni rétrograder un bloc de grade supérieur/égal
+            if (currentTier == StructuralTier.NONE || currentTier.level() >= targetTier.level()) {
+                continue;
+            }
+            if (!creative && !consumeBlockItem(player.getInventory(), targetBlock)) {
+                remainingNeeded++;
+                continue;
+            }
+            BlockState oriented = MultiblockBlueprint.rotateFromSouth(targetState, facing);
+            level.setBlock(wp, oriented, Block.UPDATE_ALL);
+            if (!creative) {
+                ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(existing.getBlock()));
+            }
+            if (upgraded < 48) {
+                spawnParticle(level, wp, false);
+            }
+            upgraded++;
+        }
+
+        if (upgraded == 0 && remainingNeeded == 0) {
+            return false;
+        }
+
+        if (upgraded > 0) {
+            level.playSound(null, anchorPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.9F, 1.25F);
+            triggerEntropicValidation(level, player, anchorPos, anchorState);
+        }
+
+        if (remainingNeeded == 0) {
+            player.displayClientMessage(
+                    Component.translatable(
+                            "message.entropic_research.builder_upgraded",
+                            upgraded,
+                            Component.translatable(targetTier.translationKey())
+                    ).withStyle(ChatFormatting.AQUA),
+                    false
+            );
+        } else {
+            player.displayClientMessage(
+                    Component.translatable(
+                            "message.entropic_research.builder_upgraded_partial",
+                            upgraded,
+                            remainingNeeded,
+                            Component.translatable(targetBlock.getDescriptionId())
+                    ).withStyle(ChatFormatting.YELLOW),
+                    false
+            );
+        }
+        return true;
     }
 
     private static BlockState selectAndConsume(Player player, boolean creative, MultiblockBlueprint.Slot slot) {
@@ -308,35 +400,10 @@ public final class MultiblockBuilderItem extends Item {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return;
         }
-        if (be instanceof BlastFurnaceControllerBlockEntity bf) {
-            MultiblockPattern.ValidationResult res = bf.validateStructure(level, state);
+        if (be instanceof IMultiblockController controller) {
+            MultiblockPattern.ValidationResult res = controller.validateStructure(level, state);
             if (res.valid()) {
-                ERTriggers.MULTIBLOCK_FORMED.get().trigger(serverPlayer, BlastFurnaceControllerBlockEntity.MULTIBLOCK_ID);
-            }
-        } else if (be instanceof DistillationTowerBlockEntity dt) {
-            MultiblockPattern.ValidationResult res = dt.validateStructure(level, state);
-            if (res.valid()) {
-                ERTriggers.MULTIBLOCK_FORMED.get().trigger(serverPlayer, DistillationTowerBlockEntity.MULTIBLOCK_ID);
-            }
-        } else if (be instanceof CleanroomBlockEntity cr) {
-            MultiblockPattern.ValidationResult res = cr.validateStructure(level, state);
-            if (res.valid()) {
-                ERTriggers.MULTIBLOCK_FORMED.get().trigger(serverPlayer, CleanroomBlockEntity.MULTIBLOCK_ID);
-            }
-        } else if (be instanceof ConvergenceChamberBlockEntity cc) {
-            MultiblockPattern.ValidationResult res = cc.validateStructure(level, state);
-            if (res.valid()) {
-                ERTriggers.MULTIBLOCK_FORMED.get().trigger(serverPlayer, ConvergenceChamberBlockEntity.MULTIBLOCK_ID);
-            }
-        } else if (be instanceof PlasmaSynthesizerBlockEntity ps) {
-            MultiblockPattern.ValidationResult res = ps.validateStructure(level, state);
-            if (res.valid()) {
-                ERTriggers.MULTIBLOCK_FORMED.get().trigger(serverPlayer, PlasmaSynthesizerBlockEntity.MULTIBLOCK_ID);
-            }
-        } else if (be instanceof EntropyReverserBlockEntity er) {
-            MultiblockPattern.ValidationResult res = er.validateStructure(level, state);
-            if (res.valid()) {
-                ERTriggers.MULTIBLOCK_FORMED.get().trigger(serverPlayer, EntropyReverserBlockEntity.MULTIBLOCK_ID);
+                ERTriggers.MULTIBLOCK_FORMED.get().trigger(serverPlayer, controller.getMultiblockId());
             }
         }
     }
@@ -390,6 +457,7 @@ public final class MultiblockBuilderItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.use").withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable("tooltip.entropic_research.builder.upgrade").withStyle(ChatFormatting.GREEN));
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.shift").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.compat").withStyle(ChatFormatting.DARK_GRAY));
     }

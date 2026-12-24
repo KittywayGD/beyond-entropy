@@ -136,6 +136,58 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Huile lubrifiante" : "Lubricant Oil");
         add("tag.fluid.c.lubricants",
                 french ? "Huiles lubrifiantes" : "Lubricant Oils");
+        add(ERFluids.CRACKED_HYDROCARBON_BUCKET.get(),
+                french ? "Seau d'hydrocarbure craqué" : "Cracked Hydrocarbon Bucket");
+        add("fluid_type.entropic_research.cracked_hydrocarbon",
+                french ? "Hydrocarbure craqué" : "Cracked Hydrocarbon");
+        add("tag.fluid.c.hydrocarbons",
+                french ? "Hydrocarbures craqués" : "Cracked Hydrocarbons");
+        add(ERFluids.ETCHING_ACID_BUCKET.get(),
+                french ? "Seau d'acide de gravure" : "Etching Acid Bucket");
+        add("fluid_type.entropic_research.etching_acid",
+                french ? "Acide de gravure" : "Etching Acid");
+        add("tag.fluid.c.acids",
+                french ? "Acides industriels" : "Industrial Acids");
+        add(ERFluids.PURIFIED_COOLANT_BUCKET.get(),
+                french ? "Seau de fluide caloporteur purifié" : "Purified Coolant Bucket");
+        add("fluid_type.entropic_research.purified_coolant",
+                french ? "Fluide caloporteur purifié" : "Purified Coolant");
+        add("tag.fluid.c.coolants",
+                french ? "Fluides caloporteurs" : "Industrial Coolants");
+        add(ERFluids.LIQUID_NITROGEN_BUCKET.get(),
+                french ? "Seau d'azote liquide" : "Liquid Nitrogen Bucket");
+        add("fluid_type.entropic_research.liquid_nitrogen",
+                french ? "Azote liquide" : "Liquid Nitrogen");
+        add(ERFluids.NITROGEN_GAS_BUCKET.get(),
+                french ? "Seau d'azote gazeux" : "Nitrogen Gas Bucket");
+        add("fluid_type.entropic_research.nitrogen_gas",
+                french ? "Azote gazeux" : "Nitrogen Gas");
+        add(ERFluids.LIQUID_HELIUM_BUCKET.get(),
+                french ? "Seau d'hélium liquide" : "Liquid Helium Bucket");
+        add("fluid_type.entropic_research.liquid_helium",
+                french ? "Hélium liquide" : "Liquid Helium");
+        add(ERFluids.ARCANE_BIOMASS_BUCKET.get(),
+                french ? "Seau de biomasse arcanique" : "Arcane Biomass Bucket");
+        add("fluid_type.entropic_research.arcane_biomass",
+                french ? "Biomasse arcanique" : "Arcane Biomass");
+        add("tag.fluid.c.cryogenic_coolants",
+                french ? "Fluides cryogéniques" : "Cryogenic Coolants");
+        add("tag.fluid.c.nitrogen_gas",
+                french ? "Azote gazeux" : "Nitrogen Gas");
+        add("tag.fluid.c.arcane_biomass",
+                french ? "Biomasse arcanique" : "Arcane Biomass");
+        add(ERFluids.QUARK_PLASMA_BUCKET.get(),
+                french ? "Seau de plasma de quarks" : "Quark Plasma Bucket");
+        add("fluid_type.entropic_research.quark_plasma",
+                french ? "Plasma de quarks" : "Quark Plasma");
+        add("tag.fluid.c.quark_plasma",
+                french ? "Plasma de quarks" : "Quark Plasma");
+        add(ERFluids.TEMPORAL_FLUID_BUCKET.get(),
+                french ? "Seau de fluide temporel" : "Temporal Fluid Bucket");
+        add("fluid_type.entropic_research.temporal_fluid",
+                french ? "Fluide temporel" : "Temporal Fluid");
+        add("tag.fluid.c.temporal_fluid",
+                french ? "Fluides temporels" : "Temporal Fluids");
         add(ERBlocks.FIREBRICK_CASING.get(),
                 french ? "Revêtement en briques réfractaires" : "Firebrick Casing");
         add(ERBlocks.MECHANICAL_PRESS.get(),
@@ -186,6 +238,64 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Bobine quantique (T6)" : "Quantum Superconducting Coil (T6)");
         add(ERItems.STELLAR_EMITTER.get(),
                 french ? "Émetteur stellaire (T8)" : "Stellar Field Emitter (T8)");
+        add(ERItems.CATALYTIC_BED.get(),
+                french ? "Lit de catalyseur" : "Catalytic Bed");
+        add(ERItems.CATALYTIC_MEMBRANE.get(),
+                french ? "Membrane catalytique" : "Catalytic Membrane");
+        add(ERItems.HIGH_TEMP_SEAL.get(),
+                french ? "Joint haute température" : "High-Temperature Seal");
+        add(ERItems.HEAT_EXCHANGER.get(),
+                french ? "Échangeur thermique" : "Industrial Heat Exchanger");
+        add(ERItems.ENGINEERING_POLYMER.get(),
+                french ? "Polymère technique" : "Engineering Polymer");
+        add(ERItems.HIGH_PURITY_SILICON_INGOT.get(),
+                french ? "Lingot de silicium haute pureté" : "High-Purity Silicon Ingot");
+        add(ERItems.POLISHED_WAFER.get(),
+                french ? "Wafer de silicium poli" : "Polished Silicon Wafer");
+        add(ERItems.PHOTOMASK_ARCANE.get(),
+                french ? "Photomasque arcanique (T5)" : "Arcane Photomask (T5)");
+        add(ERItems.PHOTOMASK_PHOTONIC.get(),
+                french ? "Photomasque photonique (T7)" : "Photonic Photomask (T7)");
+        add(ERItems.PHOTOMASK_TRANSFINITE.get(),
+                french ? "Photomasque neutronium (T10)" : "Neutronium Photomask (T10)");
+        add(ERItems.CRYOGENIC_TANK.get(),
+                french ? "Réservoir cryogénique" : "Cryogenic Pressure Tank");
+        add(ERItems.MULTILAYER_INSULATION.get(),
+                french ? "Isolant multicouche MLI" : "Multi-Layer Thermal Insulation");
+        add(ERItems.SUPERCONDUCTING_COIL.get(),
+                french ? "Bobine supraconductrice" : "Superconducting Coil");
+        add(ERItems.GENETIC_MATRIX.get(),
+                french ? "Matrice génétique stabilisée" : "Stabilized Genetic Matrix");
+        add(ERItems.STABILIZED_ENZYME.get(),
+                french ? "Enzyme stabilisée" : "Stabilized Bio-Enzyme");
+        add(ERItems.BIOACTIVE_COMPOSITE.get(),
+                french ? "Composite bioactif" : "Bioactive Composite");
+        add(ERItems.VACUUM_CHAMBER.get(),
+                french ? "Chambre à vide toroïdale" : "Toroidal Vacuum Chamber");
+        add(ERItems.SUPERCONDUCTING_MAGNET.get(),
+                french ? "Aimant dipolaire supraconducteur" : "Superconducting Dipole Magnet");
+        add(ERItems.ISOTOPIC_TARGET.get(),
+                french ? "Cible isotopique" : "Isotopic Bombardment Target");
+        add(ERItems.TRANSMUTATION_CATALYST.get(),
+                french ? "Catalyseur de transmutation" : "Transmutation Catalyst");
+        add(ERItems.EXOTIC_ISOTOPE.get(),
+                french ? "Isotope exotique" : "Exotic Isotope");
+        add(ERItems.EXOTIC_ALLOY_INGOT.get(),
+                french ? "Lingot d'alliage exotique" : "Exotic Alloy Ingot");
+        add(ERItems.GRAVITON_CRUCIBLE.get(),
+                french ? "Creuset à gravitons" : "Graviton Crucible");
+        add(ERItems.CHAOTIC_MATRIX.get(),
+                french ? "Matrice chaotique raffinée" : "Refined Chaotic Matrix");
+        add(ERItems.QUANTUM_CONTAINMENT_CHAMBER.get(),
+                french ? "Chambre de confinement quantique" : "Quantum Containment Chamber");
+        add(ERItems.QUANTUM_CAPACITOR.get(),
+                french ? "Condensateur quantique" : "Quantum Capacitor");
+        add(ERItems.SPACETIME_ANCHOR.get(),
+                french ? "Ancrage spatio-temporel" : "Spacetime Anchor");
+        add(ERItems.DEGENERATE_MATTER.get(),
+                french ? "Matière dégénérée" : "Degenerate Matter");
+        add(ERItems.STABILIZED_SPACETIME_DEFECT.get(),
+                french ? "Défaut spatio-temporel stabilisé" : "Stabilized Spacetime Defect");
         add(ERItems.MUTAGENIC_ENZYME.get(),
                 french ? "Enzyme mutagène (T3)" : "Mutagenic Enzyme (T3)");
         add(ERItems.ARCANE_MYCELIUM_CULTURE.get(),
@@ -252,6 +362,42 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Vitre de salle blanche" : "Cleanroom Glass");
         add(ERBlocks.CLEANROOM_CONTROLLER.get(),
                 french ? "Contrôleur de salle blanche" : "Cleanroom Controller");
+        add(ERBlocks.REINFORCED_ALLOY_CASING.get(),
+                french ? "Revêtement en alliage renforcé (Grade T3)" : "Reinforced Alloy Casing (Tier T3)");
+        add(ERBlocks.CERAMIC_COMPOSITE_CASING.get(),
+                french ? "Revêtement composite céramique (Grade T5)" : "Ceramic Composite Casing (Tier T5)");
+        add(ERBlocks.PETROCHEMICAL_CORE.get(),
+                french ? "Colonne de craquage catalytique" : "Catalytic Cracking Core");
+        add(ERBlocks.PETROCHEMICAL_CONTROLLER.get(),
+                french ? "Contrôleur de complexe pétrochimique" : "Petrochemical Complex Controller");
+        add(ERBlocks.PHOTOLITHOGRAPHY_CORE.get(),
+                french ? "Optique laser de photolithographie" : "Laser Lithography Optics");
+        add(ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get(),
+                french ? "Contrôleur d'unité de photolithographie" : "Photolithography Unit Controller");
+        add(ERBlocks.SUPERCONDUCTING_CASING.get(),
+                french ? "Revêtement supraconducteur (Grade T7)" : "Superconducting Casing (Tier T7)");
+        add(ERBlocks.CRYOGENIC_CORE.get(),
+                french ? "Colonne de liquéfaction cryogénique" : "Cryogenic Liquefaction Core");
+        add(ERBlocks.CRYOGENIC_CONTROLLER.get(),
+                french ? "Contrôleur de centrale cryogénique" : "Cryogenic Plant Controller");
+        add(ERBlocks.BIOREACTOR_CORE.get(),
+                french ? "Colonne de culture technomagique" : "Technomagic Culture Column Core");
+        add(ERBlocks.BIOREACTOR_CONTROLLER.get(),
+                french ? "Contrôleur de bioréacteur technomagique" : "Technomagic Bioreactor Controller");
+        add(ERBlocks.ACCELERATOR_CORE.get(),
+                french ? "Noyau magnétique d'accélérateur" : "Accelerator Dipole Magnet Core");
+        add(ERBlocks.ACCELERATOR_CONTROLLER.get(),
+                french ? "Contrôleur d'accélérateur de particules" : "Particle Accelerator Controller");
+        add(ERBlocks.DRACONIC_CASING.get(),
+                french ? "Revêtement en matière draconique (Grade T9)" : "Draconic Matter Casing (Tier T9)");
+        add(ERBlocks.EXOTIC_FORGE_CORE.get(),
+                french ? "Noyau de forge exotique" : "Exotic Matter Forge Core");
+        add(ERBlocks.EXOTIC_FORGE_CONTROLLER.get(),
+                french ? "Contrôleur de forge de matière exotique" : "Exotic Matter Forge Controller");
+        add(ERBlocks.QUANTUM_STABILIZER_CORE.get(),
+                french ? "Noyau de confinement quantique" : "Quantum Containment Core");
+        add(ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get(),
+                french ? "Contrôleur de stabilisateur quantique" : "Quantum Stabilizer Controller");
         add(ERBlocks.ARCANE_CASING.get(),
                 french ? "Revêtement arcanique" : "Arcane Casing");
         add(ERBlocks.ARCANE_GLASS.get(),
@@ -310,12 +456,26 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Tour de distillation (3x5x3)" : "Distillation Tower (3x5x3)");
         add("emi.category.entropic_research.cleanroom_fabrication",
                 french ? "Salle blanche (5x4x5)" : "Cleanroom Wafer Fab (5x4x5)");
+        add("emi.category.entropic_research.petrochemical_processing",
+                french ? "Complexe pétrochimique (5x5x5)" : "Petrochemical Complex (5x5x5)");
+        add("emi.category.entropic_research.photolithography",
+                french ? "Unité de photolithographie (5x4x5)" : "Photolithography Unit (5x4x5)");
+        add("emi.category.entropic_research.cryogenic_processing",
+                french ? "Centrale cryogénique (5x5x5)" : "Cryogenic Plant (5x5x5)");
+        add("emi.category.entropic_research.bioreactor_processing",
+                french ? "Bioréacteur technomagique (5x5x5)" : "Technomagic Bioreactor (5x5x5)");
+        add("emi.category.entropic_research.particle_acceleration",
+                french ? "Accélérateur de particules (13x5x13)" : "Particle Accelerator (13x5x13)");
+        add("emi.category.entropic_research.exotic_forging",
+                french ? "Forge de matière exotique (5x5x5)" : "Exotic Matter Forge (5x5x5)");
+        add("emi.category.entropic_research.quantum_stabilization",
+                french ? "Stabilisateur quantique (11x9x11)" : "Quantum Stabilizer (11x9x11)");
         add("emi.category.entropic_research.arcane_convergence",
                 french ? "Convergence arcanique (5x5x5)" : "Arcane Convergence (5x5x5)");
         add("emi.category.entropic_research.high_energy_synthesis",
                 french ? "Synthèse haute énergie (5x5x5)" : "High-Energy Synthesis (5x5x5)");
         add("emi.category.entropic_research.entropy_reversal",
-                french ? "Inversion d'Entropie (7x7x7)" : "Entropy Reversal (7x7x7)");
+                french ? "Inversion d'Entropie (13x13x13)" : "Entropy Reversal (13x13x13)");
         add("emi.category.entropic_research.blast_furnace",
                 french ? "Haut-fourneau" : "Blast Furnace");
         add("emi.category.entropic_research.research",
@@ -372,16 +532,44 @@ public final class ERLanguageProvider extends LanguageProvider {
                         : "5x5x5 radiation-shielded chamber with Plasma Containment Core at center (Y=3). High-energy (16k–786k FE/t) for T6–T11!");
         add("emi.entropic_research.multiblock.note.entropy_reverser",
                 french
-                        ? "Monument chanfreiné 7x7x7 (T12) avec Noyau stabilisateur au centre (Y=4). 1–2 MFE/t pour forger le Cœur de Beyond Entropy !"
-                        : "7x7x7 chamfered monument (T12) with Singularity Stabilizer Core at center (Y=4). 1–2 MFE/t to forge the Heart of Beyond Entropy!");
+                        ? "Mégastructure cathédrale 13x13x13 (T12) : 4 pylônes internes (Draconique/Entropique), Noyau stabilisateur au piédestal et trou noir 3D colossal !"
+                        : "13x13x13 cathedral megastructure (T12): 4 internal pylons (Draconic/Entropic), pedestal Stabilizer Core, and colossal 3D animated singularity!");
         add("emi.entropic_research.multiblock.note.fusion_chamber",
                 french
-                        ? "Multiblock 5x5x5 (T9) automatisant Draconic Fusion : collez un Pattern Provider AE2 sur le Contrôleur (18 entrées + auto-retour) + Ports FE !"
-                        : "5x5x5 multiblock (T9) automating Draconic Fusion: attach an AE2 Pattern Provider directly to the Controller (18 inputs + auto-return) + Energy Ports!");
+                        ? "Cathédrale de fusion 9x9x9 (T9) à 4 arches d'injection automatisant Draconic Fusion : Pattern Provider AE2 sur le Contrôleur (18 entrées) + Ports FE !"
+                        : "9x9x9 Fusion Cathedral (T9) with 4 injector arches automating Draconic Fusion: attach an AE2 Pattern Provider to the Controller (18 inputs) + Energy Ports!");
         add("emi.entropic_research.multiblock.note.extreme_assembler",
                 french
                         ? "Multiblock 5x5x5 (T10) automatisant toutes les tables Re:Avaritia (3x3 à 9x9) : collez un Pattern Provider AE2 sur le Contrôleur (36 entrées + auto-retour) !"
                         : "5x5x5 multiblock (T10) automating all Re:Avaritia tables (3x3 to 9x9): attach an AE2 Pattern Provider directly to the Controller (36 inputs + auto-return)!");
+        add("emi.entropic_research.multiblock.note.petrochemical_complex",
+                french
+                        ? "Complexe 5x5x5 (T3–T5) avec 3 Colonnes de craquage au centre, 2 Fluides E/S et 1 slot Catalyseur non consommé. Évolutif T3 → T5 Céramique !"
+                        : "5x5x5 complex (T3–T5) with 3 central Cracking Cores, 2 Fluid In/Out and 1 reusable Catalyst slot. Upgradable T3 -> T5 Ceramic!");
+        add("emi.entropic_research.multiblock.note.photolithography_unit",
+                french
+                        ? "Enceinte optique 5x4x5 (T4–T10) avec Optique laser au centre et slot Photomasque non consommé. Évolutive T5 → T7 Blindé → T11 Entropique !"
+                        : "5x4x5 optical chamber (T4–T10) with central Laser Optics and reusable Photomask slot. Upgradable T5 -> T7 Shielded -> T11 Entropic!");
+        add("emi.entropic_research.multiblock.note.cryogenic_plant",
+                french
+                        ? "Centrale cryogénique 5x5x5 (T5–T8) avec 3 Colonnes cryogéniques au centre. Recondense l'Azote gazeux en boucle fermée et liquéfie l'Hélium !"
+                        : "5x5x5 cryogenic plant (T5–T8) with 3 central Liquefaction Cores. Recondenses Nitrogen Gas in a closed loop and liquefies Helium!");
+        add("emi.entropic_research.multiblock.note.technomagic_bioreactor",
+                french
+                        ? "Bioréacteur 5x5x5 (T6–T7) avec 3 Colonnes de culture au centre et slot Matrice génétique non consommé. Synergie Botania x Ars x Abeilles !"
+                        : "5x5x5 bioreactor (T6–T7) with 3 central Culture Columns and reusable Genetic Matrix slot. Botania x Ars x Productive Bees synergy!");
+        add("emi.entropic_research.multiblock.note.particle_accelerator",
+                french
+                        ? "Anneau synchrotron 13x5x13 (T7–T8) avec cour centrale 5x5 libre, tunnel vitré et 4 Noyaux magnétiques aux angles. Double refroidissement He/N2 !"
+                        : "13x5x13 synchrotron ring (T7–T8) with open 5x5 central courtyard, glass beam tunnel, and 4 Dipole Magnet Cores. Dual He/N2 cooling!");
+        add("emi.entropic_research.multiblock.note.exotic_matter_forge",
+                french
+                        ? "Forge haute énergie 5x5x5 (T8–T9) à 3 Noyaux exotiques centraux. Allume le Plasma de quarks, forge l'Alliage exotique et évolue en Grade T9 Draconique !"
+                        : "5x5x5 high-energy forge (T8–T9) with 3 central Exotic Cores. Ignites Quark Plasma, forges Exotic Alloy, and upgrades to Tier T9 Draconic!");
+        add("emi.entropic_research.multiblock.note.quantum_stabilizer",
+                french
+                        ? "Observatoire quantique 11x9x11 (T10–T11) à 3 Noyaux quantiques suspendus et slot Ancrage spatio-temporel non consommé. Évolue de T9 à T11 Entropique !"
+                        : "11x9x11 Quantum Observatory (T10–T11) with 3 suspended Quantum Cores and reusable Spacetime Anchor slot. Upgrades from T9 Draconic to T11 Entropic!");
         add("emi.entropic_research.multiblock.note.mek_dynamic_tank",
                 french
                         ? "Mekanism — Modèle 3x3x3 (extensible jusqu'à 18x18x18). Arêtes en Dynamic Tank, faces en verre/valves, intérieur vide."
@@ -442,8 +630,32 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Multiblock : Formé" : "Multiblock: Formed");
         add("jade.entropic_research.incomplete",
                 french ? "Multiblock : Incomplet (clic droit pour le guide)" : "Multiblock: Incomplete (right-click for guide)");
+        add("jade.entropic_research.structural_tier",
+                french ? "Grade structurel : %s" : "Structural Tier: %s");
+        add("tier.entropic_research.structural.none",
+                french ? "Standard" : "Standard");
+        add("tier.entropic_research.structural.steel",
+                french ? "T1 — Acier / Réfractaire" : "T1 — Steel / Refractory");
+        add("tier.entropic_research.structural.reinforced_alloy",
+                french ? "T3 — Alliage renforcé" : "T3 — Reinforced Alloy");
+        add("tier.entropic_research.structural.ceramic_composite",
+                french ? "T5 — Composite céramique" : "T5 — Ceramic Composite");
+        add("tier.entropic_research.structural.superconducting",
+                french ? "T7 — Alliage supraconducteur" : "T7 — Superconducting Alloy");
+        add("tier.entropic_research.structural.draconic",
+                french ? "T9 — Matière draconique" : "T9 — Draconic Matter");
+        add("tier.entropic_research.structural.transfinite",
+                french ? "T11 — Matière transfinie" : "T11 — Transfinite Matter");
+        add("emi.entropic_research.min_tier",
+                french ? "Grade requis : %s" : "Required Tier: %s");
+        add("emi.entropic_research.catalyst_reusable",
+                french ? "Catalyseur réutilisable (non consommé)" : "Reusable Catalyst (not consumed)");
+        add("emi.entropic_research.catalyst_durable",
+                french ? "Catalyseur à durabilité (-%s / cycle)" : "Durable Catalyst (-%s durability / cycle)");
         add("jade.entropic_research.status",
                 french ? "État : %s" : "Status: %s");
+        add("jade.entropic_research.booting",
+                french ? "Initialisation : %s%%" : "Initializing: %s%%");
         add("jade.entropic_research.progress",
                 french ? "Progression : %s%%" : "Progress: %s%%");
         add("jade.entropic_research.generation",
@@ -458,10 +670,25 @@ public final class ERLanguageProvider extends LanguageProvider {
         add(MachineState.WORKING.translationKey(), french ? "En cours" : "Working");
         add(MachineState.BLOCKED_OUTPUT.translationKey(), french ? "Sortie bloquée" : "Output Blocked");
         add(MachineState.NO_ENERGY.translationKey(), french ? "Énergie / chauffe insuff." : "Low Energy / Heat");
+        add(MachineState.BOOTING.translationKey(), french ? "Initialisation..." : "Booting...");
         add("tooltip.entropic_research.energy", french ? "Énergie : %s / %s FE" : "Energy: %s / %s FE");
         add("tooltip.entropic_research.energy_pct", french ? "Charge ports FE : %s%%" : "Energy Port Charge: %s%%");
         add("tooltip.entropic_research.target_filter",
                 french ? "Filtre de sortie optionnel : verrouille une recette précise" : "Optional Output Filter: locks a specific recipe");
+        add("tooltip.entropic_research.catalyst_slot",
+                french ? "Slot Catalyseur : Lit ou Membrane catalytique (non consommé)" : "Catalyst Slot: Catalytic Bed or Membrane (not consumed)");
+        add("tooltip.entropic_research.photomask_slot",
+                french ? "Slot Photomasque : Masque T4 / T5 / T7 / T10 (non consommé)" : "Photomask Slot: T4 / T5 / T7 / T10 Mask (not consumed)");
+        add("tooltip.entropic_research.cryo_catalyst_slot",
+                french ? "Slot Échangeur / Catalyseur : Échangeur, Membrane ou Bobine (non consommé)" : "Exchanger / Catalyst Slot: Heat Exchanger, Membrane or Coil (not consumed)");
+        add("tooltip.entropic_research.bio_catalyst_slot",
+                french ? "Slot Matrice génétique : Matrice stabilisée (non consommée)" : "Genetic Matrix Slot: Stabilized Genetic Matrix (not consumed)");
+        add("tooltip.entropic_research.accel_catalyst_slot",
+                french ? "Slot Catalyseur de faisceau : Catalyseur de transmutation (non consommé)" : "Beam Catalyst Slot: Transmutation Catalyst (not consumed)");
+        add("tooltip.entropic_research.exotic_catalyst_slot",
+                french ? "Slot Creuset : Creuset à gravitons (non consommé)" : "Crucible Slot: Graviton Crucible (not consumed)");
+        add("tooltip.entropic_research.quantum_catalyst_slot",
+                french ? "Slot Ancrage : Ancrage spatio-temporel (non consommé)" : "Anchor Slot: Spacetime Anchor (not consumed)");
         add("tooltip.entropic_research.temperature", french ? "Température : %s / %s °C" : "Temperature: %s / %s °C");
         add("tooltip.entropic_research.water", french ? "Eau : %s / %s mB" : "Water: %s / %s mB");
         add("tooltip.entropic_research.steam", french ? "Vapeur : %s / %s mB" : "Steam: %s / %s mB");
@@ -469,6 +696,10 @@ public final class ERLanguageProvider extends LanguageProvider {
         add("tooltip.entropic_research.fluid_in", french ? "Fluide (entrée) : %s / %s mB" : "Input Fluid: %s / %s mB");
         add("tooltip.entropic_research.fluid_out", french ? "Fluide (sortie) : %s / %s mB" : "Output Fluid: %s / %s mB");
         add("gui.entropic_research.analyze", french ? "Analyser" : "Analyze");
+        add("gui.entropic_research.entropy_phase.ignition", french ? "Allumage %s%%" : "Ignition %s%%");
+        add("gui.entropic_research.entropy_phase.compression", french ? "Compression %s%%" : "Compression %s%%");
+        add("gui.entropic_research.entropy_phase.lock", french ? "Verrouillage %s%%" : "Singularity %s%%");
+        add("gui.entropic_research.entropy_phase.inversion", french ? "Inversion %s%%" : "Inversion %s%%");
 
         // Messages multiblock, ports & recherche
         add("message.entropic_research.multiblock_incomplete",
@@ -487,12 +718,18 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Port d'énergie : %s / %s FE" : "Energy port: %s / %s FE");
         add("tooltip.entropic_research.builder.use",
                 french ? "Clic droit sur un Contrôleur : assemble le multiblock depuis l'inventaire" : "Right-click a Controller: auto-build from inventory");
+        add("tooltip.entropic_research.builder.upgrade",
+                french ? "Revêtement supérieur en main secondaire : améliore la structure sur place" : "Higher-tier casing in offhand: upgrades structure in-place");
         add("tooltip.entropic_research.builder.shift",
                 french ? "Maj + Clic droit : particules de guidage & liste des blocs manquants" : "Shift + Right-click: guide particles & missing blocks list");
         add("tooltip.entropic_research.builder.compat",
                 french ? "Compatible : Entropic Research & Mekanism (gratuit en Créatif)" : "Supports: Entropic Research & Mekanism (free in Creative)");
         add("message.entropic_research.builder_complete",
                 french ? "Multiblock assemblé ! (%s bloc(s) posé(s))" : "Multiblock assembled! (%s block(s) placed)");
+        add("message.entropic_research.builder_upgraded",
+                french ? "Structure améliorée sur place (%s bloc(s) remplacé(s) → %s) !" : "Structure upgraded in-place (%s block(s) replaced -> %s)!");
+        add("message.entropic_research.builder_upgraded_partial",
+                french ? "Amélioration partielle : %s bloc(s) remplacé(s), encore %s× %s requis." : "Partial upgrade: %s block(s) replaced, %sx %s still needed.");
         add("message.entropic_research.builder_already_complete",
                 french ? "Ce multiblock est déjà complet !" : "This multiblock is already complete!");
         add("message.entropic_research.builder_partial",
@@ -620,10 +857,18 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Distillation fractionnée" : "Fractional Distillation");
         add("advancement.entropic_research.distillation_tower_formed.desc",
                 french ? "Former votre première Tour de distillation 3x5x3." : "Assemble your first 3x5x3 Distillation Tower.");
+        add("advancement.entropic_research.petrochemical_complex_formed.title",
+                french ? "Craquage catalytique" : "Catalytic Cracking");
+        add("advancement.entropic_research.petrochemical_complex_formed.desc",
+                french ? "Former votre premier Complexe pétrochimique 5x5x5." : "Assemble your first 5x5x5 Petrochemical Complex.");
         add("advancement.entropic_research.cleanroom_formed.title",
                 french ? "Atmosphère ISO-1" : "ISO-1 Atmosphere");
         add("advancement.entropic_research.cleanroom_formed.desc",
                 french ? "Former votre première Salle blanche 5x4x5." : "Assemble your first 5x4x5 Cleanroom Wafer Fab.");
+        add("advancement.entropic_research.photolithography_unit_formed.title",
+                french ? "Gravure sub-micronique" : "Sub-Micron Lithography");
+        add("advancement.entropic_research.photolithography_unit_formed.desc",
+                french ? "Former votre première Unité de photolithographie 5x4x5." : "Assemble your first 5x4x5 Photolithography Unit.");
         add("advancement.entropic_research.silicon_microelectronics.title",
                 french ? "Rêves de silicium" : "Silicon Dreams");
         add("advancement.entropic_research.silicon_microelectronics.desc",
@@ -632,6 +877,10 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Résonance technomagique" : "Technomagic Resonance");
         add("advancement.entropic_research.convergence_chamber_formed.desc",
                 french ? "Former votre première Chambre de convergence arcanique 5x5x5." : "Assemble your first 5x5x5 Arcane Convergence Chamber.");
+        add("advancement.entropic_research.cryogenic_plant_formed.title",
+                french ? "Zéro absolu industriel" : "Industrial Absolute Zero");
+        add("advancement.entropic_research.cryogenic_plant_formed.desc",
+                french ? "Former votre première Centrale cryogénique 5x5x5." : "Assemble your first 5x5x5 Cryogenic Plant.");
         add("advancement.entropic_research.arcane_convergence.title",
                 french ? "L'Éveil d'ARCANA" : "ARCANA Awakened");
         add("advancement.entropic_research.arcane_convergence.desc",
@@ -640,6 +889,10 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Confinement Cherenkov" : "Cherenkov Containment");
         add("advancement.entropic_research.plasma_synthesizer_formed.desc",
                 french ? "Former votre premier Synthétiseur à plasma haute énergie 5x5x5." : "Assemble your first 5x5x5 High-Energy Plasma Synthesizer.");
+        add("advancement.entropic_research.bioreactor_formed.title",
+                french ? "Symbiose technomagique" : "Technomagic Symbiosis");
+        add("advancement.entropic_research.bioreactor_formed.desc",
+                french ? "Former votre premier Bioréacteur technomagique 5x5x5." : "Assemble your first 5x5x5 Technomagic Bioreactor.");
         add("advancement.entropic_research.high_energy_physics.title",
                 french ? "Point de criticité" : "Point of Criticality");
         add("advancement.entropic_research.high_energy_physics.desc",
@@ -648,10 +901,18 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Échelle nanométrique" : "Nanoscale Precision");
         add("advancement.entropic_research.nanoscale_photonics.desc",
                 french ? "Terminer la recherche Photonique nanométrique T7." : "Complete T7 Nanoscale Photonics research.");
+        add("advancement.entropic_research.particle_accelerator_formed.title",
+                french ? "Anneau synchrotron" : "Synchrotron Ring");
+        add("advancement.entropic_research.particle_accelerator_formed.desc",
+                french ? "Former votre premier Accélérateur de particules synchrotron 13x5x13." : "Assemble your first 13x5x13 Synchrotron Particle Accelerator.");
         add("advancement.entropic_research.interplanetary_logistics.title",
                 french ? "Horizons orbitaux" : "Orbital Horizons");
         add("advancement.entropic_research.interplanetary_logistics.desc",
                 french ? "Terminer la recherche Logistique interplanétaire T8." : "Complete T8 Interplanetary Logistics research.");
+        add("advancement.entropic_research.exotic_forge_formed.title",
+                french ? "Plasma de quarks confiné" : "Confined Quark Plasma");
+        add("advancement.entropic_research.exotic_forge_formed.desc",
+                french ? "Former votre première Forge de matière exotique 5x5x5." : "Assemble your first 5x5x5 Exotic Matter Forge.");
         add("advancement.entropic_research.chaotic_energy_mastery.title",
                 french ? "Singularité draconique" : "Draconic Singularity");
         add("advancement.entropic_research.chaotic_energy_mastery.desc",
@@ -660,14 +921,18 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Matière transfinie" : "Transfinite Matter");
         add("advancement.entropic_research.transfinite_computation.desc",
                 french ? "Terminer la recherche Calcul transfini T10." : "Complete T10 Transfinite Computation research.");
+        add("advancement.entropic_research.quantum_stabilizer_formed.title",
+                french ? "Observatoire spatio-temporel" : "Spacetime Observatory");
+        add("advancement.entropic_research.quantum_stabilizer_formed.desc",
+                french ? "Former votre premier Observatoire / Stabilisateur quantique 11x9x11." : "Assemble your first 11x9x11 Quantum Stabilizer Observatory.");
         add("advancement.entropic_research.event_horizon_mechanics.title",
                 french ? "Horizon des événements" : "Event Horizon");
         add("advancement.entropic_research.event_horizon_mechanics.desc",
                 french ? "Terminer la recherche Mécanique de l'horizon des événements T11." : "Complete T11 Event Horizon Mechanics research.");
         add("advancement.entropic_research.entropy_reverser_formed.title",
-                french ? "Monument anti-entropique" : "Anti-Entropic Monument");
+                french ? "Monolithe anti-entropique" : "Anti-Entropic Monolith");
         add("advancement.entropic_research.entropy_reverser_formed.desc",
-                french ? "Former l'Inverseur d'Entropie 7x7x7 (T12)." : "Assemble the 7x7x7 Entropy Reverser (T12).");
+                french ? "Former le Monolithe Inverseur d'Entropie 13x13x13 (T12)." : "Assemble the 13x13x13 Entropy Reverser Monolith (T12).");
         add("advancement.entropic_research.beyond_entropy.title",
                 french ? "Au-delà de l'Entropie" : "Beyond Entropy");
         add("advancement.entropic_research.beyond_entropy.desc",

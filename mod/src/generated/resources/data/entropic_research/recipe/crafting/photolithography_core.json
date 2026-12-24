@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "entropic_research:lithography_lens"
+    },
+    "M": {
+      "item": "entropic_research:microprocessor_t4"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "X": {
+      "item": "entropic_research:heat_exchanger"
+    }
+  },
+  "pattern": [
+    "TLT",
+    "XMX",
+    "TLT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:photolithography_core"
+  }
+}

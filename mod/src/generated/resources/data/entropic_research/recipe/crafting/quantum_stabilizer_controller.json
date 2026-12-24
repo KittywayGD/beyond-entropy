@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:draconic_casing"
+    },
+    "E": {
+      "item": "entropic_research:eternal_convergence_matrix_t10"
+    },
+    "Q": {
+      "item": "entropic_research:quantum_stabilizer_core"
+    },
+    "S": {
+      "item": "entropic_research:spacetime_anchor"
+    }
+  },
+  "pattern": [
+    "CEC",
+    "SQS",
+    "CEC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:quantum_stabilizer_controller"
+  }
+}

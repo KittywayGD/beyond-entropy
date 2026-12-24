@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:industrial_steel_casing"
+    },
+    "K": {
+      "item": "entropic_research:petrochemical_core"
+    },
+    "N": {
+      "item": "entropic_research:neural_data_core"
+    },
+    "R": {
+      "item": "entropic_research:chemical_reactor"
+    }
+  },
+  "pattern": [
+    "CNC",
+    "RKR",
+    "CNC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:petrochemical_controller"
+  }
+}

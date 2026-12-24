@@ -2164,7 +2164,7 @@
 	quest.2000000000000B09.quest_desc: [
 		"Canalise &d2 Cellules d'inversion + 2 Matrices T10 + 2 Éclats d'horizon + 2 000 mB Résine&r (32 768 FE/t) pour forger des &eStabilisateurs de Chronos T11&r !"
 		""
-		"Ils débloquent le monument final du Palier 12 : l'&eInverseur d'Entropie 7x7x7&r !"
+		"Ils débloquent la mégastructure finale du Palier 12 : l'&eInverseur d'Entropie 13x13x13&r !"
 	]
 
 	quest.2000000000000B0A.title: "Recherche : Mécanique de l'horizon des événements"
@@ -2184,36 +2184,36 @@
 	quest.2000000000000C01.quest_desc: [
 		"Bienvenue dans le &ePalier 12 — Beyond Entropy&r — le chapitre ultime de ton aventure depuis un simple chêne Skyblock et un Marteau de forge jusqu'à la maîtrise omniverselle !"
 		""
-		"Assemble le 6ᵉ et ultime multiblock Entropic Research — l'&eInverseur d'Entropie 7x7x7&r — réunis les 12 paliers dans l'&dArchive omniverselle&r et forge le &eCœur de Beyond Entropy&r !"
+		"Assemble l'ultime mégastructure Entropic Research — l'&eInverseur d'Entropie 13x13x13&r — réunis les 12 paliers dans l'&dArchive omniverselle&r et forge le &eCœur de Beyond Entropy&r !"
 	]
 	task.30000000000C0101.title: "Inverser l'Entropie pour toujours !"
 
 	quest.2000000000000C02.title: "Architecture d'entropie inversée"
-	quest.2000000000000C02.quest_subtitle: "Revêtements et Vitres pour le monument 7x7x7"
+	quest.2000000000000C02.quest_subtitle: "Revêtements, Pylônes Draconiques et Vitres pour le monolithe 13x13x13"
 	quest.2000000000000C02.quest_desc: [
-		"Fabrique les &eRevêtements d'entropie inversée&r et les &dVitres d'horizon entropique&r !"
+		"Fabrique les &eRevêtements d'entropie inversée&r, les &dVitres d'horizon entropique&r et &624 Revêtements draconiques&r pour les 4 pylônes internes haut/bas !"
 		""
-		"Vérifie le plan 3D chanfreiné 7x7x7 dans EMI (&eR&r sur le Contrôleur) et garde ton &bConstructeur de multiblocks&r en main !"
+		"Vérifie le plan 3D chanfreiné 13x13x13 dans EMI (&eR&r sur le Contrôleur) et garde ton &bConstructeur de multiblocks&r en main !"
 	]
 
 	quest.2000000000000C03.title: "Le Noyau stabilisateur de singularité"
-	quest.2000000000000C03.quest_subtitle: "Le cœur flottant radieux du monument 7x7x7"
+	quest.2000000000000C03.quest_subtitle: "Le piédestal émetteur central du monolithe 13x13x13"
 	quest.2000000000000C03.quest_desc: [
-		"Forge le &eNoyau stabilisateur de singularité&r (Chronos T11 + Matrices T10 + Cœurs draconiques T9), suspendu pile au centre (Y=4) du 7x7x7 !"
+		"Forge le &eNoyau stabilisateur de singularité&r (Chronos T11 + Matrices T10 + Cœurs draconiques T9), placé sur le piédestal central au sol du 13x13x13 pour projeter le trou noir 3D colossal au cœur de la cavité !"
 	]
 
-	quest.2000000000000C04.title: "L'Inverseur d'Entropie 7x7x7"
-	quest.2000000000000C04.quest_subtitle: "Le multiblock final ultime d'Entropic Research"
+	quest.2000000000000C04.title: "L'Inverseur d'Entropie 13x13x13"
+	quest.2000000000000C04.quest_subtitle: "La mégastructure ultime d'Entropic Research"
 	quest.2000000000000C04.quest_desc: [
-		"Assemble le monumental &eInverseur d'Entropie 7x7x7&r (clic droit au &bConstructeur de multiblocks&r pour le voir se matérialiser autour du Noyau stabilisateur !)."
+		"Assemble la cathédrale &eInverseur d'Entropie 13x13x13&r (clic droit au &bConstructeur de multiblocks&r pour assister à la séquence d'allumage de 5 s et voir les 4 pylônes internes et le trou noir 3D s'allumer sous le dôme vitré !)."
 		""
-		"Alimente ses &cPorts d'énergie&r via Flux Points (32 768+ FE/t) et ses &bPorts Items/Fluides&r via AE2 !"
+		"Alimente ses &cPorts d'énergie&r via Flux Points (1–2 MFE/t) et ses &bPorts Items/Fluides&r (ou un Pattern Provider AE2 directement sur le Contrôleur) !"
 	]
 
 	quest.2000000000000C05.title: "Étape 1 : Cristaux d'entropie nulle"
 	quest.2000000000000C05.quest_subtitle: "Matière parfaitement ordonnée (prévois 5 cristaux au total)"
 	quest.2000000000000C05.quest_desc: [
-		"Dans l'Inverseur d'Entropie 7x7x7 (32 768 FE/t), fusionne &e2 Chronos T11 + 4 Lingots d'Infini + 2 Singularités éternelles + 2 Cellules d'inversion + 4 000 mB Résine&r pour obtenir un &bCristal d'entropie nulle&r !"
+		"Dans l'Inverseur d'Entropie 13x13x13 (1 048 576 FE/t), observe tes composants orbiter autour de l'horizon des événements pour fusionner &eChronos T11 + Lingots d'Infini + Singularités éternelles + Cellules d'inversion + 4 000 mB Résine&r en &bCristal d'entropie nulle&r !"
 		""
 		"Il t'en faudra &e5 au total&r pour boucler le chapitre : 2 pour les deux Archives omniverselles, 2 pour le Cœur de Beyond Entropy et 1 pour la Recherche finale."
 	]
@@ -2227,7 +2227,7 @@
 	quest.2000000000000C07.title: "Le Cœur de Beyond Entropy"
 	quest.2000000000000C07.quest_subtitle: "Synthétiser l'artefact ultime du modpack"
 	quest.2000000000000C07.quest_desc: [
-		"Canalise &b2 Cristaux d'entropie nulle + 2 Archives omniverselles + 8 Lingots d'Infini + 2 Chronos T11 + 8 000 mB Résine&r (32 768 FE/t) dans l'Inverseur d'Entropie 7x7x7 pour forger le &eCœur de Beyond Entropy&r !"
+		"Canalise &b2 Cristaux d'entropie nulle + 2 Archives omniverselles + 4 Lingots d'Infini + 2 Chronos T11 + 8 000 mB Résine&r (2 097 152 FE/t) dans l'Inverseur d'Entropie 13x13x13 pour forger le &eCœur de Beyond Entropy&r !"
 	]
 
 	quest.2000000000000C08.title: "Recherche finale : Beyond Entropy"
@@ -2241,7 +2241,7 @@
 	quest.2000000000000C09.quest_desc: [
 		"Félicitations, Grand Architecte !"
 		""
-		"D'une minuscule île Skyblock, d'un Marteau de forge et d'un Tamis entropique, tu as bâti salles blanches, chambres de convergence technomagiques, centrales nucléaires et de fusion, routes spatiales, singularités draconiques, mégastructures transfinies et enfin l'&eInverseur d'Entropie 7x7x7&r."
+		"D'une minuscule île Skyblock, d'un Marteau de forge et d'un Tamis entropique, tu as bâti salles blanches, chambres de convergence technomagiques, centrales nucléaires et de fusion, routes spatiales, singularités draconiques, mégastructures transfinies et enfin le &eMonolithe Inverseur d'Entropie 13x13x13&r."
 		""
 		"L'Entropie est vaincue. Merci d'avoir joué à &bBeyond Entropy&r !"
 	]
@@ -3910,7 +3910,7 @@
 	quest.20000000000F010D.title: "Automatiser Draconic Fusion avec AE2"
 	quest.20000000000F010D.quest_subtitle: "Fini le câblage spaghetti des 12 injecteurs !"
 	quest.20000000000F010D.quest_desc: [
-		"Une fois vos premiers &6Awakened Cores&r forgés sur votre setup Draconic Fusion classique, vous pouvez débloquer un &eMultiblock 5x5x5 d'Entropic Research&r pensé pour AE2 : la &cChambre de Fusion Draconique&r !"
+		"Une fois vos premiers &6Awakened Cores&r forgés sur votre setup Draconic Fusion classique, vous pouvez débloquer une &eMégastructure 9x9x9 d'Entropic Research&r pensée pour AE2 : la &cCathédrale de Fusion Draconique&r !"
 		"Elle exécute &atoutes les recettes Draconic Fusion&r (Draconium, Wyvern, Draconic & Chaotic) dans une seule structure avec 18 entrées en ordre libre, branchement direct d'un Pattern Provider AE2, auto-retour et Upgrades ER."
 	]
 
@@ -3918,14 +3918,14 @@
 	quest.20000000000F010E.quest_subtitle: "Forgé en Fusion Crafting Wyvern (250 MFE)"
 	quest.20000000000F010E.quest_desc: [
 		"Fusionnez un &6Fusion Crafting Core&r avec &e4 Basic Crafting Injectors&r, &62 Awakened Cores&r et &c2 Bobines de résonance draconique&r en Fusion Crafting pour forger le &cNoyau matriciel de fusion draconique&r."
-		"Ce noyau flotte au centre exact &e(Y=3)&r de la Chambre de Fusion 5x5x5."
+		"Ce noyau flotte au centre exact &e(Y=5)&r de la Cathédrale de Fusion 9x9x9, au croisement de ses 4 arches d'injection."
 	]
 
-	quest.20000000000F010F.title: "Étape 2 : Bâtir la Chambre de Fusion (5x5x5)"
+	quest.20000000000F010F.title: "Étape 2 : Bâtir la Chambre de Fusion (9x9x9)"
 	quest.20000000000F010F.quest_subtitle: "Preview 3D dans EMI + Constructeur de multiblocks !"
 	quest.20000000000F010F.quest_desc: [
 		"Fabriquez le &cContrôleur de chambre de fusion draconique&r en Fusion Crafting (Noyau matriciel, Awakened Cores, Cœurs de singularité T9 et Assembleur/Pattern Provider AE2)."
-		"Montez la structure &e5x5x5&r : &8Revêtements blindés&r, piliers d'angles en &5Revêtement arcanique&r, &bVitres blindées&r, &cNoyau matriciel&r au centre et au moins &c2 Ports d'Énergie&r. Astuce : clic droit avec le &6Constructeur de multiblocks&r sur le Contrôleur !"
+		"Montez la mégastructure &e9x9x9&r : &8Revêtements blindés/draconiques&r, 4 arches d'injection en &5Revêtement arcanique&r, grandes verrières &bVitres blindées&r, &cNoyau matriciel&r au centre et &c4 Ports d'Énergie&r. Astuce : clic droit avec le &6Constructeur de multiblocks&r sur le Contrôleur !"
 	]
 
 	quest.20000000000F0110.title: "Étape 3 : Branchement AE2 Direct"
@@ -3998,7 +3998,7 @@
 	quest.20000000000F0119.quest_subtitle: "Mobilisez Mekanism Fusion et le Draconic Reactor !"
 	quest.20000000000F0119.quest_desc: [
 		"Forger les &bCristaux d'Entropie Zéro&r consomme &e1 048 576 FE/t&r et le &6Cœur de Beyond Entropy&r monte à &e2 097 152 FE/t&r (hors upgrades Vitesse/Parallèle !)."
-		"Placez &c2 à 4 Ports d'Énergie&r (8 MFE/t chacun) sur la coque 7x7x7 alimentés par &dFlux Points&r depuis votre Fusion Mekanism ou Réacteur Draconique. Note : les &eVitres entropiques&r produisent désormais 8 blocs par Éclat d'Horizon !"
+		"Placez &c2 à 4 Ports d'Énergie&r (8 MFE/t chacun) sur la coque 13x13x13 alimentés par &dFlux Points&r depuis votre Fusion Mekanism ou Réacteur Draconique. Note : les &eVitres entropiques&r produisent désormais 8 blocs par Éclat d'Horizon !"
 	]
 
 	quest.20000000000F011A.title: "Automatiser les Archives & Artefacts Créatifs"
@@ -4006,5 +4006,145 @@
 	quest.20000000000F011A.quest_desc: [
 		"L'&6Archive Omniverselle&r (réunissant les 8 Singularités de branche) comme chaque &dObjet Créatif post-game&r sont des recettes 9x9 : votre &bAssembleur Transfini&r peut tous les autocrafter directement depuis AE2 !"
 		"Chaque artefact créatif demande désormais &e2 Cœurs de Beyond Entropy, 4 Cristaux d'Entropie Zéro, 16 Lingots d'Infini et 9 objets de base&r : ambitieux, automatisable et réellement atteignable."
+	]
+
+	quest.20000000000B0301.title: "Complexe pétrochimique (5x5x5)"
+	quest.20000000000B0301.quest_subtitle: "Craquage catalytique multi-fluides & boucles de recyclage"
+	quest.20000000000B0301.quest_desc: [
+		"Assemblez le &6Complexe pétrochimique 5x5x5&r avec ses 3 &eColonnes de craquage&r centrales, 2 Ports Fluide Entrée, 2 Ports Fluide Sortie, Port Énergie et Ports Objets (ou collez un Pattern Provider AE2 directement sur le Contrôleur !)."
+		"Contrairement à la Tour de distillation, il combine &b2 fluides + items + 1 slot Catalyseur dédié réutilisable&r pour hydrocraquer le lubrifiant, produire l'acide de gravure, lixivier le Titane en Skyblock et recycler le solvant !"
+	]
+
+	quest.20000000000B0302.title: "Catalyseurs, Acide de gravure & Polymère technique"
+	quest.20000000000B0302.quest_subtitle: "Débloquez toute la chaîne pétrochimique avancée"
+	quest.20000000000B0302.quest_desc: [
+		"Placez un &eLit de catalyseur&r ou une &aMembrane catalytique&r dans le slot catalyseur central : il n'est &ajamais consommé&r, rendant l'automatisation AE2 et le Parallèle x16 totalement fluides !"
+		"Produisez &6Hydrocarbure craqué&r, &ePolymère technique&r, &aAcide de gravure&r et &bCaloporteur purifié&r — avec en bonus des voies directes pour le &dHDPE Mekanism&r et le &bCarburant Ad Astra&r !"
+	]
+
+	quest.20000000000B0303.title: "Grades structurels : Faire évoluer le Haut-Fourneau"
+	quest.20000000000B0303.quest_subtitle: "Amélioration sur place en Alliage renforcé T3 & Titane"
+	quest.20000000000B0303.quest_desc: [
+		"Fabriquez des &bRevêtements en alliage renforcé (Grade T3)&r, tenez-les en &emain secondaire&r et faites clic droit sur le Contrôleur de votre Haut-Fourneau avec le &bConstructeur de multiblocks&r !"
+		"Il remplace vos briques &asur place sans rien démonter&r, porte la température max à &c2200 °C&r et débloque les &bLingots de titane&r, le &3Silicium haute pureté&r et l'acier direct T3 (et le &fComposite céramique&r monte en T5 / 2800 °C !)."
+	]
+
+	quest.20000000000B0401.title: "Lingots haute pureté & Wafers polis"
+	quest.20000000000B0401.quest_subtitle: "Boostez votre rendement de wafers avec le Caloporteur"
+	quest.20000000000B0401.quest_desc: [
+		"Utilisez vos &bLingots de silicium haute pureté&r et le &bFluide caloporteur purifié&r dans la Salle blanche pour doubler la production de boules (2x) et trancher &e12 Wafers polis&r par boule !"
+		"Les Wafers polis doublent aussi le raccourci AE2 (8x Printed Silicon) et servent de substrat haute précision à la Photolithographie."
+	]
+
+	quest.20000000000B0402.title: "Unité de photolithographie (5x4x5)"
+	quest.20000000000B0402.quest_subtitle: "Gravure optique évolutive de T4 jusqu'à T10"
+	quest.20000000000B0402.quest_desc: [
+		"Assemblez l'&bUnité de photolithographie 5x4x5&r avec son noyau &3Optique laser&r suspendu au centre. Elle dispose d'un &aslot Photomasque dédié non consommé&r et recycle du Solvant chimique à chaque cycle !"
+		"Surtout, elle &eévolue sur place tout au long du pack&r : passez sa coque en &bRevêtement blindé (T7)&r pour les Wafers photoniques et en &6Revêtement entropique (T11)&r pour les Wafers de neutronium !"
+	]
+
+	quest.20000000000B0403.title: "Photomasques évolutifs (T4 → T10)"
+	quest.20000000000B0403.quest_subtitle: "Changez de masque pour graver Logique, Arcanique, Photonique & Neutronium"
+	quest.20000000000B0403.quest_desc: [
+		"Votre &eMasque de photolithographie&r T4 fonctionne directement dans l'unité (4x Wafers gravés + solvant recyclé). Fabriquez ensuite les photomasques &dArcanique (T5)&r, &bPhotonique (T7)&r et &6Neutronium (T10)&r au fil de votre progression !"
+		"Toute structure améliorée au-dessus du grade requis profite en plus d'un bonus passif de &a-15 % durée et -10 % FE/t par palier supplémentaire&r."
+	]
+
+	quest.20000000000C0501.title: "Centrale cryogénique (5x5x5)"
+	quest.20000000000C0501.quest_subtitle: "Liquéfaction cryogénique en boucle fermée & métallurgie supraconductrice"
+	quest.20000000000C0501.quest_desc: [
+		"Assemblez la &bCentrale cryogénique 5x5x5&r avec ses 3 &3Colonnes de liquéfaction&r centrales, des Revêtements composites céramiques (T5), 2 Ports Fluide Entrée et 2 Ports Fluide Sortie."
+		"Placez un &eÉchangeur thermique&r, une &aMembrane catalytique&r ou une &bBobine supraconductrice&r dans le slot catalyseur réutilisable pour produire &bAzote liquide&r et &9Hélium liquide&r !"
+	]
+
+	quest.20000000000C0502.title: "Boucle N₂, Hélium liquide & Alliage supraconducteur"
+	quest.20000000000C0502.quest_subtitle: "Recondensez l'Azote gazeux à moitié coût et trempez le Supraconducteur T7"
+	quest.20000000000C0502.quest_desc: [
+		"Chaque trempe cryogénique et chaque cycle d'accélérateur rejette de l'&fAzote gazeux&r : renvoyez-le dans une Centrale cryogénique pour le recondenser en &bAzote liquide&r à &a-50 % temps et -50 % FE/t&r !"
+		"Trempez Titane + Or dans l'Azote liquide pour forger l'&bAlliage supraconducteur&r, distillez l'&9Hélium liquide&r et débloquez les &3Revêtements supraconducteurs (Grade T7)&r."
+	]
+
+	quest.20000000000C0601.title: "Bioréacteur technomagique (5x5x5)"
+	quest.20000000000C0601.quest_subtitle: "La convergence Botania, Ars Nouveau, Productive Bees & Génétique"
+	quest.20000000000C0601.quest_desc: [
+		"Assemblez le &2Bioréacteur technomagique 5x5x5&r avec ses 3 &aColonnes de culture&r centrales, des Revêtements arcaniques/céramiques et une &aMatrice génétique stabilisée&r non consommée dans le slot catalyseur."
+		"Fermentez la &aBiomasse arcanique&r depuis le Mycélium arcanique ou Botania/Ars pour dépasser largement le Séquenceur ADN !"
+	]
+
+	quest.20000000000C0602.title: "Enzymes stabilisées & Composites bioactifs"
+	quest.20000000000C0602.quest_subtitle: "Génomes draconiques renouvelables & Nanocarbone haut rendement"
+	quest.20000000000C0602.quest_desc: [
+		"Cultivez des &aEnzymes stabilisées&r (boostées avec la cire et les friandises Productive Bees !) et des &2Composites bioactifs&r (boostés avec Manasteel & Gemmes de Source)."
+		"Passez la coque du Bioréacteur en &bGrade T7 Supraconducteur&r pour débloquer l'&dAmplification génomique draconique&r sans Dragon et les &bTreillis nanocarbone&r haut rendement !"
+	]
+
+	quest.20000000000C0701.title: "Accélérateur Synchrotron (13x5x13)"
+	quest.20000000000C0701.quest_subtitle: "Mégastructure anneau supraconducteur creux avec cour 5x5 libre"
+	quest.20000000000C0701.quest_desc: [
+		"Construisez l'anneau synchrotron de l'&9Accélérateur de particules 13x5x13&r avec des &bRevêtements supraconducteurs (T7)&r, son tunnel vitré panoramique, 4 &9Noyaux magnétiques&r aux virages et un &eCatalyseur de transmutation&r réutilisable."
+		"La cour centrale 5x5 reste totalement libre ! Alimentez-le en &9Hélium liquide&r + &bAzote liquide&r et renvoyez l'&fAzote gazeux&r vers votre Centrale cryogénique."
+	]
+
+	quest.20000000000C0702.title: "Isotopes exotiques & Faisceau d'antimatière"
+	quest.20000000000C0702.quest_subtitle: "Bombardez des Cibles isotopiques pour la transmutation haute énergie"
+	quest.20000000000C0702.quest_desc: [
+		"Accélérez des &6Cibles isotopiques&r avec des &2Composites bioactifs&r pour synthétiser des &dIsotopes exotiques&r — puis multipliez vos &5Catalyseurs d'antimatière&r (sans Nether Star !), vos &bPastilles d'antimatière Mekanism&r depuis le Polonium et vos &6Émetteurs stellaires&r !"
+		"En T11, améliorer l'anneau en &6Revêtements entropiques&r débloque même la synthèse accélérée d'&dÉclats d'horizon&r."
+	]
+
+	quest.20000000000C0801.title: "Cryogénie quantique & Collisionneur orbital"
+	quest.20000000000C0801.quest_subtitle: "Multipliez vos Alliages orbitaux T8 & Puces quantiques cryogéniques"
+	quest.20000000000C0801.quest_desc: [
+		"Installez une &bBobine supraconductrice&r dans une Centrale cryogénique T7 pour doubler/tripler les &bPuces quantiques cryogéniques&r (6x avec les Quantum Processors d'AdvancedAE !)."
+		"En parallèle, votre &9Accélérateur de particules&r transforme Isotopes exotiques + Supraconducteur/Calorite en &e8 à 12x Alliages orbitaux T8&r par cycle !"
+	]
+
+	quest.20000000000C0802.title: "Rétrofit Grade T7 Supraconducteur"
+	quest.20000000000C0802.quest_subtitle: "Améliorez vos multiblocks sur place pour des bonus passifs vitesse & FE"
+	quest.20000000000C0802.quest_desc: [
+		"Tenez des &bRevêtements supraconducteurs (Grade T7)&r en main secondaire et faites clic droit sur votre &bUnité de photolithographie&r, &bCentrale cryogénique&r ou &2Bioréacteur technomagique&r avec le &eConstructeur de multiblocks&r."
+		"En plus de débloquer les recettes T7, chaque palier au-dessus du grade requis confère un bonus passif de &a-15 % temps de cycle et -10 % FE/t&r !"
+	]
+
+	quest.20000000000D0901.title: "Forge de matière exotique (5x5x5)"
+	quest.20000000000D0901.quest_subtitle: "Allumage du Plasma de quarks & métallurgie exotique draconique"
+	quest.20000000000D0901.quest_desc: [
+		"Assemblez la &6Forge de matière exotique 5x5x5&r avec ses 3 &cNoyaux de forge exotique&r centraux, des Revêtements supraconducteurs (T7) et un &eCreuset à gravitons&r réutilisable dans le slot catalyseur."
+		"Injectez &dIsotopes exotiques&r + &9Hélium liquide&r pour allumer le &6Plasma de quarks&r, puis forgez des &6Lingots d'alliage exotique&r en recyclant l'Azote gazeux !"
+	]
+
+	quest.20000000000D0902.title: "Grade T9 Draconique & Matrices chaotiques"
+	quest.20000000000D0902.quest_subtitle: "Faites évoluer votre Forge sur place pour débloquer la synthèse chaotique"
+	quest.20000000000D0902.quest_desc: [
+		"Fabriquez des &6Revêtements en matière draconique (Grade T9)&r avec l'Alliage exotique et améliorez votre Forge &asur place&r avec le Constructeur de multiblocks !"
+		"En Grade T9, débloquez les &cMatrices chaotiques raffinées&r (4x avec l'Awakened Draconium !), les &6Bobines de résonance&r haut rendement, les &cStabilisateurs de flux&r et l'amplification de &4Chaotic Cores&r !"
+	]
+
+	quest.20000000000D0A01.title: "Observatoire / Stabilisateur quantique (11x9x11)"
+	quest.20000000000D0A01.quest_subtitle: "Mégastructure octogonale de confinement pour les matières extrêmes T10–T11"
+	quest.20000000000D0A01.quest_desc: [
+		"Construisez l'observatoire &5Stabilisateur quantique 11x9x11&r chanfreiné avec des &6Revêtements draconiques (T9)&r, 3 &dNoyaux de confinement quantique&r suspendus au centre et un &eAncrage spatio-temporel&r non consommé."
+		"Séparé proprement des Singularités et de l'Assembleur transfini (zéro cycle !), il prépare les matières extrêmes indispensables au T11–T12."
+	]
+
+	quest.20000000000D0A02.title: "Fluide temporel & Matière dégénérée"
+	quest.20000000000D0A02.quest_subtitle: "Matière extrême non duplicable boostant Neutronium & Star Marrow"
+	quest.20000000000D0A02.quest_desc: [
+		"Condensez le &dFluide temporel&r à partir de Plasma de quarks + Hélium liquide, puis compressez la &5Matière dégénérée&r — protégée de la duplication OmniSequence pour préserver son rôle clé !"
+		"Utilisez la Matière dégénérée pour multiplier vos &bCubes logiques transfinis (4x)&r, &fLingots de Neutronium Avaritia (8x)&r et &eStar Marrow Crystals OmniSequence (4x)&r."
+	]
+
+	quest.20000000000D0B01.title: "Défauts spatio-temporels stabilisés (Grade T11)"
+	quest.20000000000D0B01.quest_subtitle: "Passez le Stabilisateur quantique en Grade T11 Transfini"
+	quest.20000000000D0B01.quest_desc: [
+		"Tenez des &6Revêtements d'entropie inversée (Grade T11)&r en main secondaire et améliorez votre Stabilisateur quantique &asur place&r en Grade T11 !"
+		"Vous débloquez alors les &5Défauts spatio-temporels stabilisés&r (également non duplicables) ainsi que le doublement d'&dInfinity Catalysts Avaritia&r au Fluide temporel."
+	]
+
+	quest.20000000000D0B02.title: "Préparation T12 : Chronos & Entropie Zéro"
+	quest.20000000000D0B02.quest_subtitle: "Alimentez votre Inverseur d'Entropie 13x13x13 à pleine cadence"
+	quest.20000000000D0B02.quest_desc: [
+		"Grâce aux Défauts spatio-temporels stabilisés, Condensateurs quantiques et Fluide temporel, votre Stabilisateur quantique T11 accélère les &bStabilisateurs de Chronos (2x)&r et prépare les &6Cristaux d'entropie nulle (2x)&r à 1 MFE/t !"
+		"Envoyez-les directement vers votre &6Inverseur d'Entropie 13x13x13&r pour forger le &eCœur de Beyond Entropy&r et les artefacts créatifs."
 	]
 }

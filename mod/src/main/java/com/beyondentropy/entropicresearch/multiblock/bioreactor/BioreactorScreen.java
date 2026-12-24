@@ -1,0 +1,104 @@
+package com.beyondentropy.entropicresearch.multiblock.bioreactor;
+
+import com.beyondentropy.entropicresearch.machine.MachineState;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+
+public final class BioreactorScreen extends AbstractContainerScreen<BioreactorMenu> {
+    private static final int ENERGY_X = 8;
+    private static final int IN_F0_X = 22;
+    private static final int IN_F1_X = 35;
+    private static final int OUT_F0_X = 136;
+    private static final int OUT_F1_X = 150;
+    private static final int BAR_Y = 18;
+    private static final int BAR_W = 10;
+    private static final int BAR_H = 52;
+
+    private static final int PROG_X = 72;
+    private static final int PROG_Y = 41;
+    private static final int PROG_W = 30;
+    private static final int PROG_H = 8;
+
+    public BioreactorScreen(BioreactorMenu menu, Inventory playerInventory, Component title) {
+        super(menu, playerInventory, title);
+        this.imageWidth = 176;
+        this.imageHeight = 166;
+        this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+        int x = leftPos;
+        int y = topPos;
+
+        graphics.fill(x, y, x + imageWidth, y + imageHeight, 0xFFD3ECDF);
+        graphics.renderOutline(x, y, imageWidth, imageHeight, 0xFF1B5E20);
+
+        drawSlotBox(graphics, x + 49, y + 21, 0xFF98B5A5, 0xFF1B5E20);
+        drawSlotBox(graphics, x + 49, y + 43, 0xFF98B5A5, 0xFF1B5E20);
+        drawSlotBox(graphics, x + 107, y + 21, 0xFF98B5A5, 0xFF1B5E20);
+        drawSlotBox(graphics, x + 107, y + 43, 0xFF98B5A5, 0xFF1B5E20);
+        drawSlotBox(graphics, x + 78, y + 16, 0xFF34D399, 0xFF065F46);
+
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 9; col++) {
+                drawSlotBox(graphics, x + 7 + col * 18, y + 83 + row * 18, 0xFF98B5A5, 0xFF1B5E20);
+            }
+        }
+        for (int col = 0; col < 9; col++) {
+            drawSlotBox(graphics, x + 7 + col * 18, y + 141, 0xFF98B5A5, 0xFF1B5E20);
+        }
+
+        int energyH = (menu.getEnergyPct() * BAR_H) / 100;
+        drawBar(graphics, x + ENERGY_X, y + BAR_Y, energyH, 0xFFE53935);
+        drawBar(graphics, x + IN_F0_X, y + BAR_Y, menu.getScaledFluid(menu.getInFluid0(), BAR_H), 0xFF34D399);
+        drawBar(graphics, x + IN_F1_X, y + BAR_Y, menu.getScaledFluid(menu.getInFluid1(), BAR_H), 0xFF9C27B0);
+        drawBar(graphics, x + OUT_F0_X, y + BAR_Y, menu.getScaledFluid(menu.getOutFluid0(), BAR_H), 0xFF10B981);
+        drawBar(graphics, x + OUT_F1_X, y + BAR_Y, menu.getScaledFluid(menu.getOutFluid1(), BAR_H), 0xFF7E57C2);
+
+        graphics.fill(x + PROG_X, y + PROG_Y, x + PROG_X + PROG_W, y + PROG_Y + PROG_H, 0xFF3F3F3F);
+        int progW = menu.getScaledProgress(PROG_W);
+        if (progW > 0) {
+            graphics.fill(x + PROG_X, y + PROG_Y, x + PROG_X + progW, y + PROG_Y + PROG_H, 0xFF2E7D32);
+        }
+
+        MachineState state = menu.getMachineState();
+        graphics.drawString(font, Component.translatable(state.translationKey()), x + 68, y + 58, state.colorRgb(), false);
+    }
+
+    private void drawBar(GuiGraphics graphics, int bx, int by, int fillH, int color) {
+        graphics.fill(bx, by, bx + BAR_W, by + BAR_H, 0xFF2B2B2B);
+        if (fillH > 0) {
+            graphics.fill(bx + 1, by + (BAR_H - fillH), bx + BAR_W - 1, by + BAR_H - 1, color);
+        }
+    }
+
+    private void drawSlotBox(GuiGraphics graphics, int x, int y, int fill, int outline) {
+        graphics.fill(x, y, x + 18, y + 18, fill);
+        graphics.renderOutline(x, y, 18, 18, outline);
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
+
+        if (isHovering(ENERGY_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
+            graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.energy_pct", menu.getEnergyPct())), Optional.empty(), mouseX, mouseY);
+        } else if (isHovering(IN_F0_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
+            graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.fluid_in", menu.getInFluid0(), BioreactorBlockEntity.FLUID_CAPACITY)), Optional.empty(), mouseX, mouseY);
+        } else if (isHovering(IN_F1_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
+            graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.fluid_in", menu.getInFluid1(), BioreactorBlockEntity.FLUID_CAPACITY)), Optional.empty(), mouseX, mouseY);
+        } else if (isHovering(OUT_F0_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
+            graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.fluid_out", menu.getOutFluid0(), BioreactorBlockEntity.FLUID_CAPACITY)), Optional.empty(), mouseX, mouseY);
+        } else if (isHovering(OUT_F1_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
+            graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.fluid_out", menu.getOutFluid1(), BioreactorBlockEntity.FLUID_CAPACITY)), Optional.empty(), mouseX, mouseY);
+        } else if (isHovering(78, 16, 18, 18, mouseX, mouseY) && menu.getSlot(BioreactorBlockEntity.CATALYST_SLOT).getItem().isEmpty()) {
+            graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.bio_catalyst_slot")), Optional.empty(), mouseX, mouseY);
+        }
+    }
+}

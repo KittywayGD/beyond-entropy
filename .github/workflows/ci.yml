@@ -5,12 +5,14 @@ on:
     branches: [ main ]
     paths:
       - 'mod/**'
+      - 'rustopt/**'
       - 'pack/**'
       - '.github/workflows/ci.yml'
   pull_request:
     branches: [ main ]
     paths:
       - 'mod/**'
+      - 'rustopt/**'
       - 'pack/**'
       - '.github/workflows/ci.yml'
 
@@ -43,6 +45,45 @@ jobs:
         with:
           name: entropic-research-jar
           path: mod/build/libs/entropic_research-*.jar
+
+  build-rustopt:
+    name: Build RustOpt (Beyond Entropy Edition)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rustopt
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rustopt/rust-core -> target
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-home-cache-cleanup: true
+
+      - name: Build RustOpt & run Rust + JNI tests
+        run: ./gradlew build --stacktrace
+
+      - name: Upload RustOpt JAR (linux-x86_64)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustopt-linux-jar
+          path: rustopt/build/libs/rustopt-*.jar
 
   validate-pack:
     name: Validate Modpack (Quests, KubeJS, Manifest)

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:superconducting_casing"
+    },
+    "M": {
+      "item": "entropic_research:superconducting_magnet"
+    },
+    "S": {
+      "item": "entropic_research:singularity_conduit_t6"
+    },
+    "V": {
+      "item": "entropic_research:vacuum_chamber"
+    }
+  },
+  "pattern": [
+    "MVM",
+    "CSC",
+    "MVM"
+  ],
+  "result": {
+    "count": 2,
+    "id": "entropic_research:accelerator_core"
+  }
+}

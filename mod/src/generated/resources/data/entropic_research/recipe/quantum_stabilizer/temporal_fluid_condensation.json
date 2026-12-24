@@ -1,0 +1,42 @@
+{
+  "type": "entropic_research:quantum_stabilization",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:spacetime_anchor"
+    }
+  },
+  "duration": 240,
+  "energy_per_tick": 327680,
+  "fluid_inputs": [
+    {
+      "amount": 1000,
+      "id": "entropic_research:quark_plasma"
+    },
+    {
+      "amount": 1000,
+      "id": "entropic_research:liquid_helium"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount": 1500,
+      "id": "entropic_research:temporal_fluid"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:chaotic_matrix"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:exotic_isotope"
+      }
+    }
+  ],
+  "min_tier": 5
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:exotic_alloy_ingot"
+    },
+    "C": {
+      "item": "entropic_research:superconducting_casing"
+    },
+    "E": {
+      "item": "entropic_research:stellar_emitter"
+    },
+    "R": {
+      "item": "entropic_research:draconic_resonance_coil"
+    }
+  },
+  "pattern": [
+    "AEA",
+    "RCR",
+    "AEA"
+  ],
+  "result": {
+    "count": 4,
+    "id": "entropic_research:draconic_casing"
+  }
+}

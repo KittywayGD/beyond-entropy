@@ -1,0 +1,29 @@
+{
+  "type": "entropic_research:cleanroom_fabrication",
+  "duration": 180,
+  "energy_per_tick": 320,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:purified_coolant"
+  },
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "entropic_research:monocrystal_silicon_boule"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "c:plates/titanium"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": {
+        "count": 12,
+        "id": "entropic_research:polished_wafer"
+      }
+    }
+  ]
+}

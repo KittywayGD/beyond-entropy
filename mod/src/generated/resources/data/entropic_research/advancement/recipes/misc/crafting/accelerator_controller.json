@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_accelerator_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:accelerator_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/accelerator_controller"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_accelerator_core"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/accelerator_controller"
+    ]
+  }
+}

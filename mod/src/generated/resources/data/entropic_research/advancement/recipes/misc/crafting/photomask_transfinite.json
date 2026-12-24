@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_draconic_singularity": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:draconic_singularity_core_t9"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/photomask_transfinite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_draconic_singularity"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/photomask_transfinite"
+    ]
+  }
+}

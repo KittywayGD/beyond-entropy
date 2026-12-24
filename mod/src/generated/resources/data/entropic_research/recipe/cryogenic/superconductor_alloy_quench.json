@@ -1,0 +1,43 @@
+{
+  "type": "entropic_research:cryogenic_processing",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:heat_exchanger"
+    }
+  },
+  "energy_per_tick": 2048,
+  "fluid_input": {
+    "amount": 500,
+    "id": "entropic_research:liquid_nitrogen"
+  },
+  "fluid_outputs": [
+    {
+      "amount": 500,
+      "id": "entropic_research:nitrogen_gas"
+    }
+  ],
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "c:ingots/titanium"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:gold_ingot"
+      }
+    }
+  ],
+  "min_tier": 3,
+  "outputs": [
+    {
+      "item": {
+        "count": 2,
+        "id": "entropic_research:superconductor_alloy_ingot"
+      }
+    }
+  ]
+}

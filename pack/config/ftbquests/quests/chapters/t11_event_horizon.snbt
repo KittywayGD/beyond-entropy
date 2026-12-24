@@ -423,5 +423,96 @@
 			x: 0.0d
 			y: 4.5d
 		}
+		{
+			dependencies: ["2000000000000B0A"]
+			icon: {
+				id: "entropic_research:stabilized_spacetime_defect"
+			}
+			id: "20000000000D0B01"
+			rewards: [
+				{
+					count: 2
+					id: "400000000D0B0101"
+					item: {
+						count: 1
+						id: "entropic_research:stabilized_spacetime_defect"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000D0B0102"
+					type: "xp"
+					xp: 4500
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 4L
+					id: "300000000D0B0101"
+					item: {
+						count: 1
+						id: "entropic_research:stabilized_spacetime_defect"
+					}
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "300000000D0B0102"
+					item: {
+						count: 1
+						id: "entropic_research:entropic_casing"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["20000000000D0B01"]
+			icon: {
+				id: "entropic_research:zero_entropy_crystal"
+			}
+			id: "20000000000D0B02"
+			rewards: [
+				{
+					count: 2
+					id: "400000000D0B0201"
+					item: {
+						count: 1
+						id: "entropic_research:temporal_fluid_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000D0B0202"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "300000000D0B0201"
+					item: {
+						count: 1
+						id: "entropic_research:chronos_stabilizer_t11"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "300000000D0B0202"
+					item: {
+						count: 1
+						id: "entropic_research:zero_entropy_crystal"
+					}
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: 6.75d
+		}
 	]
 }

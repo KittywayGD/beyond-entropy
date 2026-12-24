@@ -1,0 +1,37 @@
+{
+  "type": "entropic_research:quantum_stabilization",
+  "catalyst": {
+    "durability_cost": 0,
+    "ingredient": {
+      "item": "entropic_research:spacetime_anchor"
+    }
+  },
+  "duration": 300,
+  "fluid_input": {
+    "amount": 1000,
+    "id": "entropic_research:temporal_fluid"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:degenerate_matter"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "entropic_research:neutronium_wafer"
+      }
+    }
+  ],
+  "min_tier": 5,
+  "outputs": [
+    {
+      "item": {
+        "count": 4,
+        "id": "entropic_research:transfinite_logic_cube"
+      }
+    }
+  ]
+}

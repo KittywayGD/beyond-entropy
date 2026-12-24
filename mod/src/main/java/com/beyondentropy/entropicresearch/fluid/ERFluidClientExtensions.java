@@ -68,5 +68,86 @@ public final class ERFluidClientExtensions {
             @Override
             public int getTintColor() { return 0xDDD4AC0D; }
         }, ERFluids.LUBRICANT_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDDC96A1E; }
+        }, ERFluids.CRACKED_HYDROCARBON_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDDB7E328; }
+        }, ERFluids.ETCHING_ACID_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDD22D3EE; }
+        }, ERFluids.PURIFIED_COOLANT_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDD7DD3FC; }
+        }, ERFluids.LIQUID_NITROGEN_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xBBCFE8FF; }
+        }, ERFluids.NITROGEN_GAS_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDDA5B4FC; }
+        }, ERFluids.LIQUID_HELIUM_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDD34D399; }
+        }, ERFluids.ARCANE_BIOMASS_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDDF97316; }
+        }, ERFluids.QUARK_PLASMA_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDDC084FC; }
+        }, ERFluids.TEMPORAL_FLUID_TYPE.get());
     }
 }
