@@ -1,6 +1,7 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "entropic_research:skyblock"
+    "entropic_research:skyblock",
+    "minecraft:flat"
   ]
 }

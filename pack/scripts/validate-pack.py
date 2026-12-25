@@ -174,6 +174,22 @@ def validate_ftb_quests() -> None:
         assert ltxt.count("[") == ltxt.count("]"), f"Unbalanced brackets in {lang}"
         missing_titles = [q for q in all_quests if f"quest.{q}.title:" not in ltxt]
         assert not missing_titles, f"Missing quest titles in {lang}: {missing_titles}"
+        # FTB Library TextComponentParser rejette '&' suivi d'un espace ou d'un code invalide s'il n'est pas échappé en '\\&'
+        bad_amp = []
+        for lineno, line in enumerate(ltxt.splitlines(), 1):
+            for m in re.finditer(r"&(.)?", line):
+                pos = m.start()
+                bs = 0
+                j = pos - 1
+                while j >= 0 and line[j] == "\\":
+                    bs += 1
+                    j -= 1
+                if bs >= 2 and bs % 2 == 0:
+                    continue
+                ch = m.group(1)
+                if ch is None or ch not in "0123456789abcdefklmnor#":
+                    bad_amp.append((lineno, line.strip()[:80]))
+        assert not bad_amp, f"Unescaped '&' in {lang} (use \\\\&): {bad_amp[:5]}"
 
     print(f"[OK] FTB Quests valid: {len(all_quests)} quests across {len(quest_files)} chapters, 0 cycles, EN/FR complete")
 

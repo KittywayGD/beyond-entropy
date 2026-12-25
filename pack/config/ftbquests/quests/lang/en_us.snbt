@@ -1770,7 +1770,7 @@
 	]
 	task.3000000000080101.title: "Prepare for Launch!"
 
-	quest.2000000000000802.title: "Launch Infrastructure & Skyblock Oil"
+	quest.2000000000000802.title: "Launch Infrastructure \\& Skyblock Oil"
 	quest.2000000000000802.quest_subtitle: "Oxygen Loader, Fuel Refinery, Launch Pad and Synthetic Oil"
 	quest.2000000000000802.quest_desc: [
 		"Build a &fLaunch Pad&r on your Skyblock island, fill your suit tanks using an &bOxygen Loader&r, and feed your &6Fuel Refinery&r!"
@@ -3817,7 +3817,7 @@
 		"Hold &d4 Gaia Spirit Ingots&r, an &dArchmage Spell Book&r, and Antimatter — the ultimate proof that industry and magic are one in Beyond Entropy!"
 	]
 
-	quest.20000000000F0101.title: "AE2 & Multiblock Automation Guide"
+	quest.20000000000F0101.title: "AE2 \\& Multiblock Automation Guide"
 	quest.20000000000F0101.quest_subtitle: "Ports vs Direct Pattern Providers"
 	quest.20000000000F0101.quest_desc: [
 		"Every &eEntropic Research&r multiblock can be automated with universal &bItem/Fluid/Energy Ports&r placed anywhere on its casing shell."
@@ -3825,7 +3825,7 @@
 		"In &cTier 9&r and &dTier 10&r, the two dedicated AE2 automation multiblocks (&cDraconic Fusion Chamber&r and &dTransfinite Extreme Assembler&r) go even further: you can attach an &bAE2 Pattern Provider&r &adirectly onto the Controller&r! They expose 18 or 36 unordered input slots, accept full Processing Patterns, and auto-return finished outputs right back into your ME Network."
 	]
 
-	quest.20000000000F0102.title: "FE Economy, Upgrades & Parallel Scaling"
+	quest.20000000000F0102.title: "FE Economy, Upgrades \\& Parallel Scaling"
 	quest.20000000000F0102.quest_subtitle: "Know the exact math before overclocking"
 	quest.20000000000F0102.quest_desc: [
 		"Universal &eEntropic Research&r upgrades work on every mono-block machine and multiblock controller (right-click to install, Shift + empty-hand right-click to remove):"
@@ -3857,10 +3857,10 @@
 		"Keep Boilers continuously fueled: each Boiler outputs 40 mB/t of Steam -> 1 &eSteam Turbine&r = &a160 FE/t&r (4x a Solid Generator per coal). Note that Boilers rapidly lose residual heat once fuel runs out!"
 	]
 
-	quest.20000000000F0106.title: "Into the Nether (Netherite & Bosses)"
+	quest.20000000000F0106.title: "Into the Nether (Netherite \\& Bosses)"
 	quest.20000000000F0106.quest_subtitle: "Normal Nether terrain awaits!"
 	quest.20000000000F0106.quest_desc: [
-		"Unlike the void Overworld, the &cNether&r generates full terrain, Fortresses, Bastions, &eAncient Debris&r, and &cCataclysm&r bosses (Ignis & Netherite Monstrosity)."
+		"Unlike the void Overworld, the &cNether&r generates full terrain, Fortresses, Bastions, &eAncient Debris&r, and &cCataclysm&r bosses (Ignis \\& Netherite Monstrosity)."
 		"Note: Ancient Debris is no longer sifted from T0 Soul Sand — build a Nether portal when ready to mine Netherite and gather Blaze Rods!"
 	]
 
@@ -3872,7 +3872,7 @@
 	]
 
 	quest.20000000000F0108.title: "Gated Mekanism Power Transition"
-	quest.20000000000F0108.quest_subtitle: "Stepping up from Steam to Powah & Mekanism"
+	quest.20000000000F0108.quest_subtitle: "Stepping up from Steam to Powah \\& Mekanism"
 	quest.20000000000F0108.quest_desc: [
 		"Early &bMekanism Generators&r (Heat, Solar, Wind, Gas-Burning) are now gated behind &eSteel Plates, Electric Motors, Infused Alloys, and Control Circuits&r so they complement — rather than skip — ER Steam and Powah."
 		"Combine &ePowah! Thermo/Magmator&r with &bMekanism Wind/Gas-Burning&r to easily power T3–T5 factories!"
@@ -3902,7 +3902,7 @@
 	]
 
 	quest.20000000000F010C.title: "High-Voltage Multiblock Energy Ports"
-	quest.20000000000F010C.quest_subtitle: "100 MFE buffer & 8 MFE/t per port!"
+	quest.20000000000F010C.quest_subtitle: "100 MFE buffer \\& 8 MFE/t per port!"
 	quest.20000000000F010C.quest_desc: [
 		"From &bTier 6&r onward, ER multiblocks scale up to &e65k–786k FE/t&r (and &61–2 MFE/t&r in Tier 12), and Parallel upgrades multiply FE/t per batch!"
 		"Each &cEnergy Input Port&r stores &a100 MFE&r and accepts up to &a8 MFE/t&r. You can place &emultiple Energy Input Ports&r anywhere on a multiblock casing to pool buffer and throughput!"
@@ -3912,7 +3912,7 @@
 	quest.20000000000F010D.quest_subtitle: "Say goodbye to 12-injector spaghetti!"
 	quest.20000000000F010D.quest_desc: [
 		"Once you have forged your first &6Awakened Cores&r manually on your Draconic Fusion setup, you can unlock an &eEntropic Research 9x9x9 Megastructure&r built specifically for AE2: the &cDraconic Fusion Cathedral&r!"
-		"It executes &aevery Draconic Fusion recipe&r (Draconium, Wyvern, Draconic & Chaotic) inside one cathedral with 18 unordered input slots, direct AE2 Pattern Provider attachment, auto-return, and ER Upgrades."
+		"It executes &aevery Draconic Fusion recipe&r (Draconium, Wyvern, Draconic \\& Chaotic) inside one cathedral with 18 unordered input slots, direct AE2 Pattern Provider attachment, auto-return, and ER Upgrades."
 	]
 
 	quest.20000000000F010E.title: "Step 1: Draconic Fusion Matrix Core"
@@ -3923,7 +3923,7 @@
 	]
 
 	quest.20000000000F010F.title: "Step 2: Build the Draconic Fusion Chamber (9x9x9)"
-	quest.20000000000F010F.quest_subtitle: "Check the 3D preview in EMI & use the Multiblock Builder!"
+	quest.20000000000F010F.quest_subtitle: "Check the 3D preview in EMI \\& use the Multiblock Builder!"
 	quest.20000000000F010F.quest_desc: [
 		"Craft the &cDraconic Fusion Chamber Controller&r in Fusion Crafting (requires a Fusion Matrix Core, Awakened Cores, Draconic Singularity Cores T9, and an AE2 Assembler / Pattern Provider)."
 		"Assemble the &e9x9x9&r megastructure using &8Shielded/Draconic Casings&r, 4 &5Arcane Casing&r injector arches, panoramic &bShielded Glass&r windows, the &cFusion Matrix Core&r at center, and &c4 Energy Input Ports&r. Tip: use your &6Multiblock Builder&r on the Controller!"
@@ -3937,7 +3937,7 @@
 	]
 
 	quest.20000000000F0111.title: "Step 4: Mass-Produce Chaotic Cores"
-	quest.20000000000F0111.quest_subtitle: "Upgrades & Optional Output Filter"
+	quest.20000000000F0111.quest_subtitle: "Upgrades \\& Optional Output Filter"
 	quest.20000000000F0111.quest_desc: [
 		"Install &b4 Speed + 4 Efficiency Upgrades&r (and a &dParallel Upgrade&r if your power grid allows!) directly on the Fusion Chamber Controller to craft &cChaotic Cores&r in just seconds."
 		"Tip: if you dedicate a chamber to a single recipe, drop a sample output item into the blue &bTarget Filter&r slot in the GUI to lock recipe matching!"
@@ -3947,7 +3947,7 @@
 	quest.20000000000F0112.quest_subtitle: "Meet the Transfinite Extreme Assembler (5x5x5)"
 	quest.20000000000F0112.quest_desc: [
 		"Tired of manually clicking 81-slot 9x9 Extreme Crafting grids? Now that you have &dTransfinite Logic Cubes&r and your &eExtreme Crafting Table&r, you can forge the &bTransfinite Extreme Assembler&r multiblock!"
-		"It runs &aall Re:Avaritia table recipes (Tiers 1–4, shaped & shapeless)&r directly from &bAE2 Processing Patterns&r with 36 unordered input slots, auto-return, and full ER Upgrade support."
+		"It runs &aall Re:Avaritia table recipes (Tiers 1–4, shaped \\& shapeless)&r directly from &bAE2 Processing Patterns&r with 36 unordered input slots, auto-return, and full ER Upgrade support."
 	]
 
 	quest.20000000000F0113.title: "Step 1: Transfinite Assembly Core (9x9)"
@@ -3964,14 +3964,14 @@
 		"Use the &eEMI 3D Preview&r and your &6Multiblock Builder&r to deploy it in one click!"
 	]
 
-	quest.20000000000F0115.title: "Step 3: 9x9 Processing Patterns & Target Filter"
+	quest.20000000000F0115.title: "Step 3: 9x9 Processing Patterns \\& Target Filter"
 	quest.20000000000F0115.quest_subtitle: "36 input slots handle even the 26-item Infinity Catalyst!"
 	quest.20000000000F0115.quest_desc: [
 		"Attach an &bAE2 Pattern Provider&r directly to the &bExtreme Assembler Controller&r (or use Blocking Mode if sharing one assembler across multiple 9x9 recipes)."
 		"Encode any Avaritia 3x3–9x9 recipe as a &eProcessing Pattern&r by summing identical items (e.g. 24x Neutron Ingot, 6x Infinity Catalyst). Power scales by table tier: &a16k / 65k / 196k / 524k FE/t&r."
 	]
 
-	quest.20000000000F0116.title: "Step 4: Automated Crystal Matrix & Singularities"
+	quest.20000000000F0116.title: "Step 4: Automated Crystal Matrix \\& Singularities"
 	quest.20000000000F0116.quest_subtitle: "Your T11 Infinity factory starts here!"
 	quest.20000000000F0116.quest_desc: [
 		"Teach your AE2 + Extreme Assembler setup to autocraft &bCrystal Matrix Ingots&r (Tier 2), &eEndest Pearls&r, and &dEternal Singularities&r, paired with active &6Neutronium Amplification&r in the Plasma Synthesizer."
@@ -3981,28 +3981,28 @@
 	quest.20000000000F0117.title: "Singularity Hub: Collection vs Duplication Rules"
 	quest.20000000000F0117.quest_subtitle: "What can (and cannot) be duplicated in T11"
 	quest.20000000000F0117.quest_desc: [
-		"Your &5Event Horizon Singularity Hub&r continuously harvests &a256 of every raw ore & log per second&r to feed your base with unlimited primary materials."
-		"However, &csignature T9–T12 items are blacklisted from duplication&r (Infinity, Neutronium, Crystal Matrix, Chaotic/Awakened Cores, Chaos Shards, Antimatter, Gaia, Cataclysm trophies, Supernovas & T10–T12 components). Use your &cFusion Chamber&r and &bExtreme Assembler&r to scale them cleanly!"
+		"Your &5Event Horizon Singularity Hub&r continuously harvests &a256 of every raw ore \\& log per second&r to feed your base with unlimited primary materials."
+		"However, &csignature T9–T12 items are blacklisted from duplication&r (Infinity, Neutronium, Crystal Matrix, Chaotic/Awakened Cores, Chaos Shards, Antimatter, Gaia, Cataclysm trophies, Supernovas \\& T10–T12 components). Use your &cFusion Chamber&r and &bExtreme Assembler&r to scale them cleanly!"
 	]
 
 	quest.20000000000F0118.title: "Full AE2 Infinity Ingot Pipeline"
 	quest.20000000000F0118.quest_subtitle: "Chain Fusion -> Plasma -> Extreme Assembler!"
 	quest.20000000000F0118.quest_desc: [
 		"Connect all three endgame multiblocks to AE2 Pattern Providers:"
-		"1. &cDraconic Fusion Chamber&r -> Awakened & Chaotic Cores"
-		"2. &bPlasma Synthesizer&r -> Event Horizon Shards & Inversion Cells"
-		"3. &6Transfinite Extreme Assembler&r -> Infinity Catalysts & Infinity Ingots!"
+		"1. &cDraconic Fusion Chamber&r -> Awakened \\& Chaotic Cores"
+		"2. &bPlasma Synthesizer&r -> Event Horizon Shards \\& Inversion Cells"
+		"3. &6Transfinite Extreme Assembler&r -> Infinity Catalysts \\& Infinity Ingots!"
 		"With the rebalanced T12 curve (~116 Infinity Ingots total for the full campaign), a well-oiled AE2 pipeline clears T12 smoothly."
 	]
 
 	quest.20000000000F0119.title: "Powering the Entropy Reverser (1–2 MFE/t)"
-	quest.20000000000F0119.quest_subtitle: "Put your Mekanism Fusion & Draconic Reactor to work!"
+	quest.20000000000F0119.quest_subtitle: "Put your Mekanism Fusion \\& Draconic Reactor to work!"
 	quest.20000000000F0119.quest_desc: [
 		"Forging &bZero Entropy Crystals&r requires &e1,048,576 FE/t&r and the &6Heart of Beyond Entropy&r draws &e2,097,152 FE/t&r (before Speed/Parallel upgrades!)."
 		"Install &c2–4 Energy Input Ports&r (8 MFE/t each) directly on the 13x13x13 casing and feed them via &dFlux Points&r backed by Mekanism Fusion or a Draconic Reactor. Note: &eEntropic Glass&r now crafts 8 blocks per Event Horizon Shard!"
 	]
 
-	quest.20000000000F011A.title: "Automating Archives & Creative Artifacts"
+	quest.20000000000F011A.title: "Automating Archives \\& Creative Artifacts"
 	quest.20000000000F011A.quest_subtitle: "Your Transfinite Extreme Assembler shines in T12!"
 	quest.20000000000F011A.quest_desc: [
 		"Both the &6Omniversal Archive&r (combining all 8 Branch Singularities) and every &dPost-Game Creative Item&r are 9x9 Extreme Crafting recipes — meaning your &bTransfinite Extreme Assembler&r can autocraft them straight from AE2!"
@@ -4010,13 +4010,13 @@
 	]
 
 	quest.20000000000B0301.title: "Petrochemical Complex (5x5x5)"
-	quest.20000000000B0301.quest_subtitle: "Multi-fluid catalytic cracking & closed-loop recycling"
+	quest.20000000000B0301.quest_subtitle: "Multi-fluid catalytic cracking \\& closed-loop recycling"
 	quest.20000000000B0301.quest_desc: [
 		"Build the &6Petrochemical Complex 5x5x5&r with 3 central &eCatalytic Cracking Cores&r, 2 Fluid Input Ports, 2 Fluid Output Ports, Energy Port, and Item Ports (or attach an AE2 Pattern Provider directly to the Controller!)."
 		"Unlike the Distillation Tower, it combines &b2 fluids + items + a dedicated reusable Catalyst slot&r to hydrocrack lubricant, synthesize etching acid, leach Titanium in Skyblock, and recycle solvent!"
 	]
 
-	quest.20000000000B0302.title: "Catalysts, Etching Acid & Engineering Polymers"
+	quest.20000000000B0302.title: "Catalysts, Etching Acid \\& Engineering Polymers"
 	quest.20000000000B0302.quest_subtitle: "Unlock the full petrochemical feedstock chain"
 	quest.20000000000B0302.quest_desc: [
 		"Place a &eCatalytic Bed&r or &aCatalytic Membrane&r into the highlighted center catalyst slot — it is &anever consumed&r, making AE2 automation and x16 Parallel upgrades effortless!"
@@ -4024,13 +4024,13 @@
 	]
 
 	quest.20000000000B0303.title: "Structural Tiers: Upgrading Your Blast Furnace"
-	quest.20000000000B0303.quest_subtitle: "In-place T3 Reinforced Alloy upgrade & Titanium metallurgy"
+	quest.20000000000B0303.quest_subtitle: "In-place T3 Reinforced Alloy upgrade \\& Titanium metallurgy"
 	quest.20000000000B0303.quest_desc: [
 		"Craft &bReinforced Alloy Casings (Tier T3)&r and hold them in your &eoffhand&r while right-clicking your Blast Furnace Controller with the &bMultiblock Constructor&r!"
 		"It upgrades your Firebrick shell &ain-place without tearing down the furnace&r, raising max temperature to &c2200 °C&r and unlocking &bTitanium Ingots&r, &3High-Purity Silicon&r, and direct T3 Steel smelting (and &fCeramic Composite Casings&r reach T5 / 2800 °C!)."
 	]
 
-	quest.20000000000B0401.title: "High-Purity Boules & Polished Wafers"
+	quest.20000000000B0401.title: "High-Purity Boules \\& Polished Wafers"
 	quest.20000000000B0401.quest_subtitle: "Scale wafer throughput with Purified Coolant"
 	quest.20000000000B0401.quest_desc: [
 		"Feed &bHigh-Purity Silicon Ingots&r and &bPurified Coolant&r into your Cleanroom to double boule yield (2x Monocrystalline Boules) and slice &e12 Polished Wafers&r per boule!"
@@ -4045,20 +4045,20 @@
 	]
 
 	quest.20000000000B0403.title: "Evolutionary Photomasks (T4 → T10)"
-	quest.20000000000B0403.quest_subtitle: "Swap masks to etch Logic, Arcane, Photonic & Neutronium wafers"
+	quest.20000000000B0403.quest_subtitle: "Swap masks to etch Logic, Arcane, Photonic \\& Neutronium wafers"
 	quest.20000000000B0403.quest_desc: [
 		"Your existing &ePhotolithography Mask&r works directly in the unit for high-yield Etched Wafers (4x per cycle + recycled solvent). Next, craft the &dArcane Photomask (T5)&r, &bPhotonic Photomask (T7)&r, and &6Neutronium Photomask (T10)&r as you advance!"
 		"Any structure upgraded above a recipe's required tier also gains a passive &a-15% duration / -10% FE/t bonus per extra tier&r."
 	]
 
 	quest.20000000000C0501.title: "Cryogenic Plant (5x5x5)"
-	quest.20000000000C0501.quest_subtitle: "Closed-loop cryogenic liquefaction & superconducting metallurgy"
+	quest.20000000000C0501.quest_subtitle: "Closed-loop cryogenic liquefaction \\& superconducting metallurgy"
 	quest.20000000000C0501.quest_desc: [
 		"Assemble the &bCryogenic Plant 5x5x5&r with 3 central &3Cryogenic Liquefaction Cores&r, Ceramic Composite Casings (T5), 2 Fluid Input Ports, and 2 Fluid Output Ports."
 		"Place a &eHeat Exchanger&r, &aCatalytic Membrane&r, or &bSuperconducting Coil&r in the reusable catalyst slot to produce &bLiquid Nitrogen&r and &9Liquid Helium&r!"
 	]
 
-	quest.20000000000C0502.title: "Closed-Loop N₂, Liquid Helium & Superconductor Alloy"
+	quest.20000000000C0502.title: "Closed-Loop N₂, Liquid Helium \\& Superconductor Alloy"
 	quest.20000000000C0502.quest_subtitle: "Recycle Nitrogen Gas at half power and quench T7 Superconductors"
 	quest.20000000000C0502.quest_desc: [
 		"Every cryogenic quench and particle accelerator cycle vents &fNitrogen Gas&r — pipe it right back into a Cryogenic Plant to recondense it into &bLiquid Nitrogen&r at &a50% duration and 50% FE/t&r!"
@@ -4066,16 +4066,16 @@
 	]
 
 	quest.20000000000C0601.title: "Technomagic Bioreactor (5x5x5)"
-	quest.20000000000C0601.quest_subtitle: "Where Botania, Ars Nouveau, Productive Bees & Genetics converge"
+	quest.20000000000C0601.quest_subtitle: "Where Botania, Ars Nouveau, Productive Bees \\& Genetics converge"
 	quest.20000000000C0601.quest_desc: [
 		"Assemble the &2Technomagic Bioreactor 5x5x5&r with 3 central &aCulture Column Cores&r, Arcane/Ceramic Casings, and a non-consumed &aStabilized Genetic Matrix&r in the catalyst slot."
 		"Ferment &aArcane Biomass&r from Arcane Mycelium or Botania/Ars feedstocks to scale biological and technomagic synthesis far beyond the DNA Sequencer!"
 	]
 
-	quest.20000000000C0602.title: "Stabilized Enzymes & Bioactive Composites"
-	quest.20000000000C0602.quest_subtitle: "Renewable Draconic Genomes & high-yield Nanocarbon"
+	quest.20000000000C0602.title: "Stabilized Enzymes \\& Bioactive Composites"
+	quest.20000000000C0602.quest_subtitle: "Renewable Draconic Genomes \\& high-yield Nanocarbon"
 	quest.20000000000C0602.quest_desc: [
-		"Culture &aStabilized Enzymes&r (boosted with Productive Bees wax & honey treats!) and &2Bioactive Composites&r (boosted with Manasteel & Source Gems)."
+		"Culture &aStabilized Enzymes&r (boosted with Productive Bees wax \\& honey treats!) and &2Bioactive Composites&r (boosted with Manasteel \\& Source Gems)."
 		"Upgrade the Bioreactor shell to &bTier T7 Superconducting&r to unlock Dragon-free &dDraconic Genome Amplification&r and high-yield &bNanocarbon Bio-Lattices&r!"
 	]
 
@@ -4086,35 +4086,35 @@
 		"Keep the central 5x5 courtyard open for cabling or decoration! Feed both &9Liquid Helium&r and &bLiquid Nitrogen&r and return vented &fNitrogen Gas&r to your Cryogenic Plant."
 	]
 
-	quest.20000000000C0702.title: "Exotic Isotopes & Antimatter Beam"
+	quest.20000000000C0702.title: "Exotic Isotopes \\& Antimatter Beam"
 	quest.20000000000C0702.quest_subtitle: "Bombard Isotopic Targets for high-energy transmutation"
 	quest.20000000000C0702.quest_desc: [
 		"Accelerate &6Isotopic Targets&r with &2Bioactive Composites&r to synthesize &dExotic Isotopes&r — then channel them to scale &5Antimatter Catalysts&r (Nether Star-free!), &bMekanism Antimatter Pellets&r from Polonium, and &6Stellar Emitters&r!"
 		"Later in T11, upgrading the ring to &6Entropic Casings&r unlocks accelerated &dEvent Horizon Shard&r synthesis."
 	]
 
-	quest.20000000000C0801.title: "Quantum Cryogenics & Orbital Collider"
-	quest.20000000000C0801.quest_subtitle: "Scale T8 Orbital Alloys & Cryogenic Quantum Chips"
+	quest.20000000000C0801.title: "Quantum Cryogenics \\& Orbital Collider"
+	quest.20000000000C0801.quest_subtitle: "Scale T8 Orbital Alloys \\& Cryogenic Quantum Chips"
 	quest.20000000000C0801.quest_desc: [
 		"Install a &bSuperconducting Coil&r in a T7-upgraded Cryogenic Plant to double/triple &bCryogenic Quantum Chip&r output (6x with AdvancedAE Quantum Processors!)."
 		"Meanwhile, your &9Particle Accelerator&r turns Exotic Isotopes + Superconductor/Calorite into &e8–12x T8 Orbital Alloys&r per cycle!"
 	]
 
 	quest.20000000000C0802.title: "Tier T7 Superconducting Retrofits"
-	quest.20000000000C0802.quest_subtitle: "Upgrade existing multiblocks in-place for passive speed & FE bonuses"
+	quest.20000000000C0802.quest_subtitle: "Upgrade existing multiblocks in-place for passive speed \\& FE bonuses"
 	quest.20000000000C0802.quest_desc: [
 		"Hold &bSuperconducting Casings (Tier T7)&r in your offhand and right-click your &bPhotolithography Unit&r, &bCryogenic Plant&r, or &2Technomagic Bioreactor&r with the &eMultiblock Constructor&r."
 		"Not only does it unlock T7 recipes, every extra tier above a recipe's minimum grants &a-15% cycle time and -10% FE/t&r passively!"
 	]
 
 	quest.20000000000D0901.title: "Exotic Matter Forge (5x5x5)"
-	quest.20000000000D0901.quest_subtitle: "High-energy Quark Plasma ignition & Draconic alloy metallurgy"
+	quest.20000000000D0901.quest_subtitle: "High-energy Quark Plasma ignition \\& Draconic alloy metallurgy"
 	quest.20000000000D0901.quest_desc: [
 		"Assemble the &6Exotic Matter Forge 5x5x5&r with 3 central &cExotic Matter Forge Cores&r, Superconducting Casings (T7), and a reusable &eGraviton Crucible&r in the catalyst slot."
 		"Feed &dExotic Isotopes&r + &9Liquid Helium&r to ignite &6Quark Plasma&r, then quench &6Exotic Alloy Ingots&r while recycling Nitrogen Gas back to your Cryogenic Plant!"
 	]
 
-	quest.20000000000D0902.title: "Tier T9 Draconic Casings & Chaotic Matrices"
+	quest.20000000000D0902.title: "Tier T9 Draconic Casings \\& Chaotic Matrices"
 	quest.20000000000D0902.quest_subtitle: "Retrofit your Forge in-place to unlock chaotic-grade synthesis"
 	quest.20000000000D0902.quest_desc: [
 		"Craft &6Draconic Matter Casings (Tier T9)&r from Exotic Alloy Ingots and upgrade your Exotic Matter Forge &ain-place&r using the Multiblock Constructor!"
@@ -4128,8 +4128,8 @@
 		"Designed with a clean role separation from Singularities and the Transfinite Extreme Assembler, it prepares the extreme matter needed for T11–T12!"
 	]
 
-	quest.20000000000D0A02.title: "Temporal Fluid & Degenerate Matter"
-	quest.20000000000D0A02.quest_subtitle: "Non-duplicable extreme matter powering Neutronium & Star Marrow"
+	quest.20000000000D0A02.title: "Temporal Fluid \\& Degenerate Matter"
+	quest.20000000000D0A02.quest_subtitle: "Non-duplicable extreme matter powering Neutronium \\& Star Marrow"
 	quest.20000000000D0A02.quest_desc: [
 		"Condense &dTemporal Fluid&r from Quark Plasma + Liquid Helium, then compress &5Degenerate Matter&r — protected from OmniSequence duplication so your stabilizer stays vital!"
 		"Use Degenerate Matter to scale &bTransfinite Logic Cubes (4x)&r, &fAvaritia Neutron Ingots (8x)&r, and &eOmniSequence Star Marrow Crystals (4x)&r."
@@ -4142,7 +4142,7 @@
 		"You can now stabilize &5Spacetime Defects&r (also protected from duplication) and double &dAvaritia Infinity Catalysts&r using Temporal Fluid."
 	]
 
-	quest.20000000000D0B02.title: "T12 Preparation: Chronos & Zero-Entropy"
+	quest.20000000000D0B02.title: "T12 Preparation: Chronos \\& Zero-Entropy"
 	quest.20000000000D0B02.quest_subtitle: "Fuel your 13x13x13 Entropy Reverser at massive throughput"
 	quest.20000000000D0B02.quest_desc: [
 		"With Stabilized Spacetime Defects, Quantum Capacitors, and Temporal Fluid, your T11 Quantum Stabilizer accelerates &bChronos Stabilizers (2x)&r and prepares &6Zero-Entropy Crystals (2x)&r at 1 MFE/t!"

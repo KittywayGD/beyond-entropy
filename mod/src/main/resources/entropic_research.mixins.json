@@ -8,6 +8,9 @@
     "compat.BeePollinateGoalCaptureMixin",
     "compat.BeePollinateGoalFixMixin"
   ],
+  "client": [
+    "client.WorldCreationUiStateMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
