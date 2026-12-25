@@ -1,6 +1,9 @@
 package com.beyondentropy.entropicresearch.multiblock.plasma;
 
+import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.multiblock.DiagnosticMenu;
+import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERMenus;
 import net.minecraft.network.FriendlyByteBuf;
@@ -14,9 +17,11 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
-public final class PlasmaSynthesizerMenu extends AbstractContainerMenu {
+public final class PlasmaSynthesizerMenu extends AbstractContainerMenu implements DiagnosticMenu {
     private final ContainerData data;
+    private final PlasmaSynthesizerBlockEntity diagnosisSource;
     private final ContainerLevelAccess levelAccess;
 
     public PlasmaSynthesizerMenu(int containerId, Inventory playerInventory, FriendlyByteBuf extraData) {
@@ -35,6 +40,7 @@ public final class PlasmaSynthesizerMenu extends AbstractContainerMenu {
             ContainerData data
     ) {
         super(ERMenus.PLASMA_SYNTHESIZER.get(), containerId);
+        this.diagnosisSource = controller;
         this.data = data;
         this.levelAccess = controller != null && controller.getLevel() != null
                 ? ContainerLevelAccess.create(controller.getLevel(), controller.getBlockPos())
@@ -103,6 +109,12 @@ public final class PlasmaSynthesizerMenu extends AbstractContainerMenu {
     }
 
     @Override
+    @Nullable
+    public MachineDiagnosis getDiagnosis() {
+        return diagnosisSource == null ? null : diagnosisSource.getDiagnosis();
+    }
+
+    @Override
     public ItemStack quickMoveStack(Player player, int index) {
         ItemStack copy = ItemStack.EMPTY;
         Slot slot = this.slots.get(index);
@@ -124,6 +136,19 @@ public final class PlasmaSynthesizerMenu extends AbstractContainerMenu {
             }
         }
         return copy;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == IFluidPurgeable.PURGE_ALL_BUTTON) {
+            levelAccess.execute((level, pos) -> {
+                if (level.getBlockEntity(pos) instanceof IFluidPurgeable purgeable) {
+                    purgeable.purgeAllFluids();
+                }
+            });
+            return true;
+        }
+        return super.clickMenuButton(player, id);
     }
 
     @Override

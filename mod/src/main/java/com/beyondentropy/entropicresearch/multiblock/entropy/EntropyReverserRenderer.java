@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.multiblock.entropy;
 
+import com.beyondentropy.entropicresearch.ERConfig;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -58,9 +59,10 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
             int packedLight,
             int packedOverlay
     ) {
-        if (!be.isFormed() || be.getLevel() == null) {
+        if (!ERConfig.enableMultiblockAnimations() || !be.isFormed() || be.getLevel() == null) {
             return;
         }
+        boolean lightweight = ERConfig.lightweightRenderMode();
 
         Direction back = be.getBlockState().getValue(AbstractMachineBlock.FACING).getOpposite();
         float cx = 0.5f + back.getStepX() * 6.0f;
@@ -87,7 +89,8 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
         // 1. Trou noir central colossal (sphère géodésique en shader endPortal : cosmos étoilé en parallaxe !)
         float coreRadius = (0.86f + 0.38f * intensity + 0.05f * pulse) * coreDeploy;
         if (coreRadius > 0.04f) {
-            renderPortalSphere(poseStack, bufferSource.getBuffer(RenderType.endPortal()), coreRadius, 14, 24);
+            renderPortalSphere(poseStack, bufferSource.getBuffer(RenderType.endPortal()), coreRadius,
+                    lightweight ? 7 : 14, lightweight ? 12 : 24);
         }
 
         // 2. Effets additifs lumineux (onde de boot, sphère de photons, disque d'accrétion, 3 anneaux, 8 faisceaux)
@@ -110,40 +113,48 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
             float photonR = Mth.lerp(intensity, 0.62f, 1.00f);
             float photonG = Mth.lerp(intensity, 0.26f, 0.82f);
             float photonB = Mth.lerp(intensity, 1.00f, 0.35f);
-            renderGlowSphere(poseStack, glow, coreRadius * 1.18f, 12, 20, photonR, photonG, photonB, 0.36f + 0.28f * intensity);
-            renderGlowSphere(poseStack, glow, coreRadius * 1.50f, 10, 18, 1.00f, 0.78f, 0.20f, 0.14f + 0.18f * intensity);
+            renderGlowSphere(poseStack, glow, coreRadius * 1.18f,
+                    lightweight ? 6 : 12, lightweight ? 10 : 20, photonR, photonG, photonB, 0.36f + 0.28f * intensity);
+            if (!lightweight) {
+                renderGlowSphere(poseStack, glow, coreRadius * 1.50f, 10, 18, 1.00f, 0.78f, 0.20f, 0.14f + 0.18f * intensity);
+            }
 
             // 2b. Disque d'accrétion incliné à 3 bandes de plasma géantes
             poseStack.pushPose();
             poseStack.mulPose(Axis.XP.rotationDegrees(20.0f));
             poseStack.mulPose(Axis.ZP.rotationDegrees(-12.0f));
             poseStack.mulPose(Axis.YP.rotationDegrees(spin * 1.45f));
-            renderAccretionBand(poseStack, glow, coreRadius * 1.24f, coreRadius * 2.05f, 44, time, 0.06f,
+            int bandSegs = lightweight ? 20 : 44;
+            renderAccretionBand(poseStack, glow, coreRadius * 1.24f, coreRadius * 2.05f, bandSegs, time, 0.06f,
                     1.00f, 0.94f, 0.62f, (0.50f + 0.30f * intensity) * coreDeploy,
                     0.98f, 0.60f, 0.14f, (0.32f + 0.28f * intensity) * coreDeploy);
-            renderAccretionBand(poseStack, glow, coreRadius * 1.95f, coreRadius * 2.80f, 44, -time * 1.2f, 0.10f,
-                    0.86f, 0.30f, 0.96f, (0.28f + 0.26f * intensity) * coreDeploy,
-                    0.48f, 0.18f, 0.90f, (0.12f + 0.16f * intensity) * coreDeploy);
-            renderAccretionBand(poseStack, glow, coreRadius * 2.65f, coreRadius * 3.55f, 44, time * 0.7f, 0.08f,
-                    0.28f, 0.80f, 0.98f, (0.12f + 0.16f * intensity) * coreDeploy,
-                    0.28f, 0.80f, 0.98f, 0.0f);
+            if (!lightweight) {
+                renderAccretionBand(poseStack, glow, coreRadius * 1.95f, coreRadius * 2.80f, bandSegs, -time * 1.2f, 0.10f,
+                        0.86f, 0.30f, 0.96f, (0.28f + 0.26f * intensity) * coreDeploy,
+                        0.48f, 0.18f, 0.90f, (0.12f + 0.16f * intensity) * coreDeploy);
+                renderAccretionBand(poseStack, glow, coreRadius * 2.65f, coreRadius * 3.55f, bandSegs, time * 0.7f, 0.08f,
+                        0.28f, 0.80f, 0.98f, (0.12f + 0.16f * intensity) * coreDeploy,
+                        0.28f, 0.80f, 0.98f, 0.0f);
+            }
             poseStack.popPose();
         }
 
         // 2c. 3 Anneaux gyroscopiques 3D colossaux imbriqués avec nœuds cardinaux
         if (ringDeploy > 0.02f) {
-            renderGyroRing(poseStack, glow, 2.38f * ringDeploy, 0.082f, 40,
+            renderGyroRing(poseStack, glow, 2.38f * ringDeploy, 0.082f, lightweight ? 18 : 40,
                     34.0f, 0.0f, 22.0f, spin * 1.35f,
                     1.00f, 0.82f, 0.22f, (0.58f + 0.28f * intensity) * ringDeploy);
-            renderGyroRing(poseStack, glow, 3.16f * ringDeploy, 0.095f, 44,
-                    -42.0f, 26.0f, 54.0f, -spin * 0.95f,
-                    0.78f, 0.44f, 1.00f, (0.48f + 0.30f * intensity) * ringDeploy);
-            renderGyroRing(poseStack, glow, 3.94f * ringDeploy, 0.108f, 48,
-                    18.0f, -28.0f, -26.0f, spin * 0.62f,
-                    Mth.lerp(intensity, 0.34f, 1.00f),
-                    Mth.lerp(intensity, 0.84f, 0.86f),
-                    Mth.lerp(intensity, 0.98f, 0.38f),
-                    (0.42f + 0.30f * intensity) * ringDeploy);
+            if (!lightweight) {
+                renderGyroRing(poseStack, glow, 3.16f * ringDeploy, 0.095f, 44,
+                        -42.0f, 26.0f, 54.0f, -spin * 0.95f,
+                        0.78f, 0.44f, 1.00f, (0.48f + 0.30f * intensity) * ringDeploy);
+                renderGyroRing(poseStack, glow, 3.94f * ringDeploy, 0.108f, 48,
+                        18.0f, -28.0f, -26.0f, spin * 0.62f,
+                        Mth.lerp(intensity, 0.34f, 1.00f),
+                        Mth.lerp(intensity, 0.84f, 0.86f),
+                        Mth.lerp(intensity, 0.98f, 0.38f),
+                        (0.42f + 0.30f * intensity) * ringDeploy);
+            }
         }
 
         // 2d. 8 faisceaux de confinement depuis les 4 pylônes internes (s'allument un par un pendant le boot !)
@@ -198,9 +209,11 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
 
         // 3. Les 4 objets d'entrée flottant et spiralant en orbite 3D autour du trou noir !
         int presentCount = 0;
-        for (int i = 0; i < 4; i++) {
-            if (!be.getClientOrbitItem(i).isEmpty()) {
-                presentCount++;
+        if (!lightweight) {
+            for (int i = 0; i < 4; i++) {
+                if (!be.getClientOrbitItem(i).isEmpty()) {
+                    presentCount++;
+                }
             }
         }
         if (!booting && presentCount > 0) {
@@ -495,6 +508,6 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
 
     @Override
     public int getViewDistance() {
-        return 160;
+        return ERConfig.multiblockRenderDistance();
     }
 }

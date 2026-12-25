@@ -1,6 +1,9 @@
 package com.beyondentropy.entropicresearch.multiblock.cleanroom;
 
+import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.multiblock.DiagnosticMenu;
+import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERMenus;
 import net.minecraft.network.FriendlyByteBuf;
@@ -14,14 +17,16 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
-public final class CleanroomMenu extends AbstractContainerMenu {
+public final class CleanroomMenu extends AbstractContainerMenu implements DiagnosticMenu {
     private static final int MACHINE_SLOTS = 4;
     private static final int PLAYER_INV_START = MACHINE_SLOTS;
     private static final int PLAYER_INV_END = PLAYER_INV_START + 27;
     private static final int PLAYER_HOTBAR_END = PLAYER_INV_END + 9;
 
     private final ContainerData data;
+    private final CleanroomBlockEntity diagnosisSource;
     private final ContainerLevelAccess levelAccess;
 
     public CleanroomMenu(int containerId, Inventory playerInventory, FriendlyByteBuf extraData) {
@@ -40,6 +45,7 @@ public final class CleanroomMenu extends AbstractContainerMenu {
             ContainerData data
     ) {
         super(ERMenus.CLEANROOM.get(), containerId);
+        this.diagnosisSource = blockEntity;
         checkContainerDataCount(data, CleanroomBlockEntity.DATA_COUNT);
 
         this.data = data;
@@ -93,6 +99,12 @@ public final class CleanroomMenu extends AbstractContainerMenu {
     }
 
     @Override
+    @Nullable
+    public MachineDiagnosis getDiagnosis() {
+        return diagnosisSource == null ? null : diagnosisSource.getDiagnosis();
+    }
+
+    @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
@@ -111,6 +123,19 @@ public final class CleanroomMenu extends AbstractContainerMenu {
         else slot.setChanged();
         slot.onTake(player, source);
         return copy;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == IFluidPurgeable.PURGE_ALL_BUTTON) {
+            levelAccess.execute((level, pos) -> {
+                if (level.getBlockEntity(pos) instanceof IFluidPurgeable purgeable) {
+                    purgeable.purgeAllFluids();
+                }
+            });
+            return true;
+        }
+        return super.clickMenuButton(player, id);
     }
 
     @Override

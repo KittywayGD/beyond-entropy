@@ -29,6 +29,7 @@ import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumSt
 import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlockEntity;
 import com.beyondentropy.entropicresearch.research.ResearchBenchBlockEntity;
 import com.beyondentropy.entropicresearch.skyblock.EntropicSieveBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -166,6 +167,15 @@ public final class ERBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             EnergyPortBlockEntity::new,
                             ERBlocks.ENERGY_INPUT_PORT.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RedstonePortBlockEntity>> REDSTONE_PORT =
+            BLOCK_ENTITIES.register(
+                    "redstone_port",
+                    () -> BlockEntityType.Builder.of(
+                            RedstonePortBlockEntity::new,
+                            ERBlocks.REDSTONE_PORT.get()
                     ).build(null)
             );
 

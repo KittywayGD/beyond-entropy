@@ -97,7 +97,7 @@ public final class WaterPumpBlockEntity extends BlockEntity {
             return;
         }
 
-        boolean nextActive = hasInfiniteWaterSource(level, pos);
+        boolean nextActive = !level.hasNeighborSignal(pos) && hasInfiniteWaterSource(level, pos);
         if (nextActive != this.active) {
             this.active = nextActive;
             setChanged();

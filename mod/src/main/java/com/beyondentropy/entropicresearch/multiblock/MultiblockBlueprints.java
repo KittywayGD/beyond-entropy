@@ -83,7 +83,8 @@ public final class MultiblockBlueprints {
                 || s.is(ERBlocks.FLUID_INPUT_PORT.get())
                 || s.is(ERBlocks.FLUID_OUTPUT_PORT.get())
                 || s.is(ERBlocks.ENERGY_INPUT_PORT.get())
-                || s.is(ERBlocks.ITEM_OUTPUT_PORT.get());
+                || s.is(ERBlocks.ITEM_OUTPUT_PORT.get())
+                || s.is(ERBlocks.REDSTONE_PORT.get());
         put(map, fromERPattern(
                 "distillation_tower",
                 ERBlocks.DISTILLATION_TOWER_CONTROLLER.get(),
@@ -105,7 +106,8 @@ public final class MultiblockBlueprints {
                 || s.is(ERBlocks.ITEM_INPUT_PORT.get())
                 || s.is(ERBlocks.ITEM_OUTPUT_PORT.get())
                 || s.is(ERBlocks.FLUID_INPUT_PORT.get())
-                || s.is(ERBlocks.ENERGY_INPUT_PORT.get());
+                || s.is(ERBlocks.ENERGY_INPUT_PORT.get())
+                || s.is(ERBlocks.REDSTONE_PORT.get());
         Predicate<BlockState> crWindow = s -> s.is(ERBlocks.CLEANROOM_GLASS.get()) || crWall.test(s);
         put(map, fromERPattern(
                 "cleanroom",

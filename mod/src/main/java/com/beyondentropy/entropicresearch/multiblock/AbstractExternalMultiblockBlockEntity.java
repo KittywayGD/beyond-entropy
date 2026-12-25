@@ -164,6 +164,13 @@ public abstract class AbstractExternalMultiblockBlockEntity<E> extends AbstractM
             return;
         }
 
+        if (isRedstonePaused(level)) {
+            updateState(level, pos, state, MachineState.PAUSED);
+            updateRedstonePorts(level);
+            tickClientSync(level);
+            return;
+        }
+
         if ((level.getGameTime() % 5L) == 0L) {
             syncPortsAndPushOutputs(level, pos);
             updateEnergyPercent(level);
@@ -173,6 +180,7 @@ public abstract class AbstractExternalMultiblockBlockEntity<E> extends AbstractM
         if (recipe == null) {
             resetProgress();
             updateState(level, pos, state, MachineState.IDLE);
+            updateRedstonePorts(level);
             tickClientSync(level);
             return;
         }
@@ -218,6 +226,7 @@ public abstract class AbstractExternalMultiblockBlockEntity<E> extends AbstractM
         activeBatch = batch;
         progress++;
         updateState(level, pos, state, MachineState.WORKING);
+        updateRedstonePorts(level);
 
         if (progress >= maxProgress) {
             int maxExec = Math.max(1, activeBatch);

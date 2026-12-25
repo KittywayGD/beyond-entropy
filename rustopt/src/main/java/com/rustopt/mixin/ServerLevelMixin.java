@@ -1,8 +1,6 @@
 package com.rustopt.mixin;
 
-import com.rustopt.sim.AiThrottleOffloader;
-import com.rustopt.sim.EntityBatchOffloader;
-import com.rustopt.sim.ItemXpMergeOffloader;
+import com.rustopt.sim.ServerEntityTickCoordinator;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.entity.EntityTickList;
 import org.spongepowered.asm.mixin.Final;
@@ -16,7 +14,7 @@ import java.util.function.BooleanSupplier;
 
 /**
  * Hooks the start and end of entity ticking in {@link ServerLevel#tick(BooleanSupplier)} to
- * execute the Snapshot -> Rust Compute -> Apply Deltas cycle on the main server thread.
+ * execute the unified single-pass Snapshot -> Rust Compute -> Apply Deltas cycle on the main server thread.
  */
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin {
@@ -33,9 +31,7 @@ public abstract class ServerLevelMixin {
     )
     private void rustopt$beforeEntityTick(BooleanSupplier hasTimeLeft, CallbackInfo ci) {
         ServerLevel self = (ServerLevel) (Object) this;
-        EntityBatchOffloader.beginLevelTick(self, this.entityTickList);
-        AiThrottleOffloader.beginLevelTick(self, this.entityTickList);
-        ItemXpMergeOffloader.beginLevelTick(self, this.entityTickList);
+        ServerEntityTickCoordinator.beginLevelTick(self, this.entityTickList);
     }
 
     @Inject(
@@ -47,15 +43,11 @@ public abstract class ServerLevelMixin {
             )
     )
     private void rustopt$afterEntityTick(BooleanSupplier hasTimeLeft, CallbackInfo ci) {
-        EntityBatchOffloader.endLevelTick();
-        AiThrottleOffloader.endLevelTick();
-        ItemXpMergeOffloader.endLevelTick();
+        ServerEntityTickCoordinator.endLevelTick();
     }
 
     @Inject(method = "tick", at = @At("RETURN"))
     private void rustopt$onTickReturn(BooleanSupplier hasTimeLeft, CallbackInfo ci) {
-        EntityBatchOffloader.endLevelTick();
-        AiThrottleOffloader.endLevelTick();
-        ItemXpMergeOffloader.endLevelTick();
+        ServerEntityTickCoordinator.endLevelTick();
     }
 }

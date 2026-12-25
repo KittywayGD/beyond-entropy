@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.machine.reactor;
 
+import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.MachineEnergyStorage;
 import com.beyondentropy.entropicresearch.machine.MachineState;
@@ -46,7 +47,7 @@ import org.jetbrains.annotations.Nullable;
  * Réacteur chimique T3 (CHEM-06) :
  * 2 entrées items + 1 cuve fluide entrée (8000 mB) -> 1 sortie item + 1 cuve fluide sortie (8000 mB).
  */
-public final class ChemicalReactorBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine {
+public final class ChemicalReactorBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine, IFluidPurgeable {
     public static final int INPUT_SLOT_0 = 0;
     public static final int INPUT_SLOT_1 = 1;
     public static final int OUTPUT_SLOT = 2;
@@ -70,6 +71,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
             if (slot == INPUT_SLOT_0 || slot == INPUT_SLOT_1) {
                 recipeDirty = true;
             }
+            idleSleepTicks = 0;
             setChanged();
         }
 
@@ -85,6 +87,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
         @Override
         protected void onContentsChanged() {
             recipeDirty = true;
+            idleSleepTicks = 0;
             setChanged();
         }
     };
@@ -92,6 +95,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
     private final FluidTank outputTank = new FluidTank(FLUID_CAPACITY) {
         @Override
         protected void onContentsChanged() {
+            idleSleepTicks = 0;
             setChanged();
         }
     };
@@ -150,6 +154,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
     private long cachedEpoch = -1L;
     @Nullable
     private RecipeHolder<ChemicalReactorRecipe> cachedRecipe;
+    private int idleSleepTicks = 0;
 
     private final ContainerData containerData = new ContainerData() {
         @Override
@@ -192,6 +197,14 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
 
     public ChemicalReactorBlockEntity(BlockPos pos, BlockState state) {
         super(ERBlockEntities.CHEMICAL_REACTOR.get(), pos, state);
+    }
+
+    @Override
+    public void purgeAllFluids() {
+        inputTank.setFluid(FluidStack.EMPTY);
+        outputTank.setFluid(FluidStack.EMPTY);
+        this.recipeDirty = true;
+        setChanged();
     }
 
     public ItemStackHandler getInventory() {
@@ -248,10 +261,22 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
 
         pushOutputFluid(level, pos);
 
+        if (level.hasNeighborSignal(pos)) {
+            idleSleepTicks = 0;
+            updateState(level, pos, state, MachineState.PAUSED);
+            return;
+        }
+
+        if (idleSleepTicks > 0 && !recipeDirty) {
+            idleSleepTicks--;
+            return;
+        }
+
         ChemicalReactorRecipe recipe = resolveActiveRecipe(level);
         if (recipe == null) {
             resetProgress();
             updateState(level, pos, state, MachineState.IDLE);
+            idleSleepTicks = 10;
             return;
         }
 
@@ -259,6 +284,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
 
         if (!canAcceptOutputs(recipe)) {
             updateState(level, pos, state, MachineState.BLOCKED_OUTPUT);
+            idleSleepTicks = 10;
             return;
         }
 

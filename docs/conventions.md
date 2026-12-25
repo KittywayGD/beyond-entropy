@@ -5,8 +5,8 @@
 ## 1. Identifiants du mod maison
 
 - **Nom d'affichage** : `Entropic Research`
-- **Mod ID** *(modifiable avant le premier build)* : `entropic_research`
-- **Package Java** *(modifiable avant le premier build)* : `com.beyondentropy.entropicresearch`
+- **Mod ID** *(figé : présent dans les mondes, quêtes et scripts)* : `entropic_research`
+- **Package Java** : `com.beyondentropy.entropicresearch`
 - **Versionning** : SemVer `MAJOR.MINOR.PATCH` partagé entre le mod et le modpack (référence dans `VERSION`, historique dans `CHANGELOG.md`, incrémenté via `pack/scripts/bump-version.sh`) :
   - `0.1.x` (`PATCH`) : correctifs de bugs, recettes, quêtes, équilibrage.
   - `0.x.0` (`MINOR`) : nouvelles machines, multiblocks, mécaniques ou jalons majeurs.
@@ -18,11 +18,11 @@ Tous les identifiants sont en `snake_case` anglais, courts, explicites et regrou
 
 | Type | Convention | Exemples |
 |---|---|---|
-| Blocs / Machines | `<tier_ou_type>_<nom>` | `entropic_research:steam_press`, `entropic_research:blast_furnace_controller` |
+| Blocs / Machines | `<tier_ou_type>_<nom>` | `entropic_research:mechanical_press`, `entropic_research:blast_furnace_controller` |
 | Casings / Ports | `<famille>_casing`, `<type>_<io>_port` | `entropic_research:firebrick_casing`, `entropic_research:item_input_port` |
 | Matériaux | `<forme>_<materiau>` ou `<materiau>_<forme>` (rester cohérent : **matériau d'abord** recommandé, comme Minecraft/Mekanism) | `entropic_research:bronze_ingot`, `entropic_research:silicon_wafer`, `entropic_research:steel_plate` |
-| Fluides | `entropic_research:<nom>` | `entropic_research:crude_oil`, `entropic_research:sulfuric_acid` |
-| Recettes | `<type_machine>/<sortie>` | `entropic_research:steam_pressing/bronze_plate` |
+| Fluides | `entropic_research:<nom>` | `entropic_research:chemical_solvent`, `entropic_research:etching_acid` |
+| Recettes | `<type_machine>/<sortie>` | `entropic_research:mechanical_pressing/bronze_plate` |
 | Advancements | `<palier>/<etape>` | `entropic_research:t1/blast_furnace_formed` |
 | Tags communs | Utiliser les tags `c:` (NeoForge 1.21.1) | `c:ingots/bronze`, `c:plates/steel`, `c:dusts/silicon` |
 

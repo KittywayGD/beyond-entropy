@@ -39,6 +39,7 @@ public final class EntropicResearch {
         ERCreativeTabs.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.SERVER, ERConfig.SERVER_SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ERConfig.CLIENT_SPEC);
 
         LOGGER.info("Entropic Research initialized (modId={})", MOD_ID);
     }

@@ -1,6 +1,8 @@
 package com.beyondentropy.entropicresearch.multiblock.blastfurnace;
 
 import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.multiblock.DiagnosticMenu;
+import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERMenus;
 import net.minecraft.network.FriendlyByteBuf;
@@ -14,14 +16,16 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
-public final class BlastFurnaceMenu extends AbstractContainerMenu {
+public final class BlastFurnaceMenu extends AbstractContainerMenu implements DiagnosticMenu {
     private static final int MACHINE_SLOTS = BlastFurnaceControllerBlockEntity.SLOT_COUNT;
     private static final int PLAYER_INV_START = MACHINE_SLOTS;
     private static final int PLAYER_INV_END = PLAYER_INV_START + 27;
     private static final int PLAYER_HOTBAR_END = PLAYER_INV_END + 9;
 
     private final ContainerData data;
+    private final BlastFurnaceControllerBlockEntity diagnosisSource;
     private final ContainerLevelAccess levelAccess;
 
     public BlastFurnaceMenu(int containerId, Inventory playerInventory, FriendlyByteBuf extraData) {
@@ -40,6 +44,7 @@ public final class BlastFurnaceMenu extends AbstractContainerMenu {
             ContainerData data
     ) {
         super(ERMenus.BLAST_FURNACE.get(), containerId);
+        this.diagnosisSource = blockEntity;
         checkContainerDataCount(data, BlastFurnaceControllerBlockEntity.DATA_COUNT);
 
         this.data = data;
@@ -106,6 +111,12 @@ public final class BlastFurnaceMenu extends AbstractContainerMenu {
 
     public MachineState getMachineState() {
         return MachineState.byOrdinal(data.get(BlastFurnaceControllerBlockEntity.DATA_STATE));
+    }
+
+    @Override
+    @Nullable
+    public MachineDiagnosis getDiagnosis() {
+        return diagnosisSource == null ? null : diagnosisSource.getDiagnosis();
     }
 
     @Override

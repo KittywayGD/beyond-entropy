@@ -10,6 +10,7 @@ import com.rustopt.RustOptConfig;
 import com.rustopt.RustOptMod;
 import com.rustopt.nativebridge.AlignedNativeBuffer;
 import com.rustopt.nativebridge.NativeBridge;
+import com.rustopt.sim.AdaptiveGovernor;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
@@ -65,7 +66,7 @@ public final class Ae2StorageOffloader {
     }
 
     public static int getRefreshIntervalTicks() {
-        return RustOptConfig.AE2_CACHE_REFRESH_INTERVAL.get();
+        return AdaptiveGovernor.effectiveAe2RefreshInterval(RustOptConfig.AE2_CACHE_REFRESH_INTERVAL.get());
     }
 
     public static void recordThrottledRefresh() {

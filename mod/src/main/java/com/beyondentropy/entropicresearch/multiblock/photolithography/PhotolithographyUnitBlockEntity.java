@@ -133,7 +133,8 @@ public final class PhotolithographyUnitBlockEntity
                 || state.is(ERBlocks.ITEM_OUTPUT_PORT.get())
                 || state.is(ERBlocks.FLUID_INPUT_PORT.get())
                 || state.is(ERBlocks.FLUID_OUTPUT_PORT.get())
-                || state.is(ERBlocks.ENERGY_INPUT_PORT.get());
+                || state.is(ERBlocks.ENERGY_INPUT_PORT.get())
+                || state.is(ERBlocks.REDSTONE_PORT.get());
     }
 
     public static boolean isValidWindowOrWall(BlockState state) {

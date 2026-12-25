@@ -189,6 +189,7 @@ public final class ERCreativeTabs {
                         output.accept(ERBlocks.FLUID_INPUT_PORT.get());
                         output.accept(ERBlocks.FLUID_OUTPUT_PORT.get());
                         output.accept(ERBlocks.ENERGY_INPUT_PORT.get());
+                        output.accept(ERBlocks.REDSTONE_PORT.get());
 
                         for (MaterialEntry material : ERMaterials.all()) {
                             material.items().values().forEach(item -> output.accept(item.get()));

@@ -65,6 +65,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
     private long cachedRecipeEpoch = -1L;
     @Nullable
     private RecipeHolder<R> cachedRecipe;
+    private int idleSleepTicks = 0;
 
     protected final ContainerData containerData = new ContainerData() {
         @Override
@@ -125,6 +126,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
                 if (slot < inputSlotCount) {
                     recipeDirty = true;
                 }
+                idleSleepTicks = 0;
                 setChanged();
             }
 
@@ -134,7 +136,10 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
             }
         };
         this.automationItemHandler = new SidedItemHandler(this.inventory, inputSlotCount);
-        this.energyStorage = new MachineEnergyStorage(energyCapacity, maxEnergyReceive, 0, this::setChanged);
+        this.energyStorage = new MachineEnergyStorage(energyCapacity, maxEnergyReceive, 0, () -> {
+            idleSleepTicks = 0;
+            setChanged();
+        });
     }
 
     protected abstract RecipeType<R> getRecipeType();
@@ -175,6 +180,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
     @Override
     public void onUpgradesChanged() {
         this.recipeDirty = true;
+        this.idleSleepTicks = 0;
         setChanged();
     }
 
@@ -183,16 +189,29 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
             return;
         }
 
+        if (level.hasNeighborSignal(pos)) {
+            idleSleepTicks = 0;
+            updateMachineState(level, pos, state, MachineState.PAUSED);
+            return;
+        }
+
+        if (idleSleepTicks > 0 && !recipeDirty) {
+            idleSleepTicks--;
+            return;
+        }
+
         R recipe = resolveActiveRecipe(level);
         if (recipe == null) {
             resetProgress();
             updateMachineState(level, pos, state, MachineState.IDLE);
+            idleSleepTicks = 10;
             return;
         }
 
         int availableBatch = computeParallelBatch(recipe);
         if (availableBatch <= 0) {
             updateMachineState(level, pos, state, MachineState.BLOCKED_OUTPUT);
+            idleSleepTicks = 10;
             return;
         }
 
@@ -207,10 +226,12 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
                     energyCost = upgrades.effectiveEnergy(recipe.energyPerTick(), batch);
                 } else {
                     updateMachineState(level, pos, state, MachineState.NO_ENERGY);
+                    idleSleepTicks = 10;
                     return;
                 }
             } else {
                 updateMachineState(level, pos, state, MachineState.NO_ENERGY);
+                idleSleepTicks = 10;
                 return;
             }
         }
@@ -413,7 +434,11 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
         List<ItemStack> upgDrops = upgrades.toItemStacks();
         SimpleContainer container = new SimpleContainer(inventory.getSlots() + upgDrops.size());
         for (int i = 0; i < inventory.getSlots(); i++) {
-            container.setItem(i, inventory.getStackInSlot(i));
+            ItemStack stack = inventory.getStackInSlot(i);
+            if (!stack.isEmpty()) {
+                container.setItem(i, stack.copy());
+                inventory.setStackInSlot(i, ItemStack.EMPTY);
+            }
         }
         for (int i = 0; i < upgDrops.size(); i++) {
             container.setItem(inventory.getSlots() + i, upgDrops.get(i));

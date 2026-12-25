@@ -105,6 +105,46 @@ public final class SkyblockEvents {
                             );
                             return Command.SINGLE_SUCCESS;
                         }))
+                        .then(Commands.literal("setspawn")
+                                .executes(ctx -> {
+                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                    ServerLevel overworld = player.server.overworld();
+                                    if (!isSkyblockOverworld(overworld)) {
+                                        ctx.getSource().sendFailure(Component.translatable("message.entropic_research.skyblock.not_skyblock"));
+                                        return 0;
+                                    }
+                                    if (player.serverLevel() != overworld) {
+                                        ctx.getSource().sendFailure(Component.translatable("message.entropic_research.skyblock.overworld_only"));
+                                        return 0;
+                                    }
+                                    BlockPos newPos = player.blockPosition();
+                                    float yaw = player.getYRot();
+                                    SkyblockSavedData.get(overworld).setCustomSpawn(newPos, yaw);
+                                    overworld.setDefaultSpawnPos(newPos, yaw);
+                                    ctx.getSource().sendSuccess(
+                                            () -> Component.translatable(
+                                                    "message.entropic_research.skyblock.spawn_set",
+                                                    newPos.getX(), newPos.getY(), newPos.getZ()
+                                            ).withStyle(ChatFormatting.GREEN),
+                                            false
+                                    );
+                                    return Command.SINGLE_SUCCESS;
+                                })
+                                .then(Commands.literal("reset").executes(ctx -> {
+                                    ServerLevel overworld = ctx.getSource().getServer().overworld();
+                                    if (!isSkyblockOverworld(overworld)) {
+                                        ctx.getSource().sendFailure(Component.translatable("message.entropic_research.skyblock.not_skyblock"));
+                                        return 0;
+                                    }
+                                    SkyblockSavedData.get(overworld).setCustomSpawn(null, 180.0F);
+                                    overworld.setDefaultSpawnPos(SkyblockIslandBuilder.SPAWN_POS, 0.0F);
+                                    ctx.getSource().sendSuccess(
+                                            () -> Component.translatable("message.entropic_research.skyblock.spawn_reset")
+                                                    .withStyle(ChatFormatting.AQUA),
+                                            false
+                                    );
+                                    return Command.SINGLE_SUCCESS;
+                                })))
                         .then(Commands.literal("regenerate")
                                 .requires(src -> src.hasPermission(2))
                                 .executes(ctx -> {
@@ -140,10 +180,11 @@ public final class SkyblockEvents {
     }
 
     private static void teleportToIsland(ServerLevel overworld, ServerPlayer player) {
-        BlockPos sp = SkyblockIslandBuilder.SPAWN_POS;
+        SkyblockSavedData data = SkyblockSavedData.get(overworld);
+        BlockPos sp = data.getSpawnPos();
         player.setDeltaMovement(0.0, 0.0, 0.0);
         player.fallDistance = 0.0F;
-        player.teleportTo(overworld, sp.getX() + 0.5, sp.getY() + 0.15, sp.getZ() + 0.5, 180.0F, 0.0F);
+        player.teleportTo(overworld, sp.getX() + 0.5, sp.getY() + 0.15, sp.getZ() + 0.5, data.getSpawnYaw(), 0.0F);
         player.fallDistance = 0.0F;
     }
 }

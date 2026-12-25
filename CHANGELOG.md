@@ -3,11 +3,39 @@
 Toutes les évolutions notables du mod **Entropic Research** et du modpack **Beyond Entropy** sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [Semantic Versioning](https://semver.org/lang/fr/) (`MAJOR.MINOR.PATCH`).
 
+## [Non publié]
+
+### Ajouté
+- **Diagnostic de blocage des multiblocs** : quand un multibloc formé ne démarre pas, son interface affiche « Grade ? », « Catalyseur ? » ou « Fluide ? » à la place de « En attente » (détail au survol), et Jade liste la cause complète. Le haut-fourneau signale le grade. La Chambre de fusion et l'Assembleur transfini ne sont pas concernés.
+- **Port de contrôle Redstone universel (`redstone_port`) & pause Redstone** : posable à la place de n'importe quel revêtement de mur sur les **15 multiblocks** (sans abaisser le grade structurel), avec clic droit pour basculer *Pause sur signal Haut* ↔ *Actif sur signal Haut*, sortie comparateur proportionnelle à la progression (`0–15`) et affichage Jade. Les machines mono-blocs se mettent également en pause propre (`MachineState.PAUSED`) sous signal Redstone.
+- **Bouton `Purge` fluide dans les 16 GUI à fluides** : vide instantanément les réservoirs internes (et ports fluides liés sur les multiblocks) via `clickMenuButton` pour débloquer un circuit rempli du mauvais fluide.
+- **Constructeur de multiblocks enrichi (`MultiblockBuilderItem`)** :
+  - `Maj + Clic droit en l'air` bascule entre les modes **Construction** et **Démontage sûr** (récupère toute la structure dans l'inventaire en vidant proprement les ports, puis le contrôleur au 2ᵉ clic).
+  - Clic droit sur une **machine mono-bloc** pivote son orientation de 90° sans la casser.
+- **Spawn Skyblock personnalisable (`/be_island setspawn` & `/be_island setspawn reset`)** : déplace le point de retour de `/be_island home`, de la 1ʳᵉ connexion et du filet anti-chute dans le vide.
+- **Cartographie QoL (`pack/manifest/modlist.json`)** : ajout de **Xaero's Minimap** et **Xaero's World Map** (Modrinth).
+- **Export universel du modpack (`pack/scripts/export-pack.py` + `.github/workflows/export-modpack.yml`)** : génère un package client ouvert **`.mrpack`** (Modrinth App, PrismLauncher, ATLauncher, MultiMC), un **Pack Serveur Dédié multi-OS** (`.zip` avec `server.properties` Skyblock, `user_jvm_args.txt`, `start.sh`, `start.bat` et installateur SHA-512 filtrant les mods client-only), un verrouillage reproductible `pack/manifest/modlock.json` et une pipeline CI assemblant automatiquement les 6 binaires natifs de *RustOpt* (Windows/Linux/macOS × `x86_64` & `ARM64`).
+- **Optimisations `RustOpt` & sommeil adaptatif *Entropic Research*** :
+  - **Découplage complet des verrous Rust (`lib.rs`)** : `ThreadPool` Rayon partagé en `RwLock<Arc<ThreadPool>>` + scratchs indépendants par sous-système (`PHYSICS_GRID`, `RENDER_SCRATCH`, `AE2_SCRATCH`, `CHUNK_SCRATCH`, `MERGE_GRID`, `RAD_SCRATCH`), éliminant toute contention Client ↔ Serveur en solo.
+  - **Parcours unique serveur & client** : `ServerEntityTickCoordinator` unifie les 3 parcours `EntityTickList` (physique, throttling IA, merge items/XP) en 1 seule passe par tick ; `ClientRenderOffloader` passe en 1 seule passe ; `SpatialGrid` borne le `fill(0)` + prefix-sum à la taille active requise.
+  - **Gouverneur adaptatif MSPT / FPS (`AdaptiveGovernor`, section `[adaptive]` dans `rustopt-common.toml`)** : ajuste automatiquement et de façon réversible la cadence AE2, le throttling IA distant, les particules et la densité de foule uniquement sous charge soutenue (affiché dans le HUD `[AUTO]`).
+  - **Commande `/rustopt breakdown`** : affiche le profilage en `µs` par accélérateur en jeu.
+  - **Sommeil adaptatif (backoff) sur les machines et ports inactifs d'*Entropic Research*** : backoff jusqu'à 10–32 ticks en état `IDLE` / `BLOCKED_OUTPUT` / `NO_ENERGY`, avec réveil instantané dès qu'un item, fluide, upgrade ou énergie arrive.
+- **Configuration client du rendu 3D & particules (`ERConfig.CLIENT`)** : nouvelles options `enableMultiblockAnimations`, `enableAmbientParticles`, `lightweightRenderMode` (réduction des subdivisions 3D, suppression des items en orbite et division par 3 des particules ambiantes) et `multiblockRenderDistance` (`16`–`256` blocs), appliquées aux 15 renderers multiblocks (`MultiblockVisualRenderer`, `EntropyReverserRenderer`) et aux particules ambiantes.
+- **Validation complète d'accessibilité des recettes dans `pack/scripts/validate-pack.py`** : calcul de point fixe combinant les recettes DataGen, les 13 scripts KubeJS, les tags, les seaux (`ERFluids`), les grades réels (`StructuralTier`) et les prérequis de machines/multiblocks, vérifiant que toutes les recettes actives (hors 4 minerais overworld Skyblock) et tous les items `entropic_research:*` des quêtes FTB Quests sont atteignables.
+- **Suite GameTests élargie (17 tests, exécutés en CI)** : couverture du diagnostic (`DiagnosisGameTests`) + cycle de vie des 15 multiblocks depuis leurs blueprints (y compris l'Inverseur d'Entropie 13×13×13, l'Accélérateur 13×5×13, le Stabilisateur quantique 11×9×11 et la Chambre de fusion 9×9×9), 4 orientations, évolution des grades du Haut-Fourneau, Port Redstone, purge fluide, mode démontage, round-trip NBT et idempotence de `dropContents`, branchée sur `.github/workflows/ci.yml` (`./gradlew runGameTestServer`).
+
+### Corrigé
+- **Idempotence anti-duplication de `dropContents`** (`AbstractMultiblockControllerBlockEntity`, `AbstractMachineBlockEntity`) : copie des piles et vidage explicite des slots avant `Containers.dropContents` afin d'éviter tout double drop en cas d'appels concurrents ou d'explosions.
+- **Fermeture de deux raccourcis de progression** :
+  - **T3 (Séquenceur ADN)** : suppression de `entropic_research:chemical_reaction/dna_sequencing` afin que l'échantillon séquencé passe bien par le Séquenceur ADN (`dna_sequencing/sequenced_dna_from_honeycomb`).
+  - **T5 (`powah:crystal_nitro`)** : suppression de la voie alternative `beyond_entropy:t5/convergence_powah_nitro` dans `06_t5_arcana_convergence.js` pour conserver uniquement la recette experte Energizing Orb (`10_expert_t1_t5_crossmod.js`).
+
 ## [0.2.0] - 2026-12-24
 
 ### Ajouté — Extension industrielle, technomagique & endgame (Phases A → D)
 - **Architecture multiblock unifiée & Grades structurels évolutifs (`StructuralTier`)** :
-  - 6 grades structurels industriels calculés sur le grade minimal des revêtements critiques : **T1 Acier/Réfractaire**, **T3 Alliage renforcé** (`reinforced_alloy_casing`), **T5 Composite céramique** (`ceramic_composite_casing`), **T7 Supraconducteur** (`superconducting_casing`), **T9 Matière draconique** (`draconic_casing`) et **T11 Entropique transfini** (`entropic_casing`).
+  - 6 grades structurels industriels calculés sur le grade minimal des revêtements critiques : **T1 Réfractaire** (`firebrick_casing`), **T3 Acier industriel / Alliage renforcé** (`industrial_steel_casing`, `reinforced_alloy_casing`), **T5 Composite céramique** (`ceramic_composite_casing`), **T7 Supraconducteur** (`superconducting_casing`), **T9 Matière draconique** (`draconic_casing`) et **T11 Entropique transfini** (`entropic_casing`).
   - **Amélioration sur place** : tenir un revêtement de grade supérieur en main secondaire + clic droit sur un contrôleur complet avec le *Constructeur de multiblocks* remplace la structure sans démontage.
   - Bonus passifs cumulables lorsque la structure dépasse le grade requis d'une recette (`-15 %` durée / palier, cap `-50 %` ; `-10 %` FE/t / palier, cap `-40 %`) sans jamais contourner les seuils techniques, avec affichage natif **Jade** et **EMI**.
   - Support natif multi-fluides (jusqu'à 2 entrées + 2 sorties) et **slot Catalyseur / Photomasque dédié non consommé** (`CatalystRequirement`), entièrement compatible AE2 et Parallèle ×16.

@@ -91,9 +91,10 @@ Glisse `rustopt-1.0.0.jar` (version universelle multi-OS) dans le dossier `mods/
 - `/rustopt hud` *(Client, aucun droit OP requis)* — Active ou masque un **HUD live compact** affichant en temps réel tes **FPS / frame-time (ms)**, ton **temps de tick serveur (MSPT / TPS)** en solo, et le temps Rust + nb d'objets cullés (se masque automatiquement avec F1/F3).
 - `/rustopt hud <top_left|top_right|bottom_left|bottom_right>` — Déplace le HUD dans le coin de ton choix (pratique si tu as une minimap).
 - `/rustopt stats` — Affiche :
-  - Statut natif, plateforme, threads Rayon, temps moyen en `µs` (Snapshot / Rust Compute / Apply).
+  - Statut natif, plateforme, threads Rayon, temps moyen en `µs` (Snapshot / Rust Compute / Apply) et niveau du gouverneur adaptatif.
   - **FPS / frame-time (ms)**, temps du culling Rust en `µs`, et nombre d'entités / ombres / BlockEntities / particules économisés par frame *(affiché sur Client uniquement)*.
   - Sections **Nuclear Radiation** et **AE2** *(affichées uniquement si ces mods sont présents dans le pack)*.
+- `/rustopt breakdown` — Affiche le détail en `µs` **par accélérateur** (physique, IA, merge items/XP, chunks, AE2, Nuclear Radiation, culling rendu) et l'état du gouverneur adaptatif.
 - `/rustopt toggle` *(OP niveau 2)* — Bascule RustOpt en direct pour comparer MSPT (`/tick query`) et FPS **ON vs OFF**.
 - `/rustopt reset` *(OP niveau 2)* — Réinitialise tous les compteurs de télémétrie.
 
@@ -118,6 +119,7 @@ Glisse `rustopt-1.0.0.jar` (version universelle multi-OS) dans le dossier `mods/
 | `[chunkLoading]` | `directionalLookBias` / `immediateChunkRadius` | `1.5` / `3.0` | Poids de priorité devant le regard et rayon immédiat jamais bridé. |
 | `[aiThrottle]` | `enableAiThrottle` / `nearDistance` / `farDistance` | `true` / `32.0` / `64.0` | Throttling d'IA des mobs distants (`midIntervalTicks = 2`, `farIntervalTicks = 4`). |
 | `[itemMerge]` | `enableItemXpMerge` / `minEntityCount` | `true` / `16` | Seuil et rayon (`itemMergeRadius = 1.5`, `xpMergeRadius = 1.5`) de fusion spatiale $O(N)$. |
+| `[adaptive]` | `enableAdaptiveGovernor` | `true` | Gouverneur adaptatif MSPT/FPS (`targetHighMspt = 38.0`, `targetRecoverMspt = 26.0`, `targetLowFps = 45.0`, `targetRecoverFps = 58.0`) resserrant automatiquement les budgets sous charge soutenue. |
 
 ---
 
@@ -126,9 +128,8 @@ Glisse `rustopt-1.0.0.jar` (version universelle multi-OS) dans le dossier `mods/
 ```text
 ├── build.gradle                     # NeoForge 1.21.1 (ModDevGradle) + cargoBuild / copyNativeLib / cargoTest
 ├── gradle.properties                # Versions MC 1.21.1 / NeoForge 21.1.268 / métadonnées du mod
-├── .github/workflows/build.yml      # CI multi-OS (6 plateformes) → JAR universel + Releases sur tag v*
 ├── scripts/build-all-natives.sh     # Script local de cross-compilation via cargo-zigbuild
-├── rust-core/                       # Bibliothèque native Rust (cdylib + 13 tests unitaires)
+├── rust-core/                       # Bibliothèque native Rust (cdylib + 14 tests unitaires)
 │   ├── Cargo.toml                   # jni 0.21, rayon 1.10, LTO fat, panic = "unwind"
 │   └── src/
 │       ├── lib.rs                   # Points d'entrée JNI + catch_unwind + validation des pointeurs
@@ -167,10 +168,10 @@ Prérequis : **Java 21 LTS** + **Rust (`cargo`)**.
 ```bash
 ./gradlew build
 ```
-Exécute automatiquement `cargo build --release`, les **13 tests unitaires Rust**, les **9 tests d'intégration Java 21 ↔ JNI ↔ Rust**, et génère `build/libs/rustopt-1.0.0.jar`.
+Exécute automatiquement `cargo build --release`, les **14 tests unitaires Rust**, les **9 tests d'intégration Java 21 ↔ JNI ↔ Rust**, et génère `build/libs/rustopt-1.0.0.jar`.
 
 ### Générer le JAR universel (6 plateformes : Windows, Linux, macOS × x86_64 & ARM64)
-- **Via GitHub Actions (recommandé) :** pousse sur `main` (artifact **`rustopt-universal-jar`** dans l'onglet **Actions**) ou crée un tag `git tag v1.1.0 && git push origin v1.1.0` pour publier une Release GitHub automatique contenant les 6 binaires natifs.
+- **Via GitHub Actions (recommandé) :** pousse sur `main` une modification de `rustopt/`, ou lance le workflow à la main. Le workflow [`rustopt-universal.yml`](../.github/workflows/rustopt-universal.yml), à la racine du monorepo, publie l'artifact **`rustopt-universal-jar`** dans l'onglet **Actions**. Il ne crée pas de Release GitHub.
 - **En local depuis macOS (5 plateformes) :**
   ```bash
   brew install zig

@@ -34,6 +34,8 @@ public final class MultiblockPortBlockEntity extends BlockEntity {
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
         @Override
         protected void onContentsChanged(int slot) {
+            pushBackoffTicks = 0;
+            currentBackoffInterval = 8;
             setChanged();
         }
     };
@@ -60,11 +62,15 @@ public final class MultiblockPortBlockEntity extends BlockEntity {
         return externalHandler;
     }
 
+    private int pushBackoffTicks = 0;
+    private int currentBackoffInterval = 8;
+
     public void serverTick(Level level, BlockPos pos) {
         if (level.isClientSide || mode != PortMode.ITEM_OUTPUT) {
             return;
         }
-        if ((level.getGameTime() % 8L) != 0L) {
+        if (pushBackoffTicks > 0) {
+            pushBackoffTicks--;
             return;
         }
         boolean hasAny = false;
@@ -75,8 +81,11 @@ public final class MultiblockPortBlockEntity extends BlockEntity {
             }
         }
         if (!hasAny) {
+            currentBackoffInterval = 8;
+            pushBackoffTicks = 16;
             return;
         }
+        boolean movedAny = false;
         for (Direction dir : Direction.values()) {
             BlockPos adj = pos.relative(dir);
             BlockEntity adjBe = level.getBlockEntity(adj);
@@ -93,15 +102,26 @@ public final class MultiblockPortBlockEntity extends BlockEntity {
                 ItemStack rem = ItemHandlerHelper.insertItemStacked(target, stack.copy(), false);
                 if (rem.getCount() != stack.getCount()) {
                     inventory.setStackInSlot(slot, rem);
+                    movedAny = true;
                 }
             }
         }
+        if (movedAny) {
+            currentBackoffInterval = 8;
+        } else {
+            currentBackoffInterval = Math.min(32, currentBackoffInterval * 2);
+        }
+        pushBackoffTicks = currentBackoffInterval;
     }
 
     public void dropContents(Level level, BlockPos pos) {
         SimpleContainer container = new SimpleContainer(inventory.getSlots());
         for (int i = 0; i < inventory.getSlots(); i++) {
-            container.setItem(i, inventory.getStackInSlot(i));
+            ItemStack stack = inventory.getStackInSlot(i);
+            if (!stack.isEmpty()) {
+                container.setItem(i, stack.copy());
+                inventory.setStackInSlot(i, ItemStack.EMPTY);
+            }
         }
         Containers.dropContents(level, pos, container);
     }

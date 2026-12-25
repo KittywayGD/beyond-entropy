@@ -1,15 +1,18 @@
 package com.beyondentropy.entropicresearch.multiblock;
 
+import com.beyondentropy.entropicresearch.ERConfig;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.machine.upgrade.MachineUpgradeContainer;
 import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlockEntity;
 import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -42,6 +45,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Socle commun à tous les contrôleurs multiblocks d'Entropic Research (Phase A.5).
@@ -62,6 +66,9 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     protected int activeBatch = 1;
     protected int cachedEnergyPct = 0;
     protected MachineState machineState = MachineState.IDLE;
+    /** Cause du blocage quand aucune recette ne démarre. Non persisté : recalculé au chargement. */
+    @Nullable
+    protected MachineDiagnosis diagnosis;
     protected final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
 
     protected boolean recipeDirty = true;
@@ -80,6 +87,8 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     private MachineState lastSyncedState = MachineState.IDLE;
     private StructuralTier lastSyncedTier = StructuralTier.NONE;
     private int lastSyncedItemHash = 0;
+    @Nullable
+    private MachineDiagnosis lastSyncedDiagnosis;
 
     protected final ItemStack[] clientDisplayItems = new ItemStack[] {
             ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY,
@@ -158,6 +167,19 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     @Override
     public MachineState getMachineState() {
         return machineState;
+    }
+
+    @Nullable
+    public MachineDiagnosis getDiagnosis() {
+        return diagnosis;
+    }
+
+    @Override
+    public void appendJadeData(CompoundTag tag) {
+        IMultiblockController.super.appendJadeData(tag);
+        if (diagnosis != null && level != null) {
+            tag.put("er_diagnosis", diagnosis.save(level.registryAccess()));
+        }
     }
 
     @Override
@@ -362,7 +384,8 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
                 || (bootComplete != lastSyncedBootComplete)
                 || (machineState != lastSyncedState)
                 || (structuralTier != lastSyncedTier)
-                || (itemHash != lastSyncedItemHash);
+                || (itemHash != lastSyncedItemHash)
+                || !Objects.equals(diagnosis, lastSyncedDiagnosis);
         clientSyncTicker++;
         int periodicInterval = (formed && !bootComplete) ? 5 : 10;
         if (changed || ((machineState == MachineState.WORKING || (formed && !bootComplete)) && clientSyncTicker >= periodicInterval)) {
@@ -388,6 +411,7 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         lastSyncedState = machineState;
         lastSyncedTier = structuralTier;
         lastSyncedItemHash = computeDisplayItemsHash();
+        lastSyncedDiagnosis = diagnosis;
         BlockState state = getBlockState();
         level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
     }
@@ -458,7 +482,10 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     }
 
     protected void spawnClientAmbientParticles(Level level, BlockPos pos, BlockState state) {
-        if (!formed || !state.hasProperty(AbstractMachineBlock.FACING)) {
+        if (!ERConfig.enableAmbientParticles() || !formed || !state.hasProperty(AbstractMachineBlock.FACING)) {
+            return;
+        }
+        if (ERConfig.lightweightRenderMode() && level.random.nextInt(3) != 0) {
             return;
         }
         boolean working = machineState == MachineState.WORKING;
@@ -653,6 +680,9 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
             }
         }
         tag.put("DisplayItems", list);
+        if (diagnosis != null) {
+            tag.put("Diagnosis", diagnosis.save(registries));
+        }
         return tag;
     }
 
@@ -698,6 +728,7 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         this.maxProgress = tag.getInt("MaxProgress");
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.structuralTier = StructuralTier.byLevel(tag.getInt("StructuralTier"));
+        this.diagnosis = MachineDiagnosis.load(tag, "Diagnosis", registries);
         int burstCounter = tag.getInt("BurstCounter");
         if (this.clientVisualInitialized && burstCounter > this.lastSeenBurstCounter) {
             int dur = getBurstDurationTicks();
@@ -755,6 +786,33 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     protected void tickStructureCheck(Level level, BlockState state) {
         if (--checkCooldown <= 0) {
             validateStructure(level, state);
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Contrôle Redstone via RedstonePortBlockEntity (communs aux 15 multiblocks)
+    // -------------------------------------------------------------------------
+
+    protected boolean isRedstonePaused(Level level) {
+        for (BlockPos p : structurePositions) {
+            if (level.getBlockEntity(p) instanceof RedstonePortBlockEntity rp && rp.shouldPause(level)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    protected void updateRedstonePorts(Level level) {
+        int signal = 0;
+        if (formed && machineState == MachineState.WORKING) {
+            signal = maxProgress > 0
+                    ? Math.max(1, Mth.clamp((progress * 15) / maxProgress, 1, 15))
+                    : 15;
+        }
+        for (BlockPos p : structurePositions) {
+            if (level.getBlockEntity(p) instanceof RedstonePortBlockEntity rp) {
+                rp.updateComparatorSignal(level, signal);
+            }
         }
     }
 
@@ -1179,7 +1237,11 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         int idx = 0;
         for (ItemStackHandler h : handlers) {
             for (int i = 0; i < h.getSlots(); i++) {
-                container.setItem(idx++, h.getStackInSlot(i));
+                ItemStack stack = h.getStackInSlot(i);
+                if (!stack.isEmpty()) {
+                    container.setItem(idx++, stack.copy());
+                    h.setStackInSlot(i, ItemStack.EMPTY);
+                }
             }
         }
         for (ItemStack upg : upgDrops) {

@@ -58,6 +58,13 @@ public final class RustOptConfig {
     public static final ModConfigSpec.DoubleValue ITEM_MERGE_RADIUS;
     public static final ModConfigSpec.DoubleValue XP_MERGE_RADIUS;
 
+    // Adaptive MSPT / FPS governor settings
+    public static final ModConfigSpec.BooleanValue ENABLE_ADAPTIVE_GOVERNOR;
+    public static final ModConfigSpec.DoubleValue ADAPTIVE_HIGH_MSPT;
+    public static final ModConfigSpec.DoubleValue ADAPTIVE_RECOVER_MSPT;
+    public static final ModConfigSpec.DoubleValue ADAPTIVE_LOW_FPS;
+    public static final ModConfigSpec.DoubleValue ADAPTIVE_RECOVER_FPS;
+
     /**
      * Runtime toggle controlled via {@code /rustopt toggle} for live in-game A/B benchmarking
      * without rewriting the config file.
@@ -244,6 +251,28 @@ public final class RustOptConfig {
                 .comment("3D merge radius (blocks) for compatible ExperienceOrbs.")
                 .defineInRange("xpMergeRadius", 1.5, 0.5, 4.0);
 
+        builder.pop().comment("Adaptive MSPT / FPS governor (auto-scales throttling under sustained load and relaxes when smooth)").push("adaptive");
+
+        ENABLE_ADAPTIVE_GOVERNOR = builder
+                .comment("Enable automatic load-shedding when server MSPT spikes or client FPS drops, relaxing back to nominal settings once smooth.")
+                .define("enableAdaptiveGovernor", true);
+
+        ADAPTIVE_HIGH_MSPT = builder
+                .comment("Server MSPT threshold (ms) above which adaptive server throttling engages (AE2 refresh cadence, distant AI intervals).")
+                .defineInRange("targetHighMspt", 38.0, 20.0, 100.0);
+
+        ADAPTIVE_RECOVER_MSPT = builder
+                .comment("Server MSPT threshold (ms) below which adaptive server throttling disengages.")
+                .defineInRange("targetRecoverMspt", 26.0, 10.0, 80.0);
+
+        ADAPTIVE_LOW_FPS = builder
+                .comment("Client FPS threshold below which adaptive render tightening engages (particle budget, crowd density).")
+                .defineInRange("targetLowFps", 45.0, 15.0, 120.0);
+
+        ADAPTIVE_RECOVER_FPS = builder
+                .comment("Client FPS threshold above which adaptive render tightening disengages.")
+                .defineInRange("targetRecoverFps", 58.0, 20.0, 240.0);
+
         builder.pop();
         SPEC = builder.build();
     }
@@ -277,6 +306,10 @@ public final class RustOptConfig {
 
     public static boolean isItemMergeActive() {
         return isOffloadingActive() && ENABLE_ITEM_MERGE.get();
+    }
+
+    public static boolean isAdaptiveGovernorActive() {
+        return isOffloadingActive() && ENABLE_ADAPTIVE_GOVERNOR.get();
     }
 
     public static boolean toggleRuntimeEnabled() {

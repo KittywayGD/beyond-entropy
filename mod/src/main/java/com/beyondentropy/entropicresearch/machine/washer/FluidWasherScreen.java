@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.machine.washer;
 
+import com.beyondentropy.entropicresearch.client.FluidPurgeButton;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import java.util.List;
 import java.util.Optional;
@@ -25,6 +26,12 @@ public final class FluidWasherScreen extends AbstractContainerScreen<FluidWasher
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        addRenderableWidget(FluidPurgeButton.create(this, leftPos, topPos, imageWidth));
     }
 
     @Override

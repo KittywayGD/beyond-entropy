@@ -88,7 +88,9 @@ impl SpatialGrid {
             self.cell_offsets.resize(required_table + 1, 0);
             self.cell_cursor.resize(required_table, 0);
         }
-        let table_size = self.cell_counts.len();
+        // Only touch the active power-of-two prefix needed for the current entity count so a
+        // one-time entity spike never leaves subsequent small ticks clearing a huge table.
+        let table_size = required_table;
         let table_mask = table_size - 1;
         self.table_mask = table_mask;
 
@@ -122,8 +124,8 @@ impl SpatialGrid {
             }
         }
 
-        // Phase 2: Zero bucket counts (memset) and accumulate histogram.
-        self.cell_counts.fill(0);
+        // Phase 2: Zero active bucket counts (memset) and accumulate histogram.
+        self.cell_counts[..table_size].fill(0);
         for &bucket in &self.entity_hashes[..count] {
             self.cell_counts[bucket as usize] += 1;
         }

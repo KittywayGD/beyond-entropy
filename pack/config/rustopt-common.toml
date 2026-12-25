@@ -55,3 +55,10 @@
 	# Rayon modéré pour préserver les crafts au sol (Botania Mana Pool / Runic Altar, AE2 Fluix, Productive Bees centrifuge)
 	itemMergeRadius = 0.75
 	xpMergeRadius = 1.5
+
+[adaptive]
+	enableAdaptiveGovernor = true
+	targetHighMspt = 38.0
+	targetRecoverMspt = 26.0
+	targetLowFps = 45.0
+	targetRecoverFps = 58.0

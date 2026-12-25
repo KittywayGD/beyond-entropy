@@ -145,8 +145,8 @@
       "name": "ExtendedAE",
       "category": "ae2_addon",
       "status": "essential",
-      "platform": "modrinth",
-      "slug": "extendedae",
+      "platform": "curseforge",
+      "slug": "ex-pattern-provider",
       "tiers": "T5-T10"
     },
     {
@@ -164,7 +164,7 @@
       "category": "ae2_addon",
       "status": "essential",
       "platform": "modrinth",
-      "slug": "applied-flux",
+      "slug": "appflux",
       "tiers": "T5-T10"
     },
     {
@@ -236,7 +236,7 @@
       "category": "bio_dna",
       "status": "essential",
       "platform": "modrinth",
-      "slug": "productive-bees",
+      "slug": "productivebees",
       "tiers": "T3-T10"
     },
     {
@@ -280,8 +280,8 @@
       "name": "L_Ender's Cataclysm",
       "category": "exploration",
       "status": "essential",
-      "platform": "modrinth",
-      "slug": "cataclysm",
+      "platform": "curseforge",
+      "slug": "lendercataclysm",
       "tiers": "T3-T9"
     },
     {
@@ -486,8 +486,8 @@
       "name": "OpenBlocks Elevator",
       "category": "qol",
       "status": "essential",
-      "platform": "modrinth",
-      "slug": "elevatorid",
+      "platform": "curseforge",
+      "slug": "openblocks-elevator",
       "tiers": "T0-T12"
     },
     {
@@ -515,6 +515,24 @@
       "status": "essential",
       "platform": "modrinth",
       "slug": "appleskin",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "xaerominimap",
+      "name": "Xaero's Minimap",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "xaeros-minimap",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "xaeroworldmap",
+      "name": "Xaero's World Map",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "xaeros-world-map",
       "tiers": "T0-T12"
     }
   ]

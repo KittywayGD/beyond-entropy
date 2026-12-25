@@ -115,26 +115,36 @@ public final class EntityBatchOffloader {
      * immediately before {@code ServerLevel} ticks its {@link EntityTickList}.
      */
     public static void beginLevelTick(ServerLevel level, EntityTickList entityTickList) {
-        activeLevel = null;
-        batchedEntityIds.clear();
+        prepareTick();
 
         if (!RustOptMod.isNativeReady() || !RustOptConfig.isOffloadingActive()) {
             return;
         }
 
         final long snapshotStart = System.nanoTime();
-        stagedCount = 0;
-        stagedManagedCount = 0;
-
         final boolean applyDamping = RustOptConfig.VELOCITY_DAMPING.get() > 0.0;
 
-        // Collect eligible entities from the active ticking entity list.
         entityTickList.forEach(entity -> {
             if (!level.tickRateManager().isEntityFrozen(entity)) {
-                stageEntity(entity, applyDamping);
+                collectEntity(entity, applyDamping);
             }
         });
 
+        executeCollected(level, snapshotStart);
+    }
+
+    static void prepareTick() {
+        activeLevel = null;
+        batchedEntityIds.clear();
+        stagedCount = 0;
+        stagedManagedCount = 0;
+    }
+
+    static void collectEntity(Entity entity, boolean applyDamping) {
+        stageEntity(entity, applyDamping);
+    }
+
+    static void executeCollected(ServerLevel level, long snapshotStart) {
         final int count = stagedCount;
         final int managed = stagedManagedCount;
         lastEntityCount = managed;

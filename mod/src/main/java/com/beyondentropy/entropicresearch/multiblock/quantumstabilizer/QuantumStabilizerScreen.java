@@ -1,5 +1,7 @@
 package com.beyondentropy.entropicresearch.multiblock.quantumstabilizer;
 
+import com.beyondentropy.entropicresearch.client.FluidPurgeButton;
+import com.beyondentropy.entropicresearch.client.MachineStatusText;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import java.util.List;
 import java.util.Optional;
@@ -28,6 +30,12 @@ public final class QuantumStabilizerScreen extends AbstractContainerScreen<Quant
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        addRenderableWidget(FluidPurgeButton.create(this, leftPos, topPos, imageWidth));
     }
 
     @Override
@@ -67,7 +75,8 @@ public final class QuantumStabilizerScreen extends AbstractContainerScreen<Quant
         }
 
         MachineState state = menu.getMachineState();
-        graphics.drawString(font, Component.translatable(state.translationKey()), x + 68, y + 58, state.colorRgb(), false);
+        graphics.drawString(font, MachineStatusText.label(state, menu.getDiagnosis()),
+                x + 68, y + 58, MachineStatusText.color(state, menu.getDiagnosis()), false);
     }
 
     private void drawBar(GuiGraphics graphics, int bx, int by, int fillH, int color) {
@@ -86,6 +95,8 @@ public final class QuantumStabilizerScreen extends AbstractContainerScreen<Quant
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+        MachineStatusText.renderTooltip(graphics, font, menu.getMachineState(), menu.getDiagnosis(),
+                leftPos + 68, topPos + 58, mouseX, mouseY);
 
         if (isHovering(ENERGY_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.energy_pct", menu.getEnergyPct())), Optional.empty(), mouseX, mouseY);

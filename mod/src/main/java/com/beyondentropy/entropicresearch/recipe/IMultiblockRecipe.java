@@ -39,12 +39,13 @@ public interface IMultiblockRecipe extends Recipe<MachineRecipeInput> {
     }
 
     default boolean matchesFluids(List<FluidTank> inputTanks) {
-        List<FluidStack> required = fluidInputs();
-        if (required.isEmpty()) {
-            return true;
-        }
+        return firstMissingFluid(inputTanks).isEmpty();
+    }
+
+    /** Premier fluide requis qu'aucune cuve libre ne fournit en quantité suffisante, ou vide. */
+    default FluidStack firstMissingFluid(List<FluidTank> inputTanks) {
         boolean[] used = new boolean[inputTanks.size()];
-        for (FluidStack req : required) {
+        for (FluidStack req : fluidInputs()) {
             if (req.isEmpty()) continue;
             boolean found = false;
             for (int i = 0; i < inputTanks.size(); i++) {
@@ -59,9 +60,9 @@ public interface IMultiblockRecipe extends Recipe<MachineRecipeInput> {
                 }
             }
             if (!found) {
-                return false;
+                return req;
             }
         }
-        return true;
+        return FluidStack.EMPTY;
     }
 }

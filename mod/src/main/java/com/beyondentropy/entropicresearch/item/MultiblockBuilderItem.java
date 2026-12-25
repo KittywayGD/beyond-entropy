@@ -1,11 +1,13 @@
 package com.beyondentropy.entropicresearch.item;
 
 import com.beyondentropy.entropicresearch.advancement.ERTriggers;
+import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprint;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprints;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockPattern;
 import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
+import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,8 +15,10 @@ import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -22,16 +26,20 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
@@ -46,8 +54,41 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * - Maj + Clic droit : scanne et projette des particules de guidage + liste exacte des blocs manquants sans rien poser.
  */
 public final class MultiblockBuilderItem extends Item {
+    private static final String TAG_DISMANTLE = "er_dismantle_mode";
+
     public MultiblockBuilderItem(Properties properties) {
         super(properties);
+    }
+
+    public static boolean isDismantleMode(ItemStack stack) {
+        CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
+        return custom != null && custom.copyTag().getBoolean(TAG_DISMANTLE);
+    }
+
+    public static void setDismantleMode(ItemStack stack, boolean dismantle) {
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(TAG_DISMANTLE, dismantle));
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+        ItemStack stack = player.getItemInHand(usedHand);
+        if (player.isShiftKeyDown()) {
+            if (!level.isClientSide) {
+                boolean next = !isDismantleMode(stack);
+                setDismantleMode(stack, next);
+                level.playSound(null, player.blockPosition(), SoundEvents.LEVER_CLICK, SoundSource.PLAYERS,
+                        0.6F, next ? 0.75F : 1.15F);
+                player.displayClientMessage(
+                        Component.translatable(next
+                                        ? "message.entropic_research.builder_mode_dismantle"
+                                        : "message.entropic_research.builder_mode_build")
+                                .withStyle(next ? ChatFormatting.GOLD : ChatFormatting.GREEN),
+                        true
+                );
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
+        return super.use(level, player, usedHand);
     }
 
     @Override
@@ -78,6 +119,16 @@ public final class MultiblockBuilderItem extends Item {
 
         Optional<MultiblockBlueprint> bpOpt = MultiblockBlueprints.findByAnchor(anchorState.getBlock());
         if (bpOpt.isEmpty()) {
+            // Rotation en 1 clic des machines mono-blocs orientables sans les casser
+            if (anchorState.getBlock() instanceof AbstractMachineBlock
+                    && anchorState.hasProperty(AbstractMachineBlock.FACING)) {
+                if (!level.isClientSide) {
+                    Direction nextFacing = anchorState.getValue(AbstractMachineBlock.FACING).getClockWise();
+                    level.setBlock(anchorPos, anchorState.setValue(AbstractMachineBlock.FACING, nextFacing), Block.UPDATE_ALL);
+                    level.playSound(null, anchorPos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.65F, 1.35F);
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             return InteractionResult.PASS;
         }
 
@@ -91,11 +142,89 @@ public final class MultiblockBuilderItem extends Item {
 
         if (player.isShiftKeyDown()) {
             runPreviewScan(serverLevel, player, anchorPos, facing, blueprint);
+        } else if (isDismantleMode(stack)) {
+            runDismantle(serverLevel, player, anchorPos, anchorState, facing, blueprint);
         } else {
             runAutoBuild(serverLevel, player, anchorPos, anchorState, facing, blueprint);
         }
 
         return InteractionResult.CONSUME;
+    }
+
+    private void runDismantle(
+            ServerLevel level,
+            Player player,
+            BlockPos anchorPos,
+            BlockState anchorState,
+            Direction facing,
+            MultiblockBlueprint blueprint
+    ) {
+        boolean creative = player.getAbilities().instabuild;
+        Map<Block, Integer> collected = new LinkedHashMap<>();
+        int removed = 0;
+
+        for (MultiblockBlueprint.Slot slot : blueprint.slots()) {
+            if (slot.requireAir()) {
+                continue;
+            }
+            BlockPos wp = blueprint.toWorldPos(anchorPos, facing, slot.x(), slot.y(), slot.z());
+            if (wp.equals(anchorPos) || !level.isInWorldBounds(wp)) {
+                continue;
+            }
+            BlockState existing = level.getBlockState(wp);
+            if (existing.isAir() || !slot.isSatisfiedBy(existing)) {
+                continue;
+            }
+            BlockEntity portBe = level.getBlockEntity(wp);
+            if (portBe instanceof MultiblockPortBlockEntity itemPort) {
+                itemPort.dropContents(level, wp);
+            }
+            level.setBlock(wp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            collected.merge(existing.getBlock(), 1, Integer::sum);
+            removed++;
+        }
+
+        if (removed > 0) {
+            if (!creative) {
+                for (Map.Entry<Block, Integer> entry : collected.entrySet()) {
+                    giveBlocksToPlayer(player, entry.getKey(), entry.getValue());
+                }
+            }
+            triggerEntropicValidation(level, player, anchorPos, anchorState);
+            level.playSound(null, anchorPos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.9F, 0.9F);
+            player.displayClientMessage(
+                    Component.translatable("message.entropic_research.builder_dismantled", removed)
+                            .withStyle(ChatFormatting.GOLD),
+                    false
+            );
+            return;
+        }
+
+        // 2e clic sur un contrôleur déjà nu : récupère proprement le contrôleur après dropContents
+        BlockEntity ctrlBe = level.getBlockEntity(anchorPos);
+        if (ctrlBe instanceof IMultiblockController ctrl) {
+            ctrl.dropContents(level, anchorPos);
+        }
+        level.setBlock(anchorPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        if (!creative) {
+            giveBlocksToPlayer(player, anchorState.getBlock(), 1);
+        }
+        level.playSound(null, anchorPos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.85F, 1.1F);
+        player.displayClientMessage(
+                Component.translatable("message.entropic_research.builder_dismantled_controller")
+                        .withStyle(ChatFormatting.GOLD),
+                true
+        );
+    }
+
+    private static void giveBlocksToPlayer(Player player, Block block, int count) {
+        int remaining = count;
+        int maxStack = Math.max(1, block.asItem().getDefaultMaxStackSize());
+        while (remaining > 0) {
+            int give = Math.min(remaining, maxStack);
+            ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(block, give));
+            remaining -= give;
+        }
     }
 
     private void runPreviewScan(
@@ -456,8 +585,15 @@ public final class MultiblockBuilderItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        boolean dismantle = isDismantleMode(stack);
+        tooltip.add(Component.translatable(dismantle
+                        ? "tooltip.entropic_research.builder.mode_dismantle"
+                        : "tooltip.entropic_research.builder.mode_build")
+                .withStyle(dismantle ? ChatFormatting.GOLD : ChatFormatting.GREEN));
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.use").withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.upgrade").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("tooltip.entropic_research.builder.dismantle").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("tooltip.entropic_research.builder.rotate").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.shift").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.compat").withStyle(ChatFormatting.DARK_GRAY));
     }

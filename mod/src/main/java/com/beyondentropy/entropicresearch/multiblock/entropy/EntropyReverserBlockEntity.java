@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.multiblock.entropy;
 
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.ERConfig;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockProcessingBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockPattern;
@@ -255,12 +256,14 @@ public final class EntropyReverserBlockEntity extends AbstractMultiblockProcessi
                 || state.is(ERBlocks.ITEM_INPUT_PORT.get())
                 || state.is(ERBlocks.ITEM_OUTPUT_PORT.get())
                 || state.is(ERBlocks.FLUID_INPUT_PORT.get())
-                || state.is(ERBlocks.ENERGY_INPUT_PORT.get());
+                || state.is(ERBlocks.ENERGY_INPUT_PORT.get())
+                || state.is(ERBlocks.REDSTONE_PORT.get());
     }
 
     public static boolean isValidPylonBlock(BlockState state) {
         return state.is(ERBlocks.DRACONIC_CASING.get())
-                || state.is(ERBlocks.ENTROPIC_CASING.get());
+                || state.is(ERBlocks.ENTROPIC_CASING.get())
+                || state.is(ERBlocks.REDSTONE_PORT.get());
     }
 
     public static boolean isValidWindowOrWall(BlockState state) {
@@ -367,6 +370,12 @@ public final class EntropyReverserBlockEntity extends AbstractMultiblockProcessi
 
     @Override
     protected void spawnClientAmbientParticles(Level level, BlockPos pos, BlockState state) {
+        if (!ERConfig.enableAmbientParticles()) {
+            return;
+        }
+        if (ERConfig.lightweightRenderMode() && level.random.nextInt(3) != 0) {
+            return;
+        }
         if (formed && machineState == MachineState.WORKING && level.random.nextInt(2) == 0) {
             double cx = getSingularityWorldX();
             double cy = getSingularityWorldY();

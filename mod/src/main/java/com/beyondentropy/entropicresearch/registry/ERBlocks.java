@@ -31,6 +31,7 @@ import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlock;
 import com.beyondentropy.entropicresearch.research.ResearchBenchBlock;
 import com.beyondentropy.entropicresearch.skyblock.EntropicSieveBlock;
 import java.util.function.Supplier;
@@ -209,6 +210,15 @@ public final class ERBlocks {
     public static final DeferredBlock<EnergyPortBlock> ENERGY_INPUT_PORT = registerBlockWithItem(
             "energy_input_port",
             () -> new EnergyPortBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .strength(3.5F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<RedstonePortBlock> REDSTONE_PORT = registerBlockWithItem(
+            "redstone_port",
+            () -> new RedstonePortBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_RED)
                     .strength(3.5F, 6.0F)
                     .requiresCorrectToolForDrops()

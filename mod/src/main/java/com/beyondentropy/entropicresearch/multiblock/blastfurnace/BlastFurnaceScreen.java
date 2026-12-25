@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.multiblock.blastfurnace;
 
+import com.beyondentropy.entropicresearch.client.MachineStatusText;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import java.util.List;
 import java.util.Optional;
@@ -82,7 +83,8 @@ public final class BlastFurnaceScreen extends AbstractContainerScreen<BlastFurna
         // Température chiffrée + statut
         graphics.drawString(font, menu.getTemperature() + " °C", x + 86, y + 22, 0x404040, false);
         MachineState state = menu.getMachineState();
-        graphics.drawString(font, Component.translatable(state.translationKey()), x + 86, y + 56, state.colorRgb(), false);
+        graphics.drawString(font, MachineStatusText.label(state, menu.getDiagnosis()),
+                x + 86, y + 56, MachineStatusText.color(state, menu.getDiagnosis()), false);
     }
 
     private void drawSlotBox(GuiGraphics graphics, int x, int y) {
@@ -94,6 +96,8 @@ public final class BlastFurnaceScreen extends AbstractContainerScreen<BlastFurna
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+        MachineStatusText.renderTooltip(graphics, font, menu.getMachineState(), menu.getDiagnosis(),
+                leftPos + 86, topPos + 56, mouseX, mouseY);
 
         if (isHovering(TEMP_X, TEMP_Y, TEMP_W, TEMP_H, mouseX, mouseY)) {
             Component tooltip = Component.translatable(

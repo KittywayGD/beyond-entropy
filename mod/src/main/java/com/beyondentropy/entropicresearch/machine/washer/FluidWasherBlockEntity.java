@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.machine.washer;
 
+import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.MachineEnergyStorage;
 import com.beyondentropy.entropicresearch.machine.MachineState;
@@ -35,6 +36,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -44,7 +46,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Laveur à fluides T1 (MACH-02) : 1 entrée item + 1 réservoir fluide (8000 mB) -> 2 sorties items + FE.
  */
-public final class FluidWasherBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine {
+public final class FluidWasherBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine, IFluidPurgeable {
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT_0 = 1;
     public static final int OUTPUT_SLOT_1 = 2;
@@ -66,6 +68,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
             if (slot == INPUT_SLOT) {
                 recipeDirty = true;
             }
+            idleSleepTicks = 0;
             setChanged();
         }
 
@@ -81,6 +84,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
         @Override
         protected void onContentsChanged() {
             recipeDirty = true;
+            idleSleepTicks = 0;
             setChanged();
         }
     };
@@ -89,7 +93,10 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
             ENERGY_CAPACITY,
             MAX_ENERGY_RECEIVE,
             0,
-            this::setChanged
+            () -> {
+                idleSleepTicks = 0;
+                setChanged();
+            }
     );
     private final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
 
@@ -102,6 +109,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
     private long cachedEpoch = -1L;
     @Nullable
     private RecipeHolder<FluidWashingRecipe> cachedRecipe;
+    private int idleSleepTicks = 0;
 
     private final ContainerData containerData = new ContainerData() {
         @Override
@@ -149,6 +157,13 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
         return inventory;
     }
 
+    @Override
+    public void purgeAllFluids() {
+        fluidTank.setFluid(FluidStack.EMPTY);
+        this.recipeDirty = true;
+        setChanged();
+    }
+
     public FluidTank getFluidTank() {
         return fluidTank;
     }
@@ -193,10 +208,22 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
             return;
         }
 
+        if (level.hasNeighborSignal(pos)) {
+            idleSleepTicks = 0;
+            updateState(level, pos, state, MachineState.PAUSED);
+            return;
+        }
+
+        if (idleSleepTicks > 0 && !recipeDirty) {
+            idleSleepTicks--;
+            return;
+        }
+
         FluidWashingRecipe recipe = resolveActiveRecipe(level);
         if (recipe == null) {
             resetProgress();
             updateState(level, pos, state, MachineState.IDLE);
+            idleSleepTicks = 10;
             return;
         }
 
@@ -204,6 +231,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
 
         if (!canAcceptAllOutputs(recipe.outputs())) {
             updateState(level, pos, state, MachineState.BLOCKED_OUTPUT);
+            idleSleepTicks = 10;
             return;
         }
 

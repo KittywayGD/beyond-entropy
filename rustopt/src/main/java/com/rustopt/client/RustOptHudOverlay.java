@@ -2,6 +2,7 @@ package com.rustopt.client;
 
 import com.rustopt.RustOptConfig;
 import com.rustopt.RustOptMod;
+import com.rustopt.sim.AdaptiveGovernor;
 import com.rustopt.sim.EntityBatchOffloader;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -123,7 +124,9 @@ public final class RustOptHudOverlay {
         int fpsColor = instantFps >= 60 ? COLOR_GOOD : (instantFps >= 30 ? COLOR_WARN : COLOR_BAD);
 
         List<HudLine> lines = new ArrayList<>(4);
-        lines.add(new HudLine("RustOpt [" + stateTag + "]", active ? COLOR_TITLE : accentColor));
+        boolean adaptiveEngaged = AdaptiveGovernor.getServerPressure() > 0 || AdaptiveGovernor.getClientPressure() > 0;
+        String header = "RustOpt [" + stateTag + (adaptiveEngaged ? " · AUTO" : "") + "]";
+        lines.add(new HudLine(header, active ? COLOR_TITLE : accentColor));
         lines.add(new HudLine(
                 String.format(Locale.ROOT, "FPS: %d  (%.1f ms)", instantFps, frameMs),
                 fpsColor

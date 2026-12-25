@@ -139,7 +139,7 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
             }
             lit = true;
             setChanged();
-        } else if (energyStorage.getEnergyStored() < energyStorage.getMaxEnergyStored()) {
+        } else if (!level.hasNeighborSignal(pos) && energyStorage.getEnergyStored() < energyStorage.getMaxEnergyStored()) {
             ItemStack fuel = inventory.getStackInSlot(FUEL_SLOT);
             int fuelTime = fuel.getBurnTime(RecipeType.SMELTING);
             if (fuelTime > 0) {

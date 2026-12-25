@@ -80,14 +80,16 @@ public final class ExtremeAssemblerBlockEntity
         return state.is(ERBlocks.SHIELDED_CASING.get())
                 || state.is(ERBlocks.ITEM_INPUT_PORT.get())
                 || state.is(ERBlocks.ITEM_OUTPUT_PORT.get())
-                || state.is(ERBlocks.ENERGY_INPUT_PORT.get());
+                || state.is(ERBlocks.ENERGY_INPUT_PORT.get())
+                || state.is(ERBlocks.REDSTONE_PORT.get());
     }
 
     public static boolean isValidPrecisionPillar(BlockState state) {
         return state.is(ERBlocks.CLEANROOM_CASING.get())
                 || state.is(ERBlocks.ITEM_INPUT_PORT.get())
                 || state.is(ERBlocks.ITEM_OUTPUT_PORT.get())
-                || state.is(ERBlocks.ENERGY_INPUT_PORT.get());
+                || state.is(ERBlocks.ENERGY_INPUT_PORT.get())
+                || state.is(ERBlocks.REDSTONE_PORT.get());
     }
 
     public static boolean isValidWindowOrWall(BlockState state) {

@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.machine.steam;
 
+import com.beyondentropy.entropicresearch.client.FluidPurgeButton;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,6 +20,12 @@ public final class SteamTurbineScreen extends AbstractContainerScreen<SteamTurbi
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        addRenderableWidget(FluidPurgeButton.create(this, leftPos, topPos, imageWidth));
     }
 
     @Override

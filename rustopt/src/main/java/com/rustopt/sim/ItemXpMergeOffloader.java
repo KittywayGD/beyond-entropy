@@ -8,6 +8,7 @@ import com.rustopt.nativebridge.AlignedNativeBuffer;
 import com.rustopt.nativebridge.NativeBridge;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -61,39 +62,52 @@ public final class ItemXpMergeOffloader {
     }
 
     public static void beginLevelTick(ServerLevel level, EntityTickList entityTickList) {
-        activeLevel = null;
-        handledItemIds.clear();
-        handledOrbIds.clear();
+        prepareTick();
 
         if (!RustOptMod.isNativeReady() || !RustOptConfig.isItemMergeActive()) {
             return;
         }
 
-        stagedItemCount = 0;
-        stagedOrbCount = 0;
-
         entityTickList.forEach(entity -> {
-            if (entity.isRemoved() || !entity.isAlive() || level.tickRateManager().isEntityFrozen(entity)) {
-                return;
-            }
-            // Only offload standard vanilla ItemEntity instances so modded subclasses
-            // (e.g. Botania, AE2, Draconic Evolution, Avaritia) keep their custom merge/tick logic.
-            if (entity.getClass() == ItemEntity.class) {
-                ItemEntity item = (ItemEntity) entity;
-                if (((ItemEntityAccessor) item).rustopt$isMergable()) {
-                    if (stagedItemCount >= stagedItems.length) {
-                        stagedItems = Arrays.copyOf(stagedItems, stagedItems.length * 2);
-                    }
-                    stagedItems[stagedItemCount++] = item;
-                }
-            } else if (entity instanceof ExperienceOrb orb) {
-                if (stagedOrbCount >= stagedOrbs.length) {
-                    stagedOrbs = Arrays.copyOf(stagedOrbs, stagedOrbs.length * 2);
-                }
-                stagedOrbs[stagedOrbCount++] = orb;
+            if (!level.tickRateManager().isEntityFrozen(entity)) {
+                collectEntity(entity);
             }
         });
 
+        executeCollected(level);
+    }
+
+    static void prepareTick() {
+        activeLevel = null;
+        handledItemIds.clear();
+        handledOrbIds.clear();
+        stagedItemCount = 0;
+        stagedOrbCount = 0;
+    }
+
+    static void collectEntity(Entity entity) {
+        if (entity.isRemoved() || !entity.isAlive()) {
+            return;
+        }
+        // Only offload standard vanilla ItemEntity instances so modded subclasses
+        // (e.g. Botania, AE2, Draconic Evolution, Avaritia) keep their custom merge/tick logic.
+        if (entity.getClass() == ItemEntity.class) {
+            ItemEntity item = (ItemEntity) entity;
+            if (((ItemEntityAccessor) item).rustopt$isMergable()) {
+                if (stagedItemCount >= stagedItems.length) {
+                    stagedItems = Arrays.copyOf(stagedItems, stagedItems.length * 2);
+                }
+                stagedItems[stagedItemCount++] = item;
+            }
+        } else if (entity instanceof ExperienceOrb orb) {
+            if (stagedOrbCount >= stagedOrbs.length) {
+                stagedOrbs = Arrays.copyOf(stagedOrbs, stagedOrbs.length * 2);
+            }
+            stagedOrbs[stagedOrbCount++] = orb;
+        }
+    }
+
+    static void executeCollected(ServerLevel level) {
         final int itemCount = stagedItemCount;
         final int orbCount = stagedOrbCount;
         final int minCount = RustOptConfig.ITEM_MERGE_MIN_COUNT.get();

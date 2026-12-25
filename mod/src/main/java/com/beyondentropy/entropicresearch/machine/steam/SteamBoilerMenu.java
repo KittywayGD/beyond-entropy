@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.machine.steam;
 
+import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERMenus;
 import net.minecraft.network.FriendlyByteBuf;
@@ -126,6 +127,19 @@ public final class SteamBoilerMenu extends AbstractContainerMenu {
         }
         slot.onTake(player, source);
         return copy;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == IFluidPurgeable.PURGE_ALL_BUTTON) {
+            levelAccess.execute((level, pos) -> {
+                if (level.getBlockEntity(pos) instanceof IFluidPurgeable purgeable) {
+                    purgeable.purgeAllFluids();
+                }
+            });
+            return true;
+        }
+        return super.clickMenuButton(player, id);
     }
 
     @Override

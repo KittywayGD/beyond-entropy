@@ -35,6 +35,7 @@ public final class ERBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ERBlocks.FLUID_INPUT_PORT.get());
         dropSelf(ERBlocks.FLUID_OUTPUT_PORT.get());
         dropSelf(ERBlocks.ENERGY_INPUT_PORT.get());
+        dropSelf(ERBlocks.REDSTONE_PORT.get());
         dropSelf(ERBlocks.INDUSTRIAL_STEEL_CASING.get());
         dropSelf(ERBlocks.DISTILLATION_TOWER_CONTROLLER.get());
         dropSelf(ERBlocks.CLEANROOM_CASING.get());

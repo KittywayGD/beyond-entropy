@@ -2,7 +2,9 @@ package com.beyondentropy.entropicresearch.multiblock.blastfurnace;
 
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControllerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockPattern;
+import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
 import com.beyondentropy.entropicresearch.recipe.BlastFurnaceRecipe;
 import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
@@ -12,6 +14,7 @@ import com.beyondentropy.entropicresearch.recipe.RecipeCacheInvalidator;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERRecipes;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -142,7 +145,8 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 || state.is(ERBlocks.REINFORCED_ALLOY_CASING.get())
                 || state.is(ERBlocks.CERAMIC_COMPOSITE_CASING.get())
                 || state.is(ERBlocks.ITEM_INPUT_PORT.get())
-                || state.is(ERBlocks.ITEM_OUTPUT_PORT.get());
+                || state.is(ERBlocks.ITEM_OUTPUT_PORT.get())
+                || state.is(ERBlocks.REDSTONE_PORT.get());
     }
 
     public int getEffectiveMaxTemperature() {
@@ -189,12 +193,21 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         if (!formed) {
             coolDown();
             resetProgress();
+            diagnosis = null;
             updateState(level, pos, state, MachineState.IDLE, false);
             tickClientSync(level);
             return;
         }
 
         if (tickBootSequence(level, pos, state)) {
+            return;
+        }
+
+        if (isRedstonePaused(level)) {
+            diagnosis = null;
+            updateState(level, pos, state, MachineState.PAUSED, false);
+            updateRedstonePorts(level);
+            tickClientSync(level);
             return;
         }
 
@@ -264,6 +277,7 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
 
         progress++;
         updateState(level, pos, state, MachineState.WORKING, true);
+        updateRedstonePorts(level);
 
         if (progress >= maxProgress) {
             int maxExec = Math.max(1, activeBatch);
@@ -378,9 +392,11 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 inventory.getStackInSlot(INPUT_SLOT_0),
                 inventory.getStackInSlot(INPUT_SLOT_1)
         ));
+        boolean diagnosisStale = recipeDirty || cachedEpoch != epoch || level.getGameTime() % 20L == 0L;
         if (!recipeDirty && cachedEpoch == epoch && cachedRecipe != null) {
             BlastFurnaceRecipe candidate = cachedRecipe.value();
             if (structuralTier.meets(candidate.minTier()) && candidate.matches(input, level)) {
+                diagnosis = null;
                 return candidate;
             }
         }
@@ -392,6 +408,18 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 .filter(h -> structuralTier.meets(h.value().minTier()))
                 .findFirst();
         cachedRecipe = found.orElse(null);
+        if (cachedRecipe != null) {
+            diagnosis = null;
+        } else if (diagnosisStale) {
+            diagnosis = level.getRecipeManager()
+                    .getRecipesFor(ERRecipes.BLAST_FURNACE_TYPE.get(), input, level)
+                    .stream()
+                    .map(h -> h.value().minTier())
+                    .filter(required -> !structuralTier.meets(required))
+                    .min(Comparator.comparingInt(StructuralTier::level))
+                    .map(required -> new MachineDiagnosis(List.of(MachineDiagnosis.tier(required))))
+                    .orElse(null);
+        }
         return cachedRecipe != null ? cachedRecipe.value() : null;
     }
 

@@ -1,0 +1,397 @@
+package com.beyondentropy.entropicresearch.gametest;
+
+import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.fluid.ERFluids;
+import com.beyondentropy.entropicresearch.item.MultiblockBuilderItem;
+import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.machine.press.MechanicalPressBlockEntity;
+import com.beyondentropy.entropicresearch.machine.upgrade.UpgradeType;
+import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
+import com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprint;
+import com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprints;
+import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
+import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.petrochemical.PetrochemicalComplexBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlockEntity;
+import com.beyondentropy.entropicresearch.registry.ERBlocks;
+import com.beyondentropy.entropicresearch.registry.ERItems;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Tests de bout en bout du cycle de vie des 15 multiblocks, de leur orientation,
+ * des grades structurels, de la persistance NBT et de la non-duplication au démontage
+ * ({@code ./gradlew runGameTestServer}).
+ */
+@GameTestHolder(EntropicResearch.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class MultiblockLifecycleGameTests {
+    private static final String TEMPLATE_9 = "empty_9x9x9";
+    private static final String TEMPLATE_15 = "empty_15x15x15";
+
+    private MultiblockLifecycleGameTests() {}
+
+    @GameTest(template = TEMPLATE_9)
+    public static void compactMultiblocksFormFromBlueprints(GameTestHelper helper) {
+        List<Block> compactControllers = List.of(
+                ERBlocks.BLAST_FURNACE_CONTROLLER.get(),
+                ERBlocks.DISTILLATION_TOWER_CONTROLLER.get(),
+                ERBlocks.CLEANROOM_CONTROLLER.get(),
+                ERBlocks.PETROCHEMICAL_CONTROLLER.get(),
+                ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get(),
+                ERBlocks.CONVERGENCE_CHAMBER_CONTROLLER.get(),
+                ERBlocks.CRYOGENIC_CONTROLLER.get(),
+                ERBlocks.PLASMA_SYNTHESIZER_CONTROLLER.get(),
+                ERBlocks.BIOREACTOR_CONTROLLER.get(),
+                ERBlocks.EXOTIC_FORGE_CONTROLLER.get(),
+                ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get()
+        );
+        for (Block controllerBlock : compactControllers) {
+            clearBox(helper, 9);
+            BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+            IMultiblockController ctrl = requireController(helper, anchor);
+            helper.assertTrue(ctrl.isFormed(), "Multiblock failed to form: " + ctrl.getMultiblockId());
+            helper.assertTrue(ctrl.getStructuralTier() != StructuralTier.NONE,
+                    "Formed multiblock should have a structural tier: " + ctrl.getMultiblockId());
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_15)
+    public static void fusionChamberFormsFromBlueprint(GameTestHelper helper) {
+        assertMegastructureForms(helper, ERBlocks.FUSION_CHAMBER_CONTROLLER.get(), StructuralTier.T7_SUPERCONDUCTING);
+    }
+
+    @GameTest(template = TEMPLATE_15)
+    public static void quantumStabilizerFormsFromBlueprint(GameTestHelper helper) {
+        assertMegastructureForms(helper, ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get(), StructuralTier.T9_DRACONIC);
+    }
+
+    @GameTest(template = TEMPLATE_15)
+    public static void particleAcceleratorFormsFromBlueprint(GameTestHelper helper) {
+        assertMegastructureForms(helper, ERBlocks.ACCELERATOR_CONTROLLER.get(), StructuralTier.T7_SUPERCONDUCTING);
+    }
+
+    @GameTest(template = TEMPLATE_15)
+    public static void entropyReverser13x13x13FormsAndDisassemblesCleanly(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.ENTROPY_REVERSER_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        IMultiblockController ctrl = requireController(helper, anchor);
+        helper.assertTrue(ctrl.isFormed(), "Entropy Reverser 13x13x13 should form");
+        helper.assertTrue(ctrl.getStructuralTier().meets(StructuralTier.T9_DRACONIC),
+                "Entropy Reverser tier too low: " + ctrl.getStructuralTier());
+
+        // Casser un casing doit déformer proprement la structure ; le replacer la reforme.
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        MultiblockBlueprint.Slot casingSlot = bp.slots().stream()
+                .filter(s -> !s.requireAir() && s.primaryState() != null
+                        && s.primaryState().is(ERBlocks.ENTROPIC_CASING.get()))
+                .findFirst()
+                .orElseThrow();
+        BlockPos casingPos = bp.toWorldPos(anchor, Direction.NORTH, casingSlot.x(), casingSlot.y(), casingSlot.z());
+
+        helper.setBlock(casingPos, Blocks.AIR);
+        ctrl.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertFalse(ctrl.isFormed(), "Entropy Reverser should unform when a casing is broken");
+
+        helper.setBlock(casingPos, ERBlocks.ENTROPIC_CASING.get().defaultBlockState());
+        ctrl.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(ctrl.isFormed(), "Entropy Reverser should re-form when the casing is restored");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void multiblocksFormInAllFourOrientations(GameTestHelper helper) {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            clearBox(helper, 9);
+            BlockPos anchor = buildFromBlueprint(helper, ERBlocks.PETROCHEMICAL_CONTROLLER.get(), facing);
+            IMultiblockController ctrl = requireController(helper, anchor);
+            helper.assertTrue(ctrl.isFormed(), "Petrochemical Complex failed to form facing " + facing);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void blastFurnaceReflectsStructuralTierUpgrades(GameTestHelper helper) {
+        BlockPos anchor = buildFromBlueprint(helper, ERBlocks.BLAST_FURNACE_CONTROLLER.get(), Direction.NORTH);
+        BlastFurnaceControllerBlockEntity bf = helper.getBlockEntity(anchor);
+        helper.assertTrue(bf.isFormed(), "Blast furnace should form with firebrick");
+        helper.assertTrue(bf.getStructuralTier() == StructuralTier.T1_STEEL,
+                "Expected T1_STEEL, got " + bf.getStructuralTier());
+
+        replaceWalls(helper, anchor, ERBlocks.BLAST_FURNACE_CONTROLLER.get(),
+                ERBlocks.FIREBRICK_CASING.get(), ERBlocks.REINFORCED_ALLOY_CASING.get());
+        bf.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(bf.isFormed() && bf.getStructuralTier() == StructuralTier.T3_REINFORCED,
+                "Expected T3_REINFORCED after upgrade, got " + bf.getStructuralTier());
+
+        replaceWalls(helper, anchor, ERBlocks.BLAST_FURNACE_CONTROLLER.get(),
+                ERBlocks.REINFORCED_ALLOY_CASING.get(), ERBlocks.CERAMIC_COMPOSITE_CASING.get());
+        bf.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(bf.isFormed() && bf.getStructuralTier() == StructuralTier.T5_CERAMIC,
+                "Expected T5_CERAMIC after upgrade, got " + bf.getStructuralTier());
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void multiblockNbtRoundTripAndDropContentsNeverDuplicate(GameTestHelper helper) {
+        BlockPos anchor = buildFromBlueprint(helper, ERBlocks.PETROCHEMICAL_CONTROLLER.get(), Direction.NORTH);
+        PetrochemicalComplexBlockEntity complex = helper.getBlockEntity(anchor);
+        helper.assertTrue(complex.isFormed(), "Complex should be formed");
+
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.INPUT_SLOT_0,
+                new ItemStack(ERItems.POLYMER_PELLET.get(), 12));
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT,
+                new ItemStack(ERItems.CATALYTIC_BED.get(), 1));
+        complex.getInputTanks().get(0).fill(
+                new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 3_500), IFluidHandler.FluidAction.EXECUTE);
+        complex.getUpgrades().tryInstall(UpgradeType.SPEED);
+        complex.getUpgrades().tryInstall(UpgradeType.EFFICIENCY);
+        complex.getUpgrades().tryInstall(UpgradeType.PARALLEL_T2);
+
+        // 1. Round-trip NBT complet (simulation sauvegarde / rechargement monde)
+        HolderLookup.Provider registries = helper.getLevel().registryAccess();
+        CompoundTag saved = complex.saveWithFullMetadata(registries);
+        PetrochemicalComplexBlockEntity reloaded = new PetrochemicalComplexBlockEntity(
+                helper.absolutePos(anchor), helper.getBlockState(anchor));
+        reloaded.loadWithComponents(saved, registries);
+
+        helper.assertTrue(reloaded.getInventory().getStackInSlot(PetrochemicalComplexBlockEntity.INPUT_SLOT_0).getCount() == 12,
+                "Input stack count lost across NBT reload");
+        helper.assertTrue(reloaded.getInventory().getStackInSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT).is(ERItems.CATALYTIC_BED.get()),
+                "Catalyst lost across NBT reload");
+        helper.assertTrue(reloaded.getInputTanks().get(0).getFluidAmount() == 3_500,
+                "Input fluid amount lost across NBT reload");
+        helper.assertTrue(reloaded.getUpgrades().speedCount() == 1
+                        && reloaded.getUpgrades().efficiencyCount() == 1
+                        && reloaded.getUpgrades().parallelTier() == 2,
+                "Upgrades lost across NBT reload");
+
+        // 2. dropContents doit vider l'inventaire et les upgrades : un 2e appel ne doit rien dupliquer
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        complex.dropContents(helper.getLevel(), absAnchor);
+        int droppedOnce = countDroppedItems(helper, absAnchor);
+        helper.assertTrue(droppedOnce == 12 + 1 + 3,
+                "Expected 16 total dropped items (12 pellets + 1 catalyst + 3 upgrades), got " + droppedOnce);
+
+        complex.dropContents(helper.getLevel(), absAnchor);
+        int droppedTwice = countDroppedItems(helper, absAnchor);
+        helper.assertTrue(droppedTwice == droppedOnce,
+                "Second dropContents duplicated items: before=" + droppedOnce + ", after=" + droppedTwice);
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void singleBlockMachineNbtAndDropAreLosslessAndIdempotent(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 2, 4);
+        helper.setBlock(pos, ERBlocks.MECHANICAL_PRESS.get().defaultBlockState()
+                .setValue(AbstractMachineBlock.FACING, Direction.NORTH));
+        MechanicalPressBlockEntity press = helper.getBlockEntity(pos);
+
+        press.getInventory().setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 8));
+        press.getUpgrades().tryInstall(UpgradeType.SPEED);
+        press.getUpgrades().tryInstall(UpgradeType.PARALLEL_T1);
+        int received = press.getEnergyStorage(null).receiveEnergy(4_000, false);
+        helper.assertTrue(received == 4_000, "Expected 4000 FE accepted, got " + received);
+
+        HolderLookup.Provider registries = helper.getLevel().registryAccess();
+        CompoundTag saved = press.saveWithFullMetadata(registries);
+        MechanicalPressBlockEntity reloaded = new MechanicalPressBlockEntity(
+                helper.absolutePos(pos), helper.getBlockState(pos));
+        reloaded.loadWithComponents(saved, registries);
+
+        helper.assertTrue(reloaded.getInventory().getStackInSlot(0).getCount() == 8, "Press input lost on reload");
+        helper.assertTrue(reloaded.getEnergyStorage(null).getEnergyStored() == 4_000, "Press energy lost on reload");
+        helper.assertTrue(reloaded.getUpgrades().speedCount() == 1 && reloaded.getUpgrades().parallelTier() == 1,
+                "Press upgrades lost on reload");
+
+        BlockPos absPos = helper.absolutePos(pos);
+        press.dropContents(helper.getLevel(), absPos);
+        int firstDrop = countDroppedItems(helper, absPos);
+        helper.assertTrue(firstDrop == 8 + 2, "Expected 10 dropped items, got " + firstDrop);
+        press.dropContents(helper.getLevel(), absPos);
+        int secondDrop = countDroppedItems(helper, absPos);
+        helper.assertTrue(secondDrop == firstDrop, "Press dropContents duplicated items on second call");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void redstonePortAcceptsAnyCasingSlotAndControlsPause(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.PETROCHEMICAL_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        PetrochemicalComplexBlockEntity complex = helper.getBlockEntity(anchor);
+        helper.assertTrue(complex.isFormed(), "Complex should form before adding Redstone Port");
+        StructuralTier tierBefore = complex.getStructuralTier();
+
+        // Remplace un revêtement latéral par un Port Redstone
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        MultiblockBlueprint.Slot wallSlot = bp.slots().stream()
+                .filter(s -> !s.requireAir() && s.primaryState() != null
+                        && s.primaryState().is(ERBlocks.INDUSTRIAL_STEEL_CASING.get())
+                        && s.y() == 1 && s.z() == 4)
+                .findFirst()
+                .orElseThrow();
+        BlockPos portPos = bp.toWorldPos(anchor, Direction.NORTH, wallSlot.x(), wallSlot.y(), wallSlot.z());
+        helper.setBlock(portPos, ERBlocks.REDSTONE_PORT.get().defaultBlockState());
+
+        complex.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(complex.isFormed(), "Complex must stay formed with Redstone Port on wall");
+        helper.assertTrue(complex.getStructuralTier() == tierBefore,
+                "Redstone Port must not downgrade structural tier");
+
+        RedstonePortBlockEntity rsPort = helper.getBlockEntity(portPos);
+        helper.assertFalse(rsPort.shouldPause(helper.getLevel()), "Unpowered PAUSE_ON_HIGH should not pause");
+
+        // Alimente le Port Redstone avec un bloc de redstone juste derrière
+        BlockPos redstoneBlockPos = portPos.south();
+        helper.setBlock(redstoneBlockPos, Blocks.REDSTONE_BLOCK.defaultBlockState());
+        helper.assertTrue(rsPort.shouldPause(helper.getLevel()), "Powered PAUSE_ON_HIGH should pause");
+
+        // En mode ACTIVE_ON_HIGH, alimenté ne doit plus mettre en pause
+        rsPort.cycleMode();
+        helper.assertFalse(rsPort.shouldPause(helper.getLevel()), "Powered ACTIVE_ON_HIGH should run");
+        helper.setBlock(redstoneBlockPos, Blocks.AIR);
+        helper.assertTrue(rsPort.shouldPause(helper.getLevel()), "Unpowered ACTIVE_ON_HIGH should pause");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void fluidPurgeDrainsControllerAndStructurePorts(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.PETROCHEMICAL_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        PetrochemicalComplexBlockEntity complex = helper.getBlockEntity(anchor);
+        helper.assertTrue(complex.isFormed(), "Complex should be formed");
+
+        complex.getInputTanks().get(0).fill(
+                new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 4_000), IFluidHandler.FluidAction.EXECUTE);
+        complex.getOutputTanks().get(0).fill(
+                new FluidStack(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 2_000), IFluidHandler.FluidAction.EXECUTE);
+
+        // Remplit aussi un port fluide de la structure
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        MultiblockBlueprint.Slot fluidPortSlot = bp.slots().stream()
+                .filter(s -> s.primaryState() != null && s.primaryState().is(ERBlocks.FLUID_INPUT_PORT.get()))
+                .findFirst()
+                .orElseThrow();
+        BlockPos fpPos = bp.toWorldPos(anchor, Direction.NORTH, fluidPortSlot.x(), fluidPortSlot.y(), fluidPortSlot.z());
+        FluidPortBlockEntity fp = helper.getBlockEntity(fpPos);
+        fp.getInternalTank().fill(
+                new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 3_000), IFluidHandler.FluidAction.EXECUTE);
+
+        complex.purgeAllFluids();
+        helper.assertTrue(complex.getInputTanks().get(0).isEmpty(), "Controller input tank should be empty after purge");
+        helper.assertTrue(complex.getOutputTanks().get(0).isEmpty(), "Controller output tank should be empty after purge");
+        helper.assertTrue(fp.getInternalTank().isEmpty(), "Structure fluid port tank should be empty after purge");
+
+        // Vérifie aussi la persistance du mode Démontage du Constructeur
+        ItemStack builder = new ItemStack(ERItems.MULTIBLOCK_BUILDER.get());
+        helper.assertFalse(MultiblockBuilderItem.isDismantleMode(builder), "Builder should default to Build mode");
+        MultiblockBuilderItem.setDismantleMode(builder, true);
+        helper.assertTrue(MultiblockBuilderItem.isDismantleMode(builder), "Builder should toggle to Dismantle mode");
+        helper.succeed();
+    }
+
+    private static void assertMegastructureForms(GameTestHelper helper, Block controllerBlock, StructuralTier minTier) {
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        IMultiblockController ctrl = requireController(helper, anchor);
+        helper.assertTrue(ctrl.isFormed(), "Megastructure failed to form: " + ctrl.getMultiblockId());
+        helper.assertTrue(ctrl.getStructuralTier().meets(minTier),
+                ctrl.getMultiblockId() + " tier expected >= " + minTier + " but was " + ctrl.getStructuralTier());
+        helper.succeed();
+    }
+
+    private static BlockPos buildFromBlueprint(GameTestHelper helper, Block controllerBlock, Direction facing) {
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock)
+                .orElseThrow(() -> new IllegalStateException("Missing blueprint for " + controllerBlock));
+
+        // Calcule automatiquement le décalage pour que toute la structure reste dans [1..size-2]
+        int minX = 0;
+        int minY = 0;
+        int minZ = 0;
+        for (MultiblockBlueprint.Slot slot : bp.slots()) {
+            BlockPos rel = bp.toWorldPos(BlockPos.ZERO, facing, slot.x(), slot.y(), slot.z());
+            minX = Math.min(minX, rel.getX());
+            minY = Math.min(minY, rel.getY());
+            minZ = Math.min(minZ, rel.getZ());
+        }
+        BlockPos anchor = new BlockPos(1 - minX, 1 - minY, 1 - minZ);
+
+        BlockState ctrlState = controllerBlock.defaultBlockState();
+        if (ctrlState.hasProperty(AbstractMachineBlock.FACING)) {
+            ctrlState = ctrlState.setValue(AbstractMachineBlock.FACING, facing);
+        }
+        helper.setBlock(anchor, ctrlState);
+
+        for (MultiblockBlueprint.Slot slot : bp.slots()) {
+            BlockPos pos = bp.toWorldPos(anchor, facing, slot.x(), slot.y(), slot.z());
+            if (slot.requireAir()) {
+                helper.setBlock(pos, Blocks.AIR);
+            } else if (slot.primaryState() != null) {
+                helper.setBlock(pos, MultiblockBlueprint.rotateFromSouth(slot.primaryState(), facing));
+            }
+        }
+
+        IMultiblockController ctrl = requireController(helper, anchor);
+        ctrl.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        return anchor;
+    }
+
+    private static void replaceWalls(
+            GameTestHelper helper,
+            BlockPos anchor,
+            Block controllerBlock,
+            Block fromBlock,
+            Block toBlock
+    ) {
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        for (MultiblockBlueprint.Slot slot : bp.slots()) {
+            BlockPos pos = bp.toWorldPos(anchor, Direction.NORTH, slot.x(), slot.y(), slot.z());
+            if (helper.getBlockState(pos).is(fromBlock)) {
+                helper.setBlock(pos, toBlock.defaultBlockState());
+            }
+        }
+    }
+
+    private static IMultiblockController requireController(GameTestHelper helper, BlockPos anchor) {
+        if (helper.getBlockEntity(anchor) instanceof IMultiblockController ctrl) {
+            return ctrl;
+        }
+        throw new AssertionError("Expected IMultiblockController at " + anchor);
+    }
+
+    private static void clearBox(GameTestHelper helper, int size) {
+        for (int y = 0; y < size; y++) {
+            for (int z = 0; z < size; z++) {
+                for (int x = 0; x < size; x++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+                }
+            }
+        }
+    }
+
+    private static int countDroppedItems(GameTestHelper helper, BlockPos absCenter) {
+        AABB box = new AABB(absCenter).inflate(4.0);
+        return helper.getLevel().getEntities(EntityType.ITEM, box, e -> true).stream()
+                .mapToInt(e -> e.getItem().getCount())
+                .sum();
+    }
+}

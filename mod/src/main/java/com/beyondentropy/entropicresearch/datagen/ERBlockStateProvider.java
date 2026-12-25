@@ -80,6 +80,7 @@ public final class ERBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ERBlocks.FLUID_INPUT_PORT.get(), cubeAll(ERBlocks.FLUID_INPUT_PORT.get()));
         simpleBlockWithItem(ERBlocks.FLUID_OUTPUT_PORT.get(), cubeAll(ERBlocks.FLUID_OUTPUT_PORT.get()));
         simpleBlockWithItem(ERBlocks.ENERGY_INPUT_PORT.get(), cubeAll(ERBlocks.ENERGY_INPUT_PORT.get()));
+        simpleBlockWithItem(ERBlocks.REDSTONE_PORT.get(), cubeAll(ERBlocks.REDSTONE_PORT.get()));
 
         // Machines orientables avec état working (off / on)
         registerWorkingMachine(

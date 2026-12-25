@@ -13,7 +13,10 @@ import com.beyondentropy.entropicresearch.machine.upgrade.IUpgradeableMachine;
 import com.beyondentropy.entropicresearch.machine.washer.FluidWasherBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControllerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
+import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
 import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
+import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlock;
+import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlockEntity;
 import com.beyondentropy.entropicresearch.research.ERResearches;
 import com.beyondentropy.entropicresearch.research.ResearchBenchBlock;
 import com.beyondentropy.entropicresearch.research.ResearchBenchBlockEntity;
@@ -56,6 +59,7 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, WaterPumpBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ResearchBenchBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, EntropicSieveBlockEntity.class);
+        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, RedstonePortBlockEntity.class);
     }
 
     @Override
@@ -63,6 +67,7 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, AbstractMachineBlock.class);
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, ResearchBenchBlock.class);
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, EntropicSieveBlock.class);
+        registration.registerBlockComponent(MachineComponentProvider.INSTANCE, RedstonePortBlock.class);
     }
 
     private enum MachineDataProvider implements IServerDataProvider<BlockAccessor> {
@@ -114,6 +119,10 @@ public final class ERJadePlugin implements IWailaPlugin {
                 tag.putInt("er_state", sieve.getMachineState().ordinal());
                 tag.putInt("er_progress", sieve.getProgress());
                 tag.putInt("er_max_progress", sieve.getMaxProgress());
+            } else if (be instanceof RedstonePortBlockEntity rsPort) {
+                tag.putInt("er_rs_mode", rsPort.getMode().ordinal());
+                tag.putBoolean("er_rs_powered", accessor.getLevel() != null && rsPort.isPowered(accessor.getLevel()));
+                tag.putInt("er_rs_comp", rsPort.getComparatorSignal());
             }
             if (be instanceof IUpgradeableMachine upgradeable) {
                 upgradeable.getUpgrades().appendJadeData(tag);
@@ -199,12 +208,32 @@ public final class ERJadePlugin implements IWailaPlugin {
                 ChatFormatting color = switch (state) {
                     case WORKING -> ChatFormatting.GREEN;
                     case BLOCKED_OUTPUT -> ChatFormatting.GOLD;
-                    case NO_ENERGY -> ChatFormatting.RED;
+                    case NO_ENERGY, PAUSED -> ChatFormatting.RED;
                     case BOOTING -> ChatFormatting.AQUA;
                     case IDLE -> ChatFormatting.GRAY;
                 };
                 tooltip.add(Component.translatable("jade.entropic_research.status",
                         Component.translatable(state.translationKey())).withStyle(color));
+            }
+
+            if (data.contains("er_rs_mode")) {
+                RedstonePortBlockEntity.RedstoneMode mode = RedstonePortBlockEntity.RedstoneMode.byOrdinal(data.getInt("er_rs_mode"));
+                boolean powered = data.getBoolean("er_rs_powered");
+                tooltip.add(Component.translatable(mode.jadeKey())
+                        .withStyle(mode == RedstonePortBlockEntity.RedstoneMode.ACTIVE_ON_HIGH ? ChatFormatting.GREEN : ChatFormatting.RED));
+                tooltip.add(Component.translatable(
+                        powered ? "jade.entropic_research.redstone_signal_on" : "jade.entropic_research.redstone_signal_off",
+                        data.getInt("er_rs_comp")
+                ).withStyle(powered ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
+            }
+
+            if (data.contains("er_diagnosis")) {
+                MachineDiagnosis diagnosis = MachineDiagnosis.load(
+                        data, "er_diagnosis", accessor.getLevel().registryAccess());
+                if (diagnosis != null) {
+                    diagnosis.problems().forEach(problem ->
+                            tooltip.add(problem.detail().copy().withStyle(ChatFormatting.GOLD)));
+                }
             }
 
             if (data.contains("er_boot_pct")) {

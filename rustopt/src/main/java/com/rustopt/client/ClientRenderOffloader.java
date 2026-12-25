@@ -4,6 +4,7 @@ import com.rustopt.RustOptConfig;
 import com.rustopt.RustOptMod;
 import com.rustopt.nativebridge.AlignedNativeBuffer;
 import com.rustopt.nativebridge.NativeBridge;
+import com.rustopt.sim.AdaptiveGovernor;
 import it.unimi.dsi.fastutil.ints.Int2ByteOpenHashMap;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -52,6 +53,7 @@ public final class ClientRenderOffloader {
     private static AlignedNativeBuffer planesBuf;
     private static AlignedNativeBuffer outMaskBuf;
 
+    private static Entity[] stagedEntities = new Entity[INITIAL_ENTITY_CAPACITY];
     private static int[] stagedEntityIds = new int[INITIAL_ENTITY_CAPACITY];
     private static final Int2ByteOpenHashMap entityVisibilityMask = new Int2ByteOpenHashMap(INITIAL_ENTITY_CAPACITY);
 
@@ -139,14 +141,17 @@ public final class ClientRenderOffloader {
         clipMatrix.set(projectionMatrix).mul(frustumMatrix);
         extractNormalizedFrustumPlanes(clipMatrix, cachedPlanes);
 
-        // Snapshot all client entities for parallel Rust SIMD culling.
+        // Snapshot all client entities in a single pass for parallel Rust SIMD culling.
         if (!RustOptConfig.CLIENT_ENTITY_CULLING.get()) {
             return;
         }
 
         int count = 0;
-        for (Entity ignored : level.entitiesForRendering()) {
-            count++;
+        for (Entity entity : level.entitiesForRendering()) {
+            if (count >= stagedEntities.length) {
+                stagedEntities = Arrays.copyOf(stagedEntities, stagedEntities.length * 2);
+            }
+            stagedEntities[count++] = entity;
         }
         frameTotalEntities = count;
         if (count == 0) {
@@ -158,7 +163,7 @@ public final class ClientRenderOffloader {
         float shadowMaxDist = RustOptConfig.CLIENT_SHADOW_MAX_DIST.get().floatValue();
         float minAngular = RustOptConfig.CLIENT_MIN_ANGULAR_SIZE.get().floatValue();
         float closeProtect = RustOptConfig.CLIENT_CLOSE_PROTECT_DIST.get().floatValue();
-        int maxPerCell = RustOptConfig.CLIENT_MAX_ENTITIES_PER_CELL.get();
+        int maxPerCell = AdaptiveGovernor.effectiveMaxEntitiesPerCell(RustOptConfig.CLIENT_MAX_ENTITIES_PER_CELL.get());
         float cellSize = (maxPerCell > 0) ? 2.0f : 0.0f;
 
         if (RustOptMod.isNativeReady()) {
@@ -173,11 +178,9 @@ public final class ClientRenderOffloader {
             FloatBuffer rad = radiusBuf.floats();
             IntBuffer flg = flagsBuf.ints();
 
-            int idx = 0;
-            for (Entity entity : level.entitiesForRendering()) {
-                if (idx >= count) {
-                    break;
-                }
+            for (int idx = 0; idx < count; idx++) {
+                Entity entity = stagedEntities[idx];
+                stagedEntities[idx] = null;
                 AABB box = entity.getBoundingBox();
                 double cx = (box.minX + box.maxX) * 0.5;
                 double cy = (box.minY + box.maxY) * 0.5;
@@ -201,7 +204,6 @@ public final class ClientRenderOffloader {
                 rad.put(idx, boundingRadius);
                 flg.put(idx, flags);
                 stagedEntityIds[idx] = entity.getId();
-                idx++;
             }
 
             FloatBuffer pl = planesBuf.floats();
@@ -211,7 +213,7 @@ public final class ClientRenderOffloader {
 
             long cullStart = System.nanoTime();
             long packedStats = NativeBridge.cullRenderBatch(
-                    idx,
+                    count,
                     posXBuf.getAddress(),
                     posYBuf.getAddress(),
                     posZBuf.getAddress(),
@@ -237,11 +239,13 @@ public final class ClientRenderOffloader {
                 frameCulledShadows = (int) (packedStats & 0xFFFF_FFFFL);
 
                 IntBuffer outMask = outMaskBuf.ints();
-                for (int i = 0; i < idx; i++) {
+                for (int i = 0; i < count; i++) {
                     entityVisibilityMask.put(stagedEntityIds[i], (byte) outMask.get(i));
                 }
                 entityMaskValid = true;
             }
+        } else {
+            Arrays.fill(stagedEntities, 0, count, null);
         }
     }
 
@@ -263,6 +267,11 @@ public final class ClientRenderOffloader {
             frameRingCount++;
         }
         totalFrames++;
+
+        double avgMs = averageMillis(frameDeltaNsRing, frameRingCount);
+        if (avgMs > 0.001) {
+            AdaptiveGovernor.onClientFrame(1000.0 / avgMs);
+        }
     }
 
     /**
@@ -389,7 +398,7 @@ public final class ClientRenderOffloader {
             }
         }
 
-        int maxPerFrame = RustOptConfig.CLIENT_MAX_PARTICLES_PER_FRAME.get();
+        int maxPerFrame = AdaptiveGovernor.effectiveMaxParticles(RustOptConfig.CLIENT_MAX_PARTICLES_PER_FRAME.get());
         if (maxPerFrame > 0 && frameRenderedParticles >= maxPerFrame) {
             frameCulledParticles++;
             return false;
@@ -400,7 +409,7 @@ public final class ClientRenderOffloader {
         double rz = pz - mainCamZ;
         double distSq = rx * rx + ry * ry + rz * rz;
 
-        double maxDist = RustOptConfig.CLIENT_PARTICLE_MAX_DIST.get();
+        double maxDist = AdaptiveGovernor.effectiveParticleMaxDist(RustOptConfig.CLIENT_PARTICLE_MAX_DIST.get());
         if (distSq > maxDist * maxDist) {
             frameCulledParticles++;
             return false;
@@ -419,6 +428,7 @@ public final class ClientRenderOffloader {
         inMainRenderLevel = false;
         entityMaskValid = false;
         entityVisibilityMask.clear();
+        Arrays.fill(stagedEntities, null);
 
         releaseBuffer(posXBuf); posXBuf = null;
         releaseBuffer(posYBuf); posYBuf = null;

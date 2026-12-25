@@ -11,6 +11,8 @@ Valide l'intégrité du modpack Beyond Entropy (Phase A.5) :
 import collections
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -337,12 +339,617 @@ def validate_generated_recipes_self_cycles() -> None:
     print(f"[OK] Generated ER recipe graph checked ({len(producers)} produced items, 0 unbootstrapped self-cycles)")
 
 
+# ==============================================================================
+# Graphe complet d'accessibilité (recettes générées + KubeJS + multiblocks + quêtes)
+# ==============================================================================
+
+CASING_TIERS: dict[str, int] = {
+    "entropic_research:firebrick_casing": 1,
+    "entropic_research:industrial_steel_casing": 2,
+    "entropic_research:reinforced_alloy_casing": 2,
+    "entropic_research:cleanroom_casing": 3,
+    "entropic_research:ceramic_composite_casing": 3,
+    "entropic_research:arcane_casing": 3,
+    "entropic_research:shielded_casing": 4,
+    "entropic_research:superconducting_casing": 4,
+    "entropic_research:draconic_casing": 5,
+    "entropic_research:entropic_casing": 6,
+}
+
+# Pour chaque type de recette Entropic Research :
+# (blocs obligatoires [contrôleur, cœur, ...], casings acceptés pour satisfaire min_tier)
+RECIPE_TYPE_MACHINES: dict[str, tuple[list[str], list[str]]] = {
+    "entropic_research:sieving": (["entropic_research:entropic_sieve"], []),
+    "entropic_research:crushing": (["entropic_research:crusher"], []),
+    "entropic_research:mechanical_pressing": (["entropic_research:mechanical_press"], []),
+    "entropic_research:fluid_washing": (["entropic_research:fluid_washer"], []),
+    "entropic_research:circuit_assembly": (["entropic_research:circuit_assembler"], []),
+    "entropic_research:chemical_reaction": (["entropic_research:chemical_reactor"], []),
+    "entropic_research:dna_sequencing": (["entropic_research:dna_sequencer"], []),
+    "entropic_research:blast_furnace": (
+        ["entropic_research:blast_furnace_controller"],
+        [
+            "entropic_research:firebrick_casing",
+            "entropic_research:reinforced_alloy_casing",
+            "entropic_research:ceramic_composite_casing",
+        ],
+    ),
+    "entropic_research:distillation": (
+        ["entropic_research:distillation_tower_controller"],
+        ["entropic_research:industrial_steel_casing"],
+    ),
+    "entropic_research:cleanroom_fabrication": (
+        ["entropic_research:cleanroom_controller"],
+        ["entropic_research:cleanroom_casing"],
+    ),
+    "entropic_research:petrochemical_processing": (
+        ["entropic_research:petrochemical_controller", "entropic_research:petrochemical_core"],
+        [
+            "entropic_research:industrial_steel_casing",
+            "entropic_research:reinforced_alloy_casing",
+            "entropic_research:ceramic_composite_casing",
+            "entropic_research:superconducting_casing",
+        ],
+    ),
+    "entropic_research:photolithography": (
+        ["entropic_research:photolithography_controller", "entropic_research:photolithography_core"],
+        [
+            "entropic_research:cleanroom_casing",
+            "entropic_research:ceramic_composite_casing",
+            "entropic_research:superconducting_casing",
+            "entropic_research:draconic_casing",
+            "entropic_research:entropic_casing",
+        ],
+    ),
+    "entropic_research:arcane_convergence": (
+        ["entropic_research:convergence_chamber_controller", "entropic_research:arcane_focus_core"],
+        ["entropic_research:arcane_casing"],
+    ),
+    "entropic_research:cryogenic_processing": (
+        ["entropic_research:cryogenic_controller", "entropic_research:cryogenic_core"],
+        [
+            "entropic_research:ceramic_composite_casing",
+            "entropic_research:superconducting_casing",
+            "entropic_research:draconic_casing",
+            "entropic_research:entropic_casing",
+        ],
+    ),
+    "entropic_research:high_energy_synthesis": (
+        ["entropic_research:plasma_synthesizer_controller", "entropic_research:plasma_containment_core"],
+        ["entropic_research:shielded_casing"],
+    ),
+    "entropic_research:bioreactor_processing": (
+        ["entropic_research:bioreactor_controller", "entropic_research:bioreactor_core"],
+        [
+            "entropic_research:arcane_casing",
+            "entropic_research:ceramic_composite_casing",
+            "entropic_research:superconducting_casing",
+            "entropic_research:draconic_casing",
+        ],
+    ),
+    "entropic_research:particle_acceleration": (
+        ["entropic_research:accelerator_controller", "entropic_research:accelerator_core"],
+        [
+            "entropic_research:superconducting_casing",
+            "entropic_research:draconic_casing",
+            "entropic_research:entropic_casing",
+        ],
+    ),
+    "entropic_research:exotic_forging": (
+        ["entropic_research:exotic_forge_controller", "entropic_research:exotic_forge_core"],
+        [
+            "entropic_research:superconducting_casing",
+            "entropic_research:draconic_casing",
+            "entropic_research:entropic_casing",
+        ],
+    ),
+    "entropic_research:quantum_stabilization": (
+        ["entropic_research:quantum_stabilizer_controller", "entropic_research:quantum_stabilizer_core"],
+        ["entropic_research:draconic_casing", "entropic_research:entropic_casing"],
+    ),
+    "entropic_research:entropy_reversal": (
+        [
+            "entropic_research:entropy_reverser_controller",
+            "entropic_research:singularity_stabilizer_core",
+            "entropic_research:draconic_casing",
+        ],
+        ["entropic_research:entropic_casing"],
+    ),
+}
+
+# Recettes de minerais bruts overworld absentes en Skyblock (l'étain vient du Tamis entropique)
+SKYBLOCK_WORLDGEN_ONLY_RECIPES: set[str] = {
+    "entropic_research:smelting/tin_ingot_from_ore",
+    "entropic_research:smelting/tin_ingot_from_deepslate_ore",
+    "entropic_research:blasting/tin_ingot_from_ore",
+    "entropic_research:blasting/tin_ingot_from_deepslate_ore",
+}
+
+KUBEJS_EXTRACTOR_JS = r"""
+const fs = require('fs');
+const vm = require('vm');
+const files = JSON.parse(process.argv[1]);
+const removed = [];
+const added = [];
+const replaceInputs = [];
+const replaceOutputs = [];
+
+function stripCount(s) {
+  if (typeof s !== 'string') return s;
+  const m = s.match(/^\s*\d+x\s+(.+)$/);
+  return m ? m[1].trim() : s.trim();
+}
+
+function makeChain(rec) {
+  const obj = {
+    id(v) { rec.id = v; return obj; },
+    replaceIngredient() { return obj; },
+    damageIngredient() { return obj; },
+    keepIngredient() { return obj; },
+  };
+  return obj;
+}
+
+const event = {
+  remove(filter) { removed.push(filter); },
+  replaceInput(filter, from, to) { replaceInputs.push({ filter, from: stripCount(from), to: stripCount(to) }); },
+  replaceOutput(filter, from, to) { replaceOutputs.push({ filter, from: stripCount(from), to: stripCount(to) }); },
+  shaped(output, pattern, key) {
+    const rec = {
+      kind: 'shaped',
+      type: 'minecraft:crafting_shaped',
+      id: null,
+      outputs: [stripCount(output)],
+      inputs: Object.values(key || {}).map(stripCount),
+    };
+    added.push(rec);
+    return makeChain(rec);
+  },
+  shapeless(output, inputs) {
+    const rec = {
+      kind: 'shapeless',
+      type: 'minecraft:crafting_shapeless',
+      id: null,
+      outputs: [stripCount(output)],
+      inputs: (inputs || []).map(stripCount),
+    };
+    added.push(rec);
+    return makeChain(rec);
+  },
+  smelting(output, input) {
+    const rec = {
+      kind: 'smelting',
+      type: 'minecraft:smelting',
+      id: null,
+      outputs: [stripCount(output)],
+      inputs: [stripCount(input)],
+    };
+    added.push(rec);
+    return makeChain(rec);
+  },
+  blasting(output, input) {
+    const rec = {
+      kind: 'blasting',
+      type: 'minecraft:blasting',
+      id: null,
+      outputs: [stripCount(output)],
+      inputs: [stripCount(input)],
+    };
+    added.push(rec);
+    return makeChain(rec);
+  },
+  custom(raw) {
+    const rec = { kind: 'custom', type: raw && raw.type ? raw.type : 'unknown', id: null, raw };
+    added.push(rec);
+    return makeChain(rec);
+  },
+};
+
+const handlers = [];
+const sandbox = {
+  ServerEvents: { recipes(fn) { handlers.push(fn); } },
+  Platform: { isLoaded() { return true; } },
+  Item: { exists() { return true; } },
+  console: { info() {}, log() {}, warn() {}, error() {} },
+};
+
+for (const f of files) {
+  const code = fs.readFileSync(f, 'utf8');
+  vm.runInNewContext(code, sandbox, { filename: f });
+}
+for (const fn of handlers) {
+  fn(event);
+}
+process.stdout.write(JSON.stringify({ removed, added, replaceInputs, replaceOutputs }));
+"""
+
+
+def _extract_ingredient_tokens(obj: object) -> list[str]:
+    """Extrait les tokens ('item_id' ou '#tag_id') d'un ingrédient JSON (simple ou liste)."""
+    tokens: list[str] = []
+    if isinstance(obj, str):
+        tokens.append(obj)
+    elif isinstance(obj, list):
+        for entry in obj:
+            tokens.extend(_extract_ingredient_tokens(entry))
+    elif isinstance(obj, dict):
+        if "ingredient" in obj:
+            tokens.extend(_extract_ingredient_tokens(obj["ingredient"]))
+        elif "item" in obj and isinstance(obj["item"], str):
+            tokens.append(obj["item"])
+        elif "tag" in obj and isinstance(obj["tag"], str):
+            tokens.append("#" + obj["tag"].lstrip("#"))
+        elif "id" in obj and isinstance(obj["id"], str):
+            tokens.append(obj["id"])
+    return tokens
+
+
+def _extract_fluid_tokens(obj: object) -> list[str]:
+    tokens: list[str] = []
+    if isinstance(obj, list):
+        for entry in obj:
+            tokens.extend(_extract_fluid_tokens(entry))
+    elif isinstance(obj, dict):
+        if "id" in obj and isinstance(obj["id"], str):
+            tokens.append("fluid:" + obj["id"])
+        elif "fluid" in obj and isinstance(obj["fluid"], str):
+            tokens.append("fluid:" + obj["fluid"])
+        elif "tag" in obj and isinstance(obj["tag"], str):
+            tokens.append("#fluid:" + obj["tag"].lstrip("#"))
+    return tokens
+
+
+def _parse_recipe_json(rec_id: str, data: dict) -> dict:
+    rec_type = data.get("type", "unknown")
+    item_inputs: list[list[str]] = []  # chaque entrée = liste d'alternatives (OR), toutes les entrées = AND
+    fluid_inputs: list[list[str]] = []
+    outputs: set[str] = set()
+    fluid_outputs: set[str] = set()
+
+    # Entrées items (tous formats : ER, vanilla crafting/smelting, Avaritia, Draconic, Mekanism, Botania, Ars...)
+    for entry in data.get("inputs", []):
+        toks = _extract_ingredient_tokens(entry)
+        if toks:
+            item_inputs.append(toks)
+    for key in ("ingredient", "input", "catalyst"):
+        if key in data and data[key] is not None:
+            if key == "catalyst" and isinstance(data[key], dict) and "ingredient" in data[key]:
+                toks = _extract_ingredient_tokens(data[key]["ingredient"])
+            else:
+                toks = _extract_ingredient_tokens(data[key])
+            if toks:
+                item_inputs.append(toks)
+    for entry in data.get("ingredients", []):
+        toks = _extract_ingredient_tokens(entry)
+        if toks:
+            item_inputs.append(toks)
+    if isinstance(data.get("key"), dict):
+        for val in data["key"].values():
+            toks = _extract_ingredient_tokens(val)
+            if toks:
+                item_inputs.append(toks)
+    if isinstance(data.get("pedestalItems"), list):
+        for entry in data["pedestalItems"]:
+            toks = _extract_ingredient_tokens(entry)
+            if toks:
+                item_inputs.append(toks)
+    if isinstance(data.get("reagent"), dict):
+        toks = _extract_ingredient_tokens(data["reagent"])
+        if toks:
+            item_inputs.append(toks)
+
+    # Entrées fluides
+    for key in ("fluid_input", "fluid_inputs"):
+        if key in data and data[key] is not None:
+            entries = data[key] if isinstance(data[key], list) else [data[key]]
+            for entry in entries:
+                ftoks = _extract_fluid_tokens(entry)
+                if ftoks:
+                    fluid_inputs.append(ftoks)
+
+    # Sorties items
+    for key in ("result", "output"):
+        val = data.get(key)
+        if isinstance(val, str):
+            outputs.add(val)
+        elif isinstance(val, dict):
+            if isinstance(val.get("id"), str):
+                outputs.add(val["id"])
+            elif isinstance(val.get("item"), str):
+                outputs.add(val["item"])
+    for entry in data.get("outputs", []):
+        if isinstance(entry, dict):
+            it = entry.get("item")
+            if isinstance(it, dict) and isinstance(it.get("id"), str):
+                outputs.add(it["id"])
+            elif isinstance(it, str):
+                outputs.add(it)
+            elif isinstance(entry.get("id"), str):
+                outputs.add(entry["id"])
+
+    # Sorties fluides
+    for key in ("fluid_output", "fluid_outputs"):
+        if key in data and data[key] is not None:
+            entries = data[key] if isinstance(data[key], list) else [data[key]]
+            for entry in entries:
+                if isinstance(entry, dict):
+                    if isinstance(entry.get("id"), str):
+                        fluid_outputs.add("fluid:" + entry["id"])
+                    elif isinstance(entry.get("fluid"), str):
+                        fluid_outputs.add("fluid:" + entry["fluid"])
+
+    return {
+        "id": rec_id,
+        "type": rec_type,
+        "item_inputs": item_inputs,
+        "fluid_inputs": fluid_inputs,
+        "outputs": outputs,
+        "fluid_outputs": fluid_outputs,
+        "min_tier": int(data.get("min_tier", 0) or 0),
+    }
+
+
+def _load_generated_tags() -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """Charge les tags items et fluides générés par entropic_research."""
+    item_tags: dict[str, set[str]] = collections.defaultdict(set)
+    fluid_tags: dict[str, set[str]] = collections.defaultdict(set)
+    data_root = REPO_ROOT / "mod/src/generated/resources/data"
+    if not data_root.exists():
+        return item_tags, fluid_tags
+
+    for ns_dir in data_root.iterdir():
+        if not ns_dir.is_dir():
+            continue
+        ns = ns_dir.name
+        for kind, target_map, prefix in (
+            ("item", item_tags, ""),
+            ("fluid", fluid_tags, "fluid:"),
+        ):
+            tdir = ns_dir / "tags" / kind
+            if not tdir.exists():
+                continue
+            for tf in tdir.rglob("*.json"):
+                tag_name = f"{ns}:{tf.relative_to(tdir).with_suffix('').as_posix()}"
+                values = json.loads(tf.read_text(encoding="utf-8")).get("values", [])
+                for v in values:
+                    val = v["id"] if isinstance(v, dict) else v
+                    if isinstance(val, str) and not val.startswith("#"):
+                        target_map[tag_name].add(prefix + val)
+    return item_tags, fluid_tags
+
+
+def _load_fluid_bucket_map() -> dict[str, str]:
+    """Parse ERFluids.java pour associer chaque fluide ('fluid:entropic_research:...') à son seau."""
+    src = (REPO_ROOT / "mod/src/main/java/com/beyondentropy/entropicresearch/fluid/ERFluids.java").read_text(encoding="utf-8")
+    source_to_fluid: dict[str, str] = {}
+    for m in re.finditer(r'DeferredHolder<Fluid,\s*FlowingFluid>\s+([A-Z0-9_]+)\s*=\s*FLUIDS\.register\(\s*"([a-z0-9_]+)"', src):
+        source_to_fluid[m.group(1)] = f"fluid:entropic_research:{m.group(2)}"
+    fluid_to_bucket: dict[str, str] = {}
+    for m in re.finditer(
+        r'ERItems\.ITEMS\.register\(\s*"([a-z0-9_]+)"\s*,\s*\(\)\s*->\s*new\s+BucketItem\(\s*([A-Z0-9_]+)\.get\(\)',
+        src,
+        re.S,
+    ):
+        bucket_id = f"entropic_research:{m.group(1)}"
+        fl_id = source_to_fluid.get(m.group(2))
+        if fl_id:
+            fluid_to_bucket[fl_id] = bucket_id
+    return fluid_to_bucket
+
+
+def _load_casing_tiers() -> dict[str, int]:
+    """Parse StructuralTier.java pour rester synchronisé avec les grades réels du mod."""
+    src = (REPO_ROOT / "mod/src/main/java/com/beyondentropy/entropicresearch/multiblock/StructuralTier.java").read_text(encoding="utf-8")
+    tier_levels: dict[str, int] = {}
+    for m in re.finditer(r'([A-Z0-9_]+)\((\d+),\s*"[^"]+"', src):
+        tier_levels[m.group(1)] = int(m.group(2))
+    tiers: dict[str, int] = {}
+    for m in re.finditer(r'BLOCK_TIERS\.put\(ERBlocks\.([A-Z0-9_]+)\.get\(\),\s*([A-Z0-9_]+)\)', src):
+        block_id = f"entropic_research:{m.group(1).lower()}"
+        if m.group(2) in tier_levels:
+            tiers[block_id] = tier_levels[m.group(2)]
+    return tiers or CASING_TIERS
+
+
+def _collect_quest_er_items() -> set[str]:
+    """Collecte tous les IDs entropic_research:* exigés par des tâches FTB Quests."""
+    items: set[str] = set()
+    quest_dir = REPO_ROOT / "pack/config/ftbquests/quests/chapters"
+    for qf in sorted(quest_dir.glob("*.snbt")):
+        txt = qf.read_text(encoding="utf-8")
+        for m in re.finditer(r'item:\s*\{[^}]*id:\s*"(entropic_research:[a-z0-9_]+)"', txt):
+            items.add(m.group(1))
+        for m in re.finditer(r'item:\s*"(entropic_research:[a-z0-9_]+)"', txt):
+            items.add(m.group(1))
+    return items
+
+
+def validate_recipe_reachability() -> None:
+    """Calcule le point fixe d'accessibilité complet (recettes générées + KubeJS + multiblocks + quêtes)."""
+    node_bin = shutil.which("node")
+    assert node_bin, "Node.js is required to evaluate KubeJS scripts for recipe reachability"
+
+    gen_dir = REPO_ROOT / "mod/src/generated/resources/data/entropic_research/recipe"
+    assert gen_dir.exists(), f"Missing generated recipe directory: {gen_dir}"
+
+    js_files = [str(p) for p in sorted((REPO_ROOT / "pack/kubejs/server_scripts").glob("*.js"))]
+    proc = subprocess.run(
+        [node_bin, "-e", KUBEJS_EXTRACTOR_JS, json.dumps(js_files)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    kjs = json.loads(proc.stdout)
+
+    # 1. Charger les recettes générées
+    recipes: list[dict] = []
+    for rp in sorted(gen_dir.rglob("*.json")):
+        rec_id = f"entropic_research:{rp.relative_to(gen_dir).with_suffix('').as_posix()}"
+        recipes.append(_parse_recipe_json(rec_id, json.loads(rp.read_text(encoding="utf-8"))))
+
+    # 2. Appliquer event.remove(...) sur les recettes générées
+    def matches_filter(rec: dict, flt: dict) -> bool:
+        if not isinstance(flt, dict):
+            return False
+        if "id" in flt and rec["id"] != flt["id"]:
+            return False
+        if "output" in flt and flt["output"] not in rec["outputs"]:
+            return False
+        if "type" in flt and rec["type"] != flt["type"]:
+            return False
+        if "mod" in flt and not rec["id"].startswith(flt["mod"] + ":"):
+            return False
+        return any(k in flt for k in ("id", "output", "type", "mod"))
+
+    removed_filters = kjs["removed"]
+    recipes = [r for r in recipes if not any(matches_filter(r, f) for f in removed_filters)]
+
+    # 3. Appliquer event.replaceInput / replaceOutput
+    for rep in kjs["replaceInputs"]:
+        flt, src, dst = rep["filter"], rep["from"], rep["to"]
+        for r in recipes:
+            if not flt or matches_filter(r, flt):
+                r["item_inputs"] = [
+                    [dst if tok == src else tok for tok in group]
+                    for group in r["item_inputs"]
+                ]
+    for rep in kjs["replaceOutputs"]:
+        flt, src, dst = rep["filter"], rep["from"], rep["to"]
+        for r in recipes:
+            if not flt or matches_filter(r, flt):
+                if src in r["outputs"]:
+                    r["outputs"].discard(src)
+                    r["outputs"].add(dst)
+
+    # 4. Ajouter les recettes KubeJS
+    for idx, rec in enumerate(kjs["added"]):
+        rid = rec.get("id") or f"kubejs:anonymous_{idx}"
+        if rec["kind"] == "custom":
+            recipes.append(_parse_recipe_json(rid, rec["raw"]))
+        else:
+            recipes.append({
+                "id": rid,
+                "type": rec["type"],
+                "item_inputs": [[t] for t in rec["inputs"] if t],
+                "fluid_inputs": [],
+                "outputs": set(rec["outputs"]),
+                "fluid_outputs": set(),
+                "min_tier": 0,
+            })
+
+    # 5. Point fixe d'accessibilité (tous les items/fluides externes sont supposés accessibles ;
+    #    tous les items/fluides entropic_research commencent inaccessibles)
+    item_tags, fluid_tags = _load_generated_tags()
+    fluid_to_bucket = _load_fluid_bucket_map()
+    bucket_to_fluid = {b: f for f, b in fluid_to_bucket.items()}
+    casing_tiers = _load_casing_tiers()
+    # Tags c: qui ont des représentants vanilla (fer, cuivre, or) hors entropic_research
+    vanilla_tags = {
+        "c:ingots/iron", "c:ingots/copper", "c:ingots/gold",
+        "c:nuggets/iron", "c:nuggets/copper", "c:nuggets/gold",
+        "c:storage_blocks/iron", "c:storage_blocks/copper", "c:storage_blocks/gold",
+        "c:raw_materials/iron", "c:raw_materials/copper", "c:raw_materials/gold",
+    }
+
+    reachable_items: set[str] = set()
+    reachable_fluids: set[str] = set()
+    reachable_recipes: set[str] = set()
+
+    def token_ok(tok: str) -> bool:
+        if tok.startswith("#fluid:"):
+            tag = tok[len("#fluid:"):]
+            members = fluid_tags.get(tag)
+            if not members:
+                return True
+            return any(m in reachable_fluids or not m.startswith("fluid:entropic_research:") for m in members)
+        if tok.startswith("fluid:"):
+            return (not tok.startswith("fluid:entropic_research:")) or (tok in reachable_fluids)
+        if tok.startswith("#"):
+            tag = tok[1:]
+            if tag in vanilla_tags:
+                return True
+            members = item_tags.get(tag)
+            if not members:
+                return True
+            return any(m in reachable_items or not m.startswith("entropic_research:") for m in members)
+        return (not tok.startswith("entropic_research:")) or (tok in reachable_items)
+
+    def machine_ok(rec: dict) -> bool:
+        spec = RECIPE_TYPE_MACHINES.get(rec["type"])
+        if spec is None:
+            return True
+        req_blocks, casings = spec
+        if any(b not in reachable_items for b in req_blocks):
+            return False
+        if casings:
+            min_tier = rec["min_tier"]
+            if not any(c in reachable_items and casing_tiers.get(c, 0) >= min_tier for c in casings):
+                return False
+        return True
+
+    changed = True
+    while changed:
+        changed = False
+        # La Chaudière à vapeur génère la vapeur (fluide) sans recette JSON dédiée
+        if "entropic_research:steam_boiler" in reachable_items and "fluid:entropic_research:steam" not in reachable_fluids:
+            reachable_fluids.add("fluid:entropic_research:steam")
+            changed = True
+        # Équivalence fluide <-> seau déclarée dans ERFluids.java
+        for fl in list(reachable_fluids):
+            bucket = fluid_to_bucket.get(fl)
+            if bucket and bucket not in reachable_items:
+                reachable_items.add(bucket)
+                changed = True
+        for it in list(reachable_items):
+            fl = bucket_to_fluid.get(it)
+            if fl and fl not in reachable_fluids:
+                reachable_fluids.add(fl)
+                changed = True
+
+        for rec in recipes:
+            if rec["id"] in reachable_recipes:
+                continue
+            if not machine_ok(rec):
+                continue
+            if not all(any(token_ok(tok) for tok in group) for group in rec["item_inputs"]):
+                continue
+            if not all(any(token_ok(tok) for tok in group) for group in rec["fluid_inputs"]):
+                continue
+            reachable_recipes.add(rec["id"])
+            for out in rec["outputs"]:
+                if out.startswith("entropic_research:") and out not in reachable_items:
+                    reachable_items.add(out)
+                    changed = True
+            for fout in rec["fluid_outputs"]:
+                if fout.startswith("fluid:entropic_research:") and fout not in reachable_fluids:
+                    reachable_fluids.add(fout)
+                    changed = True
+
+    unreachable_recipes = sorted(
+        r["id"] for r in recipes
+        if r["id"] not in reachable_recipes and r["id"] not in SKYBLOCK_WORLDGEN_ONLY_RECIPES
+    )
+    assert not unreachable_recipes, f"Unreachable active recipes ({len(unreachable_recipes)}): {unreachable_recipes[:20]}"
+
+    quest_er_items = _collect_quest_er_items()
+    unreachable_quest_items = sorted(it for it in quest_er_items if it not in reachable_items)
+    assert not unreachable_quest_items, f"FTB Quest entropic_research items unreachable by recipes: {unreachable_quest_items}"
+
+    print(
+        f"[OK] Full recipe reachability verified: {len(reachable_recipes)}/{len(recipes)} active recipes reachable "
+        f"({len(recipes) - len(reachable_recipes)} Skyblock-ore-only), "
+        f"{len(reachable_items)} ER items & {len(reachable_fluids)} ER fluids unlocked, "
+        f"all {len(quest_er_items)} quest ER items reachable"
+    )
+
+
 def main() -> int:
     validate_json_files()
     validate_ftb_quests()
     validate_kubejs()
     validate_omnisequence_blacklist()
     validate_generated_recipes_self_cycles()
+    validate_recipe_reachability()
     return 0
 
 

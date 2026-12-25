@@ -6,6 +6,9 @@
 > Plateforme : **Minecraft 1.21.1 · NeoForge · Java 21** (validé).  
 > Équipe : développement solo (scope taillé pour rester réaliste, extensible après v1).
 
+> [!NOTE]
+> **Document de conception du 20/12/2026, conservé comme backlog.** Il décrit 11 paliers (T0–T10). La version 0.2.0 en compte 13 (T0–T12) avec 15 multiblocks et 598 quêtes. Pour l'état réel : [README](README.md), [CHANGELOG](CHANGELOG.md), [audit](docs/audit-progression/README.md). Les cases cochées n'ont pas été remises à jour.
+
 ## 0. Vision du projet
 
 Créer un expert pack technomagique à progression longue, dans lequel les mods ne constituent pas des îlots indépendants. Le mod maison **Entropic Research** apporte ses propres machines, multiblocks, animations, modèles 3D, procédés, matériaux, systèmes de recherche (dont analyse ADN et caractérisation) et recettes intégrées.

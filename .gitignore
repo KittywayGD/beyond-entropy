@@ -65,6 +65,10 @@ rustopt/repo/
 rustopt/dist-natives/
 rustopt/downloaded-natives/
 
+# === Exports modpack générés ===
+dist/
+*.mrpack
+
 # === OS ===
 .DS_Store
 Thumbs.db

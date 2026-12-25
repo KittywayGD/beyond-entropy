@@ -1,6 +1,8 @@
 package com.beyondentropy.entropicresearch.multiblock;
 
+import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.machine.SidedItemHandler;
 import com.beyondentropy.entropicresearch.recipe.CatalystRequirement;
 import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
@@ -39,7 +41,8 @@ import org.jetbrains.annotations.Nullable;
  * - Automatisation AE2 directe sur le Contrôleur (Pattern Provider collé + auto-retour) ET via Ports
  */
 public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultiblockRecipe>
-        extends AbstractMultiblockControllerBlockEntity {
+        extends AbstractMultiblockControllerBlockEntity
+        implements IFluidPurgeable {
 
     public static final int DATA_PROGRESS = 0;
     public static final int DATA_MAX_PROGRESS = 1;
@@ -195,12 +198,21 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
         if (!formed) {
             resetProgress();
             cachedEnergyPct = 0;
+            diagnosis = null;
             updateState(level, pos, state, MachineState.IDLE);
             tickClientSync(level);
             return;
         }
 
         if (tickBootSequence(level, pos, state)) {
+            return;
+        }
+
+        if (isRedstonePaused(level)) {
+            diagnosis = null;
+            updateState(level, pos, state, MachineState.PAUSED);
+            updateRedstonePorts(level);
+            tickClientSync(level);
             return;
         }
 
@@ -213,6 +225,7 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
         if (recipe == null) {
             resetProgress();
             updateState(level, pos, state, MachineState.IDLE);
+            updateRedstonePorts(level);
             tickClientSync(level);
             return;
         }
@@ -255,6 +268,7 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
         activeBatch = batch;
         progress++;
         updateState(level, pos, state, MachineState.WORKING);
+        updateRedstonePorts(level);
 
         if (progress >= maxProgress) {
             int maxExec = Math.max(1, activeBatch);
@@ -321,9 +335,12 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
     protected R resolveActiveRecipe(Level level) {
         long epoch = RecipeCacheInvalidator.currentEpoch();
         MachineRecipeInput input = buildRecipeInput();
+        // Le rafraîchissement périodique rattrape les piles modifiées sans notification.
+        boolean diagnosisStale = recipeDirty || cachedEpoch != epoch || level.getGameTime() % 20L == 0L;
         if (!recipeDirty && cachedEpoch == epoch && cachedRecipe != null) {
             R candidate = cachedRecipe.value();
             if (matchesRecipe(candidate, input, level)) {
+                diagnosis = null;
                 return candidate;
             }
         }
@@ -335,6 +352,15 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
                 .filter(h -> matchesRecipe(h.value(), input, level))
                 .findFirst();
         cachedRecipe = found.orElse(null);
+        if (cachedRecipe != null) {
+            diagnosis = null;
+        } else if (diagnosisStale) {
+            diagnosis = RecipeDiagnostics.diagnose(
+                    level.getRecipeManager().getAllRecipesFor(getRecipeType()).stream()
+                            .map(RecipeHolder::value)
+                            .toList(),
+                    input, inputTanks, getCatalystStack(), structuralTier, level);
+        }
         return cachedRecipe != null ? cachedRecipe.value() : null;
     }
 
@@ -413,6 +439,26 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
                 insertIntoOutputs(inventory, outputSlotStart, outputSlotStart + outputSlotCount, rolled);
             }
         }
+    }
+
+    @Override
+    public void purgeAllFluids() {
+        for (FluidTank tank : inputTanks) {
+            tank.setFluid(FluidStack.EMPTY);
+        }
+        for (FluidTank tank : outputTanks) {
+            tank.setFluid(FluidStack.EMPTY);
+        }
+        if (level != null) {
+            for (BlockPos p : structurePositions) {
+                if (level.getBlockEntity(p) instanceof FluidPortBlockEntity fp) {
+                    fp.getInternalTank().setFluid(FluidStack.EMPTY);
+                }
+            }
+        }
+        this.recipeDirty = true;
+        this.diagnosis = null;
+        setChanged();
     }
 
     @Override

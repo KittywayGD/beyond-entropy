@@ -1,5 +1,7 @@
 package com.beyondentropy.entropicresearch.multiblock.cleanroom;
 
+import com.beyondentropy.entropicresearch.client.FluidPurgeButton;
+import com.beyondentropy.entropicresearch.client.MachineStatusText;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import java.util.List;
 import java.util.Optional;
@@ -25,6 +27,12 @@ public final class CleanroomScreen extends AbstractContainerScreen<CleanroomMenu
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        addRenderableWidget(FluidPurgeButton.create(this, leftPos, topPos, imageWidth));
     }
 
     @Override
@@ -60,7 +68,8 @@ public final class CleanroomScreen extends AbstractContainerScreen<CleanroomMenu
         }
 
         MachineState state = menu.getMachineState();
-        graphics.drawString(font, Component.translatable(state.translationKey()), x + 74, y + 60, state.colorRgb(), false);
+        graphics.drawString(font, MachineStatusText.label(state, menu.getDiagnosis()),
+                x + 74, y + 60, MachineStatusText.color(state, menu.getDiagnosis()), false);
     }
 
     private void drawBar(GuiGraphics graphics, int bx, int by, int fillH, int color) {
@@ -79,6 +88,8 @@ public final class CleanroomScreen extends AbstractContainerScreen<CleanroomMenu
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+        MachineStatusText.renderTooltip(graphics, font, menu.getMachineState(), menu.getDiagnosis(),
+                leftPos + 74, topPos + 60, mouseX, mouseY);
 
         if (isHovering(ENERGY_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.energy_pct", menu.getEnergyPct())), Optional.empty(), mouseX, mouseY);

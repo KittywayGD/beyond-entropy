@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.client;
 
+import com.beyondentropy.entropicresearch.ERConfig;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControllerBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -39,6 +40,10 @@ public final class MultiblockRenderHelper {
             float r, float g, float b, float a
     ) {
         if (a <= 0.005f || radius <= 0.001f) return;
+        if (ERConfig.lightweightRenderMode()) {
+            stacks = Math.max(4, stacks / 2);
+            slices = Math.max(8, slices / 2);
+        }
         Matrix4f mat = poseStack.last().pose();
         for (int i = 0; i < stacks; i++) {
             float phi0 = (float) (Math.PI * i / stacks - Math.PI * 0.5);
@@ -69,6 +74,9 @@ public final class MultiblockRenderHelper {
             float ir, float ig, float ib, float ia,
             float or, float og, float ob, float oa
     ) {
+        if (ERConfig.lightweightRenderMode()) {
+            segments = Math.max(12, segments / 2);
+        }
         Matrix4f mat = poseStack.last().pose();
         for (int i = 0; i < segments; i++) {
             float th0 = (float) (2.0 * Math.PI * i / segments);
@@ -98,6 +106,10 @@ public final class MultiblockRenderHelper {
             boolean withNodes
     ) {
         if (a <= 0.005f) return;
+        if (ERConfig.lightweightRenderMode()) {
+            segments = Math.max(12, segments / 2);
+            withNodes = false;
+        }
         poseStack.pushPose();
         poseStack.mulPose(Axis.XP.rotationDegrees(tiltX));
         poseStack.mulPose(Axis.YP.rotationDegrees(tiltY));
@@ -253,6 +265,9 @@ public final class MultiblockRenderHelper {
             boolean drawTethers,
             float tr, float tg, float tb
     ) {
+        if (ERConfig.lightweightRenderMode()) {
+            return;
+        }
         int count = be.getClientDisplayItemCount();
         if (count <= 0 || be.getLevel() == null) {
             return;

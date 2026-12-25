@@ -1,5 +1,7 @@
 package com.beyondentropy.entropicresearch.multiblock.entropy;
 
+import com.beyondentropy.entropicresearch.client.FluidPurgeButton;
+import com.beyondentropy.entropicresearch.client.MachineStatusText;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import java.util.List;
 import java.util.Optional;
@@ -33,6 +35,12 @@ public final class EntropyReverserScreen extends AbstractContainerScreen<Entropy
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        addRenderableWidget(FluidPurgeButton.create(this, leftPos, topPos, imageWidth));
     }
 
     @Override
@@ -93,8 +101,8 @@ public final class EntropyReverserScreen extends AbstractContainerScreen<Entropy
         // Phase active d'inversion + pourcentage en direct
         Component phaseLabel = working
                 ? Component.translatable(phaseKeyFor(pct), pct)
-                : Component.translatable(state.translationKey());
-        int labelColor = working ? 0xFFFEF08A : state.colorRgb();
+                : MachineStatusText.label(state, menu.getDiagnosis());
+        int labelColor = working ? 0xFFFEF08A : MachineStatusText.color(state, menu.getDiagnosis());
         graphics.drawCenteredString(font, phaseLabel, x + 102, y + 63, labelColor);
     }
 
@@ -165,6 +173,10 @@ public final class EntropyReverserScreen extends AbstractContainerScreen<Entropy
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+        MachineState status = menu.getMachineState();
+        int statusWidth = font.width(MachineStatusText.label(status, menu.getDiagnosis()));
+        MachineStatusText.renderTooltip(graphics, font, status, menu.getDiagnosis(),
+                leftPos + 102 - statusWidth / 2, topPos + 63, mouseX, mouseY);
 
         if (isHovering(ENERGY_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.energy_pct", menu.getEnergyPct())), Optional.empty(), mouseX, mouseY);

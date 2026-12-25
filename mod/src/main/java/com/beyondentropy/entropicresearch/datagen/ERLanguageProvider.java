@@ -352,6 +352,8 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Port de sortie de fluides" : "Fluid Output Port");
         add(ERBlocks.ENERGY_INPUT_PORT.get(),
                 french ? "Port d'entrée d'énergie" : "Energy Input Port");
+        add(ERBlocks.REDSTONE_PORT.get(),
+                french ? "Port de contrôle Redstone" : "Redstone Control Port");
         add(ERBlocks.INDUSTRIAL_STEEL_CASING.get(),
                 french ? "Revêtement en acier industriel" : "Industrial Steel Casing");
         add(ERBlocks.DISTILLATION_TOWER_CONTROLLER.get(),
@@ -671,6 +673,33 @@ public final class ERLanguageProvider extends LanguageProvider {
         add(MachineState.BLOCKED_OUTPUT.translationKey(), french ? "Sortie bloquée" : "Output Blocked");
         add(MachineState.NO_ENERGY.translationKey(), french ? "Énergie / chauffe insuff." : "Low Energy / Heat");
         add(MachineState.BOOTING.translationKey(), french ? "Initialisation..." : "Booting...");
+        add(MachineState.PAUSED.translationKey(), french ? "Pause (Redstone)" : "Paused (Redstone)");
+        add("gui.entropic_research.purge", french ? "Purge" : "Purge");
+        add("tooltip.entropic_research.purge_fluids",
+                french ? "Vider tous les réservoirs fluides de cette machine" : "Drain all fluid tanks of this machine");
+        add("message.entropic_research.redstone_port.pause_high",
+                french ? "Port Redstone : Pause sur signal Haut" : "Redstone Port: Pause on High signal");
+        add("message.entropic_research.redstone_port.active_high",
+                french ? "Port Redstone : Actif sur signal Haut" : "Redstone Port: Active on High signal");
+        add("jade.entropic_research.redstone_mode.pause_high",
+                french ? "Mode : Pause si signal Haut" : "Mode: Pause on High");
+        add("jade.entropic_research.redstone_mode.active_high",
+                french ? "Mode : Actif si signal Haut" : "Mode: Active on High");
+        add("jade.entropic_research.redstone_signal_on",
+                french ? "Signal Redstone : ACTIF (Comparateur : %s)" : "Redstone Signal: HIGH (Comparator: %s)");
+        add("jade.entropic_research.redstone_signal_off",
+                french ? "Signal Redstone : INACTIF (Comparateur : %s)" : "Redstone Signal: LOW (Comparator: %s)");
+        add("diagnosis.entropic_research.tier.short", french ? "Grade ?" : "Tier?");
+        add("diagnosis.entropic_research.tier.detail",
+                french ? "Grade structurel requis : %s" : "Structural tier required: %s");
+        add("diagnosis.entropic_research.catalyst.short", french ? "Catalyseur ?" : "Catalyst?");
+        add("diagnosis.entropic_research.catalyst.detail",
+                french ? "Catalyseur requis : %s" : "Catalyst required: %s");
+        add("diagnosis.entropic_research.catalyst.unknown",
+                french ? "catalyseur compatible" : "a compatible catalyst");
+        add("diagnosis.entropic_research.fluid.short", french ? "Fluide ?" : "Fluid?");
+        add("diagnosis.entropic_research.fluid.detail",
+                french ? "Fluide requis : %s mB de %s" : "Fluid required: %s mB of %s");
         add("tooltip.entropic_research.energy", french ? "Énergie : %s / %s FE" : "Energy: %s / %s FE");
         add("tooltip.entropic_research.energy_pct", french ? "Charge ports FE : %s%%" : "Energy Port Charge: %s%%");
         add("tooltip.entropic_research.target_filter",
@@ -716,14 +745,30 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Port de fluides : %s (%s / %s mB)" : "Fluid port: %s (%s / %s mB)");
         add("message.entropic_research.energy_port_status",
                 french ? "Port d'énergie : %s / %s FE" : "Energy port: %s / %s FE");
+        add("tooltip.entropic_research.builder.mode_build",
+                french ? "Mode actif : Construction" : "Active Mode: Build");
+        add("tooltip.entropic_research.builder.mode_dismantle",
+                french ? "Mode actif : Démontage sûr" : "Active Mode: Safe Dismantle");
         add("tooltip.entropic_research.builder.use",
                 french ? "Clic droit sur un Contrôleur : assemble le multiblock depuis l'inventaire" : "Right-click a Controller: auto-build from inventory");
         add("tooltip.entropic_research.builder.upgrade",
                 french ? "Revêtement supérieur en main secondaire : améliore la structure sur place" : "Higher-tier casing in offhand: upgrades structure in-place");
+        add("tooltip.entropic_research.builder.dismantle",
+                french ? "Maj + Clic droit en l'air : bascule Construction / Démontage sûr" : "Shift + Right-click air: toggle Build / Safe Dismantle");
+        add("tooltip.entropic_research.builder.rotate",
+                french ? "Clic droit sur une machine mono-bloc : pivote son orientation" : "Right-click a single-block machine: rotate facing");
         add("tooltip.entropic_research.builder.shift",
                 french ? "Maj + Clic droit : particules de guidage & liste des blocs manquants" : "Shift + Right-click: guide particles & missing blocks list");
         add("tooltip.entropic_research.builder.compat",
                 french ? "Compatible : Entropic Research & Mekanism (gratuit en Créatif)" : "Supports: Entropic Research & Mekanism (free in Creative)");
+        add("message.entropic_research.builder_mode_build",
+                french ? "Constructeur : mode Construction" : "Builder: Build mode");
+        add("message.entropic_research.builder_mode_dismantle",
+                french ? "Constructeur : mode Démontage sûr" : "Builder: Safe Dismantle mode");
+        add("message.entropic_research.builder_dismantled",
+                french ? "Multiblock démonté proprement (%s bloc(s) récupéré(s))." : "Multiblock safely dismantled (%s block(s) returned).");
+        add("message.entropic_research.builder_dismantled_controller",
+                french ? "Contrôleur récupéré dans l'inventaire." : "Controller returned to inventory.");
         add("message.entropic_research.builder_complete",
                 french ? "Multiblock assemblé ! (%s bloc(s) posé(s))" : "Multiblock assembled! (%s block(s) placed)");
         add("message.entropic_research.builder_upgraded",
@@ -752,6 +797,12 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Téléporté sur ton île de départ !" : "Teleported back to your starting island!");
         add("message.entropic_research.skyblock.regenerated",
                 french ? "Île de départ régénérée en [0, 64, 0] !" : "Starter island regenerated at [0, 64, 0]!");
+        add("message.entropic_research.skyblock.overworld_only",
+                french ? "Le point de retour de l'île doit être défini dans l'Overworld." : "The island spawn point must be set in the Overworld.");
+        add("message.entropic_research.skyblock.spawn_set",
+                french ? "Point de retour de l'île défini en [%s, %s, %s] !" : "Island spawn point set to [%s, %s, %s]!");
+        add("message.entropic_research.skyblock.spawn_reset",
+                french ? "Point de retour de l'île réinitialisé sur l'île de départ." : "Island spawn point reset to the starter island.");
         add("message.entropic_research.skyblock.custom_nbt_info",
                 french ? "Pour remplacer l'île par la tienne : enregistre une structure en pack/kubejs/data/entropic_research/structure/skyblock_island.nbt puis /be_island regenerate." : "To replace the island with your own: save a Structure Block file to pack/kubejs/data/entropic_research/structure/skyblock_island.nbt and run /be_island regenerate.");
         add("message.entropic_research.research_already_done",

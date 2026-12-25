@@ -17,6 +17,7 @@
     "entropic_research:fluid_input_port",
     "entropic_research:fluid_output_port",
     "entropic_research:energy_input_port",
+    "entropic_research:redstone_port",
     "entropic_research:industrial_steel_casing",
     "entropic_research:distillation_tower_controller",
     "entropic_research:cleanroom_casing",

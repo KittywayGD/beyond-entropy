@@ -8,7 +8,7 @@ pub mod render_cull;
 pub mod spatial_grid;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock, RwLock};
 use std::time::Instant;
 
 use jni::JNIEnv;
@@ -24,21 +24,29 @@ use crate::radiation::{RadiationPairsOut, RadiationScratch, RadiationSoA, comput
 use crate::render_cull::{RenderCullParams, RenderCullScratch, RenderCullSoA, cull_render_batch};
 use crate::spatial_grid::SpatialGrid;
 
-struct EngineState {
-    pool: rayon::ThreadPool,
+struct PoolHandle {
+    pool: Arc<rayon::ThreadPool>,
     thread_count: usize,
-    grid: SpatialGrid,
-    rad_scratch: RadiationScratch,
-    ae2_scratch: Ae2Scratch,
-    render_scratch: RenderCullScratch,
-    chunk_scratch: ChunkPriorityScratch,
-    merge_grid: SpatialGrid,
 }
 
-static ENGINE: OnceLock<Mutex<Option<EngineState>>> = OnceLock::new();
+static POOL_STATE: OnceLock<RwLock<Option<PoolHandle>>> = OnceLock::new();
+static PHYSICS_GRID: OnceLock<Mutex<SpatialGrid>> = OnceLock::new();
+static RAD_SCRATCH: OnceLock<Mutex<RadiationScratch>> = OnceLock::new();
+static AE2_SCRATCH: OnceLock<Mutex<Ae2Scratch>> = OnceLock::new();
+static RENDER_SCRATCH: OnceLock<Mutex<RenderCullScratch>> = OnceLock::new();
+static CHUNK_SCRATCH: OnceLock<Mutex<ChunkPriorityScratch>> = OnceLock::new();
+static MERGE_GRID: OnceLock<Mutex<SpatialGrid>> = OnceLock::new();
 
-fn engine_mutex() -> &'static Mutex<Option<EngineState>> {
-    ENGINE.get_or_init(|| Mutex::new(None))
+fn pool_rwlock() -> &'static RwLock<Option<PoolHandle>> {
+    POOL_STATE.get_or_init(|| RwLock::new(None))
+}
+
+#[inline]
+fn lock_or_recover<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
+    match m.lock() {
+        Ok(g) => g,
+        Err(poisoned) => poisoned.into_inner(),
+    }
 }
 
 fn resolve_thread_count(requested: i32) -> usize {
@@ -53,7 +61,7 @@ fn resolve_thread_count(requested: i32) -> usize {
     }
 }
 
-fn build_engine_state(requested_threads: i32) -> Result<EngineState, String> {
+fn build_pool_handle(requested_threads: i32) -> Result<PoolHandle, String> {
     let thread_count = resolve_thread_count(requested_threads);
     let pool = rayon::ThreadPoolBuilder::new()
         .num_threads(thread_count)
@@ -61,16 +69,39 @@ fn build_engine_state(requested_threads: i32) -> Result<EngineState, String> {
         .build()
         .map_err(|e| e.to_string())?;
 
-    Ok(EngineState {
-        pool,
+    Ok(PoolHandle {
+        pool: Arc::new(pool),
         thread_count,
-        grid: SpatialGrid::new(),
-        rad_scratch: RadiationScratch::new(),
-        ae2_scratch: Ae2Scratch::new(),
-        render_scratch: RenderCullScratch::new(),
-        chunk_scratch: ChunkPriorityScratch::new(),
-        merge_grid: SpatialGrid::new(),
     })
+}
+
+/// Acquires the shared Rayon pool with a read-lock fast path (zero client/server contention).
+#[inline]
+fn acquire_pool() -> Option<Arc<rayon::ThreadPool>> {
+    {
+        let guard = match pool_rwlock().read() {
+            Ok(g) => g,
+            Err(poisoned) => poisoned.into_inner(),
+        };
+        if let Some(handle) = guard.as_ref() {
+            return Some(Arc::clone(&handle.pool));
+        }
+    }
+    let mut write_guard = match pool_rwlock().write() {
+        Ok(g) => g,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    if let Some(handle) = write_guard.as_ref() {
+        return Some(Arc::clone(&handle.pool));
+    }
+    match build_pool_handle(0) {
+        Ok(handle) => {
+            let pool = Arc::clone(&handle.pool);
+            *write_guard = Some(handle);
+            Some(pool)
+        }
+        Err(_) => None,
+    }
 }
 
 /// Validates that a raw Java address is non-null, properly aligned for `T`,
@@ -138,7 +169,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_initEngine<'lo
     requested_threads: jint,
 ) -> jint {
     catch_unwind(AssertUnwindSafe(|| {
-        let mut guard = match engine_mutex().lock() {
+        let mut guard = match pool_rwlock().write() {
             Ok(g) => g,
             Err(poisoned) => poisoned.into_inner(),
         };
@@ -150,10 +181,10 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_initEngine<'lo
             return existing.thread_count as jint;
         }
 
-        match build_engine_state(requested_threads) {
-            Ok(state) => {
-                let count = state.thread_count as jint;
-                *guard = Some(state);
+        match build_pool_handle(requested_threads) {
+            Ok(handle) => {
+                let count = handle.thread_count as jint;
+                *guard = Some(handle);
                 count
             }
             Err(_) => -1,
@@ -169,7 +200,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_getActiveThrea
     _class: JClass<'local>,
 ) -> jint {
     catch_unwind(AssertUnwindSafe(|| {
-        let guard = match engine_mutex().lock() {
+        let guard = match pool_rwlock().read() {
             Ok(g) => g,
             Err(poisoned) => poisoned.into_inner(),
         };
@@ -185,11 +216,17 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_shutdownEngine
     _class: JClass<'local>,
 ) {
     let _ = catch_unwind(AssertUnwindSafe(|| {
-        let mut guard = match engine_mutex().lock() {
+        let mut guard = match pool_rwlock().write() {
             Ok(g) => g,
             Err(poisoned) => poisoned.into_inner(),
         };
         *guard = None;
+        if let Some(m) = PHYSICS_GRID.get() { *lock_or_recover(m) = SpatialGrid::new(); }
+        if let Some(m) = RAD_SCRATCH.get() { *lock_or_recover(m) = RadiationScratch::new(); }
+        if let Some(m) = AE2_SCRATCH.get() { *lock_or_recover(m) = Ae2Scratch::new(); }
+        if let Some(m) = RENDER_SCRATCH.get() { *lock_or_recover(m) = RenderCullScratch::new(); }
+        if let Some(m) = CHUNK_SCRATCH.get() { *lock_or_recover(m) = ChunkPriorityScratch::new(); }
+        if let Some(m) = MERGE_GRID.get() { *lock_or_recover(m) = SpatialGrid::new(); }
     }));
 }
 
@@ -253,21 +290,10 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_stepEntityPhys
 
         let start = Instant::now();
 
-        let mut guard = match engine_mutex().lock() {
-            Ok(g) => g,
-            Err(poisoned) => poisoned.into_inner(),
-        };
-
-        if guard.is_none() {
-            match build_engine_state(0) {
-                Ok(state) => *guard = Some(state),
-                Err(_) => return -1,
-            }
-        }
-
-        let Some(state) = guard.as_mut() else {
+        let Some(pool) = acquire_pool() else {
             return -1;
         };
+        let mut grid = lock_or_recover(PHYSICS_GRID.get_or_init(|| Mutex::new(SpatialGrid::new())));
 
         let input = EntitySoA {
             pos_x,
@@ -301,7 +327,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_stepEntityPhys
             },
         };
 
-        compute_entity_physics(&mut state.grid, &input, &mut output, params, &state.pool);
+        compute_entity_physics(&mut grid, &input, &mut output, params, &pool);
 
         start.elapsed().as_nanos().min(jlong::MAX as u128) as jlong
     }))
@@ -360,24 +386,13 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_computeRadiati
             (pair_recv_idx, pair_src_idx, pair_geom)
         };
 
-        let mut guard = match engine_mutex().lock() {
-            Ok(g) => g,
-            Err(poisoned) => poisoned.into_inner(),
-        };
-
-        if guard.is_none() {
-            match build_engine_state(0) {
-                Ok(state) => *guard = Some(state),
-                Err(_) => return -1,
-            }
-        }
-
-        let Some(state) = guard.as_mut() else {
+        let Some(pool) = acquire_pool() else {
             return -1;
         };
+        let mut rad_scratch = lock_or_recover(RAD_SCRATCH.get_or_init(|| Mutex::new(RadiationScratch::new())));
 
         let written = compute_radiation_proximity(
-            &mut state.rad_scratch,
+            &mut rad_scratch,
             &RadiationSoA {
                 recv_x,
                 recv_y,
@@ -394,7 +409,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_computeRadiati
                 pair_geom,
             },
             max_radius,
-            &state.pool,
+            &pool,
         );
 
         written.min(jint::MAX as usize) as jint
@@ -434,29 +449,18 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_diffStorageAmo
             (prev, curr, out_ids, out_amounts)
         };
 
-        let mut guard = match engine_mutex().lock() {
-            Ok(g) => g,
-            Err(poisoned) => poisoned.into_inner(),
-        };
-
-        if guard.is_none() {
-            match build_engine_state(0) {
-                Ok(state) => *guard = Some(state),
-                Err(_) => return -1,
-            }
-        }
-
-        let Some(state) = guard.as_mut() else {
+        let Some(pool) = acquire_pool() else {
             return -1;
         };
+        let mut ae2_scratch = lock_or_recover(AE2_SCRATCH.get_or_init(|| Mutex::new(Ae2Scratch::new())));
 
         let changed = diff_storage_amounts(
-            &mut state.ae2_scratch,
+            &mut ae2_scratch,
             prev,
             curr,
             out_ids,
             out_amounts,
-            &state.pool,
+            &pool,
         );
 
         changed.min(jint::MAX as usize) as jint
@@ -512,21 +516,10 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_cullRenderBatc
         let mut planes = [0.0f32; 24];
         planes.copy_from_slice(planes_slice);
 
-        let mut guard = match engine_mutex().lock() {
-            Ok(g) => g,
-            Err(poisoned) => poisoned.into_inner(),
-        };
-
-        if guard.is_none() {
-            match build_engine_state(0) {
-                Ok(state) => *guard = Some(state),
-                Err(_) => return -1,
-            }
-        }
-
-        let Some(state) = guard.as_mut() else {
+        let Some(pool) = acquire_pool() else {
             return -1;
         };
+        let mut render_scratch = lock_or_recover(RENDER_SCRATCH.get_or_init(|| Mutex::new(RenderCullScratch::new())));
 
         let params = RenderCullParams {
             cam_x,
@@ -558,7 +551,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_cullRenderBatc
         };
 
         let stats = cull_render_batch(
-            &mut state.render_scratch,
+            &mut render_scratch,
             &RenderCullSoA {
                 pos_x,
                 pos_y,
@@ -568,7 +561,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_cullRenderBatc
             },
             out_mask,
             &params,
-            &state.pool,
+            &pool,
         );
 
         ((stats.culled_objects as jlong) << 32) | (stats.culled_shadows as jlong & 0xFFFF_FFFF)
@@ -612,21 +605,10 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_prioritizeChun
             (chunk_x, chunk_z, out_indices)
         };
 
-        let mut guard = match engine_mutex().lock() {
-            Ok(g) => g,
-            Err(poisoned) => poisoned.into_inner(),
-        };
-
-        if guard.is_none() {
-            match build_engine_state(0) {
-                Ok(state) => *guard = Some(state),
-                Err(_) => return -1,
-            }
-        }
-
-        let Some(state) = guard.as_mut() else {
+        let Some(pool) = acquire_pool() else {
             return -1;
         };
+        let mut chunk_scratch = lock_or_recover(CHUNK_SCRATCH.get_or_init(|| Mutex::new(ChunkPriorityScratch::new())));
 
         let params = ChunkPriorityParams {
             player_cx,
@@ -639,12 +621,12 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_prioritizeChun
         };
 
         let selected = prioritize_chunks(
-            &mut state.chunk_scratch,
+            &mut chunk_scratch,
             chunk_x,
             chunk_z,
             out_indices,
             &params,
-            &state.pool,
+            &pool,
         );
 
         selected.min(jint::MAX as usize) as jint
@@ -706,19 +688,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_computeAiThrot
             (&[], &[], &[])
         };
 
-        let mut guard = match engine_mutex().lock() {
-            Ok(g) => g,
-            Err(poisoned) => poisoned.into_inner(),
-        };
-
-        if guard.is_none() {
-            match build_engine_state(0) {
-                Ok(state) => *guard = Some(state),
-                Err(_) => return -1,
-            }
-        }
-
-        let Some(state) = guard.as_mut() else {
+        let Some(pool) = acquire_pool() else {
             return -1;
         };
 
@@ -743,7 +713,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_computeAiThrot
             },
             out_skip,
             &params,
-            &state.pool,
+            &pool,
         );
 
         skipped.min(jint::MAX as usize) as jint
@@ -787,24 +757,13 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_findSpatialMer
             (pos_x, pos_y, pos_z, type_key, out_a, out_b)
         };
 
-        let mut guard = match engine_mutex().lock() {
-            Ok(g) => g,
-            Err(poisoned) => poisoned.into_inner(),
-        };
-
-        if guard.is_none() {
-            match build_engine_state(0) {
-                Ok(state) => *guard = Some(state),
-                Err(_) => return -1,
-            }
-        }
-
-        let Some(state) = guard.as_mut() else {
+        let Some(pool) = acquire_pool() else {
             return -1;
         };
+        let mut merge_grid = lock_or_recover(MERGE_GRID.get_or_init(|| Mutex::new(SpatialGrid::new())));
 
         let pairs = find_spatial_merge_pairs(
-            &mut state.merge_grid,
+            &mut merge_grid,
             pos_x,
             pos_y,
             pos_z,
@@ -812,7 +771,7 @@ pub extern "system" fn Java_com_rustopt_nativebridge_NativeBridge_findSpatialMer
             out_a,
             out_b,
             merge_radius,
-            &state.pool,
+            &pool,
         );
 
         pairs.min(jint::MAX as usize) as jint

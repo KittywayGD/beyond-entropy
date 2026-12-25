@@ -611,15 +611,6 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .energyPerTick(80)
                 .save(output, EntropicResearch.id("chemical_reaction/polymer_pellets"));
 
-        ChemicalReactorRecipeBuilder.create()
-                .input(ERItems.DNA_SAMPLE_EMPTY.get(), 1)
-                .input(Items.HONEYCOMB, 1)
-                .fluidInput(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250)
-                .output(ERItems.DNA_SAMPLE_SEQUENCED.get(), 1)
-                .duration(160)
-                .energyPerTick(100)
-                .save(output, EntropicResearch.id("chemical_reaction/dna_sequencing"));
-
         // --- Ports multiblocks universels (Fluides & Énergie) ---
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.FLUID_INPUT_PORT.get())
                 .define('C', ERBlocks.INDUSTRIAL_STEEL_CASING.get())
@@ -650,6 +641,16 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .pattern(" K ")
                 .unlockedBy("has_copper_coil", has(ERItems.COPPER_COIL.get()))
                 .save(output, EntropicResearch.id("crafting/energy_input_port"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.REDSTONE_PORT.get())
+                .define('I', ERMaterials.IRON.commonItemTag(MaterialForm.PLATE))
+                .define('R', Items.REDSTONE)
+                .define('P', Items.REPEATER)
+                .pattern("IRI")
+                .pattern("RPR")
+                .pattern("IRI")
+                .unlockedBy("has_redstone", has(Items.REDSTONE))
+                .save(output, EntropicResearch.id("crafting/redstone_port"));
 
         // --- Multiblock T3 : Tour de distillation 3x5x3 ---
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.INDUSTRIAL_STEEL_CASING.get(), 4)

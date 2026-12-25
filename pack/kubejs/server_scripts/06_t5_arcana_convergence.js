@@ -126,23 +126,6 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t5/convergence_mek_ultimate_circuit')
     }
 
-    if (Platform.isLoaded('powah')) {
-        event.custom({
-            type: 'entropic_research:arcane_convergence',
-            duration: 180,
-            energy_per_tick: 2048,
-            fluid_input: { id: 'entropic_research:photoresist_resin', amount: 500 },
-            inputs: [
-                { ingredient: { item: 'powah:crystal_spirited' }, count: 2 },
-                { ingredient: { item: 'minecraft:nether_star' }, count: 1 },
-                { ingredient: { item: hasBotania ? 'botania:elementium_ingot' : 'entropic_research:arcane_processor_t5' }, count: 2 }
-            ],
-            outputs: [
-                { item: { id: 'powah:crystal_nitro', count: 8 } }
-            ]
-        }).id('beyond_entropy:t5/convergence_powah_nitro')
-    }
-
     // 4. Phase C — Synergies Centrale cryogénique (Ad Astra Ice Shards & AdvancedAE Quantum Processors)
     if (Platform.isLoaded('ad_astra')) {
         event.custom({

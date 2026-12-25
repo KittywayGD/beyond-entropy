@@ -8,6 +8,7 @@ import com.rustopt.compat.ae2.Ae2Compat;
 import com.rustopt.compat.nr.NuclearRadiationCompat;
 import com.rustopt.nativebridge.NativeBridge;
 import com.rustopt.nativebridge.NativeLoader;
+import com.rustopt.sim.AdaptiveGovernor;
 import com.rustopt.sim.AiThrottleOffloader;
 import com.rustopt.sim.ChunkSendOffloader;
 import com.rustopt.sim.EntityBatchOffloader;
@@ -36,6 +37,8 @@ public final class RustOptCommand {
                 Commands.literal("rustopt")
                         .then(Commands.literal("stats")
                                 .executes(ctx -> sendStats(ctx.getSource())))
+                        .then(Commands.literal("breakdown")
+                                .executes(ctx -> sendBreakdown(ctx.getSource())))
                         .then(Commands.literal("toggle")
                                 .requires(src -> src.hasPermission(2))
                                 .executes(ctx -> toggleOffloading(ctx.getSource())))
@@ -255,14 +258,207 @@ public final class RustOptCommand {
             )).withStyle(ChatFormatting.AQUA), false);
         }
 
+        if (AdaptiveGovernor.isActive()) {
+            int sp = AdaptiveGovernor.getServerPressure();
+            int cp = AdaptiveGovernor.getClientPressure();
+            ChatFormatting govColor = (sp > 0 || cp > 0) ? ChatFormatting.YELLOW : ChatFormatting.GREEN;
+            source.sendSuccess(() -> Component.literal(String.format(
+                    Locale.ROOT,
+                    "Adaptive Governor: Server P%d (%.1f mspt) | Client P%d (%.0f fps)",
+                    sp, AdaptiveGovernor.getLastServerMspt(),
+                    cp, AdaptiveGovernor.getLastClientFps()
+            )).withStyle(govColor), false);
+        }
+
         return 1;
+    }
+
+    private static int sendBreakdown(CommandSourceStack source) {
+        boolean nativeReady = RustOptMod.isNativeReady();
+        EntityBatchOffloader.MetricsSnapshot phys = EntityBatchOffloader.getMetrics();
+        AiThrottleOffloader.TelemetrySnapshot ai = AiThrottleOffloader.getMetrics();
+        ItemXpMergeOffloader.TelemetrySnapshot mg = ItemXpMergeOffloader.getMetrics();
+        ChunkSendOffloader.TelemetrySnapshot ch = ChunkSendOffloader.getMetrics();
+        Ae2Compat.TelemetrySnapshot ae2 = Ae2Compat.getMetricsIfLoaded();
+        NuclearRadiationCompat.TelemetrySnapshot nr = NuclearRadiationCompat.getMetricsIfLoaded();
+        ClientRenderCompat.TelemetrySnapshot client = ClientRenderCompat.getMetricsIfClient();
+
+        double totalServerRustUs = phys.avgRustMicros() + ai.avgMicros() + mg.avgMicros()
+                + ch.avgSortMicros()
+                + (ae2 != null ? ae2.avgRustDiffMicros() : 0.0)
+                + (nr != null ? nr.avgRustProximityMicros() : 0.0);
+
+        source.sendSuccess(() -> Component.literal("=== RustOpt Accelerator Breakdown ===")
+                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+
+        sendRow(source, "1. Physics Collisions",
+                nativeReady && RustOptConfig.isOffloadingActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs (Snap %.1f / Apply %.1f) | %d/%d ents",
+                        phys.avgRustMicros(), phys.avgSnapshotMicros(), phys.avgApplyMicros(),
+                        phys.lastEntityCount(), RustOptConfig.MIN_ENTITIES_THRESHOLD.get()));
+
+        sendRow(source, "2. Mob AI Throttle",
+                nativeReady && RustOptConfig.isAiThrottleActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d/%d throttled | %d ticks saved (mid=%dt, far=%dt)",
+                        ai.avgMicros(), ai.lastThrottledMobs(), ai.lastTotalMobs(), ai.totalAiTicksSkipped(),
+                        AdaptiveGovernor.effectiveAiMidInterval(RustOptConfig.AI_MID_INTERVAL.get()),
+                        AdaptiveGovernor.effectiveAiFarInterval(RustOptConfig.AI_FAR_INTERVAL.get())));
+
+        sendRow(source, "3. Item/XP Merge",
+                nativeReady && RustOptConfig.isItemMergeActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d items + %d XP merged",
+                        mg.avgMicros(), mg.totalItemsMerged(), mg.totalOrbsMerged()));
+
+        sendRow(source, "4. Chunk Priority",
+                nativeReady && RustOptConfig.isChunkLoadingAccelActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d sent | %d bursts paced",
+                        ch.avgSortMicros(), ch.totalChunksSent(), ch.totalBatchesPaced()));
+
+        if (ae2 != null) {
+            sendRow(source, "5. AE2 Storage Diff",
+                    RustOptConfig.isAe2AccelActive(),
+                    String.format(Locale.ROOT, "Total %.1f µs (Rust %.1f µs) | %d grids | refresh=%dt",
+                            ae2.avgDiffMicros(), ae2.avgRustDiffMicros(), ae2.activeGrids(),
+                            AdaptiveGovernor.effectiveAe2RefreshInterval(RustOptConfig.AE2_CACHE_REFRESH_INTERVAL.get())));
+        }
+
+        if (nr != null) {
+            sendRow(source, "6. Nuclear Radiation",
+                    RustOptConfig.isNuclearRadiationAccelActive(),
+                    String.format(Locale.ROOT, "Total %.1f µs (Rust %.1f µs) | %d exposed pairs",
+                            nr.avgTotalMicros(), nr.avgRustProximityMicros(), nr.lastExposedPairs()));
+        }
+
+        if (client != null) {
+            sendRow(source, "7. Client Render Cull",
+                    RustOptConfig.isClientRenderAccelActive(),
+                    String.format(Locale.ROOT, "Rust %.1f µs | %.1f FPS | culled %dE / %dS / %dBE / %dP",
+                            client.avgRustCullMicros(), client.avgFps(),
+                            client.lastCulledEntities(), client.lastCulledShadows(),
+                            client.lastCulledBlockEntities(), client.lastCulledParticles()));
+        }
+
+        source.sendSuccess(() -> Component.literal(String.format(
+                Locale.ROOT,
+                "Server Rust Sum: %.1f µs/tick | Adaptive Governor: %s (Srv P%d, Cli P%d)",
+                totalServerRustUs,
+                AdaptiveGovernor.isActive() ? "ON" : "OFF",
+                AdaptiveGovernor.getServerPressure(),
+                AdaptiveGovernor.getClientPressure()
+        )).withStyle(ChatFormatting.AQUA), false);
+
+        return 1;
+    }
+
+    private static void sendRow(CommandSourceStack source, String name, boolean active, String detail) {
+        source.sendSuccess(() -> Component.literal(name + " ")
+                .withStyle(ChatFormatting.WHITE)
+                .append(Component.literal(active ? "[ON] " : "[OFF] ")
+                        .withStyle(active ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY))
+                .append(Component.literal(detail).withStyle(ChatFormatting.GRAY)), false);
     }
 
     private static int toggleOffloading(CommandSourceStack source) {
         boolean nowEnabled = RustOptConfig.toggleRuntimeEnabled();
         source.sendSuccess(() -> Component.literal("[RustOpt] Offloading is now " + (nowEnabled ? "ENABLED" : "DISABLED") + ".")
                 .withStyle(nowEnabled ? ChatFormatting.GREEN : ChatFormatting.YELLOW), true);
+        if (AdaptiveGovernor.isActive()) {
+            int sp = AdaptiveGovernor.getServerPressure();
+            int cp = AdaptiveGovernor.getClientPressure();
+            ChatFormatting govColor = (sp > 0 || cp > 0) ? ChatFormatting.YELLOW : ChatFormatting.GREEN;
+            source.sendSuccess(() -> Component.literal(String.format(
+                    Locale.ROOT,
+                    "Adaptive Governor: Server P%d (%.1f mspt) | Client P%d (%.0f fps)",
+                    sp, AdaptiveGovernor.getLastServerMspt(),
+                    cp, AdaptiveGovernor.getLastClientFps()
+            )).withStyle(govColor), false);
+        }
+
         return 1;
+    }
+    private static int sendBreakdown(CommandSourceStack source) {
+        boolean nativeReady = RustOptMod.isNativeReady();
+        EntityBatchOffloader.MetricsSnapshot phys = EntityBatchOffloader.getMetrics();
+        AiThrottleOffloader.TelemetrySnapshot ai = AiThrottleOffloader.getMetrics();
+        ItemXpMergeOffloader.TelemetrySnapshot mg = ItemXpMergeOffloader.getMetrics();
+        ChunkSendOffloader.TelemetrySnapshot ch = ChunkSendOffloader.getMetrics();
+        Ae2Compat.TelemetrySnapshot ae2 = Ae2Compat.getMetricsIfLoaded();
+        NuclearRadiationCompat.TelemetrySnapshot nr = NuclearRadiationCompat.getMetricsIfLoaded();
+        ClientRenderCompat.TelemetrySnapshot client = ClientRenderCompat.getMetricsIfClient();
+
+        double totalServerRustUs = phys.avgRustMicros() + ai.avgMicros() + mg.avgMicros()
+                + ch.avgSortMicros()
+                + (ae2 != null ? ae2.avgRustDiffMicros() : 0.0)
+                + (nr != null ? nr.avgRustProximityMicros() : 0.0);
+
+        source.sendSuccess(() -> Component.literal("=== RustOpt Accelerator Breakdown ===")
+                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+
+        sendRow(source, "1. Physics Collisions",
+                nativeReady && RustOptConfig.isOffloadingActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs (Snap %.1f / Apply %.1f) | %d/%d ents",
+                        phys.avgRustMicros(), phys.avgSnapshotMicros(), phys.avgApplyMicros(),
+                        phys.lastEntityCount(), RustOptConfig.MIN_ENTITIES_THRESHOLD.get()));
+
+        sendRow(source, "2. Mob AI Throttle",
+                nativeReady && RustOptConfig.isAiThrottleActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d/%d throttled | %d ticks saved (mid=%dt, far=%dt)",
+                        ai.avgMicros(), ai.lastThrottledMobs(), ai.lastTotalMobs(), ai.totalAiTicksSkipped(),
+                        AdaptiveGovernor.effectiveAiMidInterval(RustOptConfig.AI_MID_INTERVAL.get()),
+                        AdaptiveGovernor.effectiveAiFarInterval(RustOptConfig.AI_FAR_INTERVAL.get())));
+
+        sendRow(source, "3. Item/XP Merge",
+                nativeReady && RustOptConfig.isItemMergeActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d items + %d XP merged",
+                        mg.avgMicros(), mg.totalItemsMerged(), mg.totalOrbsMerged()));
+
+        sendRow(source, "4. Chunk Priority",
+                nativeReady && RustOptConfig.isChunkLoadingAccelActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d sent | %d bursts paced",
+                        ch.avgSortMicros(), ch.totalChunksSent(), ch.totalBatchesPaced()));
+
+        if (ae2 != null) {
+            sendRow(source, "5. AE2 Storage Diff",
+                    RustOptConfig.isAe2AccelActive(),
+                    String.format(Locale.ROOT, "Total %.1f µs (Rust %.1f µs) | %d grids | refresh=%dt",
+                            ae2.avgDiffMicros(), ae2.avgRustDiffMicros(), ae2.activeGrids(),
+                            AdaptiveGovernor.effectiveAe2RefreshInterval(RustOptConfig.AE2_CACHE_REFRESH_INTERVAL.get())));
+        }
+
+        if (nr != null) {
+            sendRow(source, "6. Nuclear Radiation",
+                    RustOptConfig.isNuclearRadiationAccelActive(),
+                    String.format(Locale.ROOT, "Total %.1f µs (Rust %.1f µs) | %d exposed pairs",
+                            nr.avgTotalMicros(), nr.avgRustProximityMicros(), nr.lastExposedPairs()));
+        }
+
+        if (client != null) {
+            sendRow(source, "7. Client Render Cull",
+                    RustOptConfig.isClientRenderAccelActive(),
+                    String.format(Locale.ROOT, "Rust %.1f µs | %.1f FPS | culled %dE / %dS / %dBE / %dP",
+                            client.avgRustCullMicros(), client.avgFps(),
+                            client.lastCulledEntities(), client.lastCulledShadows(),
+                            client.lastCulledBlockEntities(), client.lastCulledParticles()));
+        }
+
+        source.sendSuccess(() -> Component.literal(String.format(
+                Locale.ROOT,
+                "Server Rust Sum: %.1f µs/tick | Adaptive Governor: %s (Srv P%d, Cli P%d)",
+                totalServerRustUs,
+                AdaptiveGovernor.isActive() ? "ON" : "OFF",
+                AdaptiveGovernor.getServerPressure(),
+                AdaptiveGovernor.getClientPressure()
+        )).withStyle(ChatFormatting.AQUA), false);
+
+        return 1;
+    }
+
+    private static void sendRow(CommandSourceStack source, String name, boolean active, String detail) {
+        source.sendSuccess(() -> Component.literal(name + " ")
+                .withStyle(ChatFormatting.WHITE)
+                .append(Component.literal(active ? "[ON] " : "[OFF] ")
+                        .withStyle(active ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY))
+                .append(Component.literal(detail).withStyle(ChatFormatting.GRAY)), false);
     }
 
     private static int resetStats(CommandSourceStack source) {
@@ -270,11 +466,109 @@ public final class RustOptCommand {
         AiThrottleOffloader.resetMetrics();
         ItemXpMergeOffloader.resetMetrics();
         ChunkSendOffloader.resetMetrics();
+        AdaptiveGovernor.reset();
         NuclearRadiationCompat.resetMetricsIfLoaded();
         Ae2Compat.resetMetricsIfLoaded();
         ClientRenderCompat.resetMetricsIfClient();
         source.sendSuccess(() -> Component.literal("[RustOpt] Telemetry counters reset.")
                 .withStyle(ChatFormatting.GREEN), false);
+        if (AdaptiveGovernor.isActive()) {
+            int sp = AdaptiveGovernor.getServerPressure();
+            int cp = AdaptiveGovernor.getClientPressure();
+            ChatFormatting govColor = (sp > 0 || cp > 0) ? ChatFormatting.YELLOW : ChatFormatting.GREEN;
+            source.sendSuccess(() -> Component.literal(String.format(
+                    Locale.ROOT,
+                    "Adaptive Governor: Server P%d (%.1f mspt) | Client P%d (%.0f fps)",
+                    sp, AdaptiveGovernor.getLastServerMspt(),
+                    cp, AdaptiveGovernor.getLastClientFps()
+            )).withStyle(govColor), false);
+        }
+
         return 1;
+    }
+
+    private static int sendBreakdown(CommandSourceStack source) {
+        boolean nativeReady = RustOptMod.isNativeReady();
+        EntityBatchOffloader.MetricsSnapshot phys = EntityBatchOffloader.getMetrics();
+        AiThrottleOffloader.TelemetrySnapshot ai = AiThrottleOffloader.getMetrics();
+        ItemXpMergeOffloader.TelemetrySnapshot mg = ItemXpMergeOffloader.getMetrics();
+        ChunkSendOffloader.TelemetrySnapshot ch = ChunkSendOffloader.getMetrics();
+        Ae2Compat.TelemetrySnapshot ae2 = Ae2Compat.getMetricsIfLoaded();
+        NuclearRadiationCompat.TelemetrySnapshot nr = NuclearRadiationCompat.getMetricsIfLoaded();
+        ClientRenderCompat.TelemetrySnapshot client = ClientRenderCompat.getMetricsIfClient();
+
+        double totalServerRustUs = phys.avgRustMicros() + ai.avgMicros() + mg.avgMicros()
+                + ch.avgSortMicros()
+                + (ae2 != null ? ae2.avgRustDiffMicros() : 0.0)
+                + (nr != null ? nr.avgRustProximityMicros() : 0.0);
+
+        source.sendSuccess(() -> Component.literal("=== RustOpt Accelerator Breakdown ===")
+                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+
+        sendRow(source, "1. Physics Collisions",
+                nativeReady && RustOptConfig.isOffloadingActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs (Snap %.1f / Apply %.1f) | %d/%d ents",
+                        phys.avgRustMicros(), phys.avgSnapshotMicros(), phys.avgApplyMicros(),
+                        phys.lastEntityCount(), RustOptConfig.MIN_ENTITIES_THRESHOLD.get()));
+
+        sendRow(source, "2. Mob AI Throttle",
+                nativeReady && RustOptConfig.isAiThrottleActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d/%d throttled | %d ticks saved (mid=%dt, far=%dt)",
+                        ai.avgMicros(), ai.lastThrottledMobs(), ai.lastTotalMobs(), ai.totalAiTicksSkipped(),
+                        AdaptiveGovernor.effectiveAiMidInterval(RustOptConfig.AI_MID_INTERVAL.get()),
+                        AdaptiveGovernor.effectiveAiFarInterval(RustOptConfig.AI_FAR_INTERVAL.get())));
+
+        sendRow(source, "3. Item/XP Merge",
+                nativeReady && RustOptConfig.isItemMergeActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d items + %d XP merged",
+                        mg.avgMicros(), mg.totalItemsMerged(), mg.totalOrbsMerged()));
+
+        sendRow(source, "4. Chunk Priority",
+                nativeReady && RustOptConfig.isChunkLoadingAccelActive(),
+                String.format(Locale.ROOT, "Rust %.1f µs | %d sent | %d bursts paced",
+                        ch.avgSortMicros(), ch.totalChunksSent(), ch.totalBatchesPaced()));
+
+        if (ae2 != null) {
+            sendRow(source, "5. AE2 Storage Diff",
+                    RustOptConfig.isAe2AccelActive(),
+                    String.format(Locale.ROOT, "Total %.1f µs (Rust %.1f µs) | %d grids | refresh=%dt",
+                            ae2.avgDiffMicros(), ae2.avgRustDiffMicros(), ae2.activeGrids(),
+                            AdaptiveGovernor.effectiveAe2RefreshInterval(RustOptConfig.AE2_CACHE_REFRESH_INTERVAL.get())));
+        }
+
+        if (nr != null) {
+            sendRow(source, "6. Nuclear Radiation",
+                    RustOptConfig.isNuclearRadiationAccelActive(),
+                    String.format(Locale.ROOT, "Total %.1f µs (Rust %.1f µs) | %d exposed pairs",
+                            nr.avgTotalMicros(), nr.avgRustProximityMicros(), nr.lastExposedPairs()));
+        }
+
+        if (client != null) {
+            sendRow(source, "7. Client Render Cull",
+                    RustOptConfig.isClientRenderAccelActive(),
+                    String.format(Locale.ROOT, "Rust %.1f µs | %.1f FPS | culled %dE / %dS / %dBE / %dP",
+                            client.avgRustCullMicros(), client.avgFps(),
+                            client.lastCulledEntities(), client.lastCulledShadows(),
+                            client.lastCulledBlockEntities(), client.lastCulledParticles()));
+        }
+
+        source.sendSuccess(() -> Component.literal(String.format(
+                Locale.ROOT,
+                "Server Rust Sum: %.1f µs/tick | Adaptive Governor: %s (Srv P%d, Cli P%d)",
+                totalServerRustUs,
+                AdaptiveGovernor.isActive() ? "ON" : "OFF",
+                AdaptiveGovernor.getServerPressure(),
+                AdaptiveGovernor.getClientPressure()
+        )).withStyle(ChatFormatting.AQUA), false);
+
+        return 1;
+    }
+
+    private static void sendRow(CommandSourceStack source, String name, boolean active, String detail) {
+        source.sendSuccess(() -> Component.literal(name + " ")
+                .withStyle(ChatFormatting.WHITE)
+                .append(Component.literal(active ? "[ON] " : "[OFF] ")
+                        .withStyle(active ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY))
+                .append(Component.literal(detail).withStyle(ChatFormatting.GRAY)), false);
     }
 }

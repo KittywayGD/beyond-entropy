@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
@@ -71,27 +72,37 @@ public final class AiThrottleOffloader {
     }
 
     public static void beginLevelTick(ServerLevel level, EntityTickList entityTickList) {
-        activeLevel = null;
-        throttledMobIds.clear();
+        prepareTick();
 
         if (!RustOptMod.isNativeReady() || !RustOptConfig.isAiThrottleActive()) {
             return;
         }
 
-        stagedCount = 0;
         entityTickList.forEach(entity -> {
-            if (entity instanceof Mob mob
-                    && mob.isAlive()
-                    && !mob.isRemoved()
-                    && !mob.isNoAi()
-                    && !level.tickRateManager().isEntityFrozen(mob)) {
-                if (stagedCount >= stagedMobs.length) {
-                    stagedMobs = Arrays.copyOf(stagedMobs, stagedMobs.length * 2);
-                }
-                stagedMobs[stagedCount++] = mob;
+            if (!level.tickRateManager().isEntityFrozen(entity)) {
+                collectEntity(entity);
             }
         });
 
+        executeCollected(level);
+    }
+
+    static void prepareTick() {
+        activeLevel = null;
+        throttledMobIds.clear();
+        stagedCount = 0;
+    }
+
+    static void collectEntity(Entity entity) {
+        if (entity instanceof Mob mob && mob.isAlive() && !mob.isRemoved() && !mob.isNoAi()) {
+            if (stagedCount >= stagedMobs.length) {
+                stagedMobs = Arrays.copyOf(stagedMobs, stagedMobs.length * 2);
+            }
+            stagedMobs[stagedCount++] = mob;
+        }
+    }
+
+    static void executeCollected(ServerLevel level) {
         final int mobCount = stagedCount;
         if (mobCount == 0) {
             return;
@@ -149,8 +160,8 @@ public final class AiThrottleOffloader {
 
         float nearDist = RustOptConfig.AI_NEAR_DIST.get().floatValue();
         float farDist = RustOptConfig.AI_FAR_DIST.get().floatValue();
-        int midInterval = RustOptConfig.AI_MID_INTERVAL.get();
-        int farInterval = RustOptConfig.AI_FAR_INTERVAL.get();
+        int midInterval = AdaptiveGovernor.effectiveAiMidInterval(RustOptConfig.AI_MID_INTERVAL.get());
+        int farInterval = AdaptiveGovernor.effectiveAiFarInterval(RustOptConfig.AI_FAR_INTERVAL.get());
         long gameTime = level.getGameTime();
 
         long t0 = System.nanoTime();

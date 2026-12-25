@@ -1,6 +1,9 @@
 package com.beyondentropy.entropicresearch.multiblock.exoticforge;
 
+import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.multiblock.DiagnosticMenu;
+import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
 import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERMenus;
@@ -15,14 +18,16 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
-public final class ExoticForgeMenu extends AbstractContainerMenu {
+public final class ExoticForgeMenu extends AbstractContainerMenu implements DiagnosticMenu {
     private static final int MACHINE_SLOTS = ExoticForgeBlockEntity.SLOT_COUNT;
     private static final int PLAYER_INV_START = MACHINE_SLOTS;
     private static final int PLAYER_INV_END = PLAYER_INV_START + 27;
     private static final int PLAYER_HOTBAR_END = PLAYER_INV_END + 9;
 
     private final ContainerData data;
+    private final ExoticForgeBlockEntity diagnosisSource;
     private final ContainerLevelAccess levelAccess;
 
     public ExoticForgeMenu(int containerId, Inventory playerInventory, FriendlyByteBuf extraData) {
@@ -41,6 +46,7 @@ public final class ExoticForgeMenu extends AbstractContainerMenu {
             ContainerData data
     ) {
         super(ERMenus.EXOTIC_MATTER_FORGE.get(), containerId);
+        this.diagnosisSource = blockEntity;
         checkContainerDataCount(data, ExoticForgeBlockEntity.DATA_COUNT);
 
         this.data = data;
@@ -99,6 +105,12 @@ public final class ExoticForgeMenu extends AbstractContainerMenu {
     }
 
     @Override
+    @Nullable
+    public MachineDiagnosis getDiagnosis() {
+        return diagnosisSource == null ? null : diagnosisSource.getDiagnosis();
+    }
+
+    @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
@@ -117,6 +129,19 @@ public final class ExoticForgeMenu extends AbstractContainerMenu {
         else slot.setChanged();
         slot.onTake(player, source);
         return copy;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == IFluidPurgeable.PURGE_ALL_BUTTON) {
+            levelAccess.execute((level, pos) -> {
+                if (level.getBlockEntity(pos) instanceof IFluidPurgeable purgeable) {
+                    purgeable.purgeAllFluids();
+                }
+            });
+            return true;
+        }
+        return super.clickMenuButton(player, id);
     }
 
     @Override

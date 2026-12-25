@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.machine.steam;
 
 import com.beyondentropy.entropicresearch.fluid.ERFluids;
+import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -35,7 +36,7 @@ import org.jetbrains.annotations.Nullable;
  * Chauffe l'eau au combustible solide (20..300 °C). À partir de 100 °C, convertit 10 mB/t d'eau
  * en 40 mB/t de vapeur et la pousse automatiquement vers les machines/tuyaux adjacents.
  */
-public final class SteamBoilerBlockEntity extends BlockEntity implements MenuProvider {
+public final class SteamBoilerBlockEntity extends BlockEntity implements MenuProvider, IFluidPurgeable {
     public static final int FUEL_SLOT = 0;
     public static final int WATER_CAPACITY = 8_000;
     public static final int STEAM_CAPACITY = 8_000;
@@ -121,6 +122,13 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
         return inventory;
     }
 
+    @Override
+    public void purgeAllFluids() {
+        waterTank.setFluid(FluidStack.EMPTY);
+        steamTank.setFluid(FluidStack.EMPTY);
+        setChanged();
+    }
+
     public FluidTank getWaterTank() {
         return waterTank;
     }
@@ -159,7 +167,8 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
             }
             lit = true;
             setChanged();
-        } else if (waterTank.getFluidAmount() >= WATER_PER_TICK
+        } else if (!level.hasNeighborSignal(pos)
+                && waterTank.getFluidAmount() >= WATER_PER_TICK
                 && steamTank.getFluidAmount() < STEAM_CAPACITY) {
             ItemStack fuel = inventory.getStackInSlot(FUEL_SLOT);
             int fuelBurn = fuel.getBurnTime(RecipeType.SMELTING);

@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.client;
 
+import com.beyondentropy.entropicresearch.ERConfig;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControllerBlockEntity;
@@ -79,7 +80,10 @@ public final class MultiblockVisualRenderer<T extends AbstractMultiblockControll
             int packedLight,
             int packedOverlay
     ) {
-        if (!be.isFormed() || be.getLevel() == null || !be.getBlockState().hasProperty(AbstractMachineBlock.FACING)) {
+        if (!ERConfig.enableMultiblockAnimations()
+                || !be.isFormed()
+                || be.getLevel() == null
+                || !be.getBlockState().hasProperty(AbstractMachineBlock.FACING)) {
             return;
         }
 
@@ -672,6 +676,6 @@ public final class MultiblockVisualRenderer<T extends AbstractMultiblockControll
 
     @Override
     public int getViewDistance() {
-        return 128;
+        return ERConfig.multiblockRenderDistance();
     }
 }
