@@ -166,7 +166,7 @@ jobs:
           if-no-files-found: error
 
   export-modpack:
-    name: Validate & Export Universal Modpack (.mrpack + Server Pack)
+    name: Validate & Export Universal Modpack (.mrpack + CurseForge .zip + Server Pack)
     needs: [ build-entropic-research, package-universal-rustopt ]
     runs-on: ubuntu-22.04
 
@@ -194,7 +194,9 @@ jobs:
           name: rustopt-universal-jar
           path: rustopt/build/libs
 
-      - name: Export universal .mrpack & dedicated server pack
+      - name: Export universal .mrpack, CurseForge .zip & dedicated server pack
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           python3 pack/scripts/export-pack.py \
             --require-universal \
@@ -208,7 +210,9 @@ jobs:
           name: beyond-entropy-universal-export
           path: |
             dist/Beyond-Entropy-*.mrpack
+            dist/Beyond-Entropy-*-curseforge.zip
             dist/Beyond-Entropy-*-server.zip
             dist/Beyond-Entropy-*-export-report.md
             pack/manifest/modlock.json
+            pack/manifest/cflock.json
           if-no-files-found: error

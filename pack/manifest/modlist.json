@@ -29,7 +29,8 @@
       "category": "quests",
       "status": "essential",
       "platform": "curseforge",
-      "slug": "ftb-quests-neoforge",
+      "slug": "ftb-quests-forge",
+      "curseforge_id": 289412,
       "tiers": "T0-T10"
     },
     {
@@ -38,7 +39,8 @@
       "category": "qol",
       "status": "essential",
       "platform": "curseforge",
-      "slug": "ftb-ultimine-neoforge",
+      "slug": "ftb-ultimine-forge",
+      "curseforge_id": 386134,
       "tiers": "T0-T10"
     },
     {
@@ -84,6 +86,15 @@
       "status": "essential",
       "platform": "modrinth",
       "slug": "squat-grow",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "cloth_config",
+      "name": "Cloth Config API (dépendance Squat Grow)",
+      "category": "library",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "cloth-config",
       "tiers": "T0-T12"
     },
     {
@@ -191,7 +202,8 @@
       "category": "library",
       "status": "essential",
       "platform": "curseforge",
-      "slug": "ldlib2",
+      "slug": "ldlib",
+      "curseforge_id": 626676,
       "tiers": "T7-T10"
     },
     {
@@ -415,7 +427,8 @@
       "category": "qol",
       "status": "essential",
       "platform": "curseforge",
-      "slug": "ftb-chunks-neoforge",
+      "slug": "ftb-chunks-forge",
+      "curseforge_id": 314906,
       "tiers": "T0-T12"
     },
     {

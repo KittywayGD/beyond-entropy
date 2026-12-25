@@ -1,0 +1,851 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-25T18:32:54.085117+00:00",
+  "source": "cfwidget",
+  "minecraft": "1.21.1",
+  "loader": "neoforge",
+  "loaderVersion": "21.1.268",
+  "files": [
+    {
+      "projectID": 60089,
+      "fileID": 5637846,
+      "slug": "mouse-tweaks",
+      "title": "Mouse Tweaks",
+      "filename": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 223565,
+      "fileID": 8797042,
+      "slug": "draconic-evolution",
+      "title": "Draconic Evolution",
+      "filename": "Draconic-Evolution-1.21.1-3.1.4.633.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/draconic-evolution",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 223794,
+      "fileID": 9676922,
+      "slug": "applied-energistics-2",
+      "title": "Applied Energistics 2",
+      "filename": "appliedenergistics2-19.2.20.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 231382,
+      "fileID": 7130990,
+      "slug": "brandons-core",
+      "title": "Brandon's Core",
+      "filename": "BrandonsCore-1.21.1-3.2.1.309.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/brandons-core",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 233071,
+      "fileID": 8697050,
+      "slug": "crafting-tweaks",
+      "title": "Crafting Tweaks",
+      "filename": "craftingtweaks-neoforge-1.21.1-21.1.11.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/crafting-tweaks",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 237664,
+      "fileID": 7034259,
+      "slug": "iron-furnaces",
+      "title": "Iron Furnaces",
+      "filename": "ironfurnaces-neoforge-1.21.1-4.3.2.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/iron-furnaces",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 238086,
+      "fileID": 9396059,
+      "slug": "kubejs",
+      "title": "KubeJS",
+      "filename": "kubejs-neoforge-2101.7.2-build.381.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/kubejs",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 238222,
+      "fileID": 9882346,
+      "slug": "jei",
+      "title": "Just Enough Items (JEI)",
+      "filename": "jei-1.21.1-neoforge-19.76.1.484.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jei",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 242818,
+      "fileID": 10539768,
+      "slug": "codechicken-lib-1-8",
+      "title": "CodeChicken Lib 1.8.+",
+      "filename": "CodeChickenLib-1.21.1-4.6.1.537.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 248020,
+      "fileID": 6089446,
+      "slug": "flux-networks",
+      "title": "Flux Networks",
+      "filename": "FluxNetworks-1.21.1-8.0.0.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/flux-networks",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 248787,
+      "fileID": 7854442,
+      "slug": "appleskin",
+      "title": "AppleSkin",
+      "filename": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/appleskin",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 250398,
+      "fileID": 9874881,
+      "slug": "controlling",
+      "title": "Controlling",
+      "filename": "Controlling-neoforge-1.21.1-19.0.7.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/controlling",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 250832,
+      "fileID": 6199696,
+      "slug": "openblocks-elevator",
+      "title": "OpenBlocks Elevator",
+      "filename": "elevatorid-neoforge-1.21.1-1.11.4.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/openblocks-elevator",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 263420,
+      "fileID": 9067173,
+      "slug": "xaeros-minimap",
+      "title": "Xaero's Minimap",
+      "filename": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 268560,
+      "fileID": 10477457,
+      "slug": "mekanism",
+      "title": "Mekanism",
+      "filename": "Mekanism-1.21.1-10.7.20.86.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mekanism",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 268566,
+      "fileID": 10477463,
+      "slug": "mekanism-generators",
+      "title": "Mekanism Generators",
+      "filename": "MekanismGenerators-1.21.1-10.7.20.86.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mekanism-generators",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 283644,
+      "fileID": 9153039,
+      "slug": "placebo",
+      "title": "Placebo",
+      "filename": "Placebo-1.21.1-9.9.4.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/placebo",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 287342,
+      "fileID": 9917135,
+      "slug": "titanium",
+      "title": "Titanium",
+      "filename": "titanium-1.21-4.0.57.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/titanium",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 289412,
+      "fileID": 10412788,
+      "slug": "ftb-quests-forge",
+      "title": "FTB Quests (NeoForge)",
+      "filename": "ftb-quests-neoforge-2101.1.42.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 298187,
+      "fileID": 9310471,
+      "slug": "building-gadgets",
+      "title": "Building Gadgets",
+      "filename": "buildinggadgets2-21.1.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/building-gadgets",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 306770,
+      "fileID": 7730942,
+      "slug": "patchouli",
+      "title": "Patchouli",
+      "filename": "Patchouli-1.21.1-93-NEOFORGE.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/patchouli",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 309927,
+      "fileID": 9806453,
+      "slug": "curios",
+      "title": "Curios API",
+      "filename": "curios-neoforge-9.6.1-1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/curios",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 314906,
+      "fileID": 10122163,
+      "slug": "ftb-chunks-forge",
+      "title": "FTB Chunks (NeoForge)",
+      "filename": "ftb-chunks-neoforge-2101.1.25.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 316582,
+      "fileID": 9289316,
+      "slug": "corpse",
+      "title": "Corpse",
+      "filename": "corpse-neoforge-1.21.1-1.1.22.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/corpse",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 317780,
+      "fileID": 9067277,
+      "slug": "xaeros-world-map",
+      "title": "Xaero's World Map",
+      "filename": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 324717,
+      "fileID": 8591319,
+      "slug": "jade",
+      "title": "Jade 🔍",
+      "filename": "Jade-1.21.1-NeoForge-15.10.6.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jade",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 348521,
+      "fileID": 10271212,
+      "slug": "cloth-config",
+      "title": "Cloth Config API (Fabric/Forge/NeoForge)",
+      "filename": "cloth-config-15.0.166-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cloth-config",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 351264,
+      "fileID": 9641139,
+      "slug": "kotlin-for-forge",
+      "title": "Kotlin for Forge",
+      "filename": "kotlinforforge-5.13.0-all.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 360438,
+      "fileID": 8330365,
+      "slug": "lithium",
+      "title": "Lithium (Fabric/NeoForge)",
+      "filename": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lithium",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 361579,
+      "fileID": 6225208,
+      "slug": "spark",
+      "title": "spark",
+      "filename": "spark-1.10.124-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/spark",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 377897,
+      "fileID": 7455903,
+      "slug": "productivebees",
+      "title": "Productive Bees",
+      "filename": "productivebees-1.21.1-13.13.0.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/productivebees",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 386134,
+      "fileID": 10522236,
+      "slug": "ftb-ultimine-forge",
+      "title": "FTB Ultimine (NeoForge)",
+      "filename": "ftb-ultimine-neoforge-2101.1.17.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 388172,
+      "fileID": 9939003,
+      "slug": "geckolib",
+      "title": "GeckoLib",
+      "filename": "geckolib-neoforge-1.21.1-4.9.6.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/geckolib",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 388800,
+      "fileID": 6794589,
+      "slug": "polymorph",
+      "title": "Polymorph",
+      "filename": "polymorph-neoforge-1.1.0+1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/polymorph",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 394468,
+      "fileID": 10139633,
+      "slug": "sodium",
+      "title": "Sodium",
+      "filename": "sodium-neoforge-0.8.15-mc1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sodium",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 394535,
+      "fileID": 10386988,
+      "slug": "trash-cans",
+      "title": "Trash Cans",
+      "filename": "trashcans-1.1.3-neoforge-mc1.21.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/trash-cans",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 398521,
+      "fileID": 8765184,
+      "slug": "farmers-delight",
+      "title": "Farmer's Delight",
+      "filename": "FarmersDelight-1.21.1-1.3.4.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 401955,
+      "fileID": 9924713,
+      "slug": "ars-nouveau",
+      "title": "Ars Nouveau",
+      "filename": "ars_nouveau-1.21.1-5.14.0.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-nouveau",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 404465,
+      "fileID": 10116940,
+      "slug": "ftb-library-forge",
+      "title": "FTB Library (NeoForge)",
+      "filename": "ftb-library-neoforge-2101.1.41.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 404468,
+      "fileID": 9434081,
+      "slug": "ftb-teams-forge",
+      "title": "FTB Teams (NeoForge)",
+      "filename": "ftb-teams-neoforge-2101.1.12.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 416294,
+      "fileID": 8218748,
+      "slug": "rhino",
+      "title": "Rhino",
+      "filename": "rhino-2101.2.7-build.85.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rhino",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 419699,
+      "fileID": 9608861,
+      "slug": "architectury-api",
+      "title": "Architectury API",
+      "filename": "architectury-13.0.12-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/architectury-api",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 422301,
+      "fileID": 10219337,
+      "slug": "sophisticated-backpacks",
+      "title": "Sophisticated Backpacks",
+      "filename": "sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 429235,
+      "fileID": 7524151,
+      "slug": "ferritecore",
+      "title": "FerriteCore ((Neo)Forge)",
+      "filename": "ferritecore-7.0.3-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ferritecore",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 438332,
+      "fileID": 5546996,
+      "slug": "supermartijn642s-config-lib",
+      "title": "SuperMartijn642's Config Lib",
+      "filename": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 443900,
+      "fileID": 8351631,
+      "slug": "pipez",
+      "title": "Pipez",
+      "filename": "pipez-neoforge-1.21.1-1.2.31.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pipez",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 448233,
+      "fileID": 10144400,
+      "slug": "entityculling",
+      "title": "Entity Culling Fabric/Forge",
+      "filename": "entityculling-neoforge-1.12.3-mc1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/entityculling",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 454372,
+      "fileID": 10459774,
+      "slug": "supermartijn642s-core-lib",
+      "title": "SuperMartijn642's Core Lib",
+      "filename": "supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 515698,
+      "fileID": 8495735,
+      "slug": "squat-grow",
+      "title": "Squat Grow (Shift / Twerk to grow plants)",
+      "filename": "squatgrow-neoforge-21.1.4+mc1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/squat-grow",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 531761,
+      "fileID": 10032224,
+      "slug": "balm",
+      "title": "Balm",
+      "filename": "balm-neoforge-1.21.1-21.0.68.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/balm",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 551586,
+      "fileID": 8931182,
+      "slug": "lendercataclysm",
+      "title": "L_Ender 's Cataclysm",
+      "filename": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lendercataclysm",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 552574,
+      "fileID": 9712530,
+      "slug": "hostile-neural-networks",
+      "title": "Hostile Neural Networks",
+      "filename": "HostileNeuralNetworks-1.21.1-6.6.0.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/hostile-neural-networks",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 556861,
+      "fileID": 8179577,
+      "slug": "functional-storage",
+      "title": "Functional Storage",
+      "filename": "functionalstorage-1.21.1-1.5.7.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/functional-storage",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 570073,
+      "fileID": 5973188,
+      "slug": "resourceful-lib",
+      "title": "Resourceful Lib",
+      "filename": "resourcefullib-neoforge-1.21-3.0.12.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/resourceful-lib",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 580555,
+      "fileID": 8081408,
+      "slug": "emi",
+      "title": "EMI",
+      "filename": "emi-1.1.24+1.21.1+neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/emi",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 618298,
+      "fileID": 10466963,
+      "slug": "sophisticated-core",
+      "title": "Sophisticated Core",
+      "filename": "sophisticatedcore-1.21.1-1.5.52.2544.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-core",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 619320,
+      "fileID": 10466964,
+      "slug": "sophisticated-storage",
+      "title": "Sophisticated Storage",
+      "filename": "sophisticatedstorage-1.21.1-1.6.31.2284.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 623969,
+      "fileID": 10581020,
+      "slug": "re-avaritia",
+      "title": "Re:Avaritia[Forge/Fabric/Neoforge]",
+      "filename": "Re-Avaritia-neoforge-1.21.1-1.4.6.r3.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/re-avaritia",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 626676,
+      "fileID": 10446607,
+      "slug": "ldlib",
+      "title": "LDLib",
+      "filename": "ldlib2-neoforge-1.21.1-2.2.52-all.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ldlib",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 626839,
+      "fileID": 5730007,
+      "slug": "laserio",
+      "title": "LaserIO",
+      "filename": "laserio-1.9.11.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/laserio",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 633483,
+      "fileID": 8011715,
+      "slug": "powah-rearchitected",
+      "title": "Powah! (Rearchitected)",
+      "filename": "Powah-6.2.10.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/powah-rearchitected",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 635042,
+      "fileID": 8874894,
+      "slug": "ad-astra",
+      "title": "Ad Astra",
+      "filename": "adastra-1.21.1-1.16.26-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ad-astra",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 681783,
+      "fileID": 9429011,
+      "slug": "emi-loot",
+      "title": "EMI Loot",
+      "filename": "emi_loot-0.7.10-1.21-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/emi-loot",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 686911,
+      "fileID": 9165518,
+      "slug": "immediatelyfast",
+      "title": "ImmediatelyFast",
+      "filename": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/immediatelyfast",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 714059,
+      "fileID": 6467772,
+      "slug": "resourceful-config",
+      "title": "Resourceful Config",
+      "filename": "resourcefulconfig-neoforge-1.21-3.0.11.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/resourceful-config",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 790626,
+      "fileID": 10566606,
+      "slug": "modernfix",
+      "title": "ModernFix",
+      "filename": "modernfix-neoforge-5.29.1-mc1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/modernfix",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 858542,
+      "fileID": 5831692,
+      "slug": "searchables",
+      "title": "Searchables",
+      "filename": "Searchables-neoforge-1.21.1-1.0.2.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/searchables",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 889915,
+      "fileID": 10118842,
+      "slug": "ftb-xmod-compat",
+      "title": "FTB XMod Compat",
+      "filename": "ftb-xmod-compat-neoforge-21.1.15.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-xmod-compat",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 892005,
+      "fileID": 9884657,
+      "slug": "ex-pattern-provider",
+      "title": "ExtendedAE",
+      "filename": "ExtendedAE-1.21-2.2.44-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 957920,
+      "fileID": 5821676,
+      "slug": "glodium",
+      "title": "Glodium",
+      "filename": "Glodium-1.21-2.2-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/glodium",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 965012,
+      "fileID": 8204513,
+      "slug": "applied-flux",
+      "title": "Applied Flux",
+      "filename": "AppliedFlux-1.21-2.1.5-neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/applied-flux",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1001614,
+      "fileID": 8345326,
+      "slug": "lionfish-api",
+      "title": "Lionfish API",
+      "filename": "lionfishapi-3.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lionfish-api",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1005914,
+      "fileID": 9326327,
+      "slug": "fzzy-config",
+      "title": "Fzzy Config",
+      "filename": "fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fzzy-config",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1028211,
+      "fileID": 8421542,
+      "slug": "common-storage-lib",
+      "title": "Common Storage Lib",
+      "filename": "common-storage-lib-neoforge-1.21.1-0.0.10.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/common-storage-lib",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1084104,
+      "fileID": 8564177,
+      "slug": "advancedae",
+      "title": "AdvancedAE",
+      "filename": "AdvancedAE-1.6.12-1.21.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/advancedae",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1108467,
+      "fileID": 8523192,
+      "slug": "cobblegen-galore",
+      "title": "Cobblegen Galore",
+      "filename": "cobblegengalore-1.21.1-0.2.9.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cobblegen-galore",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1156098,
+      "fileID": 10062952,
+      "slug": "construction-sticks",
+      "title": "Construction Sticks",
+      "filename": "ConstructionSticks-1.21.1-1.5.1.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/construction-sticks",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1173950,
+      "fileID": 9366366,
+      "slug": "guideme",
+      "title": "GuideME",
+      "filename": "guideme-21.1.22.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/guideme",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1623482,
+      "fileID": 8617689,
+      "slug": "emi-qol-tweaks",
+      "title": "EMI QoL Tweaks",
+      "filename": "emi-qol-tweaks-neoforge-1.2.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/emi-qol-tweaks",
+      "required": true,
+      "client_only": true
+    },
+    {
+      "projectID": 1624558,
+      "fileID": 10437731,
+      "slug": "omnisequence-transfinite",
+      "title": "OmniSequence: Transfinite",
+      "filename": "omnisequence-transfinite-21.3.1.3.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/omnisequence-transfinite",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1637623,
+      "fileID": 8576077,
+      "slug": "better-advanced-tooltips",
+      "title": "Better Advanced Tooltips",
+      "filename": "better-advanced-tooltips-2101.1.0-build.5.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/better-advanced-tooltips",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1665696,
+      "fileID": 10441491,
+      "slug": "applied-enhancements",
+      "title": "Applied Enhancements",
+      "filename": "appliedenhancements-1.2.4.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/applied-enhancements",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1689768,
+      "fileID": 10459378,
+      "slug": "mezzconfig",
+      "title": "MezzConfig",
+      "filename": "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mezzconfig",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1725641,
+      "fileID": 10586591,
+      "slug": "botania-revived",
+      "title": "Botania Revived",
+      "filename": "Botania-Revived-1.21.1-3.0.10-NeoForge.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/botania-revived",
+      "required": true,
+      "client_only": false
+    }
+  ],
+  "unresolved": []
+}

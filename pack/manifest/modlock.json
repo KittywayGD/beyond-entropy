@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T18:00:24.372150+00:00",
+  "generated_at": "2026-12-25T18:32:51.133979+00:00",
   "minecraft": "1.21.1",
   "loader": "neoforge",
   "loaderVersion": "21.1.268",
@@ -486,6 +486,26 @@
       "fileSize": 37653
     },
     {
+      "project_id": "9s6osm5g",
+      "slug": "cloth-config",
+      "title": "Cloth Config API",
+      "version_id": "hKRoaPL6",
+      "version_number": "15.0.166+neoforge",
+      "path": "mods/cloth-config-15.0.166-neoforge.jar",
+      "hashes": {
+        "sha1": "f884a24fd4ff2f6ad94bc6524e5a03611f4eeb28",
+        "sha512": "4060291c22073df88e5f79e5f458dc9f3b98ac70d4ea4f13f18bf774a8b18edba7e4c2cb7d9a6ecde28e688164fac9d4e61296f1fc1df28ac80576337392e1ac"
+      },
+      "env": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/9s6osm5g/versions/hKRoaPL6/cloth-config-15.0.166-neoforge.jar"
+      ],
+      "fileSize": 1164704
+    },
+    {
       "project_id": "RgLrNK7l",
       "slug": "common-storage-lib",
       "title": "Common Storage Lib",
@@ -804,6 +824,26 @@
         "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar"
       ],
       "fileSize": 2295092
+    },
+    {
+      "project_id": "B1CBVXHX",
+      "slug": "ldlib",
+      "title": "LDLib",
+      "version_id": "KAvbtdoP",
+      "version_number": "mc1.21.1-2.2.52-neoforge",
+      "path": "mods/ldlib2-neoforge-1.21.1-2.2.52-all.jar",
+      "hashes": {
+        "sha1": "3675deb9e890e025faa7d570828afb23067d619d",
+        "sha512": "ed6ff9dbbb917930ff2f9a08a4a2dc92a84489f04479c28a1d4c60a07daf5dade2079b48288781e170e0f1d246e91e7f4c3b935baa644b432a7cb4a7884a1457"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/B1CBVXHX/versions/KAvbtdoP/ldlib2-neoforge-1.21.1-2.2.52-all.jar"
+      ],
+      "fileSize": 8552421
     },
     {
       "project_id": "gvQqBUqZ",
@@ -1230,14 +1270,14 @@
     {
       "id": "ftbquests",
       "name": "FTB Quests (NeoForge)",
-      "slug": "ftb-quests-neoforge",
+      "slug": "ftb-quests-forge",
       "category": "quests",
       "client_only": false
     },
     {
       "id": "ftbultimine",
       "name": "FTB Ultimine (NeoForge)",
-      "slug": "ftb-ultimine-neoforge",
+      "slug": "ftb-ultimine-forge",
       "category": "qol",
       "client_only": false
     },
@@ -1277,13 +1317,6 @@
       "client_only": false
     },
     {
-      "id": "ldlib2",
-      "name": "LDLib2 (dépendance OmniSequence)",
-      "slug": "ldlib2",
-      "category": "library",
-      "client_only": false
-    },
-    {
       "id": "powah",
       "name": "Powah! (Rearchitected)",
       "slug": "powah-rearchitected",
@@ -1314,7 +1347,7 @@
     {
       "id": "ftbchunks",
       "name": "FTB Chunks (NeoForge)",
-      "slug": "ftb-chunks-neoforge",
+      "slug": "ftb-chunks-forge",
       "category": "qol",
       "client_only": false
     },
