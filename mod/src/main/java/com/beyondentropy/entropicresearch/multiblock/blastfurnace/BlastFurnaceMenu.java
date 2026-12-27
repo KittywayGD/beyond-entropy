@@ -52,10 +52,20 @@ public final class BlastFurnaceMenu extends AbstractContainerMenu implements Dia
                 ? ContainerLevelAccess.create(blockEntity.getLevel(), blockEntity.getBlockPos())
                 : ContainerLevelAccess.NULL;
 
-        // 2 entrées (40, 22) & (60, 22), combustible (50, 50), sortie (122, 34)
+        // 2 entrées (40, 22) & (60, 22), combustible (50, 50 — masqué si un Port de chauffage électrique est installé), sortie (122, 34)
         addSlot(new SlotItemHandler(blockEntity.getInventory(), BlastFurnaceControllerBlockEntity.INPUT_SLOT_0, 40, 22));
         addSlot(new SlotItemHandler(blockEntity.getInventory(), BlastFurnaceControllerBlockEntity.INPUT_SLOT_1, 60, 22));
-        addSlot(new SlotItemHandler(blockEntity.getInventory(), BlastFurnaceControllerBlockEntity.FUEL_SLOT, 50, 50));
+        addSlot(new SlotItemHandler(blockEntity.getInventory(), BlastFurnaceControllerBlockEntity.FUEL_SLOT, 50, 50) {
+            @Override
+            public boolean isActive() {
+                return showFuelSlot();
+            }
+
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return !hasElectricHeater() && super.mayPlace(stack);
+            }
+        });
         addSlot(new SlotItemHandler(blockEntity.getInventory(), BlastFurnaceControllerBlockEntity.OUTPUT_SLOT, 122, 34) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -87,9 +97,23 @@ public final class BlastFurnaceMenu extends AbstractContainerMenu implements Dia
         return data.get(BlastFurnaceControllerBlockEntity.DATA_TEMP);
     }
 
+    public int getMaxTemperature() {
+        int max = data.get(BlastFurnaceControllerBlockEntity.DATA_MAX_TEMP);
+        return max > BlastFurnaceControllerBlockEntity.AMBIENT_TEMP ? max : BlastFurnaceControllerBlockEntity.MAX_TEMP;
+    }
+
+    public boolean hasElectricHeater() {
+        return data.get(BlastFurnaceControllerBlockEntity.DATA_ELECTRIC_HEATER) != 0;
+    }
+
+    public boolean showFuelSlot() {
+        return !hasElectricHeater()
+                || !slots.get(BlastFurnaceControllerBlockEntity.FUEL_SLOT).getItem().isEmpty();
+    }
+
     public int getScaledTemperature(int pixels) {
         int temp = Math.max(0, getTemperature() - BlastFurnaceControllerBlockEntity.AMBIENT_TEMP);
-        int range = BlastFurnaceControllerBlockEntity.MAX_TEMP - BlastFurnaceControllerBlockEntity.AMBIENT_TEMP;
+        int range = Math.max(1, getMaxTemperature() - BlastFurnaceControllerBlockEntity.AMBIENT_TEMP);
         return Math.min(pixels, (temp * pixels) / range);
     }
 
@@ -133,7 +157,10 @@ public final class BlastFurnaceMenu extends AbstractContainerMenu implements Dia
                 return ItemStack.EMPTY;
             }
         } else {
-            if (!moveItemStackTo(source, 0, BlastFurnaceControllerBlockEntity.OUTPUT_SLOT, false)) {
+            int maxTargetSlot = hasElectricHeater()
+                    ? BlastFurnaceControllerBlockEntity.FUEL_SLOT
+                    : BlastFurnaceControllerBlockEntity.OUTPUT_SLOT;
+            if (!moveItemStackTo(source, 0, maxTargetSlot, false)) {
                 if (index < PLAYER_INV_END) {
                     if (!moveItemStackTo(source, PLAYER_INV_END, PLAYER_HOTBAR_END, false)) {
                         return ItemStack.EMPTY;

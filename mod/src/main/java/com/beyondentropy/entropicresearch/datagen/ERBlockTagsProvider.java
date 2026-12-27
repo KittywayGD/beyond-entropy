@@ -52,6 +52,7 @@ public final class ERBlockTagsProvider extends BlockTagsProvider {
                 .add(ERBlocks.FLUID_OUTPUT_PORT.get())
                 .add(ERBlocks.ENERGY_INPUT_PORT.get())
                 .add(ERBlocks.REDSTONE_PORT.get())
+                .add(ERBlocks.ELECTRIC_HEATER_PORT.get())
                 .add(ERBlocks.INDUSTRIAL_STEEL_CASING.get())
                 .add(ERBlocks.DISTILLATION_TOWER_CONTROLLER.get())
                 .add(ERBlocks.CLEANROOM_CASING.get())
@@ -97,7 +98,19 @@ public final class ERBlockTagsProvider extends BlockTagsProvider {
                 .add(ERBlocks.ENTROPIC_SIEVE.get());
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(ERBlocks.CRUSHED_DUST.get());
+                .add(ERBlocks.CRUSHED_DUST.get())
+                .add(ERBlocks.ENRICHED_FARMLAND.get())
+                .add(ERBlocks.CATALYTIC_FARMLAND.get())
+                .add(ERBlocks.ARCANE_FARMLAND.get())
+                .add(ERBlocks.BIOQUANTUM_FARMLAND.get())
+                .add(ERBlocks.ENTROPIC_FARMLAND.get());
+
+        tag(BlockTags.DIRT)
+                .add(ERBlocks.ENRICHED_FARMLAND.get())
+                .add(ERBlocks.CATALYTIC_FARMLAND.get())
+                .add(ERBlocks.ARCANE_FARMLAND.get())
+                .add(ERBlocks.BIOQUANTUM_FARMLAND.get())
+                .add(ERBlocks.ENTROPIC_FARMLAND.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(ERBlocks.FIREBRICK_CASING.get())
@@ -118,6 +131,7 @@ public final class ERBlockTagsProvider extends BlockTagsProvider {
                 .add(ERBlocks.FLUID_OUTPUT_PORT.get())
                 .add(ERBlocks.ENERGY_INPUT_PORT.get())
                 .add(ERBlocks.REDSTONE_PORT.get())
+                .add(ERBlocks.ELECTRIC_HEATER_PORT.get())
                 .add(ERBlocks.INDUSTRIAL_STEEL_CASING.get())
                 .add(ERBlocks.DISTILLATION_TOWER_CONTROLLER.get())
                 .add(ERBlocks.CLEANROOM_CASING.get())

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bioquantum_farmland": {
+      "conditions": {
+        "items": [
+          {
+            "items": "entropic_research:bioquantum_farmland"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "entropic_research:crafting/entropic_farmland"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bioquantum_farmland"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "entropic_research:crafting/entropic_farmland"
+    ]
+  }
+}

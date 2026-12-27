@@ -640,12 +640,14 @@
 		"Ready for AE2 Pattern Providers!"
 	]
 
-	quest.2000000000000211.title: "AE2 Step 1: Meteorites and Certus"
-	quest.2000000000000211.quest_subtitle: "Finding the 4 Inscriber Presses"
+	quest.2000000000000211.title: "AE2 Step 1: Sky Stone and Certus (Skyblock)"
+	quest.2000000000000211.quest_subtitle: "Sieve Sand + Craftable Presses"
 	quest.2000000000000211.quest_desc: [
-		"Craft a &bMeteorite Compass&r, track down a meteorite crater, break the Mysterious Cube for all 4 &eInscriber Presses&r, and harvest &fCertus Quartz&r + &8Sky Stone&r."
+		"No meteorites in the void! Sift &eSand&r in the &bEntropic Sieve&r to obtain &fCertus Quartz&r (35%) and &8Sky Dust&r (25%)."
 		""
-		"Check the &bApplied Energistics 2&r chapter for full Certus farming tips!"
+		"- &88x Sky Stone&r = 8x Stone around 1x &8Sky Dust&r."
+		"- All &e4 Inscriber Presses&r are directly craftable (8x Iron Ingots around Certus / Diamond / Gold / Silicon Ingot)."
+		"- &bFlawed Budding Certus Quartz&r is craftable from Charged Certus + Quartz Block + Sky Stone!"
 	]
 
 	quest.2000000000000212.title: "AE2 Step 2: Fluix and Silicon Bridge"
@@ -2268,10 +2270,13 @@
 	]
 	task.3000000000100101.title: "Let's build an ME network!"
 
-	quest.2000000000001002.title: "Meteorite Hunting"
-	quest.2000000000001002.quest_subtitle: "Presses, Sky Stone and Certus Quartz"
+	quest.2000000000001002.title: "Skyblock Origins: Sky Stone and Presses"
+	quest.2000000000001002.quest_subtitle: "No meteorites needed: Sieve and Craft"
 	quest.2000000000001002.quest_desc: [
-		"Follow a &bMeteorite Compass&r to a crater, mine the &dMysterious Cube&r inside to obtain all 4 &eInscriber Presses&r (Silicon, Logic, Calculation, Engineering), and collect &fCertus Quartz&r + &8Sky Stone&r."
+		"In Skyblock, all AE2 meteorite drops are obtainable right on your island:"
+		"- Sift &eSand&r in the &bEntropic Sieve&r for &fCertus Quartz&r and &8Sky Dust&r."
+		"- Craft &88x Sky Stone&r from 8x Stone + 1x &8Sky Dust&r."
+		"- Craft all 4 &eInscriber Presses&r (8x Iron around Certus, Diamond, Gold, or Silicon Ingot) and &bFlawed Budding Certus Quartz&r!"
 	]
 
 	quest.2000000000001020.title: "Crystal Growth Accelerators"

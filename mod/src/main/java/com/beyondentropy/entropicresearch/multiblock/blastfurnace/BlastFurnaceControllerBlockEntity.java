@@ -5,6 +5,7 @@ import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControlle
 import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockPattern;
 import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
+import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
 import com.beyondentropy.entropicresearch.recipe.BlastFurnaceRecipe;
 import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
@@ -14,6 +15,7 @@ import com.beyondentropy.entropicresearch.recipe.RecipeCacheInvalidator;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERRecipes;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -59,7 +61,9 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
     public static final int DATA_MAX_BURN_TIME = 4;
     public static final int DATA_FORMED = 5;
     public static final int DATA_STATE = 6;
-    public static final int DATA_COUNT = 7;
+    public static final int DATA_ELECTRIC_HEATER = 7;
+    public static final int DATA_MAX_TEMP = 8;
+    public static final int DATA_COUNT = 9;
 
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer(
@@ -97,6 +101,7 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
     private int burnTime = 0;
     private int maxBurnTime = 0;
     private boolean preheatRequested = false;
+    private boolean hasElectricHeater = false;
 
     @Nullable
     private RecipeHolder<BlastFurnaceRecipe> cachedRecipe;
@@ -112,6 +117,8 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 case DATA_MAX_BURN_TIME -> maxBurnTime;
                 case DATA_FORMED -> formed ? 1 : 0;
                 case DATA_STATE -> machineState.ordinal();
+                case DATA_ELECTRIC_HEATER -> hasElectricHeater ? 1 : 0;
+                case DATA_MAX_TEMP -> getEffectiveMaxTemperature();
                 default -> 0;
             };
         }
@@ -126,6 +133,7 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 case DATA_MAX_BURN_TIME -> maxBurnTime = value;
                 case DATA_FORMED -> formed = value != 0;
                 case DATA_STATE -> machineState = MachineState.byOrdinal(value);
+                case DATA_ELECTRIC_HEATER -> hasElectricHeater = value != 0;
                 default -> {}
             }
         }
@@ -146,7 +154,8 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 || state.is(ERBlocks.CERAMIC_COMPOSITE_CASING.get())
                 || state.is(ERBlocks.ITEM_INPUT_PORT.get())
                 || state.is(ERBlocks.ITEM_OUTPUT_PORT.get())
-                || state.is(ERBlocks.REDSTONE_PORT.get());
+                || state.is(ERBlocks.REDSTONE_PORT.get())
+                || state.is(ERBlocks.ELECTRIC_HEATER_PORT.get());
     }
 
     public int getEffectiveMaxTemperature() {
@@ -175,6 +184,17 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         return temperature;
     }
 
+    public boolean hasElectricHeater() {
+        return hasElectricHeater;
+    }
+
+    @Override
+    public MultiblockPattern.ValidationResult validateStructure(Level level, BlockState state) {
+        MultiblockPattern.ValidationResult result = super.validateStructure(level, state);
+        this.hasElectricHeater = this.formed && !getElectricHeaterPorts(level).isEmpty();
+        return result;
+    }
+
     @Override
     public void appendJadeData(CompoundTag tag) {
         super.appendJadeData(tag);
@@ -191,6 +211,8 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         tickStructureCheck(level, state);
 
         if (!formed) {
+            hasElectricHeater = false;
+            setHeaterPortsState(level, false, 0, 0);
             coolDown();
             resetProgress();
             diagnosis = null;
@@ -199,11 +221,16 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
             return;
         }
 
+        List<ElectricHeaterPortBlockEntity> heaters = getElectricHeaterPorts(level);
+        hasElectricHeater = !heaters.isEmpty();
+
         if (tickBootSequence(level, pos, state)) {
+            setHeaterPortsState(level, false, 0, 0);
             return;
         }
 
         if (isRedstonePaused(level)) {
+            setHeaterPortsState(level, false, 0, 0);
             diagnosis = null;
             updateState(level, pos, state, MachineState.PAUSED, false);
             updateRedstonePorts(level);
@@ -219,7 +246,10 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         BlastFurnaceRecipe pending = resolveActiveRecipe(level);
         boolean hasWork = pending != null && canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, pending.outputs());
         int maxTemp = getEffectiveMaxTemperature();
+        boolean heatedElectrically = false;
+
         if (burnTime > 0) {
+            setHeaterPortsState(level, false, 0, 0);
             burnTime--;
             if (temperature < maxTemp && (level.getGameTime() % 2L) == 0L) {
                 int heatStep = structuralTier.level() >= 2 ? 6 : 4;
@@ -229,7 +259,49 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 preheatRequested = false;
             }
             setChanged();
+        } else if (hasWork && !heaters.isEmpty()) {
+            // Chauffage électrique à la demande : chauffe exactement à la température requise par la recette active
+            int targetTemp = Math.min(pending.minTemperature(), maxTemp);
+            float tierEnergyMult = structuralTier.energyMultiplierFor(pending.minTier());
+            if (temperature < targetTemp) {
+                int baseRampFe = Math.max(80, targetTemp / 4);
+                int feNeeded = Math.max(1, upgrades.effectiveEnergy(Math.round(baseRampFe * tierEnergyMult)));
+                if (totalHeaterEnergy(heaters) >= feNeeded) {
+                    consumeFromHeaters(heaters, feNeeded);
+                    int heatStep = structuralTier.level() >= 2 ? 12 : 10;
+                    temperature = Math.min(targetTemp, temperature + heatStep);
+                    heatedElectrically = true;
+                    setHeaterPortsState(level, true, targetTemp, feNeeded);
+                    setChanged();
+                } else {
+                    setHeaterPortsState(level, false, targetTemp, 0);
+                    if (!tryConsumeFuel()) {
+                        coolDown();
+                    }
+                }
+            } else {
+                int availableBatch = computeParallelBatch(pending);
+                int batch = (progress == 0) ? availableBatch : Math.min(activeBatch, availableBatch);
+                int baseHoldFe = Math.max(40, targetTemp / 10) * batch;
+                int feNeeded = Math.max(1, upgrades.effectiveEnergy(Math.round(baseHoldFe * tierEnergyMult)));
+                if (totalHeaterEnergy(heaters) >= feNeeded) {
+                    consumeFromHeaters(heaters, feNeeded);
+                    heatedElectrically = true;
+                    setHeaterPortsState(level, true, targetTemp, feNeeded);
+                    if (temperature > targetTemp && (level.getGameTime() % 10L) == 0L) {
+                        temperature = Math.max(targetTemp, temperature - 2);
+                    }
+                    setChanged();
+                } else {
+                    setHeaterPortsState(level, false, targetTemp, 0);
+                    if (!tryConsumeFuel()) {
+                        coolDown();
+                    }
+                }
+            }
         } else {
+            // Aucune recette active (ou aucun port électrique) : les ports électriques restent éteints (0 FE/t)
+            setHeaterPortsState(level, false, 0, 0);
             boolean shouldPreheat = preheatRequested && temperature < 1200;
             if ((hasWork || shouldPreheat) && tryConsumeFuel()) {
                 if (shouldPreheat) {
@@ -243,10 +315,11 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
             }
         }
 
+        boolean lit = burnTime > 0 || heatedElectrically;
         BlastFurnaceRecipe recipe = resolveActiveRecipe(level);
         if (recipe == null) {
             resetProgress();
-            updateState(level, pos, state, MachineState.IDLE, burnTime > 0);
+            updateState(level, pos, state, MachineState.IDLE, lit);
             tickClientSync(level);
             return;
         }
@@ -257,13 +330,13 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         this.maxProgress = upgrades.effectiveDuration(baseDuration);
 
         if (!canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, recipe.outputs())) {
-            updateState(level, pos, state, MachineState.BLOCKED_OUTPUT, burnTime > 0);
+            updateState(level, pos, state, MachineState.BLOCKED_OUTPUT, lit);
             tickClientSync(level);
             return;
         }
 
         if (temperature < recipe.minTemperature()) {
-            updateState(level, pos, state, MachineState.NO_ENERGY, burnTime > 0);
+            updateState(level, pos, state, heatedElectrically ? MachineState.WORKING : MachineState.NO_ENERGY, lit);
             tickClientSync(level);
             return;
         }
@@ -350,6 +423,42 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         }
     }
 
+    private List<ElectricHeaterPortBlockEntity> getElectricHeaterPorts(Level level) {
+        List<ElectricHeaterPortBlockEntity> heaters = new ArrayList<>();
+        for (BlockPos p : structurePositions) {
+            if (level.getBlockEntity(p) instanceof ElectricHeaterPortBlockEntity heater) {
+                heaters.add(heater);
+            }
+        }
+        return heaters;
+    }
+
+    private static long totalHeaterEnergy(List<ElectricHeaterPortBlockEntity> heaters) {
+        long sum = 0L;
+        for (ElectricHeaterPortBlockEntity h : heaters) {
+            sum += h.getEnergyStored();
+        }
+        return sum;
+    }
+
+    private static void consumeFromHeaters(List<ElectricHeaterPortBlockEntity> heaters, int totalAmount) {
+        int remaining = totalAmount;
+        for (ElectricHeaterPortBlockEntity h : heaters) {
+            if (remaining <= 0) {
+                break;
+            }
+            remaining -= h.consumeEnergy(remaining);
+        }
+    }
+
+    private void setHeaterPortsState(Level level, boolean active, int targetTemp, int fePerTick) {
+        for (BlockPos p : structurePositions) {
+            if (level.getBlockEntity(p) instanceof ElectricHeaterPortBlockEntity heater) {
+                heater.setHeatingStatus(level, active, targetTemp, fePerTick);
+            }
+        }
+    }
+
     private void pullFromInputPorts(Level level) {
         for (BlockPos structurePos : structurePositions) {
             if (!(level.getBlockEntity(structurePos) instanceof MultiblockPortBlockEntity port)
@@ -361,7 +470,7 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 ItemStack stack = portInv.getStackInSlot(slot);
                 if (stack.isEmpty()) continue;
 
-                int burn = stack.getBurnTime(RecipeType.SMELTING);
+                int burn = hasElectricHeater ? 0 : stack.getBurnTime(RecipeType.SMELTING);
                 ItemStack currentFuel = inventory.getStackInSlot(FUEL_SLOT);
                 if (burn > 0 && (currentFuel.isEmpty()
                         || (ItemStack.isSameItemSameComponents(currentFuel, stack) && currentFuel.getCount() < 16))) {

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:chemical_catalyst"
+    },
+    "F": {
+      "item": "entropic_research:enriched_farmland"
+    },
+    "P": {
+      "item": "entropic_research:polymer_pellet"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "CPC",
+    "SFS",
+    "CPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:catalytic_farmland"
+  }
+}

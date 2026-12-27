@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "entropic_research:arcane_substrate"
+    },
+    "F": {
+      "item": "entropic_research:catalytic_farmland"
+    },
+    "T": {
+      "tag": "c:ingots/titanium"
+    }
+  },
+  "pattern": [
+    "ATA",
+    "TFT",
+    "ATA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:arcane_farmland"
+  }
+}

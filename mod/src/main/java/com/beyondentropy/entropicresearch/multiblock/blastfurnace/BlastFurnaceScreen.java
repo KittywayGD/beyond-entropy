@@ -35,10 +35,14 @@ public final class BlastFurnaceScreen extends AbstractContainerScreen<BlastFurna
         graphics.fill(x, y, x + imageWidth, y + imageHeight, 0xFFC6C6C6);
         graphics.renderOutline(x, y, imageWidth, imageHeight, 0xFF373737);
 
-        // Slots machine
+        // Slots machine (le slot combustible disparaît dès qu'un Port de chauffage électrique est installé)
+        boolean electric = menu.hasElectricHeater();
+        boolean showFuel = menu.showFuelSlot();
         drawSlotBox(graphics, x + 39, y + 21);
         drawSlotBox(graphics, x + 59, y + 21);
-        drawSlotBox(graphics, x + 49, y + 49);
+        if (showFuel) {
+            drawSlotBox(graphics, x + 49, y + 49);
+        }
         drawSlotBox(graphics, x + 121, y + 33);
 
         // Inventaire joueur
@@ -66,11 +70,15 @@ public final class BlastFurnaceScreen extends AbstractContainerScreen<BlastFurna
             );
         }
 
-        // Indicateur de combustion à côté du slot fuel
-        int burnH = menu.getScaledBurn(14);
-        graphics.fill(x + 71, y + 51, x + 76, y + 65, 0xFF3A3A3A);
-        if (burnH > 0) {
-            graphics.fill(x + 72, y + 65 - burnH, x + 75, y + 65, 0xFFFF6F00);
+        // Indicateur de combustion (masqué en mode chauffage électrique -> badge ⚡ FE)
+        if (!electric) {
+            int burnH = menu.getScaledBurn(14);
+            graphics.fill(x + 71, y + 51, x + 76, y + 65, 0xFF3A3A3A);
+            if (burnH > 0) {
+                graphics.fill(x + 72, y + 65 - burnH, x + 75, y + 65, 0xFFFF6F00);
+            }
+        } else if (!showFuel) {
+            graphics.drawString(font, "⚡ FE", x + 44, y + 54, 0xFFAA4400, false);
         }
 
         // Barre de progression
@@ -103,7 +111,7 @@ public final class BlastFurnaceScreen extends AbstractContainerScreen<BlastFurna
             Component tooltip = Component.translatable(
                     "tooltip.entropic_research.temperature",
                     menu.getTemperature(),
-                    BlastFurnaceControllerBlockEntity.MAX_TEMP
+                    menu.getMaxTemperature()
             );
             graphics.renderTooltip(font, List.of(tooltip), Optional.empty(), mouseX, mouseY);
         }

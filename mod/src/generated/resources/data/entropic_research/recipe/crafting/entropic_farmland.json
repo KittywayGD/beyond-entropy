@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "entropic_research:draconic_resonance_coil"
+    },
+    "E": {
+      "item": "entropic_research:exotic_alloy_ingot"
+    },
+    "F": {
+      "item": "entropic_research:bioquantum_farmland"
+    }
+  },
+  "pattern": [
+    "EDE",
+    "DFD",
+    "EDE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:entropic_farmland"
+  }
+}

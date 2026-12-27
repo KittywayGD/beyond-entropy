@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T18:32:54.085117+00:00",
+  "generated_at": "2026-12-26T19:47:29.145303+00:00",
   "source": "cfwidget",
   "minecraft": "1.21.1",
   "loader": "neoforge",
@@ -33,6 +33,16 @@
       "title": "Applied Energistics 2",
       "filename": "appliedenergistics2-19.2.20.jar",
       "url": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 228525,
+      "fileID": 7606240,
+      "slug": "bookshelf",
+      "title": "Bookshelf",
+      "filename": "bookshelf-neoforge-1.21.1-21.1.81.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bookshelf",
       "required": true,
       "client_only": false
     },
@@ -287,6 +297,16 @@
       "client_only": false
     },
     {
+      "projectID": 353928,
+      "fileID": 8243851,
+      "slug": "botany-pots",
+      "title": "Botany Pots",
+      "filename": "botanypots-neoforge-1.21.1-21.1.44.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/botany-pots",
+      "required": true,
+      "client_only": false
+    },
+    {
       "projectID": 360438,
       "fileID": 8330365,
       "slug": "lithium",
@@ -407,6 +427,16 @@
       "client_only": false
     },
     {
+      "projectID": 411357,
+      "fileID": 8188485,
+      "slug": "botany-trees",
+      "title": "Botany Trees",
+      "filename": "botanytrees-neoforge-1.21.1-21.1.7.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/botany-trees",
+      "required": true,
+      "client_only": false
+    },
+    {
       "projectID": 416294,
       "fileID": 8218748,
       "slug": "rhino",
@@ -478,10 +508,10 @@
     },
     {
       "projectID": 454372,
-      "fileID": 10459774,
+      "fileID": 10612270,
       "slug": "supermartijn642s-core-lib",
       "title": "SuperMartijn642's Core Lib",
-      "filename": "supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
+      "filename": "supermartijn642corelib-1.1.30-neoforge-mc1.21.jar",
       "url": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib",
       "required": true,
       "client_only": false
@@ -558,20 +588,20 @@
     },
     {
       "projectID": 618298,
-      "fileID": 10466963,
+      "fileID": 10610679,
       "slug": "sophisticated-core",
       "title": "Sophisticated Core",
-      "filename": "sophisticatedcore-1.21.1-1.5.52.2544.jar",
+      "filename": "sophisticatedcore-1.21.1-1.5.53.2551.jar",
       "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-core",
       "required": true,
       "client_only": false
     },
     {
       "projectID": 619320,
-      "fileID": 10466964,
+      "fileID": 10610931,
       "slug": "sophisticated-storage",
       "title": "Sophisticated Storage",
-      "filename": "sophisticatedstorage-1.21.1-1.6.31.2284.jar",
+      "filename": "sophisticatedstorage-1.21.1-1.6.32.2295.jar",
       "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage",
       "required": true,
       "client_only": false
@@ -733,6 +763,16 @@
       "title": "Fzzy Config",
       "filename": "fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
       "url": "https://www.curseforge.com/minecraft/mc-mods/fzzy-config",
+      "required": true,
+      "client_only": false
+    },
+    {
+      "projectID": 1023259,
+      "fileID": 6961457,
+      "slug": "prickle",
+      "title": "Prickle",
+      "filename": "prickle-neoforge-1.21.1-21.1.11.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/prickle",
       "required": true,
       "client_only": false
     },

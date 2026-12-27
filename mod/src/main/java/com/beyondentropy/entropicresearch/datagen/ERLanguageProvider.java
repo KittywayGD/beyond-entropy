@@ -308,6 +308,16 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Singularité chimique (T10)" : "Chemical Singularity (T10)");
         add(ERItems.SINGULARITY_MICROELECTRONICS.get(),
                 french ? "Singularité microélectronique (T10)" : "Microelectronic Singularity (T10)");
+        add(ERBlocks.ENRICHED_FARMLAND.get(),
+                french ? "Terre fertile enrichie (T1)" : "Enriched Farmland (T1)");
+        add(ERBlocks.CATALYTIC_FARMLAND.get(),
+                french ? "Terre fertile catalytique (T3)" : "Catalytic Farmland (T3)");
+        add(ERBlocks.ARCANE_FARMLAND.get(),
+                french ? "Terre fertile arcanique (T5)" : "Arcane Farmland (T5)");
+        add(ERBlocks.BIOQUANTUM_FARMLAND.get(),
+                french ? "Terre fertile bio-quantique (T7)" : "Bio-Quantum Farmland (T7)");
+        add(ERBlocks.ENTROPIC_FARMLAND.get(),
+                french ? "Terre fertile entropique (T9)" : "Entropic Farmland (T9)");
         add(ERItems.SINGULARITY_ARCANA.get(),
                 french ? "Singularité arcanique (T10)" : "Arcane Singularity (T10)");
         add(ERItems.SINGULARITY_GENETICS.get(),
@@ -354,6 +364,8 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Port d'entrée d'énergie" : "Energy Input Port");
         add(ERBlocks.REDSTONE_PORT.get(),
                 french ? "Port de contrôle Redstone" : "Redstone Control Port");
+        add(ERBlocks.ELECTRIC_HEATER_PORT.get(),
+                french ? "Port de chauffage électrique" : "Electric Heater Port");
         add(ERBlocks.INDUSTRIAL_STEEL_CASING.get(),
                 french ? "Revêtement en acier industriel" : "Industrial Steel Casing");
         add(ERBlocks.DISTILLATION_TOWER_CONTROLLER.get(),
@@ -745,6 +757,20 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Port de fluides : %s (%s / %s mB)" : "Fluid port: %s (%s / %s mB)");
         add("message.entropic_research.energy_port_status",
                 french ? "Port d'énergie : %s / %s FE" : "Energy port: %s / %s FE");
+        add("message.entropic_research.electric_heater_port.active",
+                french ? "Chauffage électrique : cible %s °C (%s FE/t) · %s / %s FE"
+                       : "Electric Heater: target %s °C (%s FE/t) · %s / %s FE");
+        add("message.entropic_research.electric_heater_port.idle",
+                french ? "Chauffage électrique : en veille (0 FE/t) · %s / %s FE"
+                       : "Electric Heater: standby (0 FE/t) · %s / %s FE");
+        add("jade.entropic_research.electric_heater.active",
+                french ? "Chauffe électrique : cible %s °C (%s FE/t)"
+                       : "Electric Heating: target %s °C (%s FE/t)");
+        add("jade.entropic_research.electric_heater.idle",
+                french ? "Chauffe électrique : en veille (aucune recette)"
+                       : "Electric Heating: standby (no active recipe)");
+        add("jade.entropic_research.electric_heater.energy",
+                french ? "Énergie : %s / %s FE" : "Energy: %s / %s FE");
         add("tooltip.entropic_research.builder.mode_build",
                 french ? "Mode actif : Construction" : "Active Mode: Build");
         add("tooltip.entropic_research.builder.mode_dismantle",

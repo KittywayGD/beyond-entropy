@@ -652,6 +652,18 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .unlockedBy("has_redstone", has(Items.REDSTONE))
                 .save(output, EntropicResearch.id("crafting/redstone_port"));
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ELECTRIC_HEATER_PORT.get())
+                .define('K', ERItems.COPPER_COIL.get())
+                .define('S', ERMaterials.STEEL.commonItemTag(MaterialForm.PLATE))
+                .define('F', ERBlocks.FIREBRICK_CASING.get())
+                .define('C', ERItems.BASIC_CIRCUIT.get())
+                .define('R', Items.REDSTONE_BLOCK)
+                .pattern("KSK")
+                .pattern("FCF")
+                .pattern("KRK")
+                .unlockedBy("has_basic_circuit", has(ERItems.BASIC_CIRCUIT.get()))
+                .save(output, EntropicResearch.id("crafting/electric_heater_port"));
+
         // --- Multiblock T3 : Tour de distillation 3x5x3 ---
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.INDUSTRIAL_STEEL_CASING.get(), 4)
                 .define('S', ERMaterials.STEEL.commonItemTag(MaterialForm.PLATE))
@@ -2407,6 +2419,60 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .duration(240)
                 .energyPerTick(393216)
                 .save(output, EntropicResearch.id("high_energy_synthesis/singularity_orbital"));
+
+        // =====================================================================
+        // Terres fertiles améliorables pour Botany Pots (T1 -> T3 -> T5 -> T7 -> T9)
+        // =====================================================================
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ENRICHED_FARMLAND.get())
+                .define('B', Items.BONE_MEAL)
+                .define('R', ERMaterials.BRONZE.commonItemTag(MaterialForm.INGOT))
+                .define('D', Items.DIRT)
+                .pattern("BRB")
+                .pattern("RDR")
+                .pattern("BRB")
+                .unlockedBy("has_bronze_ingot", has(ERMaterials.BRONZE.commonItemTag(MaterialForm.INGOT)))
+                .save(output, EntropicResearch.id("crafting/enriched_farmland"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.CATALYTIC_FARMLAND.get())
+                .define('C', ERItems.CHEMICAL_CATALYST.get())
+                .define('P', ERItems.POLYMER_PELLET.get())
+                .define('S', ERMaterials.STEEL.commonItemTag(MaterialForm.INGOT))
+                .define('F', ERBlocks.ENRICHED_FARMLAND.get())
+                .pattern("CPC")
+                .pattern("SFS")
+                .pattern("CPC")
+                .unlockedBy("has_enriched_farmland", has(ERBlocks.ENRICHED_FARMLAND.get()))
+                .save(output, EntropicResearch.id("crafting/catalytic_farmland"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ARCANE_FARMLAND.get())
+                .define('A', ERItems.ARCANE_SUBSTRATE.get())
+                .define('T', ERMaterials.TITANIUM.commonItemTag(MaterialForm.INGOT))
+                .define('F', ERBlocks.CATALYTIC_FARMLAND.get())
+                .pattern("ATA")
+                .pattern("TFT")
+                .pattern("ATA")
+                .unlockedBy("has_catalytic_farmland", has(ERBlocks.CATALYTIC_FARMLAND.get()))
+                .save(output, EntropicResearch.id("crafting/arcane_farmland"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.BIOQUANTUM_FARMLAND.get())
+                .define('B', ERItems.BIOACTIVE_COMPOSITE.get())
+                .define('S', ERMaterials.SUPERCONDUCTOR_ALLOY.commonItemTag(MaterialForm.INGOT))
+                .define('F', ERBlocks.ARCANE_FARMLAND.get())
+                .pattern("BSB")
+                .pattern("SFS")
+                .pattern("BSB")
+                .unlockedBy("has_arcane_farmland", has(ERBlocks.ARCANE_FARMLAND.get()))
+                .save(output, EntropicResearch.id("crafting/bioquantum_farmland"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ENTROPIC_FARMLAND.get())
+                .define('E', ERItems.EXOTIC_ALLOY_INGOT.get())
+                .define('D', ERItems.DRACONIC_RESONANCE_COIL.get())
+                .define('F', ERBlocks.BIOQUANTUM_FARMLAND.get())
+                .pattern("EDE")
+                .pattern("DFD")
+                .pattern("EDE")
+                .unlockedBy("has_bioquantum_farmland", has(ERBlocks.BIOQUANTUM_FARMLAND.get()))
+                .save(output, EntropicResearch.id("crafting/entropic_farmland"));
     }
 
     private void buildMaterialRecipes(RecipeOutput output, MaterialEntry material) {

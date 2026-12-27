@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T18:32:51.133979+00:00",
+  "generated_at": "2026-12-26T19:47:09.654885+00:00",
   "minecraft": "1.21.1",
   "loader": "neoforge",
   "loaderVersion": "21.1.268",
@@ -486,6 +486,66 @@
       "fileSize": 37653
     },
     {
+      "project_id": "uy4Cnpcm",
+      "slug": "bookshelf-lib",
+      "title": "Bookshelf",
+      "version_id": "1sdJl7J1",
+      "version_number": "21.1.81",
+      "path": "mods/bookshelf-neoforge-1.21.1-21.1.81.jar",
+      "hashes": {
+        "sha1": "efc4cda6da4dd879f24d057ed0a6413764c9ba40",
+        "sha512": "78d4577a8e8fbb241216968475dd73f5b9e5efeb7da802b18a4e6c290e49af6cb4a5676e9855d0d8ff3613f967812e4bd363bbb9196c17c954d19454f84b2214"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/uy4Cnpcm/versions/1sdJl7J1/bookshelf-neoforge-1.21.1-21.1.81.jar"
+      ],
+      "fileSize": 328813
+    },
+    {
+      "project_id": "U6BUTZ7K",
+      "slug": "botany-pots",
+      "title": "Botany Pots",
+      "version_id": "RjHfHgSn",
+      "version_number": "21.1.44",
+      "path": "mods/botanypots-neoforge-1.21.1-21.1.44.jar",
+      "hashes": {
+        "sha1": "fcb58dfa5f52819c85da40025fa50d0ddccbbb47",
+        "sha512": "e8a3b2cdad657a29bf12af78bd028a44163551c0c630efa710a671b587312a294024c0aa5711b0fb89612cab0f8671dfddb59096a890fafcc2c561c2dca2b37d"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/U6BUTZ7K/versions/RjHfHgSn/botanypots-neoforge-1.21.1-21.1.44.jar"
+      ],
+      "fileSize": 1068816
+    },
+    {
+      "project_id": "mvs7RoIW",
+      "slug": "botany-trees",
+      "title": "Botany Trees",
+      "version_id": "aKBCDOy9",
+      "version_number": "21.1.7",
+      "path": "mods/botanytrees-neoforge-1.21.1-21.1.7.jar",
+      "hashes": {
+        "sha1": "9ed861d8a2405cfa75a9ef677f9d99eb5deed73f",
+        "sha512": "df2a3989987e77edf58efac4468f48f153664cff40ae6c9c7c130d3697a8878d84362bd96321ac68463632655b40504950fc412ed63bd140a047a50533f5335a"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/mvs7RoIW/versions/aKBCDOy9/botanytrees-neoforge-1.21.1-21.1.7.jar"
+      ],
+      "fileSize": 341853
+    },
+    {
       "project_id": "9s6osm5g",
       "slug": "cloth-config",
       "title": "Cloth Config API",
@@ -946,6 +1006,26 @@
       "fileSize": 174972
     },
     {
+      "project_id": "aaRl8GiW",
+      "slug": "prickle",
+      "title": "Prickle",
+      "version_id": "EE1FHDyD",
+      "version_number": "21.1.11",
+      "path": "mods/prickle-neoforge-1.21.1-21.1.11.jar",
+      "hashes": {
+        "sha1": "5174059ecf97340a0de5ef211b938de26c4eaa36",
+        "sha512": "154d42795ccf1f3e07714775cdb82fd5db17574319286ced13d86b0456b64e4cf5bb89ffbcbfcefce67b73ed0b83e4e2944e493d79d9a385ff9de23006ee7bf5"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/aaRl8GiW/versions/EE1FHDyD/prickle-neoforge-1.21.1-21.1.11.jar"
+      ],
+      "fileSize": 84812
+    },
+    {
       "project_id": "jH6iiqkd",
       "slug": "productivebees",
       "title": "Productive Bees",
@@ -1069,41 +1149,41 @@
       "project_id": "nmoqTijg",
       "slug": "sophisticated-core",
       "title": "Sophisticated Core",
-      "version_id": "1LO8b7wj",
-      "version_number": "1.21.1-1.5.52.2544",
-      "path": "mods/sophisticatedcore-1.21.1-1.5.52.2544.jar",
+      "version_id": "xmJLvIo8",
+      "version_number": "1.21.1-1.5.53.2551",
+      "path": "mods/sophisticatedcore-1.21.1-1.5.53.2551.jar",
       "hashes": {
-        "sha1": "9a05a777a9132dd56791c0d92c1ff70e4d525d77",
-        "sha512": "e300d8686fec214bfdcb2e547f8a89c7bed7036c2ee45e7352294a16546a2b5f054c6212d5c52350ba1694b4114270495eaf4787dcb0a4595fc92a114b00f7e9"
+        "sha1": "d5b352678d53d3fdc4c171fa9eb35d5c22dd706a",
+        "sha512": "5c7d4e16c30b7e84c982127beb633d155bfa17c28ff3e7c594a4b5dcc8583c27120bb3a511a2ddc9c93296b365244f55831efeac92342c8da811d1148948cdff"
       },
       "env": {
         "client": "required",
         "server": "required"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/nmoqTijg/versions/1LO8b7wj/sophisticatedcore-1.21.1-1.5.52.2544.jar"
+        "https://cdn.modrinth.com/data/nmoqTijg/versions/xmJLvIo8/sophisticatedcore-1.21.1-1.5.53.2551.jar"
       ],
-      "fileSize": 1888177
+      "fileSize": 1888798
     },
     {
       "project_id": "hMlaZH8f",
       "slug": "sophisticated-storage",
       "title": "Sophisticated Storage",
-      "version_id": "UqI8RVOa",
-      "version_number": "1.21.1-1.6.31.2284",
-      "path": "mods/sophisticatedstorage-1.21.1-1.6.31.2284.jar",
+      "version_id": "1HtGKCEU",
+      "version_number": "1.21.1-1.6.32.2295",
+      "path": "mods/sophisticatedstorage-1.21.1-1.6.32.2295.jar",
       "hashes": {
-        "sha1": "84885e396d36b8629de5138baec2d1eb7dd3d3a7",
-        "sha512": "f74d856c6623545c18316eae1bf13666639b1664cf9d2ec956e8698e2eaf4fd3c5168e76b348bd40611e576d5fe890ee25821829057505096748bc8838d48984"
+        "sha1": "0e718904a183ae41aa2562137958d8752b1dcb06",
+        "sha512": "6844f6cc850a17c4714f33454e5841d4190d51d949963b8b6330bfa536dda79f504bf4ab0c2bf7451ba5b1816b0b6d79aa97c9a8839eca2980f7fcca2cd0a658"
       },
       "env": {
         "client": "required",
         "server": "required"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/hMlaZH8f/versions/UqI8RVOa/sophisticatedstorage-1.21.1-1.6.31.2284.jar"
+        "https://cdn.modrinth.com/data/hMlaZH8f/versions/1HtGKCEU/sophisticatedstorage-1.21.1-1.6.32.2295.jar"
       ],
-      "fileSize": 2120828
+      "fileSize": 2136635
     },
     {
       "project_id": "l6YH9Als",
@@ -1169,21 +1249,21 @@
       "project_id": "rOUBggPv",
       "slug": "supermartijn642s-core-lib",
       "title": "SuperMartijn642's Core Lib",
-      "version_id": "dHxKMItg",
-      "version_number": "1.1.29.1-neoforge-mc1.21",
-      "path": "mods/supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
+      "version_id": "obGIXpaM",
+      "version_number": "1.1.30-neoforge-mc1.21",
+      "path": "mods/supermartijn642corelib-1.1.30-neoforge-mc1.21.jar",
       "hashes": {
-        "sha1": "9303fe24878856589660173e2696396494ec64a2",
-        "sha512": "4ec07ba176658201b1f74fbc44f6c11768838f312b6cb86af68ceadc0e8432cc873ef068bb0c58c6552ceee3330b593d761832f8752ca0e6f54f6fe37f54b100"
+        "sha1": "941f91ca66013b1d605b7968c455e1c76fe3e8ab",
+        "sha512": "7690add2b698001ffedaabc1af67a9bacde3a8acfb83e9d7fb767e07c04ad9b62a2d564c12b277a6debd8a7aecec40117ae359b7cc4def81bae1388b0b40256f"
       },
       "env": {
         "client": "required",
         "server": "required"
       },
       "downloads": [
-        "https://cdn.modrinth.com/data/rOUBggPv/versions/dHxKMItg/supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar"
+        "https://cdn.modrinth.com/data/rOUBggPv/versions/obGIXpaM/supermartijn642corelib-1.1.30-neoforge-mc1.21.jar"
       ],
-      "fileSize": 595500
+      "fileSize": 595774
     },
     {
       "project_id": "1Ro7m06l",

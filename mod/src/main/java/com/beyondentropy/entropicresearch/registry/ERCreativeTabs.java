@@ -132,6 +132,11 @@ public final class ERCreativeTabs {
                         output.accept(ERFluids.TEMPORAL_FLUID_BUCKET.get());
                         output.accept(ERBlocks.RESEARCH_BENCH.get());
                         output.accept(ERBlocks.ENTROPIC_SIEVE.get());
+                        output.accept(ERBlocks.ENRICHED_FARMLAND.get());
+                        output.accept(ERBlocks.CATALYTIC_FARMLAND.get());
+                        output.accept(ERBlocks.ARCANE_FARMLAND.get());
+                        output.accept(ERBlocks.BIOQUANTUM_FARMLAND.get());
+                        output.accept(ERBlocks.ENTROPIC_FARMLAND.get());
                         output.accept(ERBlocks.CRUSHED_DUST.get());
                         output.accept(ERBlocks.SOLID_GENERATOR.get());
                         output.accept(ERBlocks.STEAM_BOILER.get());
@@ -190,6 +195,7 @@ public final class ERCreativeTabs {
                         output.accept(ERBlocks.FLUID_OUTPUT_PORT.get());
                         output.accept(ERBlocks.ENERGY_INPUT_PORT.get());
                         output.accept(ERBlocks.REDSTONE_PORT.get());
+                        output.accept(ERBlocks.ELECTRIC_HEATER_PORT.get());
 
                         for (MaterialEntry material : ERMaterials.all()) {
                             material.items().values().forEach(item -> output.accept(item.get()));

@@ -36,6 +36,7 @@ public final class ERBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ERBlocks.FLUID_OUTPUT_PORT.get());
         dropSelf(ERBlocks.ENERGY_INPUT_PORT.get());
         dropSelf(ERBlocks.REDSTONE_PORT.get());
+        dropSelf(ERBlocks.ELECTRIC_HEATER_PORT.get());
         dropSelf(ERBlocks.INDUSTRIAL_STEEL_CASING.get());
         dropSelf(ERBlocks.DISTILLATION_TOWER_CONTROLLER.get());
         dropSelf(ERBlocks.CLEANROOM_CASING.get());
@@ -78,6 +79,11 @@ public final class ERBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ERBlocks.RESEARCH_BENCH.get());
         dropSelf(ERBlocks.CRUSHED_DUST.get());
         dropSelf(ERBlocks.ENTROPIC_SIEVE.get());
+        dropSelf(ERBlocks.ENRICHED_FARMLAND.get());
+        dropSelf(ERBlocks.CATALYTIC_FARMLAND.get());
+        dropSelf(ERBlocks.ARCANE_FARMLAND.get());
+        dropSelf(ERBlocks.BIOQUANTUM_FARMLAND.get());
+        dropSelf(ERBlocks.ENTROPIC_FARMLAND.get());
 
         for (MaterialEntry material : ERMaterials.all()) {
             material.block(MaterialForm.STORAGE_BLOCK).ifPresent(block -> dropSelf(block.get()));

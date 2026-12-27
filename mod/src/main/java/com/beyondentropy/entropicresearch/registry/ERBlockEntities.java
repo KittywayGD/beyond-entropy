@@ -26,6 +26,7 @@ import com.beyondentropy.entropicresearch.multiblock.petrochemical.Petrochemical
 import com.beyondentropy.entropicresearch.multiblock.photolithography.PhotolithographyUnitBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumStabilizerBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
@@ -176,6 +177,15 @@ public final class ERBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             RedstonePortBlockEntity::new,
                             ERBlocks.REDSTONE_PORT.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricHeaterPortBlockEntity>> ELECTRIC_HEATER_PORT =
+            BLOCK_ENTITIES.register(
+                    "electric_heater_port",
+                    () -> BlockEntityType.Builder.of(
+                            ElectricHeaterPortBlockEntity::new,
+                            ERBlocks.ELECTRIC_HEATER_PORT.get()
                     ).build(null)
             );
 

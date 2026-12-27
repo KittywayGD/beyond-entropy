@@ -95,7 +95,7 @@ Créer un expert pack technomagique à progression longue, dans lequel les mods 
 | AE2 avancé (T5–T10) | ExtendedAE, AdvancedAE, Applied Flux, Applied Enhancements, **OmniSequence: Transfinite** *(+ LDLib2)* | T5–T6 : Assembler Matrix, Quantum Computer, FE Cells ; T7–T10 : **OmniSequence: Transfinite** (Sequence Array 10 800 patterns, Virtual Multi-Order CPUs, Nine-Ring Star Orrery, Matter Fabrication Well) pour les milliards de crafts endgame. |
 | Logistique | Pipez *(ou Mekanism)*, LaserIO, XNet *(ou Modular Routers)* | Pipez/Mekanism pour les câbles et tuyaux simples dès le début ; LaserIO (+ XNet ou Modular Routers) pour la logistique fine. Pas de convoyeurs 3D maison en v1. |
 | Programmation | CC: Tweaked *(option)* | Contrôle d'usines facultatif ; jamais obligatoire pour les recettes de base. |
-| Bio-industrie & ADN | **Productive Bees**, **Hostile Neural Networks**, Farmer's Delight | Productive Bees intégré à la recherche ADN/génétique ; Hostile Neural Networks pour la simulation de mobs/boss sans farm manuel ; Farmer's Delight pour le confort. |
+| Bio-industrie & ADN | **Productive Bees**, **Hostile Neural Networks**, Farmer's Delight, **Botany Pots** (+ **Botany Trees**) | Productive Bees intégré à la recherche ADN/génétique ; Hostile Neural Networks pour la simulation de mobs/boss sans farm manuel ; Farmer's Delight et Botany Pots/Trees pour le confort de culture/bois en Skyblock. |
 | Magie | **Botania** *(port Botania Revived)*, **Ars Nouveau** *(officiel)* | Deux piliers très contrastés et complémentaires : mana/automatisation botanique + Source/glyphes/Enchanting Apparatus et automatisation arcanique. |
 | Exploration / combat | **L'Ender's Cataclysm** *(+ 1 dimension max en option : Twilight Forest ou Aether)* | Boss et découvertes liés aux échantillons de recherche et modèles HNN, sans multiplier les dimensions. |
 | Spatial | Ad Astra | Ressources planétaires, fusées et logistique interplanétaire en T8. |
@@ -103,7 +103,7 @@ Créer un expert pack technomagique à progression longue, dans lequel les mods 
 | Confort | **FTB Quests**, FTB Ultimine, **EMI** *(retenu)*, Jade, JourneyMap *(ou Xaero's)*, Building Gadgets, Chipped, FramedBlocks | **EMI** intégré nativement dans `entropic_research` (4 catégories + arbre de craft) ; FTB Quests sert de colonne vertébrale pédagogique. |
 | Performances | Spark, ModernFix, FerriteCore | Profilage d'abord, ajout conditionnel. |
 | **Exclus définitivement** | Create (+ tous addons), Immersive Engineering, PneumaticCraft | Retrait acté par design. |
-| **Écartés de la v1** | GregTech, Thermal Series, Tinkers' Construct, Extreme Reactors, Mystical Agriculture, Botany Pots, Blood Magic *(pas de port officiel 1.21.1)*, Occultism, Nature's Aura, Forbidden & Arcanus, Astral Sorcery, Thaumcraft, Apotheosis, RFTools Dimensions | Redondants, sans port officiel 1.21.1, trop coûteux à équilibrer en solo ou risqués pour les gates (voir [section 13](#13-parking--extensions-futures-post-v1)). |
+| **Écartés de la v1** | GregTech, Thermal Series, Tinkers' Construct, Extreme Reactors, Mystical Agriculture, Blood Magic *(pas de port officiel 1.21.1)*, Occultism, Nature's Aura, Forbidden & Arcanus, Astral Sorcery, Thaumcraft, Apotheosis, RFTools Dimensions | Redondants, sans port officiel 1.21.1, trop coûteux à équilibrer en solo ou risqués pour les gates (voir [section 13](#13-parking--extensions-futures-post-v1)). |
 
 ### P1 · Traitement de la modlist
 

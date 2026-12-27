@@ -134,6 +134,11 @@ public final class ERCapabilities {
                 (be, side) -> be.getEnergyStorage(side)
         );
         event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ERBlockEntities.ELECTRIC_HEATER_PORT.get(),
+                (be, side) -> be.getEnergyStorage(side)
+        );
+        event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.ENTROPIC_SIEVE.get(),
                 (be, side) -> be.getItemHandler(side)

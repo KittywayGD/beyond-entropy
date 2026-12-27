@@ -4,6 +4,7 @@ import com.beyondentropy.entropicresearch.EntropicResearch;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.material.ERMaterials;
 import com.beyondentropy.entropicresearch.material.MaterialEntry;
+import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlock;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.research.ResearchBenchBlock;
 import net.minecraft.core.Direction;
@@ -55,6 +56,13 @@ public final class ERBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ERBlocks.EXTREME_ASSEMBLY_CORE.get(), cubeAll(ERBlocks.EXTREME_ASSEMBLY_CORE.get()));
         simpleBlockWithItem(ERBlocks.CRUSHED_DUST.get(), cubeAll(ERBlocks.CRUSHED_DUST.get()));
 
+        // Terres fertiles améliorables pour Botany Pots (cubeBottomTop)
+        registerFarmland(ERBlocks.ENRICHED_FARMLAND.get(), "enriched_farmland");
+        registerFarmland(ERBlocks.CATALYTIC_FARMLAND.get(), "catalytic_farmland");
+        registerFarmland(ERBlocks.ARCANE_FARMLAND.get(), "arcane_farmland");
+        registerFarmland(ERBlocks.BIOQUANTUM_FARMLAND.get(), "bioquantum_farmland");
+        registerFarmland(ERBlocks.ENTROPIC_FARMLAND.get(), "entropic_farmland");
+
         // Tamis entropique 3D (4 pieds en bois + cadre + grille métallique fine à Y=12)
         ModelFile sieveModel = models().getBuilder("entropic_sieve")
                 .parent(models().getExistingFile(mcLoc("block/block")))
@@ -81,6 +89,14 @@ public final class ERBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ERBlocks.FLUID_OUTPUT_PORT.get(), cubeAll(ERBlocks.FLUID_OUTPUT_PORT.get()));
         simpleBlockWithItem(ERBlocks.ENERGY_INPUT_PORT.get(), cubeAll(ERBlocks.ENERGY_INPUT_PORT.get()));
         simpleBlockWithItem(ERBlocks.REDSTONE_PORT.get(), cubeAll(ERBlocks.REDSTONE_PORT.get()));
+        ModelFile heaterOff = models().cubeAll("electric_heater_port", modLoc("block/electric_heater_port"));
+        ModelFile heaterOn = models().cubeAll("electric_heater_port_on", modLoc("block/electric_heater_port_on"));
+        getVariantBuilder(ERBlocks.ELECTRIC_HEATER_PORT.get()).forAllStates(state ->
+                ConfiguredModel.builder()
+                        .modelFile(state.getValue(ElectricHeaterPortBlock.LIT) ? heaterOn : heaterOff)
+                        .build()
+        );
+        simpleBlockItem(ERBlocks.ELECTRIC_HEATER_PORT.get(), heaterOff);
 
         // Machines orientables avec état working (off / on)
         registerWorkingMachine(
@@ -353,5 +369,15 @@ public final class ERBlockStateProvider extends BlockStateProvider {
                     .build();
         });
         simpleBlockItem(block, offModel);
+    }
+
+    private void registerFarmland(Block block, String name) {
+        ModelFile model = models().cubeBottomTop(
+                name,
+                modLoc("block/" + name + "_side"),
+                modLoc("block/" + name + "_side"),
+                modLoc("block/" + name + "_top")
+        );
+        simpleBlockWithItem(block, model);
     }
 }

@@ -15,6 +15,8 @@ import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControlle
 import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
 import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
 import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
+import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlock;
+import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlockEntity;
 import com.beyondentropy.entropicresearch.research.ERResearches;
@@ -60,6 +62,7 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ResearchBenchBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, EntropicSieveBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, RedstonePortBlockEntity.class);
+        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ElectricHeaterPortBlockEntity.class);
     }
 
     @Override
@@ -68,6 +71,7 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, ResearchBenchBlock.class);
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, EntropicSieveBlock.class);
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, RedstonePortBlock.class);
+        registration.registerBlockComponent(MachineComponentProvider.INSTANCE, ElectricHeaterPortBlock.class);
     }
 
     private enum MachineDataProvider implements IServerDataProvider<BlockAccessor> {
@@ -123,6 +127,11 @@ public final class ERJadePlugin implements IWailaPlugin {
                 tag.putInt("er_rs_mode", rsPort.getMode().ordinal());
                 tag.putBoolean("er_rs_powered", accessor.getLevel() != null && rsPort.isPowered(accessor.getLevel()));
                 tag.putInt("er_rs_comp", rsPort.getComparatorSignal());
+            } else if (be instanceof ElectricHeaterPortBlockEntity heater) {
+                tag.putBoolean("er_heater_active", heater.isHeatingActive());
+                tag.putInt("er_heater_target", heater.getTargetTemperature());
+                tag.putInt("er_heater_fe_t", heater.getLastFePerTick());
+                tag.putInt("er_heater_energy", heater.getEnergyStored());
             }
             if (be instanceof IUpgradeableMachine upgradeable) {
                 upgradeable.getUpgrades().appendJadeData(tag);
@@ -225,6 +234,25 @@ public final class ERJadePlugin implements IWailaPlugin {
                         powered ? "jade.entropic_research.redstone_signal_on" : "jade.entropic_research.redstone_signal_off",
                         data.getInt("er_rs_comp")
                 ).withStyle(powered ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
+            }
+
+            if (data.contains("er_heater_active")) {
+                boolean active = data.getBoolean("er_heater_active");
+                if (active) {
+                    tooltip.add(Component.translatable(
+                            "jade.entropic_research.electric_heater.active",
+                            data.getInt("er_heater_target"),
+                            data.getInt("er_heater_fe_t")
+                    ).withStyle(ChatFormatting.GOLD));
+                } else {
+                    tooltip.add(Component.translatable("jade.entropic_research.electric_heater.idle")
+                            .withStyle(ChatFormatting.GRAY));
+                }
+                tooltip.add(Component.translatable(
+                        "jade.entropic_research.electric_heater.energy",
+                        data.getInt("er_heater_energy"),
+                        ElectricHeaterPortBlockEntity.CAPACITY
+                ).withStyle(ChatFormatting.RED));
             }
 
             if (data.contains("er_diagnosis")) {

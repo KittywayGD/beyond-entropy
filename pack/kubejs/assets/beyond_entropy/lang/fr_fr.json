@@ -24,6 +24,12 @@
   "tooltip.beyond_entropy.sieve_hint": "Clic droit avec Terre/Gravier/Sable/Poussière ou automatisé à 20 FE/t + coffre dessous !",
   "tooltip.beyond_entropy.assembler_hint": "Assemblage électrique 2 entrées — double le rendement des circuits et moteurs",
   "tooltip.beyond_entropy.reactor_hint": "2 items + fluide -> polymères, solvant chimique et ADN séquencé",
+  "tooltip.beyond_entropy.farmland.t1": "Botany Pot : ×2 vitesse (Terre, Arbres, Mousse, Champignons)",
+  "tooltip.beyond_entropy.farmland.t3": "Botany Pot : ×3 vitesse · ×1,5 récolte (+ Sable, Nether & Soul Sand)",
+  "tooltip.beyond_entropy.farmland.t5": "Botany Pot : ×5 vitesse · ×2 récolte (Sol universel : toutes cultures)",
+  "tooltip.beyond_entropy.farmland.t7": "Botany Pot : ×8 vitesse · ×3 récolte (Sol universel : toutes cultures)",
+  "tooltip.beyond_entropy.farmland.t9": "Botany Pot : ×16 vitesse · ×4 récolte (Sol universel : toutes cultures)",
+  "tooltip.beyond_entropy.electric_heater_hint": "Remplace un revêtement de multibloc thermique : chauffe à l'électricité jusqu'à la température exacte de la recette (0 FE/t à vide)",
 
   "quest.beyond_entropy.title": "Beyond Entropy",
   "quest.beyond_entropy.group.main": "Progression principale",

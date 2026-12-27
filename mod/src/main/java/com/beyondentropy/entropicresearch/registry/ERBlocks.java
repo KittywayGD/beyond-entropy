@@ -26,6 +26,7 @@ import com.beyondentropy.entropicresearch.multiblock.petrochemical.Petrochemical
 import com.beyondentropy.entropicresearch.multiblock.photolithography.PhotolithographyControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerControllerBlock;
 import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumStabilizerControllerBlock;
+import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
@@ -222,6 +223,16 @@ public final class ERBlocks {
                     .mapColor(MapColor.COLOR_RED)
                     .strength(3.5F, 6.0F)
                     .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<ElectricHeaterPortBlock> ELECTRIC_HEATER_PORT = registerBlockWithItem(
+            "electric_heater_port",
+            () -> new ElectricHeaterPortBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(3.5F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> s.getValue(ElectricHeaterPortBlock.LIT) ? 12 : 0)
                     .sound(SoundType.METAL))
     );
 
@@ -633,6 +644,50 @@ public final class ERBlocks {
                     .strength(2.0F, 4.0F)
                     .noOcclusion()
                     .sound(SoundType.WOOD))
+    );
+
+    // Substrats / terres fertiles améliorables pour Botany Pots (T1 -> T9)
+    public static final DeferredBlock<Block> ENRICHED_FARMLAND = registerBlockWithItem(
+            "enriched_farmland",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(0.8F)
+                    .sound(SoundType.GRAVEL))
+    );
+
+    public static final DeferredBlock<Block> CATALYTIC_FARMLAND = registerBlockWithItem(
+            "catalytic_farmland",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(1.0F)
+                    .sound(SoundType.GRAVEL))
+    );
+
+    public static final DeferredBlock<Block> ARCANE_FARMLAND = registerBlockWithItem(
+            "arcane_farmland",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.2F)
+                    .lightLevel(s -> 4)
+                    .sound(SoundType.GRAVEL))
+    );
+
+    public static final DeferredBlock<Block> BIOQUANTUM_FARMLAND = registerBlockWithItem(
+            "bioquantum_farmland",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(1.5F)
+                    .lightLevel(s -> 8)
+                    .sound(SoundType.GRAVEL))
+    );
+
+    public static final DeferredBlock<Block> ENTROPIC_FARMLAND = registerBlockWithItem(
+            "entropic_farmland",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_MAGENTA)
+                    .strength(2.0F, 6.0F)
+                    .lightLevel(s -> 12)
+                    .sound(SoundType.AMETHYST))
     );
 
     private ERBlocks() {}

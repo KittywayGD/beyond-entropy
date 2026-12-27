@@ -640,12 +640,14 @@
 		"Prêt pour tes Pattern Providers AE2 !"
 	]
 
-	quest.2000000000000211.title: "AE2 Étape 1 : Météorites et Certus"
-	quest.2000000000000211.quest_subtitle: "Récupérer les 4 Presses d'Inscriber"
+	quest.2000000000000211.title: "AE2 Étape 1 : Sky Stone et Certus (Skyblock)"
+	quest.2000000000000211.quest_subtitle: "Tamis sur Sable + Presses craftables"
 	quest.2000000000000211.quest_desc: [
-		"Fabrique une &bMeteorite Compass&r, trouve un cratère, casse le Mysterious Cube pour obtenir les 4 &eInscriber Presses&r, et récolte &fCertus Quartz&r + &8Sky Stone&r."
+		"Pas de météorites dans le vide ! Tamise du &eSable&r dans le &bTamis entropique&r pour obtenir &fCertus Quartz&r (35 %) et &8Sky Dust&r (25 %)."
 		""
-		"Ouvre le chapitre &bApplied Energistics 2&r pour le guide complet !"
+		"- &88× Sky Stone&r = 8× Pierre autour d'1× &8Sky Dust&r."
+		"- Les &e4 Inscriber Presses&r se craftent directement (8× Lingots de fer autour de Certus / Diamant / Or / Lingot de silicium)."
+		"- &bFlawed Budding Certus Quartz&r se crafte avec Charged Certus + Quartz Block + Sky Stone !"
 	]
 
 	quest.2000000000000212.title: "AE2 Étape 2 : Fluix et pont Silicium"
@@ -2268,10 +2270,13 @@
 	]
 	task.3000000000100101.title: "Montons notre réseau ME !"
 
-	quest.2000000000001002.title: "Chasse aux météorites"
-	quest.2000000000001002.quest_subtitle: "Presses, Sky Stone et Certus Quartz"
+	quest.2000000000001002.title: "Origines Skyblock : Sky Stone et Presses"
+	quest.2000000000001002.quest_subtitle: "Sans météorites : tout par le Tamis et le craft"
 	quest.2000000000001002.quest_desc: [
-		"Suis ta &bMeteorite Compass&r jusqu'à un cratère, casse le &dMysterious Cube&r pour les 4 &eInscriber Presses&r (Silicon, Logic, Calculation, Engineering) et récupère &fCertus Quartz&r + &8Sky Stone&r."
+		"En Skyblock, tout le loot des météorites AE2 s'obtient sur ton île :"
+		"- Tamise du &eSable&r au &bTamis entropique&r pour &fCertus Quartz&r et &8Sky Dust&r."
+		"- Crafte &88× Sky Stone&r avec 8× Pierre + 1× &8Sky Dust&r."
+		"- Crafte les 4 &eInscriber Presses&r (8× Fer autour de Certus, Diamant, Or ou Silicium) et le &bFlawed Budding Certus Quartz&r !"
 	]
 
 	quest.2000000000001020.title: "Accélérateurs de croissance"

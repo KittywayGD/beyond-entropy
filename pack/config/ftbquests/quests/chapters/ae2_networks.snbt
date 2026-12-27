@@ -54,10 +54,11 @@
 			]
 			tasks: [
 				{
+					count: 8L
 					id: "3000000000100201"
 					item: {
 						count: 1
-						id: "ae2:meteorite_compass"
+						id: "ae2:sky_stone_block"
 					}
 					type: "item"
 				}

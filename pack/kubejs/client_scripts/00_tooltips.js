@@ -188,4 +188,31 @@ ItemEvents.modifyTooltips(event => {
         'entropic_research:omniversal_archive',
         'entropic_research:heart_of_beyond_entropy'
     ], Text.translate('tooltip.beyond_entropy.tier.t12').yellow())
+
+    // Terres fertiles améliorables pour Botany Pots (T1 -> T9)
+    event.add('entropic_research:enriched_farmland', [
+        Text.translate('tooltip.beyond_entropy.tier.t1').gray(),
+        Text.translate('tooltip.beyond_entropy.farmland.t1').gold()
+    ])
+    event.add('entropic_research:catalytic_farmland', [
+        Text.translate('tooltip.beyond_entropy.tier.t3').green(),
+        Text.translate('tooltip.beyond_entropy.farmland.t3').gold()
+    ])
+    event.add('entropic_research:arcane_farmland', [
+        Text.translate('tooltip.beyond_entropy.tier.t5').darkPurple(),
+        Text.translate('tooltip.beyond_entropy.farmland.t5').gold()
+    ])
+    event.add('entropic_research:bioquantum_farmland', [
+        Text.translate('tooltip.beyond_entropy.tier.t7').aqua(),
+        Text.translate('tooltip.beyond_entropy.farmland.t7').gold()
+    ])
+    event.add('entropic_research:entropic_farmland', [
+        Text.translate('tooltip.beyond_entropy.tier.t9').red(),
+        Text.translate('tooltip.beyond_entropy.farmland.t9').gold()
+    ])
+
+    event.add('entropic_research:electric_heater_port', [
+        Text.translate('tooltip.beyond_entropy.tier.t2').aqua(),
+        Text.translate('tooltip.beyond_entropy.electric_heater_hint').gold()
+    ])
 })

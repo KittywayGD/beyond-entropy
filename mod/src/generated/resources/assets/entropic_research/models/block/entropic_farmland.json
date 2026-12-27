@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "entropic_research:block/entropic_farmland_side",
+    "side": "entropic_research:block/entropic_farmland_side",
+    "top": "entropic_research:block/entropic_farmland_top"
+  }
+}

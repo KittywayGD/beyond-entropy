@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "entropic_research:block/electric_heater_port"
+    },
+    "lit=true": {
+      "model": "entropic_research:block/electric_heater_port_on"
+    }
+  }
+}

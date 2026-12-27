@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:basic_circuit"
+    },
+    "F": {
+      "item": "entropic_research:firebrick_casing"
+    },
+    "K": {
+      "item": "entropic_research:copper_coil"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "KSK",
+    "FCF",
+    "KRK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:electric_heater_port"
+  }
+}

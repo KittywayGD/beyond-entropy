@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "D": {
+      "item": "minecraft:dirt"
+    },
+    "R": {
+      "tag": "c:ingots/bronze"
+    }
+  },
+  "pattern": [
+    "BRB",
+    "RDR",
+    "BRB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:enriched_farmland"
+  }
+}

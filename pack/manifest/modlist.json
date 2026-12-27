@@ -547,6 +547,24 @@
       "platform": "modrinth",
       "slug": "xaeros-world-map",
       "tiers": "T0-T12"
+    },
+    {
+      "id": "botanypots",
+      "name": "Botany Pots",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "botany-pots",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "botanytrees",
+      "name": "Botany Trees",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "botany-trees",
+      "tiers": "T0-T12"
     }
   ]
 }

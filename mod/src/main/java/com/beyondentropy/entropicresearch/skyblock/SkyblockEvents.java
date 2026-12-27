@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -36,8 +37,21 @@ public final class SkyblockEvents {
 
     @SubscribeEvent
     public static void onLevelLoad(LevelEvent.Load event) {
-        if (event.getLevel() instanceof ServerLevel serverLevel && isSkyblockOverworld(serverLevel)) {
-            ensureIslandExists(serverLevel);
+        if (event.getLevel() instanceof ServerLevel serverLevel && serverLevel.dimension() == Level.OVERWORLD) {
+            applyDefaultGamerulesOnce(serverLevel);
+            if (isSkyblockOverworld(serverLevel)) {
+                ensureIslandExists(serverLevel);
+            }
+        }
+    }
+
+    private static void applyDefaultGamerulesOnce(ServerLevel overworld) {
+        SkyblockSavedData data = SkyblockSavedData.get(overworld);
+        if (!data.areDefaultGamerulesApplied()) {
+            GameRules rules = overworld.getGameRules();
+            rules.getRule(GameRules.RULE_DOINSOMNIA).set(false, overworld.getServer());
+            rules.getRule(GameRules.RULE_DOFIRETICK).set(false, overworld.getServer());
+            data.setDefaultGamerulesApplied(true);
         }
     }
 

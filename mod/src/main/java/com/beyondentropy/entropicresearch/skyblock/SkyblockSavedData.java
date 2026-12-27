@@ -21,6 +21,7 @@ public final class SkyblockSavedData extends SavedData {
     private static final String DATA_NAME = "entropic_research_skyblock";
 
     private boolean islandGenerated = false;
+    private boolean defaultGamerulesApplied = false;
     private final Set<UUID> initializedPlayers = new HashSet<>();
     @Nullable
     private BlockPos customSpawnPos = null;
@@ -38,6 +39,7 @@ public final class SkyblockSavedData extends SavedData {
     public static SkyblockSavedData load(CompoundTag tag, HolderLookup.Provider registries) {
         SkyblockSavedData data = new SkyblockSavedData();
         data.islandGenerated = tag.getBoolean("IslandGenerated");
+        data.defaultGamerulesApplied = tag.getBoolean("DefaultGamerulesApplied");
         ListTag list = tag.getList("Players", Tag.TAG_STRING);
         for (int i = 0; i < list.size(); i++) {
             try {
@@ -60,6 +62,7 @@ public final class SkyblockSavedData extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("IslandGenerated", islandGenerated);
+        tag.putBoolean("DefaultGamerulesApplied", defaultGamerulesApplied);
         ListTag list = new ListTag();
         for (UUID uuid : initializedPlayers) {
             list.add(StringTag.valueOf(uuid.toString()));
@@ -81,6 +84,15 @@ public final class SkyblockSavedData extends SavedData {
 
     public void setIslandGenerated(boolean generated) {
         this.islandGenerated = generated;
+        setDirty();
+    }
+
+    public boolean areDefaultGamerulesApplied() {
+        return defaultGamerulesApplied;
+    }
+
+    public void setDefaultGamerulesApplied(boolean applied) {
+        this.defaultGamerulesApplied = applied;
         setDirty();
     }
 

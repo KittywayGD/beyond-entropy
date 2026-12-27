@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="pack/icon.png" alt="Beyond Entropy" width="220" />
+</p>
+
 # Beyond Entropy
 
 Modpack **Skyblock expert technomagique** pour **Minecraft 1.21.1 (NeoForge)**, articulé autour du mod maison **Entropic Research** (`entropic_research`).

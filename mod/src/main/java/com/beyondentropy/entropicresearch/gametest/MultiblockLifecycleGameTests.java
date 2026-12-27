@@ -13,7 +13,10 @@ import com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprints;
 import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.petrochemical.PetrochemicalComplexBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlock;
+import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlockEntity;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERItems;
@@ -307,6 +310,96 @@ public final class MultiblockLifecycleGameTests {
         helper.assertFalse(MultiblockBuilderItem.isDismantleMode(builder), "Builder should default to Build mode");
         MultiblockBuilderItem.setDismantleMode(builder, true);
         helper.assertTrue(MultiblockBuilderItem.isDismantleMode(builder), "Builder should toggle to Dismantle mode");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void electricHeaterPortHeatsBlastFurnaceOnDemandOnly(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.BLAST_FURNACE_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        BlastFurnaceControllerBlockEntity bf = helper.getBlockEntity(anchor);
+        helper.assertTrue(bf.isFormed(), "Blast furnace should form before adding Electric Heater Port");
+        StructuralTier tierBefore = bf.getStructuralTier();
+
+        // Remplace une brique réfractaire de mur par un Port de chauffage électrique
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        MultiblockBlueprint.Slot wallSlot = bp.slots().stream()
+                .filter(s -> !s.requireAir() && s.primaryState() != null
+                        && s.primaryState().is(ERBlocks.FIREBRICK_CASING.get())
+                        && s.y() == 1)
+                .findFirst()
+                .orElseThrow();
+        BlockPos heaterPos = bp.toWorldPos(anchor, Direction.NORTH, wallSlot.x(), wallSlot.y(), wallSlot.z());
+        helper.setBlock(heaterPos, ERBlocks.ELECTRIC_HEATER_PORT.get().defaultBlockState());
+
+        bf.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(bf.isFormed(), "Blast furnace must stay formed with Electric Heater Port");
+        helper.assertTrue(bf.hasElectricHeater(), "Blast furnace must detect Electric Heater Port");
+        helper.assertTrue(bf.getStructuralTier() == tierBefore,
+                "Electric Heater Port must not downgrade structural tier");
+
+        ElectricHeaterPortBlockEntity heater = helper.getBlockEntity(heaterPos);
+        int initialEnergy = 0;
+        for (int k = 0; k < 8; k++) {
+            initialEnergy += heater.getEnergyStorage(null).receiveEnergy(ElectricHeaterPortBlockEntity.MAX_RECEIVE, false);
+        }
+        helper.assertTrue(initialEnergy >= 500_000, "Heater should accept FE, got " + initialEnergy);
+
+        // 1) Sans recette active : après la séquence de démarrage, ne doit PAS chauffer et consommer 0 FE
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        for (int i = 0; i < 120; i++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+        }
+        helper.assertTrue(bf.getTemperature() == BlastFurnaceControllerBlockEntity.AMBIENT_TEMP,
+                "Without active recipe, blast furnace must stay at ambient temp, got " + bf.getTemperature());
+        helper.assertTrue(heater.getEnergyStored() == initialEnergy,
+                "Without active recipe, electric heater must consume 0 FE");
+        helper.assertFalse(helper.getBlockState(heaterPos).getValue(ElectricHeaterPortBlock.LIT),
+                "Without active recipe, electric heater must stay unlit");
+
+        // 2) Recette Fonte (1x Fer + 1x Charbon -> 900 °C) : chauffe électriquement à exactement 900 °C sans combustible
+        bf.getInventory().setStackInSlot(BlastFurnaceControllerBlockEntity.INPUT_SLOT_0, new ItemStack(Items.IRON_INGOT, 1));
+        bf.getInventory().setStackInSlot(BlastFurnaceControllerBlockEntity.INPUT_SLOT_1, new ItemStack(Items.COAL, 1));
+        for (int i = 0; i < 100; i++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+        }
+        helper.assertTrue(bf.getTemperature() == 900,
+                "Electric heater must clamp temperature to exact recipe target (900 °C), got " + bf.getTemperature());
+        helper.assertTrue(heater.getEnergyStored() < initialEnergy,
+                "Electric heater must consume FE while heating/holding recipe");
+        helper.assertTrue(helper.getBlockState(heaterPos).getValue(ElectricHeaterPortBlock.LIT),
+                "Electric heater must be lit while active");
+
+        // 3) Fin de recette : sortie produite (dans le contrôleur ou poussée vers l'ItemOutputPort), puis coupure électrique (0 FE/t)
+        for (int i = 0; i < 240; i++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+        }
+        boolean produced = !bf.getInventory().getStackInSlot(BlastFurnaceControllerBlockEntity.OUTPUT_SLOT).isEmpty();
+        if (!produced) {
+            for (MultiblockBlueprint.Slot s : bp.slots()) {
+                if (s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_OUTPUT_PORT.get())) {
+                    BlockPos outPos = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                    if (helper.getBlockEntity(outPos) instanceof MultiblockPortBlockEntity outPort) {
+                        for (int slot = 0; slot < outPort.getInternalInventory().getSlots(); slot++) {
+                            if (!outPort.getInternalInventory().getStackInSlot(slot).isEmpty()) {
+                                produced = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        helper.assertTrue(produced,
+                "Blast furnace should produce Cast Iron electrically without solid fuel");
+        int energyAfterDone = heater.getEnergyStored();
+        for (int i = 0; i < 20; i++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+        }
+        helper.assertTrue(heater.getEnergyStored() == energyAfterDone,
+                "Once recipe finishes, electric heater must stop consuming FE");
+        helper.assertFalse(helper.getBlockState(heaterPos).getValue(ElectricHeaterPortBlock.LIT),
+                "Once recipe finishes, electric heater must turn off");
         helper.succeed();
     }
 
