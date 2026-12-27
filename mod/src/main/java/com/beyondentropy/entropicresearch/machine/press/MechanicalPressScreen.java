@@ -1,17 +1,20 @@
 package com.beyondentropy.entropicresearch.machine.press;
 
+import com.beyondentropy.entropicresearch.client.IHasSideConfigWidget;
+import com.beyondentropy.entropicresearch.client.SideConfigWidget;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Interface procédurale provisoire mais complète (progression, barre FE, état exact)
  * fonctionnelle sans texture PNG dédiée jusqu'à ART-04.
  */
-public final class MechanicalPressScreen extends AbstractContainerScreen<MechanicalPressMenu> {
+public final class MechanicalPressScreen extends AbstractContainerScreen<MechanicalPressMenu> implements IHasSideConfigWidget {
     private static final int ENERGY_X = 14;
     private static final int ENERGY_Y = 18;
     private static final int ENERGY_W = 12;
@@ -22,11 +25,26 @@ public final class MechanicalPressScreen extends AbstractContainerScreen<Mechani
     private static final int PROGRESS_W = 28;
     private static final int PROGRESS_H = 8;
 
+    private SideConfigWidget sideConfig;
+
     public MechanicalPressScreen(MechanicalPressMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        boolean expanded = this.sideConfig != null && this.sideConfig.isExpanded();
+        this.sideConfig = addRenderableWidget(new SideConfigWidget(this, menu, leftPos, topPos, expanded));
+    }
+
+    @Override
+    @Nullable
+    public SideConfigWidget getSideConfigWidget() {
+        return sideConfig;
     }
 
     @Override
@@ -81,6 +99,9 @@ public final class MechanicalPressScreen extends AbstractContainerScreen<Mechani
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
+        if (sideConfig != null) {
+            sideConfig.renderTooltips(graphics, font, mouseX, mouseY);
+        }
         if (isHovering(ENERGY_X, ENERGY_Y, ENERGY_W, ENERGY_H, mouseX, mouseY)) {
             Component energyTooltip = Component.translatable(
                     "tooltip.entropic_research.energy",

@@ -1,6 +1,8 @@
 package com.beyondentropy.entropicresearch.compat.emi;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.client.IHasSideConfigWidget;
+import com.beyondentropy.entropicresearch.client.SideConfigWidget;
 import com.beyondentropy.entropicresearch.multiblock.accelerator.ParticleAcceleratorBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.bioreactor.BioreactorBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
@@ -45,6 +47,7 @@ import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.Bounds;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -187,6 +190,16 @@ public final class EREmiPlugin implements EmiPlugin {
         registry.addCategory(RESEARCH_CATEGORY);
         registry.addCategory(SIEVE_CATEGORY);
         registry.addCategory(MULTIBLOCK_CATEGORY);
+
+        // Zones d'exclusion pour le panneau latéral d'Auto-Output des machines mono-bloc
+        registry.addGenericExclusionArea((screen, consumer) -> {
+            if (screen instanceof IHasSideConfigWidget hasSideConfig) {
+                SideConfigWidget widget = hasSideConfig.getSideConfigWidget();
+                if (widget != null && widget.visible) {
+                    consumer.accept(new Bounds(widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight()));
+                }
+            }
+        });
 
         // 2. Stations de travail associées
         registry.addWorkstation(MECHANICAL_PRESS_CATEGORY, EmiStack.of(ERBlocks.MECHANICAL_PRESS.get()));

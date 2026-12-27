@@ -1,5 +1,7 @@
 package com.beyondentropy.entropicresearch.machine.assembler;
 
+import com.beyondentropy.entropicresearch.client.IHasSideConfigWidget;
+import com.beyondentropy.entropicresearch.client.SideConfigWidget;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import java.util.List;
 import java.util.Optional;
@@ -7,8 +9,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import org.jetbrains.annotations.Nullable;
 
-public final class CircuitAssemblerScreen extends AbstractContainerScreen<CircuitAssemblerMenu> {
+public final class CircuitAssemblerScreen extends AbstractContainerScreen<CircuitAssemblerMenu> implements IHasSideConfigWidget {
     private static final int ENERGY_X = 14;
     private static final int ENERGY_Y = 18;
     private static final int ENERGY_W = 12;
@@ -19,11 +22,26 @@ public final class CircuitAssemblerScreen extends AbstractContainerScreen<Circui
     private static final int PROGRESS_W = 28;
     private static final int PROGRESS_H = 8;
 
+    private SideConfigWidget sideConfig;
+
     public CircuitAssemblerScreen(CircuitAssemblerMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        boolean expanded = this.sideConfig != null && this.sideConfig.isExpanded();
+        this.sideConfig = addRenderableWidget(new SideConfigWidget(this, menu, leftPos, topPos, expanded));
+    }
+
+    @Override
+    @Nullable
+    public SideConfigWidget getSideConfigWidget() {
+        return sideConfig;
     }
 
     @Override
@@ -79,6 +97,9 @@ public final class CircuitAssemblerScreen extends AbstractContainerScreen<Circui
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
+        if (sideConfig != null) {
+            sideConfig.renderTooltips(graphics, font, mouseX, mouseY);
+        }
         if (isHovering(ENERGY_X, ENERGY_Y, ENERGY_W, ENERGY_H, mouseX, mouseY)) {
             Component tip = Component.translatable(
                     "tooltip.entropic_research.energy",

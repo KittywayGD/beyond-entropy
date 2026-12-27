@@ -3,6 +3,8 @@ package com.beyondentropy.entropicresearch.machine.steam;
 import com.beyondentropy.entropicresearch.fluid.ERFluids;
 import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
+import com.beyondentropy.entropicresearch.machine.IAutoOutputMachine;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +25,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -36,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
  * Chauffe l'eau au combustible solide (20..300 °C). À partir de 100 °C, convertit 10 mB/t d'eau
  * en 40 mB/t de vapeur et la pousse automatiquement vers les machines/tuyaux adjacents.
  */
-public final class SteamBoilerBlockEntity extends BlockEntity implements MenuProvider, IFluidPurgeable {
+public final class SteamBoilerBlockEntity extends BlockEntity implements MenuProvider, IFluidPurgeable, IAutoOutputMachine {
     public static final int FUEL_SLOT = 0;
     public static final int WATER_CAPACITY = 8_000;
     public static final int STEAM_CAPACITY = 8_000;
@@ -51,7 +52,8 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
     public static final int DATA_MAX_BURN_TIME = 2;
     public static final int DATA_WATER = 3;
     public static final int DATA_STEAM = 4;
-    public static final int DATA_COUNT = 5;
+    public static final int DATA_AUTO_OUTPUT = 5;
+    public static final int DATA_COUNT = 6;
 
     private final ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
@@ -80,6 +82,7 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
     };
 
     private final IFluidHandler combinedFluidHandler = new CombinedBoilerFluidHandler();
+    private final AutoOutputConfig autoOutput = AutoOutputConfig.allSidesEnabled();
 
     private int temperature = AMBIENT_TEMP;
     private int burnTime = 0;
@@ -94,6 +97,7 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
                 case DATA_MAX_BURN_TIME -> maxBurnTime;
                 case DATA_WATER -> waterTank.getFluidAmount();
                 case DATA_STEAM -> steamTank.getFluidAmount();
+                case DATA_AUTO_OUTPUT -> autoOutput.pack();
                 default -> 0;
             };
         }
@@ -104,6 +108,7 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
                 case DATA_TEMP -> temperature = value;
                 case DATA_BURN_TIME -> burnTime = value;
                 case DATA_MAX_BURN_TIME -> maxBurnTime = value;
+                case DATA_AUTO_OUTPUT -> autoOutput.unpack(value);
                 default -> {}
             }
         }
@@ -151,6 +156,21 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
 
     public IFluidHandler getFluidHandler(@Nullable Direction side) {
         return combinedFluidHandler;
+    }
+
+    @Override
+    public AutoOutputConfig getAutoOutputConfig() {
+        return autoOutput;
+    }
+
+    @Override
+    public AutoOutputConfig.OutputKind getAutoOutputKind() {
+        return AutoOutputConfig.OutputKind.FLUID;
+    }
+
+    @Override
+    public void onAutoOutputConfigChanged() {
+        setChanged();
     }
 
     public void serverTick(Level level, BlockPos pos, BlockState state) {
@@ -205,34 +225,13 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
             lit = true;
         }
 
-        // Pousser la vapeur vers les voisins (Turbine à vapeur ou tuyaux Pipez/Mekanism)
-        if (!steamTank.isEmpty()) {
-            pushSteamToNeighbors(level, pos);
+        // Pousser la vapeur vers les voisins sur les faces configurées
+        if (!steamTank.isEmpty() && autoOutput.hasActiveOutputs()) {
+            autoOutput.pushFluid(level, pos, IAutoOutputMachine.facingOf(state), steamTank, 200);
         }
 
         if (state.hasProperty(AbstractMachineBlock.WORKING) && state.getValue(AbstractMachineBlock.WORKING) != lit) {
             level.setBlock(pos, state.setValue(AbstractMachineBlock.WORKING, lit), Block.UPDATE_CLIENTS);
-        }
-    }
-
-    private void pushSteamToNeighbors(Level level, BlockPos pos) {
-        for (Direction dir : Direction.values()) {
-            int available = Math.min(steamTank.getFluidAmount(), 200);
-            if (available <= 0) {
-                return;
-            }
-            IFluidHandler target = level.getCapability(
-                    Capabilities.FluidHandler.BLOCK,
-                    pos.relative(dir),
-                    dir.getOpposite()
-            );
-            if (target != null) {
-                FluidStack toPush = new FluidStack(ERFluids.STEAM_SOURCE.get(), available);
-                int accepted = target.fill(toPush, IFluidHandler.FluidAction.EXECUTE);
-                if (accepted > 0) {
-                    steamTank.drain(accepted, IFluidHandler.FluidAction.EXECUTE);
-                }
-            }
         }
     }
 
@@ -253,6 +252,7 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
         tag.putInt("Temperature", temperature);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("MaxBurnTime", maxBurnTime);
+        autoOutput.save(tag);
     }
 
     @Override
@@ -270,6 +270,7 @@ public final class SteamBoilerBlockEntity extends BlockEntity implements MenuPro
         this.temperature = Math.max(AMBIENT_TEMP, tag.getInt("Temperature"));
         this.burnTime = tag.getInt("BurnTime");
         this.maxBurnTime = tag.getInt("MaxBurnTime");
+        this.autoOutput.load(tag);
     }
 
     @Override

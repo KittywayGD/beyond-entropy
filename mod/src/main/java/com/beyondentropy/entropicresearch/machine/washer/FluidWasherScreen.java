@@ -1,6 +1,8 @@
 package com.beyondentropy.entropicresearch.machine.washer;
 
 import com.beyondentropy.entropicresearch.client.FluidPurgeButton;
+import com.beyondentropy.entropicresearch.client.IHasSideConfigWidget;
+import com.beyondentropy.entropicresearch.client.SideConfigWidget;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import java.util.List;
 import java.util.Optional;
@@ -8,8 +10,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import org.jetbrains.annotations.Nullable;
 
-public final class FluidWasherScreen extends AbstractContainerScreen<FluidWasherMenu> {
+public final class FluidWasherScreen extends AbstractContainerScreen<FluidWasherMenu> implements IHasSideConfigWidget {
     private static final int ENERGY_X = 12;
     private static final int FLUID_X = 30;
     private static final int BAR_Y = 18;
@@ -20,6 +23,8 @@ public final class FluidWasherScreen extends AbstractContainerScreen<FluidWasher
     private static final int PROGRESS_Y = 39;
     private static final int PROGRESS_W = 28;
     private static final int PROGRESS_H = 8;
+
+    private SideConfigWidget sideConfig;
 
     public FluidWasherScreen(FluidWasherMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
@@ -32,6 +37,14 @@ public final class FluidWasherScreen extends AbstractContainerScreen<FluidWasher
     protected void init() {
         super.init();
         addRenderableWidget(FluidPurgeButton.create(this, leftPos, topPos, imageWidth));
+        boolean expanded = this.sideConfig != null && this.sideConfig.isExpanded();
+        this.sideConfig = addRenderableWidget(new SideConfigWidget(this, menu, leftPos, topPos, expanded));
+    }
+
+    @Override
+    @Nullable
+    public SideConfigWidget getSideConfigWidget() {
+        return sideConfig;
     }
 
     @Override
@@ -102,6 +115,9 @@ public final class FluidWasherScreen extends AbstractContainerScreen<FluidWasher
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
+        if (sideConfig != null) {
+            sideConfig.renderTooltips(graphics, font, mouseX, mouseY);
+        }
         if (isHovering(ENERGY_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             Component tip = Component.translatable(
                     "tooltip.entropic_research.energy",

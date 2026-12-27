@@ -1061,6 +1061,22 @@ def resolve_or_load_curseforge(
     return cf_data
 
 
+def parse_cf_ref(raw: str | None, label: str) -> tuple[int, int] | None:
+    if not raw or not raw.strip():
+        return None
+    parts = raw.strip().split(":")
+    if len(parts) != 2 or not parts[0].isdigit() or not parts[1].isdigit():
+        raise ValueError(f"Format CurseForge invalide pour {label} : '{raw}' (attendu PROJECT_ID:FILE_ID)")
+    return int(parts[0]), int(parts[1])
+
+
+def manifest_cf_ref(manifest: dict, mod_id: str) -> tuple[int, int] | None:
+    for m in manifest.get("mods", []):
+        if m.get("id") == mod_id and m.get("curseforge_id") and m.get("curseforge_file_id"):
+            return int(m["curseforge_id"]), int(m["curseforge_file_id"])
+    return None
+
+
 def build_curseforge_zip(
     out_path: Path,
     version: str,
@@ -1068,7 +1084,54 @@ def build_curseforge_zip(
     cf_data: dict,
     er_jar: Path,
     rustopt_jar: Path | None,
+    er_cf: tuple[int, int] | None = None,
+    rustopt_cf: tuple[int, int] | None = None,
+    cf_strict: bool = False,
 ) -> dict:
+    cf_files = list(cf_data["files"])
+    existing_pids = {int(f["projectID"]) for f in cf_files}
+    bundled_custom_jars: list[str] = []
+
+    if er_cf is not None:
+        pid, fid = er_cf
+        if pid not in existing_pids:
+            cf_files.append({
+                "projectID": pid,
+                "fileID": fid,
+                "slug": "entropic-research",
+                "title": "Entropic Research",
+                "filename": er_jar.name,
+                "url": f"https://www.curseforge.com/projects/{pid}",
+                "required": True,
+            })
+            existing_pids.add(pid)
+    else:
+        bundled_custom_jars.append(er_jar.name)
+
+    if rustopt_cf is not None:
+        pid, fid = rustopt_cf
+        if pid not in existing_pids:
+            cf_files.append({
+                "projectID": pid,
+                "fileID": fid,
+                "slug": "rustopt",
+                "title": "RustOpt (Beyond Entropy Edition)",
+                "filename": rustopt_jar.name if rustopt_jar else "rustopt.jar",
+                "url": f"https://www.curseforge.com/projects/{pid}",
+                "required": True,
+            })
+            existing_pids.add(pid)
+    elif rustopt_jar is not None:
+        bundled_custom_jars.append(rustopt_jar.name)
+
+    if cf_strict and bundled_custom_jars:
+        raise RuntimeError(
+            "Mode --cf-strict actif mais des JAR maison seraient embarqués dans overrides/mods/ "
+            f"({', '.join(bundled_custom_jars)}). CurseForge refuse les .jar dans overrides/mods/ : "
+            "publie d'abord Entropic Research et RustOpt sur CurseForge, puis passe --er-cf PROJECT_ID:FILE_ID "
+            "et --rustopt-cf PROJECT_ID:FILE_ID (ou renseigne curseforge_id/curseforge_file_id dans modlist.json)."
+        )
+
     cf_manifest = {
         "minecraft": {
             "version": manifest["minecraft"],
@@ -1090,12 +1153,12 @@ def build_curseforge_zip(
                 "fileID": int(f["fileID"]),
                 "required": bool(f.get("required", True)),
             }
-            for f in cf_data["files"]
+            for f in cf_files
         ],
         "overrides": "overrides",
     }
 
-    sorted_for_html = sorted(cf_data["files"], key=lambda x: str(x.get("title", x["slug"])).lower())
+    sorted_for_html = sorted(cf_files, key=lambda x: str(x.get("title", x["slug"])).lower())
     html_lines = ["<ul>"]
     for f in sorted_for_html:
         url = html.escape(f.get("url") or f"https://www.curseforge.com/projects/{f['projectID']}", quote=True)
@@ -1109,9 +1172,10 @@ def build_curseforge_zip(
         zf.writestr("manifest.json", json.dumps(cf_manifest, indent=2, ensure_ascii=False) + "\n")
         zf.writestr("modlist.html", modlist_html)
 
-        zf.write(er_jar, f"overrides/mods/{er_jar.name}")
-        override_count += 1
-        if rustopt_jar:
+        if er_cf is None:
+            zf.write(er_jar, f"overrides/mods/{er_jar.name}")
+            override_count += 1
+        if rustopt_cf is None and rustopt_jar is not None:
             zf.write(rustopt_jar, f"overrides/mods/{rustopt_jar.name}")
             override_count += 1
 
@@ -1124,6 +1188,8 @@ def build_curseforge_zip(
         "path": out_path,
         "cf_files": len(cf_manifest["files"]),
         "overrides": override_count,
+        "bundled_custom_jars": bundled_custom_jars,
+        "publish_ready": len(bundled_custom_jars) == 0,
         "source": cf_data.get("source", "cflock"),
         "sha256": sha256_file(out_path),
     }
@@ -1152,9 +1218,14 @@ def write_report(
         f"- **Client `.mrpack`** : `{mrpack_info['path'].name}` (`sha256: {mrpack_info['sha256']}`)",
     ]
     if cf_info:
+        cf_mode = (
+            "PRÊT PUBLICATION CURSEFORGE (0 .jar dans overrides/mods/)"
+            if cf_info.get("publish_ready")
+            else f"import local uniquement ({', '.join(cf_info.get('bundled_custom_jars', []))} dans overrides/mods/)"
+        )
         lines.append(
             f"- **Client CurseForge `.zip`** : `{cf_info['path'].name}` "
-            f"({cf_info['cf_files']} mods via `{cf_info['source']}`, `sha256: {cf_info['sha256']}`)"
+            f"({cf_info['cf_files']} mods via `{cf_info['source']}`, {cf_mode}, `sha256: {cf_info['sha256']}`)"
         )
     lines.extend([
         f"- **Serveur `.zip`** : `{server_info['path'].name}` (`sha256: {server_info['sha256']}`)",
@@ -1212,6 +1283,9 @@ def main() -> int:
     parser.add_argument("--from-prism-instance", help="Importer les IDs CurseForge depuis un dossier minecraft/ d'instance PrismLauncher (.index/*.pw.toml)")
     parser.add_argument("--skip-modrinth", action="store_true", help="Ne pas interroger Modrinth (export squelette overrides + mods maison uniquement)")
     parser.add_argument("--skip-curseforge", action="store_true", help="Ne pas générer l'archive CurseForge .zip")
+    parser.add_argument("--er-cf", help="Référence CurseForge Entropic Research au format PROJECT_ID:FILE_ID (l'exclut d'overrides/mods/)")
+    parser.add_argument("--rustopt-cf", help="Référence CurseForge RustOpt au format PROJECT_ID:FILE_ID (l'exclut d'overrides/mods/)")
+    parser.add_argument("--cf-strict", action="store_true", help="Échouer si le .zip CurseForge contient un .jar dans overrides/mods/ (obligatoire pour publication publique CurseForge)")
     parser.add_argument("--require-universal", action="store_true", help="Échouer si RustOpt n'embarque pas les 6 natifs multi-OS")
     args = parser.parse_args()
 
@@ -1284,9 +1358,15 @@ def main() -> int:
     server_path = out_dir / f"Beyond-Entropy-{version}-server.zip"
     report_path = out_dir / f"Beyond-Entropy-{version}-export-report.md"
 
+    er_cf = parse_cf_ref(args.er_cf, "--er-cf") or manifest_cf_ref(manifest, "entropic_research")
+    rustopt_cf = parse_cf_ref(args.rustopt_cf, "--rustopt-cf") or manifest_cf_ref(manifest, "rustopt")
+
     mrpack_info = build_mrpack(mrpack_path, version, manifest, lock_data, er_jar, rustopt_jar, cf_dir)
     cf_info = (
-        build_curseforge_zip(cf_zip_path, version, manifest, cf_data, er_jar, rustopt_jar)
+        build_curseforge_zip(
+            cf_zip_path, version, manifest, cf_data, er_jar, rustopt_jar,
+            er_cf=er_cf, rustopt_cf=rustopt_cf, cf_strict=args.cf_strict,
+        )
         if cf_data and cf_data.get("files")
         else None
     )
@@ -1297,9 +1377,10 @@ def main() -> int:
 
     print(f"[OK] Client .mrpack     : {mrpack_path} ({mrpack_info['modrinth_files']} mods Modrinth + {mrpack_info['overrides']} overrides)")
     if cf_info:
+        cf_status = "prêt publication CurseForge" if cf_info["publish_ready"] else "import local — overrides/mods contient JAR maison"
         print(
             f"[OK] Client CF .zip     : {cf_zip_path} "
-            f"({cf_info['cf_files']} mods CurseForge via {cf_info['source']} + {cf_info['overrides']} overrides)"
+            f"({cf_info['cf_files']} mods CurseForge via {cf_info['source']} + {cf_info['overrides']} overrides, {cf_status})"
         )
     print(f"[OK] Serveur .zip       : {server_path} ({server_info['server_modrinth_files']} mods serveur Modrinth, {server_info['server_cf_manual']} CF-only)")
     print(f"[OK] Rapport            : {report_path}")

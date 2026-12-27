@@ -3,6 +3,8 @@ package com.beyondentropy.entropicresearch.machine.steam;
 import com.beyondentropy.entropicresearch.fluid.ERFluids;
 import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
+import com.beyondentropy.entropicresearch.machine.IAutoOutputMachine;
 import com.beyondentropy.entropicresearch.machine.MachineEnergyStorage;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -19,7 +21,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -29,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Turbine à vapeur T1 (EARLY-07) : convertit 40 mB/t de Vapeur en 160 FE/t (4× le générateur T0).
  */
-public final class SteamTurbineBlockEntity extends BlockEntity implements MenuProvider, IFluidPurgeable {
+public final class SteamTurbineBlockEntity extends BlockEntity implements MenuProvider, IFluidPurgeable, IAutoOutputMachine {
     public static final int STEAM_CAPACITY = 8_000;
     public static final int ENERGY_CAPACITY = 64_000;
     public static final int STEAM_PER_TICK = 40;
@@ -40,7 +41,8 @@ public final class SteamTurbineBlockEntity extends BlockEntity implements MenuPr
     public static final int DATA_ENERGY_LO = 1;
     public static final int DATA_ENERGY_HI = 2;
     public static final int DATA_ACTIVE = 3;
-    public static final int DATA_COUNT = 4;
+    public static final int DATA_AUTO_OUTPUT = 4;
+    public static final int DATA_COUNT = 5;
 
     private final FluidTank steamTank = new FluidTank(STEAM_CAPACITY, fs -> fs.is(ERFluids.STEAM_SOURCE.get())) {
         @Override
@@ -56,6 +58,8 @@ public final class SteamTurbineBlockEntity extends BlockEntity implements MenuPr
             this::setChanged
     );
 
+    private final AutoOutputConfig autoOutput = AutoOutputConfig.allSidesEnabled();
+
     private boolean active = false;
 
     private final ContainerData containerData = new ContainerData() {
@@ -66,6 +70,7 @@ public final class SteamTurbineBlockEntity extends BlockEntity implements MenuPr
                 case DATA_ENERGY_LO -> energyStorage.getEnergyStored() & 0xFFFF;
                 case DATA_ENERGY_HI -> (energyStorage.getEnergyStored() >>> 16) & 0xFFFF;
                 case DATA_ACTIVE -> active ? 1 : 0;
+                case DATA_AUTO_OUTPUT -> autoOutput.pack();
                 default -> 0;
             };
         }
@@ -82,6 +87,7 @@ public final class SteamTurbineBlockEntity extends BlockEntity implements MenuPr
                     energyStorage.setEnergy(((value & 0xFFFF) << 16) | lo);
                 }
                 case DATA_ACTIVE -> active = value != 0;
+                case DATA_AUTO_OUTPUT -> autoOutput.unpack(value);
                 default -> {}
             }
         }
@@ -118,6 +124,21 @@ public final class SteamTurbineBlockEntity extends BlockEntity implements MenuPr
         return active;
     }
 
+    @Override
+    public AutoOutputConfig getAutoOutputConfig() {
+        return autoOutput;
+    }
+
+    @Override
+    public AutoOutputConfig.OutputKind getAutoOutputKind() {
+        return AutoOutputConfig.OutputKind.ENERGY;
+    }
+
+    @Override
+    public void onAutoOutputConfigChanged() {
+        setChanged();
+    }
+
     public void serverTick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) {
             return;
@@ -134,32 +155,12 @@ public final class SteamTurbineBlockEntity extends BlockEntity implements MenuPr
             active = false;
         }
 
-        if (energyStorage.getEnergyStored() > 0) {
-            pushEnergyToNeighbors(level, pos);
+        if (energyStorage.getEnergyStored() > 0 && autoOutput.hasActiveOutputs()) {
+            autoOutput.pushEnergy(level, pos, IAutoOutputMachine.facingOf(state), energyStorage, MAX_ENERGY_EXTRACT);
         }
 
         if (state.hasProperty(AbstractMachineBlock.WORKING) && state.getValue(AbstractMachineBlock.WORKING) != active) {
             level.setBlock(pos, state.setValue(AbstractMachineBlock.WORKING, active), Block.UPDATE_CLIENTS);
-        }
-    }
-
-    private void pushEnergyToNeighbors(Level level, BlockPos pos) {
-        for (Direction dir : Direction.values()) {
-            int available = Math.min(energyStorage.getEnergyStored(), MAX_ENERGY_EXTRACT);
-            if (available <= 0) {
-                return;
-            }
-            IEnergyStorage target = level.getCapability(
-                    Capabilities.EnergyStorage.BLOCK,
-                    pos.relative(dir),
-                    dir.getOpposite()
-            );
-            if (target != null && target.canReceive()) {
-                int accepted = target.receiveEnergy(available, false);
-                if (accepted > 0) {
-                    energyStorage.consumeInternal(accepted);
-                }
-            }
         }
     }
 
@@ -168,6 +169,7 @@ public final class SteamTurbineBlockEntity extends BlockEntity implements MenuPr
         super.saveAdditional(tag, registries);
         tag.put("SteamTank", steamTank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("Energy", energyStorage.getEnergyStored());
+        autoOutput.save(tag);
     }
 
     @Override
@@ -177,6 +179,7 @@ public final class SteamTurbineBlockEntity extends BlockEntity implements MenuPr
             steamTank.readFromNBT(registries, tag.getCompound("SteamTank"));
         }
         this.energyStorage.setEnergy(tag.getInt("Energy"));
+        this.autoOutput.load(tag);
     }
 
     @Override

@@ -3,7 +3,10 @@ package com.beyondentropy.entropicresearch.compat.jade;
 import com.beyondentropy.entropicresearch.EntropicResearch;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlockEntity;
+import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
+import com.beyondentropy.entropicresearch.machine.IAutoOutputMachine;
 import com.beyondentropy.entropicresearch.machine.MachineState;
+import com.beyondentropy.entropicresearch.machine.RelativeSide;
 import com.beyondentropy.entropicresearch.machine.generator.SolidGeneratorBlockEntity;
 import com.beyondentropy.entropicresearch.machine.pump.WaterPumpBlockEntity;
 import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlockEntity;
@@ -135,6 +138,9 @@ public final class ERJadePlugin implements IWailaPlugin {
             }
             if (be instanceof IUpgradeableMachine upgradeable) {
                 upgradeable.getUpgrades().appendJadeData(tag);
+            }
+            if (be instanceof IAutoOutputMachine autoOutputMachine) {
+                tag.putInt("er_auto_output", autoOutputMachine.getAutoOutputConfig().pack());
             }
         }
     }
@@ -286,6 +292,37 @@ public final class ERJadePlugin implements IWailaPlugin {
                         data.getInt("er_upg_eff"),
                         Math.max(1, data.getInt("er_upg_par"))
                 ).withStyle(ChatFormatting.AQUA));
+            }
+
+            if (data.contains("er_auto_output")) {
+                int packed = data.getInt("er_auto_output");
+                int mask = packed & AutoOutputConfig.ALL_SIDES_MASK;
+                boolean autoOn = AutoOutputConfig.isPackedAutoEnabled(packed);
+                if (mask != 0) {
+                    Component sidesLabel;
+                    if (mask == AutoOutputConfig.ALL_SIDES_MASK) {
+                        sidesLabel = Component.translatable("side.entropic_research.all");
+                    } else {
+                        net.minecraft.network.chat.MutableComponent list = Component.empty();
+                        boolean first = true;
+                        for (RelativeSide side : RelativeSide.VALUES) {
+                            if (AutoOutputConfig.isPackedSideEnabled(packed, side)) {
+                                if (!first) {
+                                    list.append(Component.literal(", "));
+                                }
+                                list.append(Component.translatable(side.translationKey()));
+                                first = false;
+                            }
+                        }
+                        sidesLabel = list;
+                    }
+                    tooltip.add(Component.translatable(
+                            autoOn
+                                    ? "jade.entropic_research.auto_output_on"
+                                    : "jade.entropic_research.auto_output_off",
+                            sidesLabel
+                    ).withStyle(autoOn ? ChatFormatting.AQUA : ChatFormatting.GRAY));
+                }
             }
         }
     }

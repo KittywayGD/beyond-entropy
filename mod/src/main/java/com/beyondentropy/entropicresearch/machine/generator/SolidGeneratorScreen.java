@@ -1,23 +1,41 @@
 package com.beyondentropy.entropicresearch.machine.generator;
 
+import com.beyondentropy.entropicresearch.client.IHasSideConfigWidget;
+import com.beyondentropy.entropicresearch.client.SideConfigWidget;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import org.jetbrains.annotations.Nullable;
 
-public final class SolidGeneratorScreen extends AbstractContainerScreen<SolidGeneratorMenu> {
+public final class SolidGeneratorScreen extends AbstractContainerScreen<SolidGeneratorMenu> implements IHasSideConfigWidget {
     private static final int ENERGY_X = 148;
     private static final int ENERGY_Y = 18;
     private static final int ENERGY_W = 12;
     private static final int ENERGY_H = 52;
+
+    private SideConfigWidget sideConfig;
 
     public SolidGeneratorScreen(SolidGeneratorMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 73;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        boolean expanded = this.sideConfig != null && this.sideConfig.isExpanded();
+        this.sideConfig = addRenderableWidget(new SideConfigWidget(this, menu, leftPos, topPos, expanded));
+    }
+
+    @Override
+    @Nullable
+    public SideConfigWidget getSideConfigWidget() {
+        return sideConfig;
     }
 
     @Override
@@ -76,6 +94,9 @@ public final class SolidGeneratorScreen extends AbstractContainerScreen<SolidGen
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
+        if (sideConfig != null) {
+            sideConfig.renderTooltips(graphics, font, mouseX, mouseY);
+        }
         if (isHovering(ENERGY_X, ENERGY_Y, ENERGY_W, ENERGY_H, mouseX, mouseY)) {
             Component tooltip = Component.translatable(
                     "tooltip.entropic_research.energy",

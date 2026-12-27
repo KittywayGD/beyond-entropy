@@ -2,6 +2,8 @@ package com.beyondentropy.entropicresearch.machine.washer;
 
 import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
+import com.beyondentropy.entropicresearch.machine.IAutoOutputMachine;
 import com.beyondentropy.entropicresearch.machine.MachineEnergyStorage;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.machine.SidedItemHandler;
@@ -46,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Laveur à fluides T1 (MACH-02) : 1 entrée item + 1 réservoir fluide (8000 mB) -> 2 sorties items + FE.
  */
-public final class FluidWasherBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine, IFluidPurgeable {
+public final class FluidWasherBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine, IFluidPurgeable, IAutoOutputMachine {
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT_0 = 1;
     public static final int OUTPUT_SLOT_1 = 2;
@@ -60,13 +62,16 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
     public static final int DATA_ENERGY_HI = 3;
     public static final int DATA_FLUID = 4;
     public static final int DATA_STATE = 5;
-    public static final int DATA_COUNT = 6;
+    public static final int DATA_AUTO_OUTPUT = 6;
+    public static final int DATA_COUNT = 7;
 
     private final ItemStackHandler inventory = new ItemStackHandler(3) {
         @Override
         protected void onContentsChanged(int slot) {
             if (slot == INPUT_SLOT) {
                 recipeDirty = true;
+            } else {
+                outputPushCooldown = 0;
             }
             idleSleepTicks = 0;
             setChanged();
@@ -99,6 +104,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
             }
     );
     private final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
+    private final AutoOutputConfig autoOutput = AutoOutputConfig.readyNoSides();
 
     private int progress = 0;
     private int maxProgress = 0;
@@ -110,6 +116,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
     @Nullable
     private RecipeHolder<FluidWashingRecipe> cachedRecipe;
     private int idleSleepTicks = 0;
+    private int outputPushCooldown = 0;
 
     private final ContainerData containerData = new ContainerData() {
         @Override
@@ -121,6 +128,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
                 case DATA_ENERGY_HI -> (energyStorage.getEnergyStored() >>> 16) & 0xFFFF;
                 case DATA_FLUID -> fluidTank.getFluidAmount();
                 case DATA_STATE -> machineState.ordinal();
+                case DATA_AUTO_OUTPUT -> autoOutput.pack();
                 default -> 0;
             };
         }
@@ -139,6 +147,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
                     energyStorage.setEnergy(((value & 0xFFFF) << 16) | lo);
                 }
                 case DATA_STATE -> machineState = MachineState.byOrdinal(value);
+                case DATA_AUTO_OUTPUT -> autoOutput.unpack(value);
                 default -> {}
             }
         }
@@ -203,9 +212,34 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
         setChanged();
     }
 
+    @Override
+    public AutoOutputConfig getAutoOutputConfig() {
+        return autoOutput;
+    }
+
+    @Override
+    public AutoOutputConfig.OutputKind getAutoOutputKind() {
+        return AutoOutputConfig.OutputKind.ITEMS;
+    }
+
+    @Override
+    public void onAutoOutputConfigChanged() {
+        this.outputPushCooldown = 0;
+        this.idleSleepTicks = 0;
+        setChanged();
+    }
+
     public void serverTick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) {
             return;
+        }
+
+        if (outputPushCooldown > 0) {
+            outputPushCooldown--;
+        } else if (autoOutput.hasActiveOutputs()) {
+            boolean pushed = autoOutput.pushItems(
+                    level, pos, IAutoOutputMachine.facingOf(state), inventory, OUTPUT_SLOT_0, 2);
+            outputPushCooldown = pushed ? 0 : 4;
         }
 
         if (level.hasNeighborSignal(pos)) {
@@ -271,6 +305,11 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
             progress = 0;
             activeBatch = 1;
             recipeDirty = true;
+            if (autoOutput.hasActiveOutputs()) {
+                boolean pushed = autoOutput.pushItems(
+                        level, pos, IAutoOutputMachine.facingOf(state), inventory, OUTPUT_SLOT_0, 2);
+                outputPushCooldown = pushed ? 0 : 4;
+            }
         }
 
         setChanged();
@@ -445,6 +484,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
         tag.putInt("Energy", energyStorage.getEnergyStored());
         tag.putInt("MachineState", machineState.ordinal());
         upgrades.save(tag);
+        autoOutput.save(tag);
     }
 
     @Override
@@ -462,6 +502,7 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
         this.energyStorage.setEnergy(tag.getInt("Energy"));
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.upgrades.load(tag);
+        this.autoOutput.load(tag);
         this.recipeDirty = true;
     }
 

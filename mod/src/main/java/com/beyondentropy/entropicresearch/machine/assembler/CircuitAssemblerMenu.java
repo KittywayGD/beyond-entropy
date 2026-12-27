@@ -1,9 +1,13 @@
 package com.beyondentropy.entropicresearch.machine.assembler;
 
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlockEntity;
+import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
+import com.beyondentropy.entropicresearch.machine.IAutoOutputMachine;
+import com.beyondentropy.entropicresearch.machine.IAutoOutputMenu;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERMenus;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -16,12 +20,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-public final class CircuitAssemblerMenu extends AbstractContainerMenu {
+public final class CircuitAssemblerMenu extends AbstractContainerMenu implements IAutoOutputMenu {
     private static final int MACHINE_SLOTS = 3;
     private static final int PLAYER_INV_START = MACHINE_SLOTS;
     private static final int PLAYER_INV_END = PLAYER_INV_START + 27;
     private static final int PLAYER_HOTBAR_END = PLAYER_INV_END + 9;
 
+    private final BlockPos machinePos;
     private final ContainerData data;
     private final ContainerLevelAccess levelAccess;
 
@@ -43,6 +48,7 @@ public final class CircuitAssemblerMenu extends AbstractContainerMenu {
         super(ERMenus.CIRCUIT_ASSEMBLER.get(), containerId);
         checkContainerDataCount(data, AbstractMachineBlockEntity.DATA_COUNT);
 
+        this.machinePos = blockEntity.getBlockPos();
         this.data = data;
         this.levelAccess = blockEntity.getLevel() != null
                 ? ContainerLevelAccess.create(blockEntity.getLevel(), blockEntity.getBlockPos())
@@ -140,6 +146,29 @@ public final class CircuitAssemblerMenu extends AbstractContainerMenu {
         }
         slot.onTake(player, source);
         return copy;
+    }
+
+    @Override
+    public int getAutoOutputPacked() {
+        return data.get(AbstractMachineBlockEntity.DATA_AUTO_OUTPUT);
+    }
+
+    @Override
+    public BlockPos getMachinePos() {
+        return machinePos;
+    }
+
+    @Override
+    public AutoOutputConfig.OutputKind getAutoOutputKind() {
+        return AutoOutputConfig.OutputKind.ITEMS;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (IAutoOutputMachine.handleMenuButton(levelAccess, id)) {
+            return true;
+        }
+        return super.clickMenuButton(player, id);
     }
 
     @Override

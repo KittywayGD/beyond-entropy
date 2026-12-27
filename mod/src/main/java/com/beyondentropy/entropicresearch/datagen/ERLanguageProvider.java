@@ -689,6 +689,71 @@ public final class ERLanguageProvider extends LanguageProvider {
         add("gui.entropic_research.purge", french ? "Purge" : "Purge");
         add("tooltip.entropic_research.purge_fluids",
                 french ? "Vider tous les réservoirs fluides de cette machine" : "Drain all fluid tanks of this machine");
+
+        // Configuration d'Auto-Output par face (machines mono-bloc, style Mekanism)
+        add("side.entropic_research.top", french ? "Haut" : "Top");
+        add("side.entropic_research.bottom", french ? "Bas" : "Bottom");
+        add("side.entropic_research.front", french ? "Avant" : "Front");
+        add("side.entropic_research.back", french ? "Arrière" : "Back");
+        add("side.entropic_research.left", french ? "Gauche" : "Left");
+        add("side.entropic_research.right", french ? "Droite" : "Right");
+        add("side.entropic_research.all", french ? "Toutes les faces" : "All sides");
+        add("side.entropic_research.short.top", french ? "H" : "T");
+        add("side.entropic_research.short.bottom", french ? "B" : "B");
+        add("side.entropic_research.short.front", french ? "Av" : "F");
+        add("side.entropic_research.short.back", french ? "Ar" : "Bk");
+        add("side.entropic_research.short.left", french ? "G" : "L");
+        add("side.entropic_research.short.right", french ? "D" : "R");
+        add("direction.entropic_research.up", french ? "Haut" : "Up");
+        add("direction.entropic_research.down", french ? "Bas" : "Down");
+        add("direction.entropic_research.north", french ? "Nord" : "North");
+        add("direction.entropic_research.south", french ? "Sud" : "South");
+        add("direction.entropic_research.east", french ? "Est" : "East");
+        add("direction.entropic_research.west", french ? "Ouest" : "West");
+        add("gui.entropic_research.side_config.title", french ? "Sorties" : "Output");
+        add("gui.entropic_research.side_config.auto_on", french ? "Auto : ON" : "Auto: ON");
+        add("gui.entropic_research.side_config.auto_off", french ? "Auto : OFF" : "Auto: OFF");
+        add("gui.entropic_research.side_config.all", french ? "Tout" : "All");
+        add("gui.entropic_research.side_config.clear", french ? "Aucun" : "Clear");
+        add("tooltip.entropic_research.auto_output.kind.items",
+                french ? "Type : Objets" : "Type: Items");
+        add("tooltip.entropic_research.auto_output.kind.items_and_fluid",
+                french ? "Type : Objets & Fluide" : "Type: Items & Fluid");
+        add("tooltip.entropic_research.auto_output.kind.fluid",
+                french ? "Type : Fluide (Vapeur)" : "Type: Fluid (Steam)");
+        add("tooltip.entropic_research.auto_output.kind.energy",
+                french ? "Type : Énergie (FE)" : "Type: Energy (FE)");
+        add("tooltip.entropic_research.side_config.tab_title",
+                french ? "Configuration Auto-Output" : "Auto-Output Side Config");
+        add("tooltip.entropic_research.side_config.summary_on",
+                french ? "Actif (%s face(s) sélectionnée(s))" : "Active (%s side(s) enabled)");
+        add("tooltip.entropic_research.side_config.summary_off",
+                french ? "En pause (%s face(s) sélectionnée(s))" : "Paused (%s side(s) enabled)");
+        add("tooltip.entropic_research.side_config.click_open",
+                french ? "Cliquer pour choisir les côtés de sortie" : "Click to configure output sides");
+        add("tooltip.entropic_research.side_config.face_header", "%s (%s)");
+        add("tooltip.entropic_research.side_config.side_output",
+                french ? "Auto-Output : Activé" : "Auto-Output: Enabled");
+        add("tooltip.entropic_research.side_config.side_paused",
+                french ? "Auto-Output : En pause (Auto OFF)" : "Auto-Output: Paused (Auto OFF)");
+        add("tooltip.entropic_research.side_config.side_off",
+                french ? "Auto-Output : Désactivé" : "Auto-Output: Disabled");
+        add("tooltip.entropic_research.side_config.neighbor",
+                french ? "Adjacent : %s" : "Adjacent: %s");
+        add("tooltip.entropic_research.side_config.click_toggle",
+                french ? "Cliquer pour activer / désactiver" : "Click to toggle");
+        add("tooltip.entropic_research.side_config.auto_toggle_on",
+                french ? "Sortie automatique activée (cliquer pour couper)" : "Auto-Output enabled (click to disable)");
+        add("tooltip.entropic_research.side_config.auto_toggle_off",
+                french ? "Sortie automatique coupée (cliquer pour activer)" : "Auto-Output disabled (click to enable)");
+        add("tooltip.entropic_research.side_config.all_tip",
+                french ? "Activer la sortie auto sur les 6 faces" : "Enable auto-output on all 6 sides");
+        add("tooltip.entropic_research.side_config.clear_tip",
+                french ? "Désactiver toutes les faces" : "Disable all sides");
+        add("jade.entropic_research.auto_output_on",
+                french ? "Auto-Output : %s" : "Auto-Output: %s");
+        add("jade.entropic_research.auto_output_off",
+                french ? "Auto-Output (OFF) : %s" : "Auto-Output (OFF): %s");
         add("message.entropic_research.redstone_port.pause_high",
                 french ? "Port Redstone : Pause sur signal Haut" : "Redstone Port: Pause on High signal");
         add("message.entropic_research.redstone_port.active_high",

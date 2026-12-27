@@ -1,11 +1,15 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
+issueTrackerURL="https://github.com/KittywayGD/beyond-entropy/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+displayURL="https://github.com/KittywayGD/beyond-entropy"
+logoFile="logo.png"
+authors="Beyond Entropy"
 description='''
 Beyond Entropy Edition — High-performance NeoForge 1.21.1 optimization mod offloading entity
 broadphase collisions, client render culling, directional chunk sorting, mob AI throttling,

@@ -2,6 +2,8 @@ package com.beyondentropy.entropicresearch.machine.reactor;
 
 import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
+import com.beyondentropy.entropicresearch.machine.IAutoOutputMachine;
 import com.beyondentropy.entropicresearch.machine.MachineEnergyStorage;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.machine.SidedItemHandler;
@@ -34,7 +36,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -47,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
  * Réacteur chimique T3 (CHEM-06) :
  * 2 entrées items + 1 cuve fluide entrée (8000 mB) -> 1 sortie item + 1 cuve fluide sortie (8000 mB).
  */
-public final class ChemicalReactorBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine, IFluidPurgeable {
+public final class ChemicalReactorBlockEntity extends BlockEntity implements MenuProvider, IUpgradeableMachine, IFluidPurgeable, IAutoOutputMachine {
     public static final int INPUT_SLOT_0 = 0;
     public static final int INPUT_SLOT_1 = 1;
     public static final int OUTPUT_SLOT = 2;
@@ -63,13 +64,16 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
     public static final int DATA_IN_FLUID = 4;
     public static final int DATA_OUT_FLUID = 5;
     public static final int DATA_STATE = 6;
-    public static final int DATA_COUNT = 7;
+    public static final int DATA_AUTO_OUTPUT = 7;
+    public static final int DATA_COUNT = 8;
 
     private final ItemStackHandler inventory = new ItemStackHandler(3) {
         @Override
         protected void onContentsChanged(int slot) {
             if (slot == INPUT_SLOT_0 || slot == INPUT_SLOT_1) {
                 recipeDirty = true;
+            } else {
+                outputPushCooldown = 0;
             }
             idleSleepTicks = 0;
             setChanged();
@@ -144,6 +148,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
             this::setChanged
     );
     private final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
+    private final AutoOutputConfig autoOutput = AutoOutputConfig.readyNoSides();
 
     private int progress = 0;
     private int maxProgress = 0;
@@ -155,6 +160,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
     @Nullable
     private RecipeHolder<ChemicalReactorRecipe> cachedRecipe;
     private int idleSleepTicks = 0;
+    private int outputPushCooldown = 0;
 
     private final ContainerData containerData = new ContainerData() {
         @Override
@@ -167,6 +173,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
                 case DATA_IN_FLUID -> inputTank.getFluidAmount();
                 case DATA_OUT_FLUID -> outputTank.getFluidAmount();
                 case DATA_STATE -> machineState.ordinal();
+                case DATA_AUTO_OUTPUT -> autoOutput.pack();
                 default -> 0;
             };
         }
@@ -185,6 +192,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
                     energyStorage.setEnergy(((value & 0xFFFF) << 16) | lo);
                 }
                 case DATA_STATE -> machineState = MachineState.byOrdinal(value);
+                case DATA_AUTO_OUTPUT -> autoOutput.unpack(value);
                 default -> {}
             }
         }
@@ -254,12 +262,38 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
         setChanged();
     }
 
+    @Override
+    public AutoOutputConfig getAutoOutputConfig() {
+        return autoOutput;
+    }
+
+    @Override
+    public AutoOutputConfig.OutputKind getAutoOutputKind() {
+        return AutoOutputConfig.OutputKind.ITEMS_AND_FLUID;
+    }
+
+    @Override
+    public void onAutoOutputConfigChanged() {
+        this.outputPushCooldown = 0;
+        this.idleSleepTicks = 0;
+        setChanged();
+    }
+
     public void serverTick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) {
             return;
         }
 
-        pushOutputFluid(level, pos);
+        Direction facing = IAutoOutputMachine.facingOf(state);
+        if (autoOutput.hasActiveOutputs()) {
+            autoOutput.pushFluid(level, pos, facing, outputTank, FLUID_PUSH_RATE);
+            if (outputPushCooldown > 0) {
+                outputPushCooldown--;
+            } else {
+                boolean pushed = autoOutput.pushItems(level, pos, facing, inventory, OUTPUT_SLOT, 1);
+                outputPushCooldown = pushed ? 0 : 4;
+            }
+        }
 
         if (level.hasNeighborSignal(pos)) {
             idleSleepTicks = 0;
@@ -327,6 +361,11 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
             progress = 0;
             activeBatch = 1;
             recipeDirty = true;
+            if (autoOutput.hasActiveOutputs()) {
+                boolean pushed = autoOutput.pushItems(level, pos, facing, inventory, OUTPUT_SLOT, 1);
+                outputPushCooldown = pushed ? 0 : 4;
+                autoOutput.pushFluid(level, pos, facing, outputTank, FLUID_PUSH_RATE);
+            }
         }
 
         setChanged();
@@ -358,28 +397,6 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
             }
         }
         return 0;
-    }
-
-    private void pushOutputFluid(Level level, BlockPos pos) {
-        if (outputTank.isEmpty()) {
-            return;
-        }
-        for (Direction dir : Direction.values()) {
-            if (outputTank.isEmpty()) {
-                return;
-            }
-            IFluidHandler neighbor = level.getCapability(Capabilities.FluidHandler.BLOCK, pos.relative(dir), dir.getOpposite());
-            if (neighbor == null) {
-                continue;
-            }
-            FluidStack simulated = outputTank.drain(FLUID_PUSH_RATE, IFluidHandler.FluidAction.SIMULATE);
-            if (!simulated.isEmpty()) {
-                int accepted = neighbor.fill(simulated, IFluidHandler.FluidAction.EXECUTE);
-                if (accepted > 0) {
-                    outputTank.drain(accepted, IFluidHandler.FluidAction.EXECUTE);
-                }
-            }
-        }
     }
 
     @Nullable
@@ -515,6 +532,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
         tag.putInt("Energy", energyStorage.getEnergyStored());
         tag.putInt("MachineState", machineState.ordinal());
         upgrades.save(tag);
+        autoOutput.save(tag);
     }
 
     @Override
@@ -535,6 +553,7 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
         this.energyStorage.setEnergy(tag.getInt("Energy"));
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.upgrades.load(tag);
+        this.autoOutput.load(tag);
         this.recipeDirty = true;
     }
 

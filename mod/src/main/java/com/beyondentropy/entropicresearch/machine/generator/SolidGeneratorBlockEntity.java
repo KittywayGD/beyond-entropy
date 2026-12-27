@@ -1,6 +1,8 @@
 package com.beyondentropy.entropicresearch.machine.generator;
 
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
+import com.beyondentropy.entropicresearch.machine.IAutoOutputMachine;
 import com.beyondentropy.entropicresearch.machine.MachineEnergyStorage;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -21,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -31,7 +32,7 @@ import org.jetbrains.annotations.Nullable;
  * Générateur à combustible solide T0-T1 : produit 40 FE/t et pousse automatiquement vers les blocs adjacents.
  * Permet une boucle T0-T1 100 % autonome dès M1 sans dépendre d'autres mods.
  */
-public final class SolidGeneratorBlockEntity extends BlockEntity implements MenuProvider {
+public final class SolidGeneratorBlockEntity extends BlockEntity implements MenuProvider, IAutoOutputMachine {
     public static final int FUEL_SLOT = 0;
     public static final int ENERGY_CAPACITY = 32_000;
     public static final int GENERATION_PER_TICK = 40;
@@ -43,7 +44,8 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
     public static final int DATA_ENERGY_HI = 3;
     public static final int DATA_MAX_ENERGY_LO = 4;
     public static final int DATA_MAX_ENERGY_HI = 5;
-    public static final int DATA_COUNT = 6;
+    public static final int DATA_AUTO_OUTPUT = 6;
+    public static final int DATA_COUNT = 7;
 
     private final ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
@@ -64,6 +66,8 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
             this::setChanged
     );
 
+    private final AutoOutputConfig autoOutput = AutoOutputConfig.allSidesEnabled();
+
     private int burnTime = 0;
     private int maxBurnTime = 0;
 
@@ -77,6 +81,7 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
                 case DATA_ENERGY_HI -> (energyStorage.getEnergyStored() >>> 16) & 0xFFFF;
                 case DATA_MAX_ENERGY_LO -> energyStorage.getMaxEnergyStored() & 0xFFFF;
                 case DATA_MAX_ENERGY_HI -> (energyStorage.getMaxEnergyStored() >>> 16) & 0xFFFF;
+                case DATA_AUTO_OUTPUT -> autoOutput.pack();
                 default -> 0;
             };
         }
@@ -94,6 +99,7 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
                     int lo = energyStorage.getEnergyStored() & 0xFFFF;
                     energyStorage.setEnergy(((value & 0xFFFF) << 16) | lo);
                 }
+                case DATA_AUTO_OUTPUT -> autoOutput.unpack(value);
                 default -> {}
             }
         }
@@ -122,6 +128,21 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
 
     public boolean isBurning() {
         return burnTime > 0;
+    }
+
+    @Override
+    public AutoOutputConfig getAutoOutputConfig() {
+        return autoOutput;
+    }
+
+    @Override
+    public AutoOutputConfig.OutputKind getAutoOutputKind() {
+        return AutoOutputConfig.OutputKind.ENERGY;
+    }
+
+    @Override
+    public void onAutoOutputConfigChanged() {
+        setChanged();
     }
 
     public void serverTick(Level level, BlockPos pos, BlockState state) {
@@ -155,33 +176,13 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
             }
         }
 
-        // Pousser l'énergie FE vers les voisins compatibles (machines ou câbles Pipez/Mekanism)
-        if (energyStorage.getEnergyStored() > 0) {
-            pushEnergyToNeighbors(level, pos);
+        // Pousser l'énergie FE vers les voisins compatibles sur les faces configurées
+        if (energyStorage.getEnergyStored() > 0 && autoOutput.hasActiveOutputs()) {
+            autoOutput.pushEnergy(level, pos, IAutoOutputMachine.facingOf(state), energyStorage, MAX_ENERGY_EXTRACT);
         }
 
         if (state.hasProperty(AbstractMachineBlock.WORKING) && state.getValue(AbstractMachineBlock.WORKING) != lit) {
             level.setBlock(pos, state.setValue(AbstractMachineBlock.WORKING, lit), Block.UPDATE_CLIENTS);
-        }
-    }
-
-    private void pushEnergyToNeighbors(Level level, BlockPos pos) {
-        for (Direction direction : Direction.values()) {
-            int available = Math.min(energyStorage.getEnergyStored(), MAX_ENERGY_EXTRACT);
-            if (available <= 0) {
-                return;
-            }
-            IEnergyStorage target = level.getCapability(
-                    Capabilities.EnergyStorage.BLOCK,
-                    pos.relative(direction),
-                    direction.getOpposite()
-            );
-            if (target != null && target.canReceive()) {
-                int accepted = target.receiveEnergy(available, false);
-                if (accepted > 0) {
-                    energyStorage.consumeInternal(accepted);
-                }
-            }
         }
     }
 
@@ -200,6 +201,7 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
         tag.putInt("BurnTime", burnTime);
         tag.putInt("MaxBurnTime", maxBurnTime);
         tag.putInt("Energy", energyStorage.getEnergyStored());
+        autoOutput.save(tag);
     }
 
     @Override
@@ -211,6 +213,7 @@ public final class SolidGeneratorBlockEntity extends BlockEntity implements Menu
         this.burnTime = tag.getInt("BurnTime");
         this.maxBurnTime = tag.getInt("MaxBurnTime");
         this.energyStorage.setEnergy(tag.getInt("Energy"));
+        this.autoOutput.load(tag);
     }
 
     @Override

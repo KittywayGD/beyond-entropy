@@ -38,7 +38,7 @@ import org.jetbrains.annotations.Nullable;
  * - Consommation atomique et blocage propre si sorties pleines ou énergie insuffisante
  */
 public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRecipe>
-        extends BlockEntity implements MenuProvider, IUpgradeableMachine {
+        extends BlockEntity implements MenuProvider, IUpgradeableMachine, IAutoOutputMachine {
 
     public static final int DATA_PROGRESS = 0;
     public static final int DATA_MAX_PROGRESS = 1;
@@ -47,7 +47,8 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
     public static final int DATA_MAX_ENERGY_LO = 4;
     public static final int DATA_MAX_ENERGY_HI = 5;
     public static final int DATA_STATE = 6;
-    public static final int DATA_COUNT = 7;
+    public static final int DATA_AUTO_OUTPUT = 7;
+    public static final int DATA_COUNT = 8;
 
     protected final int inputSlotCount;
     protected final int outputSlotCount;
@@ -55,6 +56,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
     protected final IItemHandler automationItemHandler;
     protected final MachineEnergyStorage energyStorage;
     protected final MachineUpgradeContainer upgrades = new MachineUpgradeContainer();
+    protected final AutoOutputConfig autoOutput = AutoOutputConfig.readyNoSides();
 
     protected int progress = 0;
     protected int maxProgress = 0;
@@ -66,6 +68,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
     @Nullable
     private RecipeHolder<R> cachedRecipe;
     private int idleSleepTicks = 0;
+    private int outputPushCooldown = 0;
 
     protected final ContainerData containerData = new ContainerData() {
         @Override
@@ -78,6 +81,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
                 case DATA_MAX_ENERGY_LO -> energyStorage.getMaxEnergyStored() & 0xFFFF;
                 case DATA_MAX_ENERGY_HI -> (energyStorage.getMaxEnergyStored() >>> 16) & 0xFFFF;
                 case DATA_STATE -> machineState.ordinal();
+                case DATA_AUTO_OUTPUT -> autoOutput.pack();
                 default -> 0;
             };
         }
@@ -96,6 +100,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
                     energyStorage.setEnergy(((value & 0xFFFF) << 16) | lo);
                 }
                 case DATA_STATE -> machineState = MachineState.byOrdinal(value);
+                case DATA_AUTO_OUTPUT -> autoOutput.unpack(value);
                 default -> {
                     // Max energy is constant on client sync
                 }
@@ -125,6 +130,8 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
             protected void onContentsChanged(int slot) {
                 if (slot < inputSlotCount) {
                     recipeDirty = true;
+                } else {
+                    outputPushCooldown = 0;
                 }
                 idleSleepTicks = 0;
                 setChanged();
@@ -184,9 +191,34 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
         setChanged();
     }
 
+    @Override
+    public AutoOutputConfig getAutoOutputConfig() {
+        return autoOutput;
+    }
+
+    @Override
+    public AutoOutputConfig.OutputKind getAutoOutputKind() {
+        return AutoOutputConfig.OutputKind.ITEMS;
+    }
+
+    @Override
+    public void onAutoOutputConfigChanged() {
+        this.outputPushCooldown = 0;
+        this.idleSleepTicks = 0;
+        setChanged();
+    }
+
     public void serverTick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) {
             return;
+        }
+
+        if (outputPushCooldown > 0) {
+            outputPushCooldown--;
+        } else if (autoOutput.hasActiveOutputs()) {
+            boolean pushed = autoOutput.pushItems(
+                    level, pos, IAutoOutputMachine.facingOf(state), inventory, inputSlotCount, outputSlotCount);
+            outputPushCooldown = pushed ? 0 : 4;
         }
 
         if (level.hasNeighborSignal(pos)) {
@@ -252,6 +284,11 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
             this.progress = 0;
             this.activeBatch = 1;
             this.recipeDirty = true;
+            if (autoOutput.hasActiveOutputs()) {
+                boolean pushed = autoOutput.pushItems(
+                        level, pos, IAutoOutputMachine.facingOf(state), inventory, inputSlotCount, outputSlotCount);
+                outputPushCooldown = pushed ? 0 : 4;
+            }
         }
 
         setChanged();
@@ -457,6 +494,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
         tag.putInt("Energy", energyStorage.getEnergyStored());
         tag.putInt("MachineState", machineState.ordinal());
         upgrades.save(tag);
+        autoOutput.save(tag);
     }
 
     @Override
@@ -471,6 +509,7 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
         this.energyStorage.setEnergy(tag.getInt("Energy"));
         this.machineState = MachineState.byOrdinal(tag.getInt("MachineState"));
         this.upgrades.load(tag);
+        this.autoOutput.load(tag);
         this.recipeDirty = true;
     }
 }

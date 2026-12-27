@@ -7,6 +7,18 @@ on:
         description: "Générer et publier un modlock.json frais en plus des archives"
         type: boolean
         default: true
+      er_cf_ref:
+        description: "CurseForge Entropic Research (PROJECT_ID:FILE_ID — laisser vide avant 1re publication)"
+        type: string
+        default: ""
+      rustopt_cf_ref:
+        description: "CurseForge RustOpt (PROJECT_ID:FILE_ID — laisser vide avant 1re publication)"
+        type: string
+        default: ""
+      cf_strict:
+        description: "Mode strict publication CurseForge (interdit tout .jar dans overrides/mods/)"
+        type: boolean
+        default: false
   push:
     tags:
       - 'v*'
@@ -202,11 +214,27 @@ jobs:
       - name: Export universal .mrpack, CurseForge .zip & dedicated server pack
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+          ER_CF_REF: ${{ inputs.er_cf_ref }}
+          RUSTOPT_CF_REF: ${{ inputs.rustopt_cf_ref }}
+          CF_STRICT: ${{ inputs.cf_strict }}
         run: |
+          EXTRA_ARGS=()
+          if [ -n "${ER_CF_REF}" ]; then
+            EXTRA_ARGS+=(--er-cf "${ER_CF_REF}")
+          fi
+          if [ -n "${RUSTOPT_CF_REF}" ]; then
+            EXTRA_ARGS+=(--rustopt-cf "${RUSTOPT_CF_REF}")
+          fi
+          if [ "${CF_STRICT}" = "true" ]; then
+            EXTRA_ARGS+=(--cf-strict)
+          fi
           python3 pack/scripts/export-pack.py \
             --require-universal \
             --lock \
-            --output-dir dist
+            --output-dir dist \
+            "${EXTRA_ARGS[@]}"
+          cp -v mod/build/libs/entropic_research-*.jar dist/
+          cp -v rustopt/build/libs/rustopt-*.jar dist/
           ls -lh dist/
 
       - name: Upload universal modpack artifacts
@@ -214,6 +242,8 @@ jobs:
         with:
           name: beyond-entropy-universal-export
           path: |
+            dist/entropic_research-*.jar
+            dist/rustopt-*.jar
             dist/Beyond-Entropy-*.mrpack
             dist/Beyond-Entropy-*-curseforge.zip
             dist/Beyond-Entropy-*-server.zip

@@ -1,19 +1,24 @@
 package com.beyondentropy.entropicresearch.machine.steam;
 
 import com.beyondentropy.entropicresearch.client.FluidPurgeButton;
+import com.beyondentropy.entropicresearch.client.IHasSideConfigWidget;
+import com.beyondentropy.entropicresearch.client.SideConfigWidget;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import org.jetbrains.annotations.Nullable;
 
-public final class SteamBoilerScreen extends AbstractContainerScreen<SteamBoilerMenu> {
+public final class SteamBoilerScreen extends AbstractContainerScreen<SteamBoilerMenu> implements IHasSideConfigWidget {
     private static final int WATER_X = 18;
     private static final int STEAM_X = 144;
     private static final int TANK_Y = 18;
     private static final int TANK_W = 14;
     private static final int TANK_H = 52;
+
+    private SideConfigWidget sideConfig;
 
     public SteamBoilerScreen(SteamBoilerMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
@@ -26,6 +31,14 @@ public final class SteamBoilerScreen extends AbstractContainerScreen<SteamBoiler
     protected void init() {
         super.init();
         addRenderableWidget(FluidPurgeButton.create(this, leftPos, topPos, imageWidth));
+        boolean expanded = this.sideConfig != null && this.sideConfig.isExpanded();
+        this.sideConfig = addRenderableWidget(new SideConfigWidget(this, menu, leftPos, topPos, expanded));
+    }
+
+    @Override
+    @Nullable
+    public SideConfigWidget getSideConfigWidget() {
+        return sideConfig;
     }
 
     @Override
@@ -95,6 +108,9 @@ public final class SteamBoilerScreen extends AbstractContainerScreen<SteamBoiler
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
+        if (sideConfig != null) {
+            sideConfig.renderTooltips(graphics, font, mouseX, mouseY);
+        }
         if (isHovering(WATER_X, TANK_Y, TANK_W, TANK_H, mouseX, mouseY)) {
             Component tip = Component.translatable(
                     "tooltip.entropic_research.water",
