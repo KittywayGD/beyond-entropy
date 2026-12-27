@@ -48,7 +48,10 @@ import json
 import os
 import sys
 import time
-import tomllib
+try:
+    import tomllib  # Python 3.11+
+except ModuleNotFoundError:  # Python 3.10 fallback
+    tomllib = None
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -936,7 +939,32 @@ def load_curseforge_from_prism_instance(instance_dir: Path, existing_lock: dict 
     imported = 0
     skipped_non_cf: list[dict] = []
     for toml_file in sorted(index_dir.glob("*.pw.toml")):
-        data = tomllib.loads(toml_file.read_text(encoding="utf-8"))
+        raw_text = toml_file.read_text(encoding="utf-8")
+        if tomllib is not None:
+            data = tomllib.loads(raw_text)
+        else:
+            # Minimal parser for PrismLauncher .pw.toml files on Python < 3.11
+            data = {}
+            section: list[str] = []
+            for line in raw_text.splitlines():
+                s = line.strip()
+                if not s or s.startswith("#"):
+                    continue
+                if s.startswith("[") and s.endswith("]"):
+                    section = [p.strip() for p in s[1:-1].split(".")]
+                    continue
+                if "=" in s:
+                    k, v = (part.strip() for part in s.split("=", 1))
+                    if (v.startswith("'") and v.endswith("'")) or (v.startswith('"') and v.endswith('"')):
+                        val: object = v[1:-1]
+                    elif v.isdigit():
+                        val = int(v)
+                    else:
+                        val = v
+                    target = data
+                    for sec in section:
+                        target = target.setdefault(sec, {})
+                    target[k] = val
         cf_update = data.get("update", {}).get("curseforge")
         if not cf_update:
             skipped_non_cf.append({"slug": toml_file.stem, "reason": "Modrinth-only in Prism .index"})
