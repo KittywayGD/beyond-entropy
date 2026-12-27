@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  */
 public final class ERMixinPlugin implements IMixinConfigPlugin {
     private boolean hasBotaniaAndProductiveBees;
+    private boolean hasPowahAndPipez;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -19,6 +20,9 @@ public final class ERMixinPlugin implements IMixinConfigPlugin {
         this.hasBotaniaAndProductiveBees = modList != null
                 && modList.getModFileById("botania") != null
                 && modList.getModFileById("productivebees") != null;
+        this.hasPowahAndPipez = modList != null
+                && modList.getModFileById("powah") != null
+                && modList.getModFileById("pipez") != null;
     }
 
     @Override
@@ -30,6 +34,9 @@ public final class ERMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.contains("BeePollinateGoal")) {
             return hasBotaniaAndProductiveBees;
+        }
+        if (mixinClassName.contains("PowahPipezCompat")) {
+            return hasPowahAndPipez;
         }
         return true;
     }

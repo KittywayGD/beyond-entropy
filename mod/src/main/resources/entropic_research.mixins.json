@@ -6,7 +6,8 @@
   "plugin": "com.beyondentropy.entropicresearch.mixin.ERMixinPlugin",
   "mixins": [
     "compat.BeePollinateGoalCaptureMixin",
-    "compat.BeePollinateGoalFixMixin"
+    "compat.BeePollinateGoalFixMixin",
+    "compat.PowahPipezCompatMixin"
   ],
   "client": [
     "client.WorldCreationUiStateMixin"
