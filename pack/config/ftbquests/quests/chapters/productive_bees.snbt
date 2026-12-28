@@ -70,6 +70,15 @@
 			id: "2000000000006003"
 			rewards: [
 				{
+					count: 4
+					id: "4000000000600302"
+					item: {
+						count: 1
+						id: "productivebees:honey_treat"
+					}
+					type: "item"
+				}
+				{
 					id: "4000000000600301"
 					type: "xp"
 					xp: 350
@@ -96,7 +105,7 @@
 					id: "3000000000600303"
 					item: {
 						count: 1
-						id: "productivebees:sand_nest"
+						id: "productivebees:coarse_dirt_nest"
 					}
 					type: "item"
 				}
@@ -109,6 +118,15 @@
 			id: "2000000000006004"
 			rewards: [
 				{
+					count: 2
+					id: "4000000000600402"
+					item: {
+						count: 1
+						id: "minecraft:honey_bottle"
+					}
+					type: "item"
+				}
+				{
 					id: "4000000000600401"
 					type: "xp"
 					xp: 350
@@ -119,7 +137,7 @@
 					id: "3000000000600401"
 					item: {
 						count: 1
-						id: "productivebees:nest_locator"
+						id: "minecraft:bee_nest"
 					}
 					type: "item"
 				}
@@ -176,6 +194,14 @@
 			id: "2000000000006006"
 			rewards: [
 				{
+					id: "4000000000600602"
+					item: {
+						count: 1
+						id: "productivelib:upgrade_simulator"
+					}
+					type: "item"
+				}
+				{
 					id: "4000000000600601"
 					type: "xp"
 					xp: 350
@@ -187,6 +213,14 @@
 					item: {
 						count: 1
 						id: "productivebees:feeder"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000600602"
+					item: {
+						count: 1
+						id: "productivelib:upgrade_simulator"
 					}
 					type: "item"
 				}
@@ -385,6 +419,9 @@
 					count: 4L
 					id: "3000000000600D01"
 					item: {
+						components: {
+							"productivebees:bee_name": "Bee"
+						}
 						count: 1
 						id: "productivebees:gene_bottle"
 					}
@@ -499,7 +536,7 @@
 					id: "3000000000601002"
 					item: {
 						count: 1
-						id: "productivebees:obsidian_shard"
+						id: "productivebees:obsidian_nest"
 					}
 					type: "item"
 				}
@@ -695,7 +732,7 @@
 					id: "3000000000601601"
 					item: {
 						count: 1
-						id: "productivebees:coarse_dirt_nest"
+						id: "productivebees:sand_nest"
 					}
 					type: "item"
 				}
@@ -760,6 +797,9 @@
 				{
 					id: "3000000000601801"
 					item: {
+						components: {
+							"productivebees:bee_name": "Bee"
+						}
 						count: 1
 						id: "productivebees:gene_bottle"
 					}

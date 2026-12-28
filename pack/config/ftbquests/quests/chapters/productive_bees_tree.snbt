@@ -1,0 +1,1920 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "productive_bees_tree"
+	group: "1000000000000002"
+	icon: {
+		id: "productivebees:spawn_egg_bumble_bee"
+	}
+	id: "2000000000006500"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:bee_nest"
+			}
+			id: "2000000000006501"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650101"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: -9.0d
+		}
+		{
+			icon: {
+				id: "productivebees:oak_wood_nest"
+			}
+			id: "2000000000006502"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650201"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: -6.0d
+		}
+		{
+			icon: {
+				id: "productivebees:acacia_wood_nest"
+			}
+			id: "2000000000006503"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650301"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			icon: {
+				id: "productivebees:sugar_cane_nest"
+			}
+			id: "2000000000006504"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650401"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			icon: {
+				id: "productivebees:stone_nest"
+			}
+			id: "2000000000006505"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650501"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.75d
+		}
+		{
+			icon: {
+				id: "productivebees:coarse_dirt_nest"
+			}
+			id: "2000000000006506"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650601"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			icon: {
+				id: "productivebees:snow_nest"
+			}
+			id: "2000000000006507"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650701"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			icon: {
+				id: "productivebees:slimy_nest"
+			}
+			id: "2000000000006508"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650801"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "productivebees:nether_quartz_nest"
+			}
+			id: "2000000000006509"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650901"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			icon: {
+				id: "productivebees:glowstone_nest"
+			}
+			id: "200000000000650A"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650A01"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			icon: {
+				id: "productivebees:nether_brick_nest"
+			}
+			id: "200000000000650B"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650B01"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			icon: {
+				id: "productivebees:soul_sand_nest"
+			}
+			id: "200000000000650C"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650C01"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			icon: {
+				id: "productivebees:end_stone_nest"
+			}
+			id: "200000000000650D"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650D01"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			icon: {
+				id: "productivebees:obsidian_nest"
+			}
+			id: "200000000000650E"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650E01"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			icon: {
+				id: "productivebees:advanced_oak_beehive"
+			}
+			id: "200000000000650F"
+			shape: "square"
+			tasks: [
+				{
+					id: "3000000000650F01"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["2000000000006501"]
+			icon: {
+				id: "minecraft:bee_spawn_egg"
+			}
+			id: "2000000000006510"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651001"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["2000000000006502"]
+			icon: {
+				id: "productivebees:spawn_egg_green_carpenter_bee"
+			}
+			id: "2000000000006511"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651101"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: -7.5d
+		}
+		{
+			dependencies: ["2000000000006502"]
+			icon: {
+				id: "productivebees:spawn_egg_yellow_black_carpenter_bee"
+			}
+			id: "2000000000006512"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651201"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["2000000000006502"]
+			icon: {
+				id: "productivebees:spawn_egg_resin_bee"
+			}
+			id: "2000000000006513"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651301"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2000000000006503"]
+			icon: {
+				id: "productivebees:spawn_egg_blue_banded_bee"
+			}
+			id: "2000000000006514"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651401"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2000000000006504"]
+			icon: {
+				id: "productivebees:spawn_egg_reed_bee"
+			}
+			id: "2000000000006515"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651501"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000006505"]
+			icon: {
+				id: "productivebees:spawn_egg_mason_bee"
+			}
+			id: "2000000000006516"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651601"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000006505"]
+			icon: {
+				id: "productivebees:spawn_egg_digger_bee"
+			}
+			id: "2000000000006517"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651701"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2000000000006506"]
+			icon: {
+				id: "productivebees:spawn_egg_ashy_mining_bee"
+			}
+			id: "2000000000006518"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651801"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2000000000006506"]
+			icon: {
+				id: "productivebees:spawn_egg_chocolate_mining_bee"
+			}
+			id: "2000000000006519"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651901"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2000000000006506"]
+			icon: {
+				id: "productivebees:spawn_egg_leafcutter_bee"
+			}
+			id: "200000000000651A"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651A01"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000006507"]
+			icon: {
+				id: "productivebees:spawn_egg_sweat_bee"
+			}
+			id: "200000000000651B"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651B01"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["2000000000006508"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:slimy"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000651C"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651C01"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["2000000000006509"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:crystalline"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000651D"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651D01"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["200000000000650A"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:glowing"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000651E"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651E01"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["200000000000650B"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:magmatic"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000651F"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000651F01"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["200000000000650C"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:ghostly"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006520"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000652001"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["200000000000650D"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:ender"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006521"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000652101"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["200000000000650E"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:draconic"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006522"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000652201"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["200000000000650F"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:skeletal"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006523"
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000652301"
+					type: "checkmark"
+				}
+			]
+			x: 3.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["2000000000006510"]
+			icon: {
+				id: "productivebees:spawn_egg_collector_bee"
+			}
+			id: "2000000000006524"
+			tasks: [
+				{
+					id: "3000000000652401"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: -9.75d
+		}
+		{
+			dependencies: ["2000000000006510"]
+			icon: {
+				id: "productivebees:spawn_egg_creeper_bee"
+			}
+			id: "2000000000006525"
+			tasks: [
+				{
+					id: "3000000000652501"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: -8.25d
+		}
+		{
+			dependencies: [
+				"2000000000006511"
+				"2000000000006512"
+			]
+			icon: {
+				id: "productivebees:spawn_egg_lumber_bee"
+			}
+			id: "2000000000006526"
+			tasks: [
+				{
+					id: "3000000000652601"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: -6.75d
+		}
+		{
+			dependencies: [
+				"2000000000006513"
+				"2000000000006515"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:silky"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006527"
+			tasks: [
+				{
+					id: "3000000000652701"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: -5.25d
+		}
+		{
+			dependencies: ["2000000000006514"]
+			icon: {
+				id: "productivebees:spawn_egg_neon_cuckoo_bee"
+			}
+			id: "2000000000006528"
+			tasks: [
+				{
+					id: "3000000000652801"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: -3.75d
+		}
+		{
+			dependencies: ["2000000000006518"]
+			icon: {
+				id: "productivebees:spawn_egg_nomad_bee"
+			}
+			id: "2000000000006529"
+			tasks: [
+				{
+					id: "3000000000652901"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: -2.25d
+		}
+		{
+			dependencies: [
+				"2000000000006517"
+				"2000000000006519"
+			]
+			icon: {
+				id: "productivebees:spawn_egg_quarry_bee"
+			}
+			id: "200000000000652A"
+			tasks: [
+				{
+					id: "3000000000652A01"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: -0.75d
+		}
+		{
+			dependencies: [
+				"200000000000651D"
+				"2000000000006518"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:iron"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000652B"
+			tasks: [
+				{
+					id: "3000000000652B01"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 0.75d
+		}
+		{
+			dependencies: [
+				"200000000000651D"
+				"2000000000006518"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:copper"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000652C"
+			tasks: [
+				{
+					id: "3000000000652C01"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 2.25d
+		}
+		{
+			dependencies: [
+				"200000000000651D"
+				"2000000000006518"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:tin"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000652D"
+			tasks: [
+				{
+					id: "3000000000652D01"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 3.75d
+		}
+		{
+			dependencies: [
+				"200000000000651D"
+				"2000000000006516"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:gold"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000652E"
+			tasks: [
+				{
+					id: "3000000000652E01"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"200000000000651E"
+				"2000000000006519"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:redstone"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000652F"
+			tasks: [
+				{
+					id: "3000000000652F01"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 6.75d
+		}
+		{
+			dependencies: [
+				"200000000000651F"
+				"200000000000651A"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:coal"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006530"
+			tasks: [
+				{
+					id: "3000000000653001"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 8.25d
+		}
+		{
+			dependencies: ["200000000000651F"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:lava"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006531"
+			tasks: [
+				{
+					id: "3000000000653101"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 9.75d
+		}
+		{
+			dependencies: [
+				"200000000000651D"
+				"2000000000006521"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:spacial"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006532"
+			tasks: [
+				{
+					id: "3000000000653201"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 11.25d
+		}
+		{
+			dependencies: ["2000000000006517"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:sculk"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006533"
+			tasks: [
+				{
+					id: "3000000000653301"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 12.75d
+		}
+		{
+			dependencies: ["2000000000006523"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:withered"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006534"
+			tasks: [
+				{
+					id: "3000000000653401"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 14.25d
+		}
+		{
+			dependencies: ["2000000000006522"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:draconium"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006535"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000653501"
+					type: "checkmark"
+				}
+			]
+			x: 6.5d
+			y: 18.0d
+		}
+		{
+			dependencies: ["2000000000006524"]
+			icon: {
+				id: "productivebees:spawn_egg_hoarder_bee"
+			}
+			id: "2000000000006536"
+			tasks: [
+				{
+					id: "3000000000653601"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: -9.75d
+		}
+		{
+			dependencies: [
+				"2000000000006526"
+				"200000000000651B"
+			]
+			icon: {
+				id: "productivebees:spawn_egg_rancher_bee"
+			}
+			id: "2000000000006537"
+			tasks: [
+				{
+					id: "3000000000653701"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: -6.75d
+		}
+		{
+			dependencies: [
+				"2000000000006529"
+				"2000000000006515"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:silicon"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006538"
+			tasks: [
+				{
+					id: "3000000000653801"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: -4.5d
+		}
+		{
+			dependencies: [
+				"200000000000652B"
+				"2000000000006528"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:osmium"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006539"
+			tasks: [
+				{
+					id: "3000000000653901"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"200000000000652B"
+				"2000000000006514"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:lead"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000653A"
+			tasks: [
+				{
+					id: "3000000000653A01"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: -1.0d
+		}
+		{
+			dependencies: [
+				"200000000000652C"
+				"200000000000652D"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:bronze"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000653B"
+			tasks: [
+				{
+					id: "3000000000653B01"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 0.5d
+		}
+		{
+			dependencies: [
+				"200000000000652B"
+				"2000000000006530"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:steel"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000653C"
+			tasks: [
+				{
+					id: "3000000000653C01"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2000000000006525"
+				"200000000000652B"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:radioactive"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000653D"
+			tasks: [
+				{
+					id: "3000000000653D01"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"2000000000006525"
+				"200000000000652B"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:uraninite"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000653E"
+			tasks: [
+				{
+					id: "3000000000653E01"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"200000000000652F"
+				"2000000000006514"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:lapis"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000653F"
+			tasks: [
+				{
+					id: "3000000000653F01"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 6.75d
+		}
+		{
+			dependencies: [
+				"200000000000651F"
+				"2000000000006529"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:blazing"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006540"
+			tasks: [
+				{
+					id: "3000000000654001"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 8.25d
+		}
+		{
+			dependencies: [
+				"200000000000651F"
+				"2000000000006530"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:sulfur"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006541"
+			tasks: [
+				{
+					id: "3000000000654101"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 9.75d
+		}
+		{
+			dependencies: ["2000000000006532"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:fluix"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006542"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654201"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 11.25d
+		}
+		{
+			dependencies: ["2000000000006535"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:awakened"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006543"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654301"
+					type: "checkmark"
+				}
+			]
+			x: 10.5d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"2000000000006526"
+				"2000000000006537"
+			]
+			icon: {
+				id: "productivebees:spawn_egg_farmer_bee"
+			}
+			id: "2000000000006544"
+			tasks: [
+				{
+					id: "3000000000654401"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: -6.75d
+		}
+		{
+			dependencies: [
+				"2000000000006539"
+				"200000000000651E"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:refined_glowstone"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006545"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654501"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: -4.5d
+		}
+		{
+			dependencies: ["200000000000652B"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:manasteel"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006546"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654601"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"200000000000652B"
+				"200000000000652E"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:energized_steel"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006547"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654701"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: -0.5d
+		}
+		{
+			dependencies: ["200000000000653C"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:desh"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006548"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654801"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"2000000000006521"
+				"200000000000653F"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:diamond"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006549"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654901"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"200000000000653F"
+				"2000000000006523"
+			]
+			icon: {
+				id: "productivebees:spawn_egg_dye_bee"
+			}
+			id: "200000000000654A"
+			tasks: [
+				{
+					id: "3000000000654A01"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: 7.0d
+		}
+		{
+			dependencies: ["2000000000006542"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:entro"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000654B"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654B01"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: 11.25d
+		}
+		{
+			dependencies: ["2000000000006543"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:chaos"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000654C"
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000654C01"
+					type: "checkmark"
+				}
+			]
+			x: 14.5d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"2000000000006544"
+				"2000000000006537"
+			]
+			icon: {
+				id: "productivebees:spawn_egg_cupid_bee"
+			}
+			id: "200000000000654D"
+			tasks: [
+				{
+					id: "3000000000654D01"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: -6.75d
+		}
+		{
+			dependencies: ["2000000000006546"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:terrasteel"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000654E"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654E01"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["2000000000006546"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:elementium"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000654F"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000654F01"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: -2.25d
+		}
+		{
+			dependencies: [
+				"2000000000006547"
+				"2000000000006540"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:blazing_crystal"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006550"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000655001"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: -0.5d
+		}
+		{
+			dependencies: ["2000000000006548"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:ostrum"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006551"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000655101"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"2000000000006549"
+				"200000000000651C"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:emerald"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006552"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000655201"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: 3.25d
+		}
+		{
+			dependencies: [
+				"2000000000006549"
+				"200000000000652B"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:titanium"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006553"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000655301"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: 4.75d
+		}
+		{
+			dependencies: ["2000000000006549"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:fluorite"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006554"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000655401"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: 6.25d
+		}
+		{
+			dependencies: ["2000000000006549"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:amethyst"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006555"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000655501"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: 7.75d
+		}
+		{
+			dependencies: ["2000000000006549"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:netherite"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006556"
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000655601"
+					type: "checkmark"
+				}
+			]
+			x: 18.5d
+			y: 9.25d
+		}
+		{
+			dependencies: [
+				"2000000000006550"
+				"2000000000006549"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:niotic_crystal"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006557"
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000655701"
+					type: "checkmark"
+				}
+			]
+			x: 22.5d
+			y: -0.5d
+		}
+		{
+			dependencies: ["2000000000006551"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:calorite"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006558"
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000655801"
+					type: "checkmark"
+				}
+			]
+			x: 22.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"2000000000006552"
+				"200000000000653F"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:experience"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "2000000000006559"
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000655901"
+					type: "checkmark"
+				}
+			]
+			x: 22.5d
+			y: 3.25d
+		}
+		{
+			dependencies: ["2000000000006555"]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:arcane"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000655A"
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000655A01"
+					type: "checkmark"
+				}
+			]
+			x: 22.5d
+			y: 7.75d
+		}
+		{
+			dependencies: [
+				"2000000000006557"
+				"2000000000006552"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:spirited_crystal"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000655B"
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000655B01"
+					type: "checkmark"
+				}
+			]
+			x: 26.0d
+			y: -0.5d
+		}
+		{
+			dependencies: [
+				"200000000000655B"
+				"2000000000006550"
+				"200000000000652F"
+			]
+			icon: {
+				components: {
+					"minecraft:entity_data": {
+						id: "productivebees:configurable_bee"
+						type: "productivebees:nitro_crystal"
+					}
+				}
+				count: 1
+				id: "productivebees:spawn_egg_configurable_bee"
+			}
+			id: "200000000000655C"
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000655C01"
+					type: "checkmark"
+				}
+			]
+			x: 26.0d
+			y: 1.5d
+		}
+	]
+}

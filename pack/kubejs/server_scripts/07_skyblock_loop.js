@@ -74,6 +74,66 @@ ServerEvents.recipes(event => {
             D: '#c:gems/diamond',
             C: 'productivebees:bee_cage'
         }).id('beyond_entropy:skyblock/sturdy_bee_cage')
+
+        // Fiole de miel craftable en Skyblock à partir des rayons tamisés sur la Terre (amorçage Honey Treats & Bee Cages sans RNG)
+        event.shapeless('minecraft:honey_bottle', [
+            'minecraft:glass_bottle',
+            'minecraft:honeycomb',
+            'minecraft:honeycomb',
+            'minecraft:honeycomb',
+            'minecraft:honeycomb'
+        ]).id('beyond_entropy:skyblock/honey_bottle_from_honeycomb')
+
+        // En Skyblock, débloque tous les nids Overworld verrouillés par biome (Sable, Gravier, Slime, Neige, Bourdon)
+        // pour qu'ils fonctionnent directement sur l'île dans n'importe quel biome Overworld (#c:is_overworld).
+        var skyblockOverworldNests = [
+            ['productivebees:bee_spawning/ashy_mining_gravel_nest', 'productivebees:gravel_nest', ['productivebees:ashy_mining_bee']],
+            ['productivebees:bee_spawning/ashy_mining_sand_nest', 'productivebees:sand_nest', ['productivebees:ashy_mining_bee']],
+            ['productivebees:bee_spawning/chocolate_mining_gravel_nest', 'productivebees:gravel_nest', ['productivebees:chocolate_mining_bee']],
+            ['productivebees:bee_spawning/chocolate_mining_sand_nest', 'productivebees:sand_nest', ['productivebees:chocolate_mining_bee']],
+            ['productivebees:bee_spawning/digger_gravel_nest', 'productivebees:gravel_nest', ['productivebees:digger_bee']],
+            ['productivebees:bee_spawning/slimy_slimy_nest', 'productivebees:slimy_nest', ['productivebees:slimy']],
+            ['productivebees:bee_spawning/sweat_snow_nest', 'productivebees:snow_nest', ['productivebees:sweat_bee']],
+            ['productivebees:bee_spawning/bumble_bee_bumble_bee_nest', 'productivebees:bumble_bee_nest', ['productivebees:bumble_bee']]
+        ]
+        skyblockOverworldNests.forEach(entry => {
+            var origId = entry[0]
+            var nestItem = entry[1]
+            var beeResults = entry[2]
+            var shortName = origId.split('/')[1]
+            event.remove({ id: origId })
+            event.custom({
+                type: 'productivebees:bee_spawning',
+                ingredient: { item: nestItem },
+                results: beeResults,
+                biomes: '#c:is_overworld'
+            }).id('beyond_entropy:skyblock/bee_spawning_' + shortName)
+        })
+
+        // Autorise également les 7 nids du Nether et de l'End à fonctionner directement dans l'Overworld
+        // (en conservant leurs recettes d'origine dans le Nether / l'End).
+        var skyblockDimNestsInOverworld = [
+            ['crystalline_nether_quartz_nest', 'productivebees:nether_quartz_nest', ['productivebees:crystalline'], { tag: 'c:gems/quartz' }],
+            ['glowing_glowstone_nest', 'productivebees:glowstone_nest', ['productivebees:glowing'], { tag: 'c:dusts/glowstone' }],
+            ['gold_nether_gold_nest', 'productivebees:nether_gold_nest', ['productivebees:gold'], { tag: 'c:ingots/gold' }],
+            ['ghostly_soul_sand_nest', 'productivebees:soul_sand_nest', ['productivebees:ghostly'], { item: 'minecraft:ghast_tear' }],
+            ['magmatic_nether_brick_nest', 'productivebees:nether_brick_nest', ['productivebees:magmatic'], { item: 'minecraft:magma_cream' }],
+            ['ender_end_stone_nest', 'productivebees:end_stone_nest', ['productivebees:ender'], { item: 'minecraft:popped_chorus_fruit' }],
+            ['draconic_obsidian_nest', 'productivebees:obsidian_nest', ['productivebees:draconic'], { item: 'minecraft:dragon_breath' }]
+        ]
+        skyblockDimNestsInOverworld.forEach(entry => {
+            var shortName = entry[0]
+            var nestItem = entry[1]
+            var beeResults = entry[2]
+            var spawnItem = entry[3]
+            event.custom({
+                type: 'productivebees:bee_spawning',
+                ingredient: { item: nestItem },
+                spawn_item: spawnItem,
+                results: beeResults,
+                biomes: '#c:is_overworld'
+            }).id('beyond_entropy:skyblock/bee_spawning_overworld_' + shortName)
+        })
     }
 
     // Pétrole brut renouvelable en Skyblock pour le 1er décollage Ad Astra (pas de puits océaniques dans le vide Overworld)
