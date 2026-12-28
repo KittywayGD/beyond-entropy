@@ -565,6 +565,16 @@
       "platform": "modrinth",
       "slug": "botany-trees",
       "tiers": "T0-T12"
+    },
+    {
+      "id": "invtweaks",
+      "name": "Inventory Tweaks - ReFoxed",
+      "category": "qol",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "inventory-tweaks-refoxed",
+      "curseforge_id": 976858,
+      "tiers": "T0-T12"
     }
   ]
 }

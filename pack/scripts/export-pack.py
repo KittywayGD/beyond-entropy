@@ -100,6 +100,7 @@ CURSEFORGE_PROJECT_IDS: dict[str, int] = {
     "ftb-ultimine-forge": 386134,
     "ftb-ultimine-neoforge": 386134,
     "ftb-xmod-compat": 889915,
+    "inventory-tweaks-refoxed": 976858,
     "ldlib": 626676,
     "ldlib2": 626676,
     "lionfish-api": 1001614,

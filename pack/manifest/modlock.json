@@ -1344,6 +1344,26 @@
         "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar"
       ],
       "fileSize": 1427078
+    },
+    {
+      "project_id": "uqnMI1kq",
+      "slug": "inventory-tweaks-refoxed",
+      "title": "Inventory Tweaks: ReFoxed",
+      "version_id": "23iWC1DR",
+      "version_number": "1.21.1-1.4.0",
+      "path": "mods/invtweaks-1.21.1-1.4.0.jar",
+      "hashes": {
+        "sha1": "26104f9735ead0d4defd09aa26110eca852d1610",
+        "sha512": "907bace942aa3e9ad898a7700668936ed36bcd874798179099e42eebd322c4c0541bb6e445b99308a59789240e882fd2ec6da1825ec7ba7ee2ff6ffae6327bbc"
+      },
+      "env": {
+        "client": "required",
+        "server": "optional"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/uqnMI1kq/versions/23iWC1DR/invtweaks-1.21.1-1.4.0.jar"
+      ],
+      "fileSize": 102283
     }
   ],
   "curseforge_manual": [

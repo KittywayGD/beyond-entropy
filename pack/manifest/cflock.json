@@ -747,6 +747,16 @@
       "client_only": false
     },
     {
+      "projectID": 976858,
+      "fileID": 9488021,
+      "slug": "inventory-tweaks-refoxed",
+      "title": "Inventory Tweaks - ReFoxed",
+      "filename": "invtweaks-1.21.1-1.4.0.jar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks-refoxed",
+      "required": true,
+      "client_only": false
+    },
+    {
       "projectID": 1001614,
       "fileID": 8345326,
       "slug": "lionfish-api",
