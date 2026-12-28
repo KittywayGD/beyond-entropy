@@ -12,6 +12,8 @@
       "category": "core",
       "status": "local",
       "source": "mod/build/libs/entropic_research-0.3.0.jar",
+      "curseforge_id": 1910394,
+      "curseforge_file_id": 10661607,
       "tiers": "T0-T12"
     },
     {
@@ -392,6 +394,8 @@
       "category": "performance",
       "status": "local",
       "source": "rustopt/build/libs/rustopt-1.0.0.jar",
+      "curseforge_id": 1910385,
+      "curseforge_file_id": 10661554,
       "tiers": "T0-T12"
     },
     {

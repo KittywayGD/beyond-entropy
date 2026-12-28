@@ -18,7 +18,7 @@ on:
       cf_strict:
         description: "Mode strict publication CurseForge (interdit tout .jar dans overrides/mods/)"
         type: boolean
-        default: false
+        default: true
   push:
     tags:
       - 'v*'
@@ -225,7 +225,7 @@ jobs:
           if [ -n "${RUSTOPT_CF_REF}" ]; then
             EXTRA_ARGS+=(--rustopt-cf "${RUSTOPT_CF_REF}")
           fi
-          if [ "${CF_STRICT}" = "true" ]; then
+          if [ "${CF_STRICT}" = "true" ] || [ "${GITHUB_EVENT_NAME}" = "push" ]; then
             EXTRA_ARGS+=(--cf-strict)
           fi
           python3 pack/scripts/export-pack.py \

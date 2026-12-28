@@ -65,14 +65,16 @@ Il faut donc publier **3 projets CurseForge** dans cet ordre précis :
 
 ## Étape 3 — Générer l'archive Modpack CurseForge stricte (0 `.jar` dans `overrides/mods/`)
 
-Une fois **RustOpt** et **Entropic Research** approuvés sur CurseForge :
+Les IDs CurseForge publiés sont désormais enregistrés dans `pack/manifest/modlist.json` :
+- **RustOpt** : `projectID = 1910385`, `fileID = 10661554`
+- **Entropic Research** : `projectID = 1910394`, `fileID = 10661607`
 
-1. *(Recommandé pour les futures mises à jour)* Ajoute leurs IDs dans `pack/manifest/modlist.json` (`curseforge_id` + `curseforge_file_id`), **OU** passe-les directement dans le workflow GitHub Actions :
+1. Lors des futures mises à jour, mets à jour `curseforge_file_id` dans `pack/manifest/modlist.json`, **OU** passe-les directement dans le workflow GitHub Actions :
 2. Sur GitHub → **Actions** → **`Export Universal Modpack (Beyond Entropy)`** → **Run workflow** :
    - `update_lock`: `true`
-   - `er_cf_ref`: `<ER_PROJECT_ID>:<ER_FILE_ID>`
-   - `rustopt_cf_ref`: `<RUSTOPT_PROJECT_ID>:<RUSTOPT_FILE_ID>`
-   - `cf_strict`: **`true`** *(garantit 0 `.jar` dans `overrides/mods/` !)*
+   - `er_cf_ref`: *(optionnel, surcharge `modlist.json` — ex. `1910394:10661607`)*
+   - `rustopt_cf_ref`: *(optionnel, surcharge `modlist.json` — ex. `1910385:10661554`)*
+   - `cf_strict`: **`true`** *(activé par défaut — garantit 0 `.jar` dans `overrides/mods/` !)*
 3. Télécharge l'artifact **`beyond-entropy-universal-export`** :
    - Vérifie dans `Beyond-Entropy-0.3.0-export-report.md` la mention **`PRÊT PUBLICATION CURSEFORGE (0 .jar dans overrides/mods/)`**.
 
