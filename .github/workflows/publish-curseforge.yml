@@ -1,0 +1,406 @@
+name: Publish to CurseForge (RustOpt + Entropic Research + Modpack)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_er:
+        description: "Uploader Entropic Research (.jar) sur CurseForge"
+        type: boolean
+        default: true
+      publish_rustopt:
+        description: "Uploader RustOpt universel 6-OS (.jar) sur CurseForge (décocher si RustOpt n'a pas changé)"
+        type: boolean
+        default: false
+      publish_modpack:
+        description: "Générer et uploader Beyond Entropy Modpack (.zip) + Server Pack sur CurseForge"
+        type: boolean
+        default: true
+      modpack_project_id:
+        description: "Project ID CurseForge du Modpack Beyond Entropy (ou variable repo CF_MODPACK_PROJECT_ID)"
+        type: string
+        default: ""
+      release_type:
+        description: "Type de release CurseForge"
+        type: choice
+        options:
+          - release
+          - beta
+          - alpha
+        default: release
+      wait_for_approval:
+        description: "Attendre l'approbation auto d'ER/RustOpt avant d'uploader le Modpack (recommandé)"
+        type: boolean
+        default: true
+      dry_run:
+        description: "Simulation complète sans rien envoyer sur CurseForge"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-entropic-research:
+    name: Build & Test Entropic Research
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: mod
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build mod & run GameTests
+        run: ./gradlew build runGameTestServer --stacktrace
+
+      - name: Upload Entropic Research JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-er-jar
+          path: mod/build/libs/entropic_research-*.jar
+          if-no-files-found: error
+
+  build-rustopt-natives:
+    name: RustOpt Native (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x86_64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            lib_name: librustopt_native.so
+            run_tests: true
+          - platform: linux-aarch64
+            os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            lib_name: librustopt_native.so
+            run_tests: true
+          - platform: windows-x86_64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            lib_name: rustopt_native.dll
+            run_tests: true
+          - platform: windows-aarch64
+            os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            lib_name: rustopt_native.dll
+            run_tests: true
+          - platform: macos-aarch64
+            os: macos-latest
+            target: aarch64-apple-darwin
+            lib_name: librustopt_native.dylib
+            run_tests: true
+          - platform: macos-x86_64
+            os: macos-latest
+            target: x86_64-apple-darwin
+            lib_name: librustopt_native.dylib
+            run_tests: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain (${{ matrix.target }})
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rustopt/rust-core -> target
+
+      - name: Run Rust unit tests
+        if: matrix.run_tests
+        working-directory: rustopt/rust-core
+        run: cargo test --target ${{ matrix.target }}
+
+      - name: Build Rust release cdylib
+        working-directory: rustopt/rust-core
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Stage native binary
+        shell: bash
+        run: |
+          mkdir -p "rustopt/dist-natives/${{ matrix.platform }}"
+          cp "rustopt/rust-core/target/${{ matrix.target }}/release/${{ matrix.lib_name }}" \
+             "rustopt/dist-natives/${{ matrix.platform }}/${{ matrix.lib_name }}"
+
+      - name: Upload native binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-native-${{ matrix.platform }}
+          path: rustopt/dist-natives/${{ matrix.platform }}/${{ matrix.lib_name }}
+          if-no-files-found: error
+
+  package-universal-rustopt:
+    name: Package Universal RustOpt JAR (6 OS/Arch)
+    needs: build-rustopt-natives
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Download all 6 native binaries
+        uses: actions/download-artifact@v4
+        with:
+          pattern: publish-native-*
+          path: rustopt/downloaded-natives
+
+      - name: Assemble universal natives directory
+        run: |
+          rm -rf rustopt/src/main/resources/natives
+          mkdir -p rustopt/src/main/resources/natives
+          for dir in rustopt/downloaded-natives/publish-native-*; do
+            platform="${dir#rustopt/downloaded-natives/publish-native-}"
+            mkdir -p "rustopt/src/main/resources/natives/${platform}"
+            cp -v "${dir}"/* "rustopt/src/main/resources/natives/${platform}/"
+          done
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build universal RustOpt JAR & run JNI tests
+        working-directory: rustopt
+        run: ./gradlew build -PskipCargoBuild=true --no-daemon
+
+      - name: Upload universal RustOpt JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-rustopt-jar
+          path: rustopt/build/libs/rustopt-*.jar
+          if-no-files-found: error
+
+  publish-all:
+    name: Validate, Export & Publish to CurseForge
+    needs: [ build-entropic-research, package-universal-rustopt ]
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js (for KubeJS reachability validator)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate modpack integrity & recipe reachability
+        run: python3 pack/scripts/validate-pack.py
+
+      - name: Download Entropic Research JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: publish-er-jar
+          path: mod/build/libs
+
+      - name: Download Universal RustOpt JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: publish-rustopt-jar
+          path: rustopt/build/libs
+
+      - name: Read versions & existing CurseForge IDs
+        id: meta
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          version = Path("VERSION").read_text(encoding="utf-8").strip()
+          manifest = json.loads(Path("pack/manifest/modlist.json").read_text(encoding="utf-8"))
+          ro_props = Path("rustopt/gradle.properties").read_text(encoding="utf-8")
+          m = re.search(r"^mod_version=(.+)$", ro_props, re.M)
+          ro_version = m.group(1).strip() if m else "1.0.0"
+
+          er_mod = next(x for x in manifest["mods"] if x["id"] == "entropic_research")
+          ro_mod = next(x for x in manifest["mods"] if x["id"] == "rustopt")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={version}\n")
+              out.write(f"rustopt_version={ro_version}\n")
+              out.write(f"er_project_id={er_mod['curseforge_id']}\n")
+              out.write(f"er_file_id={er_mod['curseforge_file_id']}\n")
+              out.write(f"rustopt_project_id={ro_mod['curseforge_id']}\n")
+              out.write(f"rustopt_file_id={ro_mod['curseforge_file_id']}\n")
+              out.write(f"manifest_modpack_id={manifest.get('curseforge_id', '')}\n")
+          PY
+
+      - name: Publish Entropic Research to CurseForge
+        id: pub_er
+        if: ${{ inputs.publish_er }}
+        env:
+          CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
+          ER_JAR=$(ls mod/build/libs/entropic_research-*.jar | head -n 1)
+          EXTRA=()
+          if [ "${{ inputs.wait_for_approval }}" = "true" ] && [ "${{ inputs.publish_modpack }}" = "true" ]; then
+            EXTRA+=(--wait-approved)
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA+=(--dry-run)
+          fi
+          python3 pack/scripts/publish-curseforge.py \
+            --project-id "${{ steps.meta.outputs.er_project_id }}" \
+            --file "${ER_JAR}" \
+            --display-name "Entropic Research ${{ steps.meta.outputs.version }} (NeoForge 1.21.1)" \
+            --release-type "${{ inputs.release_type }}" \
+            --mc-version 1.21.1 \
+            --loader NeoForge \
+            --java-version "Java 21" \
+            --include-sides \
+            --changelog-version "${{ steps.meta.outputs.version }}" \
+            --optional-dep emi \
+            --optional-dep jade \
+            --github-output-key file_id \
+            "${EXTRA[@]}"
+
+      - name: Publish RustOpt (Universal 6-OS) to CurseForge
+        id: pub_rustopt
+        if: ${{ inputs.publish_rustopt }}
+        env:
+          CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
+          RO_JAR=$(ls rustopt/build/libs/rustopt-*.jar | head -n 1)
+          EXTRA=()
+          if [ "${{ inputs.wait_for_approval }}" = "true" ] && [ "${{ inputs.publish_modpack }}" = "true" ]; then
+            EXTRA+=(--wait-approved)
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA+=(--dry-run)
+          fi
+          python3 pack/scripts/publish-curseforge.py \
+            --project-id "${{ steps.meta.outputs.rustopt_project_id }}" \
+            --file "${RO_JAR}" \
+            --display-name "RustOpt ${{ steps.meta.outputs.rustopt_version }} (Universal 6-OS · NeoForge 1.21.1)" \
+            --release-type "${{ inputs.release_type }}" \
+            --mc-version 1.21.1 \
+            --loader NeoForge \
+            --java-version "Java 21" \
+            --include-sides \
+            --changelog-version "${{ steps.meta.outputs.version }}" \
+            --github-output-key file_id \
+            "${EXTRA[@]}"
+
+      - name: Resolve final CurseForge File IDs & Export Strict Modpack
+        id: export
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
+          ER_FID="${{ steps.pub_er.outputs.file_id }}"
+          if [ -z "${ER_FID}" ] || [ "${ER_FID}" = "0" ]; then
+            ER_FID="${{ steps.meta.outputs.er_file_id }}"
+          fi
+          RO_FID="${{ steps.pub_rustopt.outputs.file_id }}"
+          if [ -z "${RO_FID}" ] || [ "${RO_FID}" = "0" ]; then
+            RO_FID="${{ steps.meta.outputs.rustopt_file_id }}"
+          fi
+          echo "er_file_id=${ER_FID}" >> "${GITHUB_OUTPUT}"
+          echo "rustopt_file_id=${RO_FID}" >> "${GITHUB_OUTPUT}"
+
+          python3 pack/scripts/export-pack.py \
+            --require-universal \
+            --lock \
+            --cf-strict \
+            --er-cf "${{ steps.meta.outputs.er_project_id }}:${ER_FID}" \
+            --rustopt-cf "${{ steps.meta.outputs.rustopt_project_id }}:${RO_FID}" \
+            --output-dir dist
+          ls -lh dist/
+
+      - name: Publish Beyond Entropy Modpack + Server Pack to CurseForge
+        id: pub_modpack
+        if: ${{ inputs.publish_modpack }}
+        env:
+          CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
+          INPUT_MODPACK_ID: ${{ inputs.modpack_project_id }}
+          VAR_MODPACK_ID: ${{ vars.CF_MODPACK_PROJECT_ID }}
+          MANIFEST_MODPACK_ID: ${{ steps.meta.outputs.manifest_modpack_id }}
+        run: |
+          MODPACK_ID="${INPUT_MODPACK_ID:-${VAR_MODPACK_ID:-${MANIFEST_MODPACK_ID}}}"
+          if [ -z "${MODPACK_ID}" ]; then
+            echo "::error::Modpack CurseForge Project ID manquant ! Renseigne 'curseforge_id' dans pack/manifest/modlist.json, la variable GitHub CF_MODPACK_PROJECT_ID, ou le champ modpack_project_id."
+            exit 1
+          fi
+          CF_ZIP=$(ls dist/Beyond-Entropy-*-curseforge.zip | head -n 1)
+          SRV_ZIP=$(ls dist/Beyond-Entropy-*-server.zip | head -n 1)
+          EXTRA=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA+=(--dry-run)
+          fi
+          python3 pack/scripts/publish-curseforge.py \
+            --project-id "${MODPACK_ID}" \
+            --file "${CF_ZIP}" \
+            --display-name "Beyond Entropy v${{ steps.meta.outputs.version }}" \
+            --release-type "${{ inputs.release_type }}" \
+            --mc-version 1.21.1 \
+            --loader NeoForge \
+            --changelog-version "${{ steps.meta.outputs.version }}" \
+            --server-pack "${SRV_ZIP}" \
+            --server-display-name "Beyond Entropy v${{ steps.meta.outputs.version }} — Server Pack" \
+            --github-output-key file_id \
+            "${EXTRA[@]}"
+
+      - name: Update modlist.json with newly published File IDs
+        if: ${{ !inputs.dry_run && (inputs.publish_er || inputs.publish_rustopt) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          p = Path("pack/manifest/modlist.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          er_fid = int("${{ steps.export.outputs.er_file_id }}")
+          ro_fid = int("${{ steps.export.outputs.rustopt_file_id }}")
+          for m in data["mods"]:
+              if m["id"] == "entropic_research":
+                  m["curseforge_file_id"] = er_fid
+              elif m["id"] == "rustopt":
+                  m["curseforge_file_id"] = ro_fid
+          p.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet pack/manifest/modlist.json; then
+            git add pack/manifest/modlist.json
+            git commit -m "chore(release): update CurseForge file IDs for v${{ steps.meta.outputs.version }} [skip ci]"
+            git push
+          fi
+
+      - name: Upload published release bundle as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-entropy-curseforge-published
+          path: |
+            mod/build/libs/entropic_research-*.jar
+            rustopt/build/libs/rustopt-*.jar
+            dist/Beyond-Entropy-*.mrpack
+            dist/Beyond-Entropy-*-curseforge.zip
+            dist/Beyond-Entropy-*-server.zip
+            dist/Beyond-Entropy-*-export-report.md
+          if-no-files-found: error

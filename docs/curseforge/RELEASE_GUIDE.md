@@ -97,6 +97,38 @@ Les IDs CurseForge publiés sont désormais enregistrés dans `pack/manifest/mod
 
 ---
 
+## Publication 100 % automatisée en 1 clic (pour toutes les futures mises à jour)
+
+Une fois les 3 projets approuvés une première fois sur CurseForge, tu n'auras plus **rien** à uploader à la main ! Le workflow [`.github/workflows/publish-curseforge.yml`](../../.github/workflows/publish-curseforge.yml) et le script [`pack/scripts/publish-curseforge.py`](../../pack/scripts/publish-curseforge.py) s'occupent de toute la chaîne :
+
+1. Compile & teste **Entropic Research** (23 GameTests) + **RustOpt** universel 6 OS/Arch + valide le pack (`validate-pack.py`).
+2. Uploade **Entropic Research** (et **RustOpt** si coché) sur CurseForge via l'API officielle avec le changelog extrait automatiquement de `CHANGELOG.md`.
+3. Attend automatiquement l'approbation du scanner CurseForge (`--wait-approved`) et récupère les nouveaux `fileID`.
+4. Regénère `Beyond-Entropy-<ver>-curseforge.zip` (mode strict `0 .jar` dans `overrides/mods/` avec les nouveaux `fileID`) et `Beyond-Entropy-<ver>-server.zip`.
+5. Uploade le **Modpack** sur CurseForge **et attache automatiquement le Server Pack** (`parentFileID`) en dessous.
+6. Met à jour `pack/manifest/modlist.json` avec les nouveaux `curseforge_file_id` (commit `[skip ci]`).
+
+### Configuration unique (2 minutes sur GitHub)
+
+1. Crée un **CurseForge API Token** sur : `https://legacy.curseforge.com/account/api-tokens`
+2. Sur ton dépôt GitHub → **Settings → Secrets and variables → Actions** :
+   - Onglet **Secrets** → *New repository secret* :
+     - Nom : `CURSEFORGE_UPLOAD_TOKEN`
+     - Valeur : ton token CurseForge
+   - Onglet **Variables** → *New repository variable* :
+     - Nom : `CF_MODPACK_PROJECT_ID`
+     - Valeur : le Project ID de ton Modpack **Beyond Entropy** *(ou ajoute `"curseforge_id": <ID>` à la racine de `pack/manifest/modlist.json`)*
+   - *(Optionnel mais recommandé)* Secret `CURSEFORGE_API_KEY` (clé CurseForge Core API v1) : accélère la détection d'approbation (`fileStatus == 4`) au lieu de passer par le cache CFWidget.
+
+### Lancer une mise à jour en 1 clic
+
+1. Mets à jour la version (`./pack/scripts/bump-version.sh 0.3.1`), ajoute la section `## [0.3.1]` dans `CHANGELOG.md`, puis commit & push sur `main`.
+2. Sur GitHub → **Actions → `Publish to CurseForge (RustOpt + Entropic Research + Modpack)` → Run workflow** :
+   - Coche `publish_er` (et `publish_rustopt` uniquement si tu as modifié RustOpt) + `publish_modpack`.
+   - *(Astuce : coche `dry_run: true` la toute première fois pour tout tester à blanc sans rien uploader !)*
+
+---
+
 ## Checklist anti-rejet CurseForge
 
 - [x] Icônes carrées `512×512` PNG (seuil CurseForge `>= 400×400`) pour les 3 projets
