@@ -250,27 +250,30 @@ def wait_for_file_approval(
                     header_name="x-api-key",
                 )
                 file_obj = data.get("data", {}) if isinstance(data, dict) else {}
-                # CurseForge Core API FileStatus: 4 = Approved, 5 = Rejected, 10 = Malformed
+                # CurseForge Core API FileStatus:
+                # 1=Processing, 2=ChangesRequired, 3=UnderReview, 4=Approved, 5=Rejected,
+                # 6=MalwareDetected, 7=Deleted, 8=Archived, 9=Testing, 10=Released, 11=ReadyForReview,
+                # 12=Deprecated, 13=Baking, 14=AwaitingPublishing, 15=FailedPublishing
                 status = int(file_obj.get("fileStatus", 0))
-                if status == 4:
-                    print(f"[OK] Fichier {file_id} approuvé (tentative {attempt}) !")
+                if status in (4, 10):
+                    print(f"[OK] Fichier {file_id} approuvé (fileStatus={status}, tentative {attempt}) !", flush=True)
                     return True
-                if status in (5, 10):
-                    raise RuntimeError(f"Fichier {file_id} rejeté par CurseForge (fileStatus={status})")
-                print(f"  [wait #{attempt}] fileStatus={status}, nouvel essai dans {poll_interval}s...")
+                if status in (5, 6, 7, 15):
+                    raise RuntimeError(f"Fichier {file_id} rejeté/bloqué par CurseForge (fileStatus={status})")
+                print(f"  [wait #{attempt}] fileStatus={status}, nouvel essai dans {poll_interval}s...", flush=True)
             else:
                 data = cf_get_json(f"{CFWIDGET_BASE}/{project_id}")
                 files = data.get("files", []) if isinstance(data, dict) else []
                 if any(int(f.get("id", 0)) == file_id for f in files):
-                    print(f"[OK] Fichier {file_id} visible/approuvé via CFWidget (tentative {attempt}) !")
+                    print(f"[OK] Fichier {file_id} visible/approuvé via CFWidget (tentative {attempt}) !", flush=True)
                     return True
-                print(f"  [wait #{attempt}] pas encore visible sur CFWidget, nouvel essai dans {poll_interval}s...")
+                print(f"  [wait #{attempt}] pas encore visible sur CFWidget, nouvel essai dans {poll_interval}s...", flush=True)
         except urllib.error.HTTPError as exc:
-            print(f"  [wait #{attempt}] HTTP {exc.code}, nouvel essai dans {poll_interval}s...")
+            print(f"  [wait #{attempt}] HTTP {exc.code}, nouvel essai dans {poll_interval}s...", flush=True)
         except urllib.error.URLError as exc:
-            print(f"  [wait #{attempt}] erreur réseau ({exc.reason}), nouvel essai dans {poll_interval}s...")
+            print(f"  [wait #{attempt}] erreur réseau ({exc.reason}), nouvel essai dans {poll_interval}s...", flush=True)
         time.sleep(poll_interval)
-    print(f"[WARN] Délai d'attente dépassé ({timeout_seconds}s) pour fileID={file_id} ; poursuite malgré tout.")
+    print(f"[WARN] Délai d'attente dépassé ({timeout_seconds}s) pour fileID={file_id} ; poursuite malgré tout.", flush=True)
     return False
 
 
@@ -282,6 +285,10 @@ def write_github_output(key: str, value: str) -> None:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(line_buffering=True)
     parser = argparse.ArgumentParser(
         description="Publie un mod, modpack ou server pack sur CurseForge via l'API officielle."
     )

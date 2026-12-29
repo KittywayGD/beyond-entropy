@@ -3,6 +3,12 @@
 Toutes les évolutions notables du mod **Entropic Research** et du modpack **Beyond Entropy** sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [Semantic Versioning](https://semver.org/lang/fr/) (`MAJOR.MINOR.PATCH`).
 
+## [0.4.1] - 2026-12-29
+
+### Modifié
+- **Release de synchronisation CurseForge (`0.4.1`)** : republie proprement **Entropic Research 0.4.1** et le modpack **Beyond Entropy v0.4.1** (avec Server Pack) incluant l'ensemble de l'overhaul 14 multiblocks zéro bloc flottant, **Rechiseled + Fusion**, le correctif **Trash Cans** (`supermartijn642configlib 1.1.8`) et les quêtes **Productive Bees Skyblock / Bee-Tree**.
+- **Pipeline de publication CurseForge (`publish-curseforge.py`)** : affichage en temps réel (logs non bufferisés) et diagnostic explicite des statuts d'approbation CurseForge Core API.
+
 ## [0.4.0] - 2026-12-29
 
 ### Ajouté

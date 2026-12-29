@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 API_BASE = "https://api.modrinth.com/v2"
-USER_AGENT = "BeyondEntropyModpack/0.4.0 (https://github.com/KittywayGD/beyond-entropy)"
+USER_AGENT = "BeyondEntropyModpack/0.4.1 (https://github.com/KittywayGD/beyond-entropy)"
 
 WAVE1_IDS = {
     "entropic_research", "kubejs", "ftbquests", "ftbultimine", "emi", "jade",

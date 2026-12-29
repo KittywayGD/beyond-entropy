@@ -194,6 +194,8 @@ jobs:
     name: Validate, Export & Publish to CurseForge
     needs: [ build-entropic-research, package-universal-rustopt ]
     runs-on: ubuntu-22.04
+    env:
+      PYTHONUNBUFFERED: "1"
 
     steps:
       - name: Checkout repository

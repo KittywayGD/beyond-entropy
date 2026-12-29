@@ -1,6 +1,6 @@
 {
   "name": "Beyond Entropy",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "minecraft": "1.21.1",
   "loader": "neoforge",
   "loaderVersion": "21.1.268",
@@ -14,7 +14,7 @@
       "name": "Entropic Research",
       "category": "core",
       "status": "local",
-      "source": "mod/build/libs/entropic_research-0.4.0.jar",
+      "source": "mod/build/libs/entropic_research-0.4.1.jar",
       "curseforge_id": 1910394,
       "curseforge_file_id": 10713889,
       "tiers": "T0-T12"
