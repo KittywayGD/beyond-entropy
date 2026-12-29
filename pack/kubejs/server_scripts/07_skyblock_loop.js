@@ -14,6 +14,57 @@ ServerEvents.recipes(event => {
         .replaceIngredient('minecraft:water_bucket', 'minecraft:bucket')
         .id('beyond_entropy:skyblock/clay_from_crushed_dust')
 
+    // Lave renouvelable early game (T0 -> T2) : anti-softlock + dripstone + fusion en Haut-Fourneau / Réacteur
+    event.shaped('minecraft:lava_bucket', [
+        'CKC',
+        'KBK',
+        'CKC'
+    ], {
+        C: 'minecraft:cobblestone',
+        K: '#minecraft:coals',
+        B: 'minecraft:bucket'
+    }).id('beyond_entropy:skyblock/lava_bucket_t0_coal')
+
+    event.shapeless('minecraft:lava_bucket', [
+        'minecraft:bucket',
+        '4x minecraft:cobblestone',
+        'minecraft:blaze_powder'
+    ]).id('beyond_entropy:skyblock/lava_bucket_t0_blaze')
+
+    event.shaped('4x minecraft:pointed_dripstone', [
+        'C',
+        'C',
+        'G'
+    ], {
+        C: 'minecraft:cobblestone',
+        G: 'minecraft:gravel'
+    }).id('beyond_entropy:skyblock/pointed_dripstone')
+
+    event.custom({
+        type: 'entropic_research:blast_furnace',
+        duration: 120,
+        min_temperature: 900,
+        min_tier: 0,
+        inputs: [
+            { ingredient: { item: 'minecraft:cobblestone' }, count: 4 },
+            { ingredient: { item: 'minecraft:bucket' }, count: 1 }
+        ],
+        outputs: [
+            { item: { id: 'minecraft:lava_bucket', count: 1 }, chance: 1.0 }
+        ]
+    }).id('beyond_entropy:skyblock/lava_bucket_blast_furnace')
+
+    event.custom({
+        type: 'entropic_research:chemical_reaction',
+        duration: 100,
+        energy_per_tick: 60,
+        inputs: [
+            { ingredient: { item: 'minecraft:cobblestone' }, count: 4 }
+        ],
+        outputs: [],
+        fluid_output: { id: 'minecraft:lava', amount: 1000 }
+    }).id('beyond_entropy:skyblock/lava_fluid_chemical_reactor')
+
     event.smelting('minecraft:leather', 'minecraft:rotten_flesh', 0.35, 100)
         .id('beyond_entropy:skyblock/leather_from_rotten_flesh')
 
@@ -454,16 +505,28 @@ ServerEvents.recipes(event => {
             D: 'cobblegengalore:block_gen_diamond'
         }).id('beyond_entropy:skyblock/cobblegen_netherite')
 
-        // End Stone renouvelable une fois obtenue (Gravier / Sable / Poussière passent par le Broyeur T0-T1)
+        // Blocs Skyblock renouvelables au Cobblegen Galore une fois le bloc modificateur posé dessous
+        // (Gravier, Sable, Poussière broyée, Terre, Soul Sand, Argile et End Stone)
         event.remove({ id: 'cobblegengalore:blockgen/end_stone' })
-        event.custom({
-            type: 'cobblegengalore:blockgen',
-            result: { id: 'minecraft:end_stone', count: 1 },
-            speed: 1,
-            left: { Name: 'minecraft:water' },
-            right: { Name: 'minecraft:lava' },
-            modifier: { Name: 'minecraft:end_stone' }
-        }).id('beyond_entropy:skyblock/blockgen_end_stone')
+        var skyblockGens = [
+            ['gravel', 'minecraft:gravel'],
+            ['sand', 'minecraft:sand'],
+            ['crushed_dust', 'entropic_research:crushed_dust'],
+            ['dirt', 'minecraft:dirt'],
+            ['soul_sand', 'minecraft:soul_sand'],
+            ['clay', 'minecraft:clay'],
+            ['end_stone', 'minecraft:end_stone']
+        ];
+        skyblockGens.forEach(function (entry) {
+            event.custom({
+                type: 'cobblegengalore:blockgen',
+                result: { id: entry[1], count: 1 },
+                speed: 2,
+                left: { Name: 'minecraft:water' },
+                right: { Name: 'minecraft:lava' },
+                modifier: { Name: entry[1] }
+            }).id('beyond_entropy:skyblock/blockgen_' + entry[0])
+        })
 
         console.info('[Beyond Entropy] Cobblegen Galore T0-T5 integration & Skyblock blockgen recipes applied.')
     }

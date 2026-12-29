@@ -3,6 +3,13 @@
 Toutes les évolutions notables du mod **Entropic Research** et du modpack **Beyond Entropy** sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [Semantic Versioning](https://semver.org/lang/fr/) (`MAJOR.MINOR.PATCH`).
 
+## [0.4.3] - 2026-12-29
+
+### Ajouté
+- **Compatibilité AE2 — Sorties secondaires craftables (`AE2SecondaryOutputsMixin`)** : dans les patterns de traitement AE2 / ExtendedAE / AdvancedAE à 2+ sorties, toutes les sorties distinctes du pattern sont désormais enregistrées comme craftables dans le réseau ME et peuvent être commandées directement depuis le terminal.
+- **Cobblegen Galore Skyblock (`07_skyblock_loop.js`)** : restauration et enrichissement des recettes `cobblegengalore:blockgen` pour générer automatiquement **Gravier**, **Sable**, **Poussière broyée (`crushed_dust`)**, **Terre**, **Soul Sand**, **Argile** et **End Stone** en plaçant le bloc modificateur sous le générateur.
+- **Lave renouvelable early game T0–T2 (`07_skyblock_loop.js`)** : 5 voies complémentaires — craft T0 anti-softlock (`4× Cobblestone + 4× Charbon + 1× Seau`), craft T0 rapide (`4× Cobblestone + 1× Blaze Powder + 1× Seau`), **Pointed Dripstone ×4** craftable (`2× Cobblestone + 1× Gravier`) pour fermes à chaudrons, fusion en **Haut-Fourneau T1** (`4× Cobblestone + 1× Seau`, `900 °C`) et production fluide continue sans seau en **Réacteur chimique** (`4× Cobblestone → 1 000 mB de Lave`).
+
 ## [0.4.2] - 2026-12-29
 
 ### Corrigé
