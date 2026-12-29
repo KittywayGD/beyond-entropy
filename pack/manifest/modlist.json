@@ -4,7 +4,10 @@
   "minecraft": "1.21.1",
   "loader": "neoforge",
   "loaderVersion": "21.1.268",
-  "languages": ["en_us", "fr_fr"],
+  "languages": [
+    "en_us",
+    "fr_fr"
+  ],
   "mods": [
     {
       "id": "entropic_research",
@@ -13,7 +16,7 @@
       "status": "local",
       "source": "mod/build/libs/entropic_research-0.4.0.jar",
       "curseforge_id": 1910394,
-      "curseforge_file_id": 10661607,
+      "curseforge_file_id": 10713889,
       "tiers": "T0-T12"
     },
     {
