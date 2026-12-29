@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,47 +48,84 @@ public final class PetrochemicalComplexBlockEntity
     public static final int DATA_TIER = 9;
     public static final int DATA_COUNT = 10;
 
-    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer(
-                    "SSSSS",
-                    "SSSSS",
-                    "SSSSS",
-                    "SSSSS",
-                    "SSSSS"
-            )
-            .layer(
-                    "SSCSS",
-                    "S   S",
-                    "S K S",
-                    "S   S",
-                    "SSSSS"
-            )
-            .layer(
-                    "SGGGS",
-                    "G   G",
-                    "G K G",
-                    "G   G",
-                    "SGGGS"
-            )
-            .layer(
-                    "SGGGS",
-                    "G   G",
-                    "G K G",
-                    "G   G",
-                    "SGGGS"
-            )
-            .layer(
-                    "SSSSS",
-                    "SGGGS",
-                    "SGGGS",
-                    "SGGGS",
-                    "SSSSS"
-            )
+    /** Ancien pattern 5x5x5 conservé pour compatibilité des mondes existants. */
+    public static final MultiblockPattern LEGACY_PATTERN = MultiblockPattern.builder()
+            .layer("SSSSS", "SSSSS", "SSSSS", "SSSSS", "SSSSS")
+            .layer("SSCSS", "S   S", "S K S", "S   S", "SSSSS")
+            .layer("SGGGS", "G   G", "G K G", "G   G", "SGGGS")
+            .layer("SGGGS", "G   G", "G K G", "G   G", "SGGGS")
+            .layer("SSSSS", "SGGGS", "SGGGS", "SGGGS", "SSSSS")
             .whereTiered('S', PetrochemicalComplexBlockEntity::isValidSolidWall, "Industrial Steel / Reinforced / Ceramic Casing or Port")
             .where('G', PetrochemicalComplexBlockEntity::isValidWindowOrWall, "Cleanroom/Shielded Glass or Casing / Port")
             .where('K', state -> state.is(ERBlocks.PETROCHEMICAL_CORE.get()), "Catalytic Cracking Core")
             .where(' ', BlockState::isAir, "Air (Reaction Chamber)")
             .build();
+
+    /**
+     * Raffinerie asymétrique 11x7x7 (T3-T5 — Overhaul P2) :
+     * Trois modules reliés par conduites visibles :
+     * - Module gauche (x=0..2) : cuve de préparation/entrée (hauteur 4)
+     * - Module central (x=4..6) : tour de craquage catalytique haute (hauteur 7, 3x Petrochemical Core, contrôleur en 5,1,0)
+     * - Module droit (x=8..10) : séparateur/récupération étagé (hauteur 5)
+     * - Réseau de conduites en cuivre reliant les 3 zones + collecteur d'énergie arrière (z=6)
+     */
+    public static final MultiblockPattern PATTERN = buildPattern();
+
+    private static MultiblockPattern buildPattern() {
+        MultiblockPattern.Builder b = MultiblockPattern.builder();
+
+        // Socle industriel continu sous les 3 modules (y=0, z=0..6)
+        b.fill(0, 0, 1, 10, 0, 6, 'S');
+        b.fill(4, 0, 0, 6, 0, 1, 'S');
+
+        // 1. Module gauche : unité de préparation / mélange d'entrée (x=0..2, z=1..5, y=1..3)
+        b.hollowBox(0, 1, 1, 2, 3, 5, 'S', ' ');
+        b.fill(0, 2, 2, 0, 2, 4, 'G');
+        b.fill(1, 2, 1, 1, 2, 1, 'G');
+        b.set(1, 4, 3, 'P'); // Dôme de sortie conduite
+
+        // 2. Module central : réacteur catalytique haut (x=4..6, z=0..5, y=1..6)
+        b.fill(4, 1, 0, 6, 1, 0, 'S');
+        b.controller(5, 1, 0);
+        b.hollowBox(4, 1, 1, 6, 5, 5, 'S', ' ');
+        for (int y = 2; y <= 4; y++) {
+            b.set(5, y, 1, 'G');
+            b.set(5, y, 5, 'G');
+            b.set(4, y, 3, 'G');
+            b.set(6, y, 3, 'G');
+            b.set(5, y, 3, 'K'); // 3x Petrochemical Core
+        }
+        // Cheminée / condenseur catalytique sommital (y=6)
+        b.fill(4, 6, 2, 6, 6, 4, 'S');
+        b.set(5, 6, 3, 'P');
+
+        // 3. Module droit : unité de séparation & récupération (x=8..10, z=1..5, y=1..4)
+        b.hollowBox(8, 1, 1, 10, 4, 5, 'S', ' ');
+        b.fill(10, 2, 2, 10, 3, 4, 'G');
+        b.set(9, 2, 1, 'G');
+        b.set(9, 3, 1, 'G');
+        b.set(9, 5, 3, 'P');
+
+        // 4. Conduites en cuivre reliant Préparation -> Réacteur -> Séparation + collecteur arrière (z=6)
+        b.line(1, 4, 3, 4, 4, 3, 'P');
+        b.line(6, 5, 3, 9, 5, 3, 'P');
+        b.fill(1, 2, 6, 9, 2, 6, 'P');
+        b.set(1, 1, 6, 'S');
+        b.set(5, 1, 6, 'S'); // Port énergie arrière
+        b.set(9, 1, 6, 'S');
+
+        b.anchor("center", 5.0, 3.5, 3.0);
+        b.anchor("module_left", 1.0, 2.5, 3.0);
+        b.anchor("module_right", 9.0, 3.0, 3.0);
+
+        return b
+                .whereTiered('S', PetrochemicalComplexBlockEntity::isValidSolidWall, "Industrial Steel / Reinforced / Ceramic Casing or Port")
+                .where('G', PetrochemicalComplexBlockEntity::isValidWindowOrWall, "Cleanroom/Shielded Glass or Casing / Port")
+                .where('P', PetrochemicalComplexBlockEntity::isValidPipeBlock, "Copper Block / Industrial Steel Casing")
+                .where('K', state -> state.is(ERBlocks.PETROCHEMICAL_CORE.get()), "Catalytic Cracking Core")
+                .where(' ', BlockState::isAir, "Air (Reaction Chamber)")
+                .build();
+    }
 
     private final ContainerData petroData = new ContainerData() {
         @Override
@@ -148,6 +186,12 @@ public final class PetrochemicalComplexBlockEntity
                 || isValidSolidWall(state);
     }
 
+    public static boolean isValidPipeBlock(BlockState state) {
+        return state.is(Blocks.COPPER_BLOCK)
+                || state.is(Blocks.CUT_COPPER)
+                || isValidSolidWall(state);
+    }
+
     @Override
     public String getMultiblockId() {
         return MULTIBLOCK_ID;
@@ -156,6 +200,11 @@ public final class PetrochemicalComplexBlockEntity
     @Override
     public MultiblockPattern getPattern() {
         return PATTERN;
+    }
+
+    @Override
+    protected MultiblockPattern getLegacyPattern() {
+        return LEGACY_PATTERN;
     }
 
     @Override

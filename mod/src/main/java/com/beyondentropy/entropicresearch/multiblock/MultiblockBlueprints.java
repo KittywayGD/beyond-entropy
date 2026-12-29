@@ -28,6 +28,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -78,56 +79,58 @@ public final class MultiblockBlueprints {
                 ERBlocks.FIREBRICK_CASING.get().defaultBlockState()
         ));
 
-        // 2. Tour de distillation 3x5x3
-        Predicate<BlockState> dtWall = s -> s.is(ERBlocks.INDUSTRIAL_STEEL_CASING.get())
-                || s.is(ERBlocks.FLUID_INPUT_PORT.get())
-                || s.is(ERBlocks.FLUID_OUTPUT_PORT.get())
-                || s.is(ERBlocks.ENERGY_INPUT_PORT.get())
-                || s.is(ERBlocks.ITEM_OUTPUT_PORT.get())
-                || s.is(ERBlocks.REDSTONE_PORT.get());
+        // 2. Tour de distillation 5x9x5 (Overhaul P2)
         put(map, fromERPattern(
                 "distillation_tower",
                 ERBlocks.DISTILLATION_TOWER_CONTROLLER.get(),
                 DistillationTowerBlockEntity.PATTERN,
-                Map.of('S', ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState()),
-                Map.of('S', dtWall),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 2, 1), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 3, 1), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState()
+                        'S', ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState(),
+                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
+                        'P', Blocks.COPPER_BLOCK.defaultBlockState()
+                ),
+                Map.of(
+                        'S', DistillationTowerBlockEntity::isValidWallBlock,
+                        'G', DistillationTowerBlockEntity::isValidWindowOrWall,
+                        'P', DistillationTowerBlockEntity::isValidCopperPipe
+                ),
+                Map.of(
+                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(1, 1, 3), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 2, 3), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(3, 4, 3), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState()
         ));
 
-        // 3. Salle blanche 5x4x5
-        Predicate<BlockState> crWall = s -> s.is(ERBlocks.CLEANROOM_CASING.get())
-                || s.is(ERBlocks.ITEM_INPUT_PORT.get())
-                || s.is(ERBlocks.ITEM_OUTPUT_PORT.get())
-                || s.is(ERBlocks.FLUID_INPUT_PORT.get())
-                || s.is(ERBlocks.ENERGY_INPUT_PORT.get())
-                || s.is(ERBlocks.REDSTONE_PORT.get());
-        Predicate<BlockState> crWindow = s -> s.is(ERBlocks.CLEANROOM_GLASS.get()) || crWall.test(s);
+        // 3. Salle blanche horizontale 9x4x7 (Overhaul P2)
         put(map, fromERPattern(
                 "cleanroom",
                 ERBlocks.CLEANROOM_CONTROLLER.get(),
                 CleanroomBlockEntity.PATTERN,
                 Map.of(
                         'W', ERBlocks.CLEANROOM_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState()
+                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
+                        'F', Blocks.SMOOTH_QUARTZ.defaultBlockState(),
+                        'L', Blocks.SEA_LANTERN.defaultBlockState()
                 ),
-                Map.of('W', crWall, 'G', crWindow),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        'W', CleanroomBlockEntity::isValidSolidWall,
+                        'G', CleanroomBlockEntity::isValidWindowOrWall,
+                        'F', CleanroomBlockEntity::isValidSterileFloor,
+                        'L', CleanroomBlockEntity::isValidFilterLight
+                ),
+                Map.of(
+                        new BlockPos(3, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(5, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 2), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 2), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.CLEANROOM_CASING.get().defaultBlockState()
         ));
 
-        // 4. Chambre de convergence arcanique 5x5x5 (T5 ARCANA)
+        // 4. Sanctuaire de convergence arcanique 11x9x11 (T5 ARCANA — Overhaul P2)
         put(map, fromERPattern(
                 "convergence_chamber",
                 ERBlocks.CONVERGENCE_CHAMBER_CONTROLLER.get(),
@@ -135,23 +138,27 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'A', ERBlocks.ARCANE_CASING.get().defaultBlockState(),
                         'G', ERBlocks.ARCANE_GLASS.get().defaultBlockState(),
+                        'R', Blocks.AMETHYST_BLOCK.defaultBlockState(),
+                        'E', Blocks.EMERALD_BLOCK.defaultBlockState(),
                         'K', ERBlocks.ARCANE_FOCUS_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'A', ConvergenceChamberBlockEntity::isValidSolidWall,
                         'G', ConvergenceChamberBlockEntity::isValidWindowOrWall,
+                        'R', ConvergenceChamberBlockEntity::isValidSourceRune,
+                        'E', ConvergenceChamberBlockEntity::isValidManaRune,
                         'K', s -> s.is(ERBlocks.ARCANE_FOCUS_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(3, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(7, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.ARCANE_CASING.get().defaultBlockState()
         ));
 
-        // 5. Synthétiseur à plasma haute énergie 5x5x5 (T6 Criticality)
+        // 5. Synthétiseur à plasma électromagnétique vertical 11x13x11 (T6 — Overhaul P2)
         put(map, fromERPattern(
                 "plasma_synthesizer",
                 ERBlocks.PLASMA_SYNTHESIZER_CONTROLLER.get(),
@@ -159,23 +166,25 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'S', ERBlocks.SHIELDED_CASING.get().defaultBlockState(),
                         'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
+                        'B', Blocks.COPPER_BLOCK.defaultBlockState(),
                         'P', ERBlocks.PLASMA_CONTAINMENT_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'S', PlasmaSynthesizerBlockEntity::isValidSolidWall,
                         'G', PlasmaSynthesizerBlockEntity::isValidWindowOrWall,
+                        'B', PlasmaSynthesizerBlockEntity::isValidCoilBlock,
                         'P', s -> s.is(ERBlocks.PLASMA_CONTAINMENT_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(3, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(7, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.SHIELDED_CASING.get().defaultBlockState()
         ));
 
-        // 6. Monolithe Inverseur d'Entropie 13x13x13 (T12 Beyond Entropy — 4 pylônes internes + singularité 3D colossale)
+        // 6. Monument cosmique Inverseur d'Entropie 65x49x65 (T12 — Overhaul P0)
         put(map, fromERPattern(
                 "entropy_reverser",
                 ERBlocks.ENTROPY_REVERSER_CONTROLLER.get(),
@@ -184,27 +193,31 @@ public final class MultiblockBlueprints {
                         'E', ERBlocks.ENTROPIC_CASING.get().defaultBlockState(),
                         'P', ERBlocks.DRACONIC_CASING.get().defaultBlockState(),
                         'G', ERBlocks.ENTROPIC_GLASS.get().defaultBlockState(),
+                        'O', Blocks.OBSIDIAN.defaultBlockState(),
+                        'A', Blocks.GOLD_BLOCK.defaultBlockState(),
                         'K', ERBlocks.SINGULARITY_STABILIZER_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'E', EntropyReverserBlockEntity::isValidSolidWall,
                         'P', EntropyReverserBlockEntity::isValidPylonBlock,
                         'G', EntropyReverserBlockEntity::isValidWindowOrWall,
+                        'O', EntropyReverserBlockEntity::isValidMonolithBlock,
+                        'A', EntropyReverserBlockEntity::isValidAccentBlock,
                         'K', s -> s.is(ERBlocks.SINGULARITY_STABILIZER_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(7, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(8, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(6, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(8, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(28, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(29, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(30, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(31, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(33, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(34, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(35, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.ENTROPIC_CASING.get().defaultBlockState()
         ));
 
-        // 7. Cathédrale de Fusion Draconique 9x9x9 (T9 — Automatisation Draconic Evolution x AE2)
+        // 7. Cathédrale de Fusion Draconique 21x27x33 (T9 — Overhaul P1)
         put(map, fromERPattern(
                 "fusion_chamber",
                 ERBlocks.FUSION_CHAMBER_CONTROLLER.get(),
@@ -213,24 +226,28 @@ public final class MultiblockBlueprints {
                         'S', ERBlocks.SHIELDED_CASING.get().defaultBlockState(),
                         'A', ERBlocks.ARCANE_CASING.get().defaultBlockState(),
                         'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
+                        'D', Blocks.POLISHED_DEEPSLATE.defaultBlockState(),
+                        'L', Blocks.GOLD_BLOCK.defaultBlockState(),
                         'F', ERBlocks.FUSION_MATRIX_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'S', FusionChamberBlockEntity::isValidSolidWall,
                         'A', FusionChamberBlockEntity::isValidArcanePillar,
                         'G', FusionChamberBlockEntity::isValidWindowOrWall,
+                        'D', FusionChamberBlockEntity::isValidButtressBlock,
+                        'L', FusionChamberBlockEntity::isValidInjectorAccent,
                         'F', s -> s.is(ERBlocks.FUSION_MATRIX_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 8), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 8), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(7, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(12, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(13, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.SHIELDED_CASING.get().defaultBlockState()
         ));
 
-        // 8. Assembleur Transfini 5x5x5 (T10 — Automatisation Re:Avaritia 9x9 x AE2)
+        // 8. Plateforme Assembleur Transfini 31x19x31 (T10 — Overhaul P0)
         put(map, fromERPattern(
                 "extreme_assembler",
                 ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get(),
@@ -239,22 +256,28 @@ public final class MultiblockBlueprints {
                         'S', ERBlocks.SHIELDED_CASING.get().defaultBlockState(),
                         'W', ERBlocks.CLEANROOM_CASING.get().defaultBlockState(),
                         'G', ERBlocks.ARCANE_GLASS.get().defaultBlockState(),
+                        'D', Blocks.POLISHED_DEEPSLATE.defaultBlockState(),
+                        'A', Blocks.GOLD_BLOCK.defaultBlockState(),
                         'X', ERBlocks.EXTREME_ASSEMBLY_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'S', ExtremeAssemblerBlockEntity::isValidSolidWall,
                         'W', ExtremeAssemblerBlockEntity::isValidPrecisionPillar,
                         'G', ExtremeAssemblerBlockEntity::isValidWindowOrWall,
+                        'D', ExtremeAssemblerBlockEntity::isValidDeckBlock,
+                        'A', ExtremeAssemblerBlockEntity::isValidAccentBlock,
                         'X', s -> s.is(ERBlocks.EXTREME_ASSEMBLY_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(1, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(13, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(14, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(16, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(17, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.SHIELDED_CASING.get().defaultBlockState()
         ));
 
-        // 9. Complexe pétrochimique 5x5x5 (Phase B, T3–T5)
+        // 9. Raffinerie pétrochimique asymétrique 11x7x7 (T3-T5 — Overhaul P2)
         put(map, fromERPattern(
                 "petrochemical_complex",
                 ERBlocks.PETROCHEMICAL_CONTROLLER.get(),
@@ -262,26 +285,28 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'S', ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState(),
                         'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
+                        'P', Blocks.COPPER_BLOCK.defaultBlockState(),
                         'K', ERBlocks.PETROCHEMICAL_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'S', PetrochemicalComplexBlockEntity::isValidSolidWall,
                         'G', PetrochemicalComplexBlockEntity::isValidWindowOrWall,
+                        'P', PetrochemicalComplexBlockEntity::isValidPipeBlock,
                         'K', s -> s.is(ERBlocks.PETROCHEMICAL_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(0, 1, 1), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 2), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 3), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(10, 1, 1), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(10, 1, 2), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(10, 1, 3), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(5, 1, 6), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState()
         ));
 
-        // 10. Unité de photolithographie 5x4x5 (Phase B, T4–T10)
+        // 10. Unité de photolithographie optique 7x7x11 (T4-T10 — Overhaul P2)
         put(map, fromERPattern(
                 "photolithography_unit",
                 ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get(),
@@ -289,25 +314,27 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'W', ERBlocks.CLEANROOM_CASING.get().defaultBlockState(),
                         'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
+                        'D', Blocks.POLISHED_DEEPSLATE.defaultBlockState(),
                         'L', ERBlocks.PHOTOLITHOGRAPHY_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'W', PhotolithographyUnitBlockEntity::isValidSolidWall,
                         'G', PhotolithographyUnitBlockEntity::isValidWindowOrWall,
+                        'D', PhotolithographyUnitBlockEntity::isValidChassisBlock,
                         'L', s -> s.is(ERBlocks.PHOTOLITHOGRAPHY_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 4), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 4), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState()
+                        new BlockPos(0, 1, 2), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 3), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(0, 1, 4), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 2), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 3), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.CLEANROOM_CASING.get().defaultBlockState()
         ));
 
-        // 11. Centrale cryogénique 5x5x5 (Phase C, T5–T8)
+        // 11. Centrale cryogénique à cuves jumelles 13x7x9 (T5-T8 — Overhaul P2)
         put(map, fromERPattern(
                 "cryogenic_plant",
                 ERBlocks.CRYOGENIC_CONTROLLER.get(),
@@ -315,26 +342,28 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'W', ERBlocks.CERAMIC_COMPOSITE_CASING.get().defaultBlockState(),
                         'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
+                        'I', Blocks.PACKED_ICE.defaultBlockState(),
                         'Q', ERBlocks.CRYOGENIC_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'W', CryogenicPlantBlockEntity::isValidSolidWall,
                         'G', CryogenicPlantBlockEntity::isValidWindowOrWall,
+                        'I', CryogenicPlantBlockEntity::isValidInsulationBlock,
                         'Q', s -> s.is(ERBlocks.CRYOGENIC_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(5, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(7, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 8), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 8), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 8), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.CERAMIC_COMPOSITE_CASING.get().defaultBlockState()
         ));
 
-        // 12. Bioréacteur technomagique 5x5x5 (Phase C, T6–T7)
+        // 12. Dôme Bioréacteur technomagique 13x9x13 (T6-T7 — Overhaul P2)
         put(map, fromERPattern(
                 "technomagic_bioreactor",
                 ERBlocks.BIOREACTOR_CONTROLLER.get(),
@@ -342,26 +371,28 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'W', ERBlocks.ARCANE_CASING.get().defaultBlockState(),
                         'G', ERBlocks.ARCANE_GLASS.get().defaultBlockState(),
+                        'M', Blocks.MOSS_BLOCK.defaultBlockState(),
                         'B', ERBlocks.BIOREACTOR_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'W', BioreactorBlockEntity::isValidSolidWall,
                         'G', BioreactorBlockEntity::isValidWindowOrWall,
+                        'M', BioreactorBlockEntity::isValidLivingSubstrate,
                         'B', s -> s.is(ERBlocks.BIOREACTOR_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(5, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(7, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(4, 1, 12), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 12), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(6, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.ARCANE_CASING.get().defaultBlockState()
         ));
 
-        // 13. Accélérateur de particules Synchrotron 13x5x13 (Phase C, T7–T8)
+        // 13. Synchrotron Accélérateur de particules 31x7x31 (T7-T8 — Overhaul P1)
         put(map, fromERPattern(
                 "particle_accelerator",
                 ERBlocks.ACCELERATOR_CONTROLLER.get(),
@@ -369,26 +400,30 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'W', ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState(),
                         'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
+                        'D', Blocks.POLISHED_DEEPSLATE.defaultBlockState(),
+                        'A', Blocks.COPPER_BLOCK.defaultBlockState(),
                         'M', ERBlocks.ACCELERATOR_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'W', ParticleAcceleratorBlockEntity::isValidSolidWall,
                         'G', ParticleAcceleratorBlockEntity::isValidWindowOrWall,
+                        'D', ParticleAcceleratorBlockEntity::isValidSupportBlock,
+                        'A', ParticleAcceleratorBlockEntity::isValidCoilAccent,
                         'M', s -> s.is(ERBlocks.ACCELERATOR_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(8, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 6), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(12, 1, 6), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 12), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(6, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(7, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(12, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(13, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(14, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(16, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(17, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(18, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(15, 1, 30), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState()
         ));
 
-        // 14. Forge de matière exotique 5x5x5 (Phase D, T8–T9)
+        // 14. Creuset vertical Forge de matière exotique 19x23x19 (T8-T9 — Overhaul P1)
         put(map, fromERPattern(
                 "exotic_matter_forge",
                 ERBlocks.EXOTIC_FORGE_CONTROLLER.get(),
@@ -396,26 +431,30 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'W', ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState(),
                         'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
+                        'D', Blocks.POLISHED_DEEPSLATE.defaultBlockState(),
+                        'A', Blocks.GOLD_BLOCK.defaultBlockState(),
                         'X', ERBlocks.EXOTIC_FORGE_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'W', ExoticForgeBlockEntity::isValidSolidWall,
                         'G', ExoticForgeBlockEntity::isValidWindowOrWall,
+                        'D', ExoticForgeBlockEntity::isValidFoundationBlock,
+                        'A', ExoticForgeBlockEntity::isValidThermalAccent,
                         'X', s -> s.is(ERBlocks.EXOTIC_FORGE_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(6, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(7, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(8, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(10, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(11, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(12, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(9, 1, 16), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState()
         ));
 
-        // 15. Observatoire / Stabilisateur quantique 11x9x11 (Phase D, T10–T11)
+        // 15. Observatoire & Flèche temporelle Stabilisateur quantique 31x37x31 (T10-T11 — Overhaul P0)
         put(map, fromERPattern(
                 "quantum_stabilizer",
                 ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get(),
@@ -423,22 +462,26 @@ public final class MultiblockBlueprints {
                 Map.of(
                         'W', ERBlocks.DRACONIC_CASING.get().defaultBlockState(),
                         'G', ERBlocks.ENTROPIC_GLASS.get().defaultBlockState(),
+                        'D', Blocks.POLISHED_DEEPSLATE.defaultBlockState(),
+                        'A', Blocks.SEA_LANTERN.defaultBlockState(),
                         'Q', ERBlocks.QUANTUM_STABILIZER_CORE.get().defaultBlockState()
                 ),
                 Map.of(
                         'W', QuantumStabilizerBlockEntity::isValidSolidWall,
                         'G', QuantumStabilizerBlockEntity::isValidWindowOrWall,
+                        'D', QuantumStabilizerBlockEntity::isValidBaseBlock,
+                        'A', QuantumStabilizerBlockEntity::isValidSpireAccent,
                         'Q', s -> s.is(ERBlocks.QUANTUM_STABILIZER_CORE.get())
                 ),
                 Map.of(
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(6, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(7, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 5), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(10, 1, 5), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 10), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(6, 1, 10), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
+                        new BlockPos(11, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(12, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(13, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(14, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(16, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(17, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(18, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
+                        new BlockPos(19, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
                 ),
                 ERBlocks.DRACONIC_CASING.get().defaultBlockState()
         ));
@@ -607,28 +650,28 @@ public final class MultiblockBlueprints {
             Map<BlockPos, BlockState> portShowcase,
             BlockState fallbackCasing
     ) {
-        List<MultiblockBlueprint.Slot> slots = new ArrayList<>();
-        List<String[]> layers = pattern.layers();
-        for (int y = 0; y < layers.size(); y++) {
-            String[] rows = layers.get(y);
-            for (int z = 0; z < rows.length; z++) {
-                String row = rows[z];
-                for (int x = 0; x < row.length(); x++) {
-                    char ch = row.charAt(x);
-                    if (ch == '?' || ch == 'C') {
-                        continue;
-                    }
-                    if (ch == ' ') {
-                        slots.add(new MultiblockBlueprint.Slot(x, y, z, null, null, true, BlockState::isAir));
-                        continue;
-                    }
-                    BlockPos lp = new BlockPos(x, y, z);
-                    BlockState showcase = portShowcase.get(lp);
-                    BlockState primary = (showcase != null) ? showcase : symbolStates.get(ch);
-                    BlockState fallback = (primary != null && !primary.is(fallbackCasing.getBlock())) ? fallbackCasing : null;
-                    slots.add(new MultiblockBlueprint.Slot(x, y, z, primary, fallback, false, validPredicates.get(ch)));
-                }
+        List<MultiblockBlueprint.Slot> slots = new ArrayList<>(pattern.cells().size());
+        for (MultiblockPattern.Cell cell : pattern.cells()) {
+            if (cell.isController()) {
+                continue;
             }
+            if (cell.requireAir()) {
+                slots.add(new MultiblockBlueprint.Slot(cell.x(), cell.y(), cell.z(), null, null, true, BlockState::isAir));
+                continue;
+            }
+            char ch = cell.symbol();
+            BlockPos lp = new BlockPos(cell.x(), cell.y(), cell.z());
+            BlockState showcase = portShowcase.get(lp);
+            BlockState primary = (showcase != null) ? showcase : symbolStates.get(ch);
+            Predicate<BlockState> validPred = validPredicates.get(ch);
+            if (validPred == null && cell.rule() != null) {
+                validPred = cell.rule().predicate();
+            }
+            boolean fallbackAllowed = primary != null
+                    && !primary.is(fallbackCasing.getBlock())
+                    && (validPred != null && validPred.test(fallbackCasing));
+            BlockState fallback = fallbackAllowed ? fallbackCasing : null;
+            slots.add(new MultiblockBlueprint.Slot(cell.x(), cell.y(), cell.z(), primary, fallback, false, validPred));
         }
         return new MultiblockBlueprint(
                 EntropicResearch.id(idPath),

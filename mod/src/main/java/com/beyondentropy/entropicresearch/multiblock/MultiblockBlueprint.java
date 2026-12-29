@@ -43,6 +43,9 @@ public final class MultiblockBlueprint {
     private final int anchorX;
     private final int anchorY;
     private final int anchorZ;
+    private final int width;
+    private final int height;
+    private final int depth;
     private final List<Slot> slots;
 
     public MultiblockBlueprint(
@@ -59,6 +62,40 @@ public final class MultiblockBlueprint {
         this.anchorY = anchorY;
         this.anchorZ = anchorZ;
         this.slots = List.copyOf(slots);
+        int minX = anchorX, maxX = anchorX;
+        int minY = anchorY, maxY = anchorY;
+        int minZ = anchorZ, maxZ = anchorZ;
+        for (Slot s : this.slots) {
+            if (s.x() < minX) minX = s.x();
+            if (s.x() > maxX) maxX = s.x();
+            if (s.y() < minY) minY = s.y();
+            if (s.y() > maxY) maxY = s.y();
+            if (s.z() < minZ) minZ = s.z();
+            if (s.z() > maxZ) maxZ = s.z();
+        }
+        this.width = maxX - minX + 1;
+        this.height = maxY - minY + 1;
+        this.depth = maxZ - minZ + 1;
+    }
+
+    public int width() {
+        return width;
+    }
+
+    public int height() {
+        return height;
+    }
+
+    public int depth() {
+        return depth;
+    }
+
+    public int solidSlotCount() {
+        int count = 0;
+        for (Slot s : slots) {
+            if (!s.requireAir()) count++;
+        }
+        return count;
     }
 
     public ResourceLocation id() {

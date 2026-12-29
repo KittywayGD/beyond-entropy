@@ -266,62 +266,62 @@ public final class EREmiPlugin implements EmiPlugin {
 
         for (RecipeHolder<DistillationRecipe> holder : manager.getAllRecipesFor(ERRecipes.DISTILLATION_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    DISTILLATION_TOWER_CATEGORY, holder.id(), holder.value(), "3x5x3", 0xFF404040));
+                    DISTILLATION_TOWER_CATEGORY, holder.id(), holder.value(), "5x9x5", 0xFF404040));
         }
 
         for (RecipeHolder<CleanroomRecipe> holder : manager.getAllRecipesFor(ERRecipes.CLEANROOM_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    CLEANROOM_CATEGORY, holder.id(), holder.value(), "5x4x5", 0xFF37474F));
+                    CLEANROOM_CATEGORY, holder.id(), holder.value(), "9x4x7", 0xFF37474F));
         }
 
         for (RecipeHolder<PetrochemicalRecipe> holder : manager.getAllRecipesFor(ERRecipes.PETROCHEMICAL_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    PETROCHEMICAL_CATEGORY, holder.id(), holder.value(), "5x5x5", 0xFFD84315));
+                    PETROCHEMICAL_CATEGORY, holder.id(), holder.value(), "11x7x7", 0xFFD84315));
         }
 
         for (RecipeHolder<PhotolithographyRecipe> holder : manager.getAllRecipesFor(ERRecipes.PHOTOLITHOGRAPHY_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    PHOTOLITHOGRAPHY_CATEGORY, holder.id(), holder.value(), "5x4x5", 0xFF0277BD));
+                    PHOTOLITHOGRAPHY_CATEGORY, holder.id(), holder.value(), "7x7x11", 0xFF0277BD));
         }
 
         for (RecipeHolder<CryogenicRecipe> holder : manager.getAllRecipesFor(ERRecipes.CRYOGENIC_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    CRYOGENIC_CATEGORY, holder.id(), holder.value(), "5x5x5", 0xFF0288D1));
+                    CRYOGENIC_CATEGORY, holder.id(), holder.value(), "13x7x9", 0xFF0288D1));
         }
 
         for (RecipeHolder<BioreactorRecipe> holder : manager.getAllRecipesFor(ERRecipes.BIOREACTOR_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    BIOREACTOR_CATEGORY, holder.id(), holder.value(), "5x5x5", 0xFF1B5E20));
+                    BIOREACTOR_CATEGORY, holder.id(), holder.value(), "13x9x13", 0xFF1B5E20));
         }
 
         for (RecipeHolder<ParticleAcceleratorRecipe> holder : manager.getAllRecipesFor(ERRecipes.PARTICLE_ACCELERATOR_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    PARTICLE_ACCELERATOR_CATEGORY, holder.id(), holder.value(), "13x5x13", 0xFF283593));
+                    PARTICLE_ACCELERATOR_CATEGORY, holder.id(), holder.value(), "31x7x31", 0xFF283593));
         }
 
         for (RecipeHolder<ExoticForgeRecipe> holder : manager.getAllRecipesFor(ERRecipes.EXOTIC_FORGE_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    EXOTIC_FORGE_CATEGORY, holder.id(), holder.value(), "5x5x5", 0xFFBF360C));
+                    EXOTIC_FORGE_CATEGORY, holder.id(), holder.value(), "19x23x19", 0xFFBF360C));
         }
 
         for (RecipeHolder<QuantumStabilizerRecipe> holder : manager.getAllRecipesFor(ERRecipes.QUANTUM_STABILIZER_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    QUANTUM_STABILIZER_CATEGORY, holder.id(), holder.value(), "11x9x11", 0xFF4A148C));
+                    QUANTUM_STABILIZER_CATEGORY, holder.id(), holder.value(), "31x37x31", 0xFF4A148C));
         }
 
         for (RecipeHolder<ConvergenceRecipe> holder : manager.getAllRecipesFor(ERRecipes.CONVERGENCE_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    CONVERGENCE_CATEGORY, holder.id(), holder.value(), "5x5x5", 0xFF6B21A8));
+                    CONVERGENCE_CATEGORY, holder.id(), holder.value(), "11x9x11", 0xFF6B21A8));
         }
 
         for (RecipeHolder<PlasmaSynthesisRecipe> holder : manager.getAllRecipesFor(ERRecipes.PLASMA_SYNTHESIS_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    PLASMA_SYNTHESIS_CATEGORY, holder.id(), holder.value(), "5x5x5", 0xFF0369A1));
+                    PLASMA_SYNTHESIS_CATEGORY, holder.id(), holder.value(), "11x13x11", 0xFF0369A1));
         }
 
         for (RecipeHolder<EntropyReversalRecipe> holder : manager.getAllRecipesFor(ERRecipes.ENTROPY_REVERSAL_TYPE.get())) {
             registry.addRecipe(new MultiblockEmiRecipe(
-                    ENTROPY_REVERSAL_CATEGORY, holder.id(), holder.value(), "13x13x13", 0xFFCA8A04));
+                    ENTROPY_REVERSAL_CATEGORY, holder.id(), holder.value(), "65x49x65", 0xFFCA8A04));
         }
 
         for (RecipeHolder<BlastFurnaceRecipe> holder : manager.getAllRecipesFor(ERRecipes.BLAST_FURNACE_TYPE.get())) {
@@ -343,289 +343,34 @@ public final class EREmiPlugin implements EmiPlugin {
     }
 
     private static void registerMultiblockPreviews(EmiRegistry registry) {
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/blast_furnace"),
-                ERBlocks.BLAST_FURNACE_CONTROLLER.get(),
-                BlastFurnaceControllerBlockEntity.PATTERN,
-                Map.of('F', ERBlocks.FIREBRICK_CASING.get().defaultBlockState()),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.blast_furnace"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/distillation_tower"),
-                ERBlocks.DISTILLATION_TOWER_CONTROLLER.get(),
-                DistillationTowerBlockEntity.PATTERN,
-                Map.of('S', ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState()),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 2, 1), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 3, 1), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.distillation_tower"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/cleanroom"),
-                ERBlocks.CLEANROOM_CONTROLLER.get(),
-                CleanroomBlockEntity.PATTERN,
-                Map.of(
-                        'W', ERBlocks.CLEANROOM_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.cleanroom"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/convergence_chamber"),
-                ERBlocks.CONVERGENCE_CHAMBER_CONTROLLER.get(),
-                ConvergenceChamberBlockEntity.PATTERN,
-                Map.of(
-                        'A', ERBlocks.ARCANE_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.ARCANE_GLASS.get().defaultBlockState(),
-                        'K', ERBlocks.ARCANE_FOCUS_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.convergence_chamber"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/plasma_synthesizer"),
-                ERBlocks.PLASMA_SYNTHESIZER_CONTROLLER.get(),
-                PlasmaSynthesizerBlockEntity.PATTERN,
-                Map.of(
-                        'S', ERBlocks.SHIELDED_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
-                        'P', ERBlocks.PLASMA_CONTAINMENT_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.plasma_synthesizer"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/entropy_reverser"),
-                ERBlocks.ENTROPY_REVERSER_CONTROLLER.get(),
-                EntropyReverserBlockEntity.PATTERN,
-                Map.of(
-                        'E', ERBlocks.ENTROPIC_CASING.get().defaultBlockState(),
-                        'P', ERBlocks.DRACONIC_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.ENTROPIC_GLASS.get().defaultBlockState(),
-                        'K', ERBlocks.SINGULARITY_STABILIZER_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 0), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(7, 1, 0), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(8, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(6, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(8, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.entropy_reverser"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/fusion_chamber"),
-                ERBlocks.FUSION_CHAMBER_CONTROLLER.get(),
-                FusionChamberBlockEntity.PATTERN,
-                Map.of(
-                        'S', ERBlocks.SHIELDED_CASING.get().defaultBlockState(),
-                        'A', ERBlocks.ARCANE_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
-                        'F', ERBlocks.FUSION_MATRIX_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 8), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 8), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.fusion_chamber"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/extreme_assembler"),
-                ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get(),
-                ExtremeAssemblerBlockEntity.PATTERN,
-                Map.of(
-                        'S', ERBlocks.SHIELDED_CASING.get().defaultBlockState(),
-                        'W', ERBlocks.CLEANROOM_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.ARCANE_GLASS.get().defaultBlockState(),
-                        'X', ERBlocks.EXTREME_ASSEMBLY_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(1, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.extreme_assembler"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/petrochemical_complex"),
-                ERBlocks.PETROCHEMICAL_CONTROLLER.get(),
-                PetrochemicalComplexBlockEntity.PATTERN,
-                Map.of(
-                        'S', ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
-                        'K', ERBlocks.PETROCHEMICAL_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.petrochemical_complex"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/photolithography_unit"),
-                ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get(),
-                PhotolithographyUnitBlockEntity.PATTERN,
-                Map.of(
-                        'W', ERBlocks.CLEANROOM_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
-                        'L', ERBlocks.PHOTOLITHOGRAPHY_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 4), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 4), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.photolithography_unit"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/cryogenic_plant"),
-                ERBlocks.CRYOGENIC_CONTROLLER.get(),
-                CryogenicPlantBlockEntity.PATTERN,
-                Map.of(
-                        'W', ERBlocks.CERAMIC_COMPOSITE_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.CLEANROOM_GLASS.get().defaultBlockState(),
-                        'Q', ERBlocks.CRYOGENIC_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.cryogenic_plant"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/technomagic_bioreactor"),
-                ERBlocks.BIOREACTOR_CONTROLLER.get(),
-                BioreactorBlockEntity.PATTERN,
-                Map.of(
-                        'W', ERBlocks.ARCANE_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.ARCANE_GLASS.get().defaultBlockState(),
-                        'B', ERBlocks.BIOREACTOR_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.technomagic_bioreactor"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/particle_accelerator"),
-                ERBlocks.ACCELERATOR_CONTROLLER.get(),
-                ParticleAcceleratorBlockEntity.PATTERN,
-                Map.of(
-                        'W', ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
-                        'M', ERBlocks.ACCELERATOR_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(8, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 6), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(12, 1, 6), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(5, 1, 12), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(6, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(7, 1, 12), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.particle_accelerator"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/exotic_matter_forge"),
-                ERBlocks.EXOTIC_FORGE_CONTROLLER.get(),
-                ExoticForgeBlockEntity.PATTERN,
-                Map.of(
-                        'W', ERBlocks.SUPERCONDUCTING_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.SHIELDED_GLASS.get().defaultBlockState(),
-                        'X', ERBlocks.EXOTIC_FORGE_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(0, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(1, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 1), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 1), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(2, 1, 4), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.exotic_matter_forge"
-        )));
-
-        registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.of(
-                EntropicResearch.id("/multiblock/quantum_stabilizer"),
-                ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get(),
-                QuantumStabilizerBlockEntity.PATTERN,
-                Map.of(
-                        'W', ERBlocks.DRACONIC_CASING.get().defaultBlockState(),
-                        'G', ERBlocks.ENTROPIC_GLASS.get().defaultBlockState(),
-                        'Q', ERBlocks.QUANTUM_STABILIZER_CORE.get().defaultBlockState()
-                ),
-                Map.of(
-                        new BlockPos(3, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 0), ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(6, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(7, 1, 0), ERBlocks.FLUID_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(0, 1, 5), ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(10, 1, 5), ERBlocks.ITEM_OUTPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(4, 1, 10), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState(),
-                        new BlockPos(6, 1, 10), ERBlocks.ENERGY_INPUT_PORT.get().defaultBlockState()
-                ),
-                "emi.entropic_research.multiblock.note.quantum_stabilizer"
-        )));
+        // Source unique de vérité : chaque preview EMI 3D est générée directement depuis MultiblockBlueprints
+        Object[][] erMultiblocks = {
+                { ERBlocks.BLAST_FURNACE_CONTROLLER.get(), "blast_furnace" },
+                { ERBlocks.DISTILLATION_TOWER_CONTROLLER.get(), "distillation_tower" },
+                { ERBlocks.CLEANROOM_CONTROLLER.get(), "cleanroom" },
+                { ERBlocks.PETROCHEMICAL_CONTROLLER.get(), "petrochemical_complex" },
+                { ERBlocks.PHOTOLITHOGRAPHY_CONTROLLER.get(), "photolithography_unit" },
+                { ERBlocks.CONVERGENCE_CHAMBER_CONTROLLER.get(), "convergence_chamber" },
+                { ERBlocks.CRYOGENIC_CONTROLLER.get(), "cryogenic_plant" },
+                { ERBlocks.PLASMA_SYNTHESIZER_CONTROLLER.get(), "plasma_synthesizer" },
+                { ERBlocks.BIOREACTOR_CONTROLLER.get(), "technomagic_bioreactor" },
+                { ERBlocks.ACCELERATOR_CONTROLLER.get(), "particle_accelerator" },
+                { ERBlocks.EXOTIC_FORGE_CONTROLLER.get(), "exotic_matter_forge" },
+                { ERBlocks.FUSION_CHAMBER_CONTROLLER.get(), "fusion_chamber" },
+                { ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get(), "extreme_assembler" },
+                { ERBlocks.QUANTUM_STABILIZER_CONTROLLER.get(), "quantum_stabilizer" },
+                { ERBlocks.ENTROPY_REVERSER_CONTROLLER.get(), "entropy_reverser" }
+        };
+        for (Object[] entry : erMultiblocks) {
+            net.minecraft.world.level.block.Block ctrl = (net.minecraft.world.level.block.Block) entry[0];
+            String key = (String) entry[1];
+            com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprints.findByAnchor(ctrl).ifPresent(bp ->
+                    registry.addRecipe(new MultiblockStructureEmiRecipe(MultiblockPreviewSpec.fromBlueprint(
+                            EntropicResearch.id("/multiblock/" + key),
+                            bp,
+                            "emi.entropic_research.multiblock.note." + key
+                    )))
+            );
+        }
     }
 }

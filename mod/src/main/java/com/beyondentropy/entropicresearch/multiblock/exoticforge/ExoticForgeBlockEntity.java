@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,47 +48,116 @@ public final class ExoticForgeBlockEntity extends AbstractMultiblockProcessingBl
     public static final int DATA_TIER = 9;
     public static final int DATA_COUNT = 10;
 
-    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer(
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW"
-            )
-            .layer(
-                    "WWCWW",
-                    "W   W",
-                    "W X W",
-                    "W   W",
-                    "WWWWW"
-            )
-            .layer(
-                    "WGGGW",
-                    "G   G",
-                    "G X G",
-                    "G   G",
-                    "WGGGW"
-            )
-            .layer(
-                    "WGGGW",
-                    "G   G",
-                    "G X G",
-                    "G   G",
-                    "WGGGW"
-            )
-            .layer(
-                    "WWWWW",
-                    "WGGGW",
-                    "WGGGW",
-                    "WGGGW",
-                    "WWWWW"
-            )
+    /** Ancien pattern 5x5x5 conservé pour compatibilité des mondes existants. */
+    public static final MultiblockPattern LEGACY_PATTERN = MultiblockPattern.builder()
+            .layer("WWWWW", "WWWWW", "WWWWW", "WWWWW", "WWWWW")
+            .layer("WWCWW", "W   W", "W X W", "W   W", "WWWWW")
+            .layer("WGGGW", "G   G", "G X G", "G   G", "WGGGW")
+            .layer("WGGGW", "G   G", "G X G", "G   G", "WGGGW")
+            .layer("WWWWW", "WGGGW", "WGGGW", "WGGGW", "WWWWW")
             .whereTiered('W', ExoticForgeBlockEntity::isValidSolidWall, "Superconducting / Draconic / Entropic Casing or Port")
             .where('G', ExoticForgeBlockEntity::isValidWindowOrWall, "Shielded / Entropic Glass or Casing / Port")
             .where('X', state -> state.is(ERBlocks.EXOTIC_FORGE_CORE.get()), "Exotic Matter Forge Core")
             .where(' ', BlockState::isAir, "Air (Forge Chamber)")
             .build();
+
+    /**
+     * Creuset vertical sur portique ancré 19x23x19 (T8-T9 — Overhaul P1, zéro bloc flottant) :
+     * - Fondation lourde octogonale + 4 chaussées diagonales ancrées vers les 4 pieds de portique + parvis frontal
+     * - 4 grands bras porteurs en escalier 6-connectés montant jusqu'à la couronne sommitale (y=21..22)
+     * - Colonne axiale de confinement vitrée continue (y=1..22) enchâssant les 3 Exotic Forge Cores (y=9, 11, 13)
+     * - Creuset central étagé (y=7..14) et tête d'injection sommitale (y=19..22) rigidifiés par poutres radiales
+     */
+    public static final MultiblockPattern PATTERN = buildPattern();
+
+    private static MultiblockPattern buildPattern() {
+        MultiblockPattern.Builder b = MultiblockPattern.builder();
+
+        // 1. Fondation lourde octogonale + parvis technique avant (z=0..4) + bassin collecteur (y=1..2)
+        b.octagonFillXZ(9, 0, 9, 7, 3, 'D');
+        b.octagonOutline6XZ(9, 1, 9, 7, 3, 'W');
+        b.fill(5, 0, 0, 13, 0, 4, 'W');
+        b.fill(6, 1, 0, 12, 1, 0, 'W');
+
+        b.octagonFillXZ(9, 1, 9, 4, 2, 'W');
+        b.octagonFillXZ(9, 1, 9, 3, 1, 'A');
+        b.octagonOutline6XZ(9, 2, 9, 4, 2, 'W');
+
+        // 2. 4 grands bras porteurs massifs (diagonaux) ancrés au socle par des chaussées diagonales au sol (y=0)
+        int[][] corners = {{1, 1}, {17, 1}, {1, 17}, {17, 17}};
+        for (int[] c : corners) {
+            int cx = c[0], cz = c[1];
+            int sx = (cx < 9) ? 1 : -1;
+            int sz = (cz < 9) ? 1 : -1;
+            // Chaussée diagonale continue au sol reliant le pied de portique à l'octogone central
+            b.steppedLine(cx, 0, cz, 9, 0, 9, 'D');
+            b.steppedLine(cx + sx, 0, cz, 9, 0, 9, 'D');
+            b.steppedLine(cx, 0, cz + sz, 9, 0, 9, 'D');
+            // Pied lourd (3x3x2)
+            b.fill(cx - sx, 0, cz - sz, cx + sx, 1, cz + sz, 'D');
+            b.set(cx, 2, cz, 'W');
+            // Montant externe jusqu'au genou (y=12) atteignant le bord 0/18
+            b.steppedLine(cx, 2, cz, cx - sx, 12, cz - sz, 'W');
+            b.set(cx - sx, 12, cz - sz, 'A');
+            // Bras supérieur convergeant vers la couronne d'injection sommitale (y=21)
+            b.steppedLine(cx - sx, 12, cz - sz, 9 - sx * 3, 21, 9 - sz * 3, 'W');
+            // Contreforts vers la bague inférieure (y=8) et la bague supérieure (y=14) du creuset
+            b.steppedLine(cx, 6, cz, 9 - sx * 3, 8, 9 - sz * 3, 'G');
+            b.steppedLine(cx - sx, 12, cz - sz, 9 - sx * 3, 14, 9 - sz * 3, 'W');
+            b.anchor("arm", cx - sx, 12.5, cz - sz);
+        }
+
+        // 3. Creuset central structuré (y=7..14) relié radialement à la colonne axiale et aux 4 bras
+        b.octagonOutline6XZ(9, 7, 9, 4, 2, 'W');
+        b.octagonOutline6XZ(9, 7, 9, 3, 1, 'W');
+        b.octagonOutline6XZ(9, 8, 9, 4, 2, 'A');
+        b.octagonOutline6XZ(9, 14, 9, 4, 2, 'W');
+        // Poutres radiales de liaison à y=7 et y=14
+        b.fill(5, 7, 9, 13, 7, 9, 'W');
+        b.fill(9, 7, 5, 9, 7, 13, 'W');
+        b.fill(5, 14, 9, 13, 14, 9, 'G');
+        b.fill(9, 14, 5, 9, 14, 13, 'G');
+        // 4 nervures vitrées verticales encadrant la chambre ouverte du creuset
+        for (int y = 8; y <= 14; y++) {
+            b.set(9, y, 5, 'G'); b.set(9, y, 13, 'G');
+            b.set(5, y, 9, 'G'); b.set(13, y, 9, 'G');
+        }
+        b.anchor("center", 9.0, 11.0, 9.0);
+        b.anchor("crucible_bottom", 9.0, 6.5, 9.0);
+
+        // 4. Tête d'injection sommitale (y=19..22) entièrement connectée aux 4 bras et à la colonne axiale
+        b.octagonOutline6XZ(9, 21, 9, 4, 2, 'W');
+        b.fill(5, 21, 9, 13, 21, 9, 'W');
+        b.fill(9, 21, 5, 9, 21, 13, 'W');
+        b.octagonFillXZ(9, 22, 9, 3, 1, 'W');
+        b.octagonOutline6XZ(9, 19, 9, 2, 1, 'A');
+        b.fill(7, 19, 9, 11, 19, 9, 'A');
+        b.fill(9, 19, 7, 9, 19, 11, 'A');
+        // 4 montants reliant l'entonnoir (y=19) à la couronne (y=21)
+        b.pillar(9, 19, 21, 7, 'A'); b.pillar(9, 19, 21, 11, 'A');
+        b.pillar(7, 19, 21, 9, 'A'); b.pillar(11, 19, 21, 9, 'A');
+        b.anchor("injector_top", 9.0, 19.0, 9.0);
+
+        // 5. Colonne axiale continue de confinement (y=1..22) enchâssant les 3 Exotic Forge Cores (y=9, 11, 13)
+        b.set(9, 1, 9, 'A');
+        b.pillar(9, 2, 20, 9, 'G');
+        b.set(9, 9, 9, 'X');
+        b.set(9, 11, 9, 'X');
+        b.set(9, 13, 9, 'X');
+        b.set(9, 21, 9, 'W');
+        b.set(9, 22, 9, 'A');
+
+        // Réaffirme le contrôleur frontal (9, 1, 0)
+        b.controller(9, 1, 0);
+
+        return b
+                .whereTiered('W', ExoticForgeBlockEntity::isValidSolidWall, "Superconducting / Draconic / Entropic Casing or Port")
+                .where('G', ExoticForgeBlockEntity::isValidWindowOrWall, "Shielded / Entropic Glass or Casing / Port")
+                .where('D', ExoticForgeBlockEntity::isValidFoundationBlock, "Polished Deepslate / Obsidian / Superconducting Casing")
+                .where('A', ExoticForgeBlockEntity::isValidThermalAccent, "Gold Block / Copper Block / Draconic Casing")
+                .where('X', state -> state.is(ERBlocks.EXOTIC_FORGE_CORE.get()), "Exotic Matter Forge Core")
+                .build();
+    }
 
     private final ContainerData forgeData = new ContainerData() {
         @Override
@@ -149,6 +219,19 @@ public final class ExoticForgeBlockEntity extends AbstractMultiblockProcessingBl
                 || isValidSolidWall(state);
     }
 
+    public static boolean isValidFoundationBlock(BlockState state) {
+        return state.is(Blocks.POLISHED_DEEPSLATE)
+                || state.is(Blocks.OBSIDIAN)
+                || isValidSolidWall(state);
+    }
+
+    public static boolean isValidThermalAccent(BlockState state) {
+        return state.is(Blocks.GOLD_BLOCK)
+                || state.is(Blocks.COPPER_BLOCK)
+                || state.is(ERBlocks.DRACONIC_CASING.get())
+                || isValidSolidWall(state);
+    }
+
     @Override
     public String getMultiblockId() {
         return MULTIBLOCK_ID;
@@ -157,6 +240,11 @@ public final class ExoticForgeBlockEntity extends AbstractMultiblockProcessingBl
     @Override
     public MultiblockPattern getPattern() {
         return PATTERN;
+    }
+
+    @Override
+    protected MultiblockPattern getLegacyPattern() {
+        return LEGACY_PATTERN;
     }
 
     @Override

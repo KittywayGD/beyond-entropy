@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 public record MachineDiagnosis(List<Problem> problems) {
     /** Ordre de déclaration = ordre d'affichage. */
     public enum Cause {
-        TIER, CATALYST, FLUID;
+        TIER, CATALYST, FLUID, CHUNKS_UNLOADED;
 
         private String key(String suffix) {
             return "diagnosis.entropic_research." + name().toLowerCase(java.util.Locale.ROOT) + "." + suffix;
@@ -53,6 +53,11 @@ public record MachineDiagnosis(List<Problem> problems) {
     public static Problem fluid(FluidStack required) {
         return new Problem(Cause.FLUID, Component.translatable(
                 Cause.FLUID.key("detail"), required.getAmount(), required.getHoverName()));
+    }
+
+    public static Problem chunksUnloaded(int unloadedCount) {
+        return new Problem(Cause.CHUNKS_UNLOADED, Component.translatable(
+                Cause.CHUNKS_UNLOADED.key("detail"), unloadedCount));
     }
 
     /** Libellé court, à la place du statut dans les interfaces. */

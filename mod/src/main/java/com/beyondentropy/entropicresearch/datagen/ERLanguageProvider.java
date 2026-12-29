@@ -530,60 +530,60 @@ public final class ERLanguageProvider extends LanguageProvider {
                         : "Hollow air center. Item ports are optional and can replace any firebrick casing.");
         add("emi.entropic_research.multiblock.note.distillation_tower",
                 french
-                        ? "Colonne centrale creuse (Air). Les ports peuvent remplacer n'importe quel revêtement ; utilisez 2 Ports Fluide Sortie."
-                        : "Hollow center shaft (Air). Ports can replace any steel casing; use 2 Fluid Output Ports.");
+                        ? "Colonne fractionnée 5x9x5 à 3 plateaux et conduites latérales en cuivre. Utilisez 2 Ports Fluide Sortie."
+                        : "5x9x5 fractionating column with 3 trays and side copper reflux pipes. Use 2 Fluid Output Ports.");
         add("emi.entropic_research.multiblock.note.cleanroom",
                 french
-                        ? "Intérieur 3x2x3 d'air stérile. Les vitres peuvent être remplacées par des revêtements et les ports vont n'importe où sur la coque."
-                        : "Hollow 3x2x3 sterile air interior. Glass may be replaced by casings and ports can go anywhere on the shell.");
+                        ? "Laboratoire stérile horizontal 9x4x7 avec vestibule frontal, 2 postes internes et plafond HEPA. Accès direct au Contrôleur depuis l'extérieur."
+                        : "9x4x7 horizontal sterile lab with front airlock, 2 internal workstations, and HEPA filter ceiling. Direct exterior access to the Controller.");
         add("emi.entropic_research.multiblock.note.convergence_chamber",
                 french
-                        ? "Chambre 5x5x5 avec Noyau de focalisation flottant au centre (Y=3). Fusionne Tech T4 + Botania + Ars Nouveau + FE !"
-                        : "5x5x5 chamber with a floating Arcane Focus Core at center (Y=3). Merges T4 Tech + Botania + Ars Nouveau + FE!");
+                        ? "Sanctuaire ouvert 11x9x11 à 4 obélisques runiques et Focus en lévitation. Fusionne Tech T4 + Botania + Ars Nouveau + FE !"
+                        : "11x9x11 open sanctuary with 4 runic obelisks and floating Focus Core. Merges T4 Tech + Botania + Ars Nouveau + FE!");
         add("emi.entropic_research.multiblock.note.plasma_synthesizer",
                 french
-                        ? "Chambre blindée 5x5x5 avec Noyau de confinement plasma au centre (Y=3). Haute énergie (16k–786k FE/t) pour T6–T11 !"
-                        : "5x5x5 radiation-shielded chamber with Plasma Containment Core at center (Y=3). High-energy (16k–786k FE/t) for T6–T11!");
+                        ? "Confinement électromagnétique vertical 11x13x11 à 2 bobines solénoïdes opposées. Haute énergie (16k–786k FE/t) pour T6–T11 !"
+                        : "11x13x11 vertical electromagnetic confinement with 2 opposed solenoid coils. High-energy (16k–786k FE/t) for T6–T11!");
         add("emi.entropic_research.multiblock.note.entropy_reverser",
                 french
-                        ? "Mégastructure cathédrale 13x13x13 (T12) : 4 pylônes internes (Draconique/Entropique), Noyau stabilisateur au piédestal et trou noir 3D colossal !"
-                        : "13x13x13 cathedral megastructure (T12): 4 internal pylons (Draconic/Entropic), pedestal Stabilizer Core, and colossal 3D animated singularity!");
+                        ? "Monument cosmique 65x49x65 (T12) à 4 satellites autonomes, bras de confinement et singularité centrale colossale (validation sparse, ~980 blocs) !"
+                        : "65x49x65 cosmic monument (T12) with 4 autonomous satellites, containment arms, and colossal central singularity (sparse validation, ~980 blocks)!");
         add("emi.entropic_research.multiblock.note.fusion_chamber",
                 french
-                        ? "Cathédrale de fusion 9x9x9 (T9) à 4 arches d'injection automatisant Draconic Fusion : Pattern Provider AE2 sur le Contrôleur (18 entrées) + Ports FE !"
-                        : "9x9x9 Fusion Cathedral (T9) with 4 injector arches automating Draconic Fusion: attach an AE2 Pattern Provider to the Controller (18 inputs) + Energy Ports!");
+                        ? "Cathédrale technomagique 21x27x33 (T9) à nef gothique et 8 injecteurs de fusion automatisant Draconic Fusion : Pattern Provider AE2 sur le Contrôleur !"
+                        : "21x27x33 technomagic Fusion Cathedral (T9) with Gothic nave and 8 wall injectors automating Draconic Fusion: attach an AE2 Pattern Provider to the Controller!");
         add("emi.entropic_research.multiblock.note.extreme_assembler",
                 french
-                        ? "Multiblock 5x5x5 (T10) automatisant toutes les tables Re:Avaritia (3x3 à 9x9) : collez un Pattern Provider AE2 sur le Contrôleur (36 entrées + auto-retour) !"
-                        : "5x5x5 multiblock (T10) automating all Re:Avaritia tables (3x3 to 9x9): attach an AE2 Pattern Provider directly to the Controller (36 inputs + auto-return)!");
+                        ? "Plateforme extradimensionnelle 31x19x31 (T10) à hypercube 4D suspendu automatisant toutes les tables Re:Avaritia (3x3 à 9x9) via AE2 !"
+                        : "31x19x31 extradimensional platform (T10) with suspended 4D hypercube automating all Re:Avaritia tables (3x3 to 9x9) via AE2!");
         add("emi.entropic_research.multiblock.note.petrochemical_complex",
                 french
-                        ? "Complexe 5x5x5 (T3–T5) avec 3 Colonnes de craquage au centre, 2 Fluides E/S et 1 slot Catalyseur non consommé. Évolutif T3 → T5 Céramique !"
-                        : "5x5x5 complex (T3–T5) with 3 central Cracking Cores, 2 Fluid In/Out and 1 reusable Catalyst slot. Upgradable T3 -> T5 Ceramic!");
+                        ? "Raffinerie asymétrique 11x7x7 (T3–T5) en 3 modules reliés par conduites cuivre, 3 Colonnes catalytiques et slot Catalyseur non consommé."
+                        : "11x7x7 asymmetric refinery (T3–T5) with 3 pipe-linked modules, 3 Catalytic Cores, and a reusable Catalyst slot.");
         add("emi.entropic_research.multiblock.note.photolithography_unit",
                 french
-                        ? "Enceinte optique 5x4x5 (T4–T10) avec Optique laser au centre et slot Photomasque non consommé. Évolutive T5 → T7 Blindé → T11 Entropique !"
-                        : "5x4x5 optical chamber (T4–T10) with central Laser Optics and reusable Photomask slot. Upgradable T5 -> T7 Shielded -> T11 Entropic!");
+                        ? "Chaîne optique EUV allongée 7x7x11 (T4–T10) : source arrière, pont optique à lentilles et chambre wafer. Évolutive T5 → T7 → T11 !"
+                        : "7x7x11 elongated EUV optical chain (T4–T10): rear laser source, overhead lens bridge, and wafer chamber. Upgradable T5 -> T7 -> T11!");
         add("emi.entropic_research.multiblock.note.cryogenic_plant",
                 french
-                        ? "Centrale cryogénique 5x5x5 (T5–T8) avec 3 Colonnes cryogéniques au centre. Recondense l'Azote gazeux en boucle fermée et liquéfie l'Hélium !"
-                        : "5x5x5 cryogenic plant (T5–T8) with 3 central Liquefaction Cores. Recondenses Nitrogen Gas in a closed loop and liquefies Helium!");
+                        ? "Centrale cryogénique 13x7x9 (T5–T8) à 2 cuves cylindriques jumelles, échangeur central et compresseurs arrière. Boucle fermée N2/He !"
+                        : "13x7x9 cryogenic plant (T5–T8) with twin cylindrical tanks, central heat exchanger, and rear compressors. Closed-loop N2/He!");
         add("emi.entropic_research.multiblock.note.technomagic_bioreactor",
                 french
-                        ? "Bioréacteur 5x5x5 (T6–T7) avec 3 Colonnes de culture au centre et slot Matrice génétique non consommé. Synergie Botania x Ars x Abeilles !"
-                        : "5x5x5 bioreactor (T6–T7) with 3 central Culture Columns and reusable Genetic Matrix slot. Botania x Ars x Productive Bees synergy!");
+                        ? "Dôme biologique octogonal 13x9x13 (T6–T7) avec 4 chambres de culture périphériques, colonne centrale et slot Matrice génétique non consommé."
+                        : "13x9x13 octagonal living dome (T6–T7) with 4 peripheral culture pods, central column, and reusable Genetic Matrix slot.");
         add("emi.entropic_research.multiblock.note.particle_accelerator",
                 french
-                        ? "Anneau synchrotron 13x5x13 (T7–T8) avec cour centrale 5x5 libre, tunnel vitré et 4 Noyaux magnétiques aux angles. Double refroidissement He/N2 !"
-                        : "13x5x13 synchrotron ring (T7–T8) with open 5x5 central courtyard, glass beam tunnel, and 4 Dipole Magnet Cores. Dual He/N2 cooling!");
+                        ? "Synchrotron 31x7x31 (T7–T8) à grande cour centrale libre, 8 stations magnétiques, injecteur linéaire et laboratoire de collision. Double refroidissement He/N2 !"
+                        : "31x7x31 synchrotron (T7–T8) with open central courtyard, 8 magnet stations, linear injector, and collision chamber. Dual He/N2 cooling!");
         add("emi.entropic_research.multiblock.note.exotic_matter_forge",
                 french
-                        ? "Forge haute énergie 5x5x5 (T8–T9) à 3 Noyaux exotiques centraux. Allume le Plasma de quarks, forge l'Alliage exotique et évolue en Grade T9 Draconique !"
-                        : "5x5x5 high-energy forge (T8–T9) with 3 central Exotic Cores. Ignites Quark Plasma, forges Exotic Alloy, and upgrades to Tier T9 Draconic!");
+                        ? "Creuset vertical suspendu 19x23x19 (T8–T9) à 4 bras porteurs géants et injecteur sommital. Allume le Plasma de quarks et évolue T7 → T9 → T11 !"
+                        : "19x23x19 suspended vertical crucible (T8–T9) with 4 giant gantry arms and overhead injector. Ignites Quark Plasma and upgrades T7 -> T9 -> T11!");
         add("emi.entropic_research.multiblock.note.quantum_stabilizer",
                 french
-                        ? "Observatoire quantique 11x9x11 (T10–T11) à 3 Noyaux quantiques suspendus et slot Ancrage spatio-temporel non consommé. Évolue de T9 à T11 Entropique !"
-                        : "11x9x11 Quantum Observatory (T10–T11) with 3 suspended Quantum Cores and reusable Spacetime Anchor slot. Upgrades from T9 Draconic to T11 Entropic!");
+                        ? "Observatoire temporel 31x37x31 (T10–T11) à flèche axiale et grande cage armillaire sommitale. Évolue de T9 Draconique à T11 Entropique !"
+                        : "31x37x31 temporal observatory (T10–T11) with vertical spire and great armillary cage. Upgrades from T9 Draconic to T11 Entropic!");
         add("emi.entropic_research.multiblock.note.mek_dynamic_tank",
                 french
                         ? "Mekanism — Modèle 3x3x3 (extensible jusqu'à 18x18x18). Arêtes en Dynamic Tank, faces en verre/valves, intérieur vide."
@@ -777,6 +777,9 @@ public final class ERLanguageProvider extends LanguageProvider {
         add("diagnosis.entropic_research.fluid.short", french ? "Fluide ?" : "Fluid?");
         add("diagnosis.entropic_research.fluid.detail",
                 french ? "Fluide requis : %s mB de %s" : "Fluid required: %s mB of %s");
+        add("diagnosis.entropic_research.chunks_unloaded.short", french ? "Chunks ?" : "Chunks?");
+        add("diagnosis.entropic_research.chunks_unloaded.detail",
+                french ? "En pause : %s chunk(s) de la structure non chargé(s)" : "Paused: %s structure chunk(s) unloaded");
         add("tooltip.entropic_research.energy", french ? "Énergie : %s / %s FE" : "Energy: %s / %s FE");
         add("tooltip.entropic_research.energy_pct", french ? "Charge ports FE : %s%%" : "Energy Port Charge: %s%%");
         add("tooltip.entropic_research.target_filter",
@@ -876,6 +879,10 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "%s emplacement(s) bloqué(s) par des obstacles (particules rouges)." : "%s position(s) obstructed by blocks (flame particles).");
         add("message.entropic_research.builder_obstructed_at",
                 french ? "%s obstacle(s) à dégager (premier en [%s, %s, %s])." : "%s obstruction(s) to clear (first at [%s, %s, %s]).");
+        add("message.entropic_research.builder_footprint",
+                french ? "Emprise : %sx%sx%s (%s blocs requis au total)." : "Footprint: %sx%sx%s (%s total blocks required).");
+        add("message.entropic_research.builder_unloaded_chunks",
+                french ? "%s position(s) dans des chunks non chargés (rapprochez-vous ou chargez la zone)." : "%s position(s) in unloaded chunks (move closer or load the area).");
         add("message.entropic_research.builder_omnisequence_builtin",
                 french ? "Les contrôleurs OmniSequence intègrent déjà Projection + Auto-Build dans leur interface !" : "OmniSequence controllers already have built-in Projection + Auto-Build in their GUI!");
         add("message.entropic_research.skyblock.welcome",

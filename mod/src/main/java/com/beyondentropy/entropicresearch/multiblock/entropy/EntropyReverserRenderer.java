@@ -6,6 +6,7 @@ import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import java.util.List;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -18,6 +19,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -64,10 +66,11 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
         }
         boolean lightweight = ERConfig.lightweightRenderMode();
 
-        Direction back = be.getBlockState().getValue(AbstractMachineBlock.FACING).getOpposite();
-        float cx = 0.5f + back.getStepX() * 6.0f;
-        float cy = 5.5f;
-        float cz = 0.5f + back.getStepZ() * 6.0f;
+        Direction facing = be.getBlockState().getValue(AbstractMachineBlock.FACING);
+        Vec3 center = be.getPattern().resolvePrimaryCenterOffset(facing);
+        float cx = (float) center.x;
+        float cy = (float) center.y;
+        float cz = (float) center.z;
 
         float time = (be.getLevel().getGameTime() % 24000L) + partialTick;
         float spin = be.getInterpolatedSpin(partialTick);
@@ -86,23 +89,23 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
         coreDeploy = 1.0f - (1.0f - coreDeploy) * (1.0f - coreDeploy) * (1.0f - coreDeploy);
         float ringDeploy = booting ? Mth.clamp((boot - 0.20f) / 0.75f, 0.0f, 1.0f) : 1.0f;
 
-        // 1. Trou noir central colossal (sphère géodésique en shader endPortal : cosmos étoilé en parallaxe !)
-        float coreRadius = (0.86f + 0.38f * intensity + 0.05f * pulse) * coreDeploy;
+        // 1. Trou noir central cosmique (sphère géodésique en shader endPortal à l'échelle 65x49x65 !)
+        float coreRadius = (2.65f + 1.15f * intensity + 0.14f * pulse) * coreDeploy;
         if (coreRadius > 0.04f) {
             renderPortalSphere(poseStack, bufferSource.getBuffer(RenderType.endPortal()), coreRadius,
                     lightweight ? 7 : 14, lightweight ? 12 : 24);
         }
 
-        // 2. Effets additifs lumineux (onde de boot, sphère de photons, disque d'accrétion, 3 anneaux, 8 faisceaux)
+        // 2. Effets additifs lumineux (onde de boot, sphère de photons, disque d'accrétion, 3 anneaux, faisceaux satellites)
         VertexConsumer glow = bufferSource.getBuffer(RenderType.lightning());
 
         if (booting) {
-            // Vague d'initialisation dorée/violette balayant les 13 étages de la cathédrale du sol au dôme
-            float scanY = Mth.lerp(boot, -5.2f, 6.2f);
+            // Vague d'initialisation dorée/violette balayant le monument 65x49x65 du socle au zénith
+            float scanY = Mth.lerp(boot, -23.0f, 23.0f);
             float scanFade = Mth.sin(boot * (float) Math.PI);
             poseStack.pushPose();
             poseStack.translate(0.0f, scanY, 0.0f);
-            renderAccretionBand(poseStack, glow, 4.6f, 5.8f, 48, time, 0.04f,
+            renderAccretionBand(poseStack, glow, 13.0f, 16.5f, 48, time, 0.04f,
                     1.00f, 0.86f, 0.32f, 0.65f * scanFade,
                     0.74f, 0.34f, 1.00f, 0.25f * scanFade);
             poseStack.popPose();
@@ -116,40 +119,40 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
             renderGlowSphere(poseStack, glow, coreRadius * 1.18f,
                     lightweight ? 6 : 12, lightweight ? 10 : 20, photonR, photonG, photonB, 0.36f + 0.28f * intensity);
             if (!lightweight) {
-                renderGlowSphere(poseStack, glow, coreRadius * 1.50f, 10, 18, 1.00f, 0.78f, 0.20f, 0.14f + 0.18f * intensity);
+                renderGlowSphere(poseStack, glow, coreRadius * 1.48f, 10, 18, 1.00f, 0.78f, 0.20f, 0.14f + 0.18f * intensity);
             }
 
-            // 2b. Disque d'accrétion incliné à 3 bandes de plasma géantes
+            // 2b. Disque d'accrétion incliné à 3 bandes de plasma cosmiques
             poseStack.pushPose();
             poseStack.mulPose(Axis.XP.rotationDegrees(20.0f));
             poseStack.mulPose(Axis.ZP.rotationDegrees(-12.0f));
-            poseStack.mulPose(Axis.YP.rotationDegrees(spin * 1.45f));
-            int bandSegs = lightweight ? 20 : 44;
+            poseStack.mulPose(Axis.YP.rotationDegrees(spin * 1.35f));
+            int bandSegs = lightweight ? 24 : 48;
             renderAccretionBand(poseStack, glow, coreRadius * 1.24f, coreRadius * 2.05f, bandSegs, time, 0.06f,
                     1.00f, 0.94f, 0.62f, (0.50f + 0.30f * intensity) * coreDeploy,
                     0.98f, 0.60f, 0.14f, (0.32f + 0.28f * intensity) * coreDeploy);
             if (!lightweight) {
-                renderAccretionBand(poseStack, glow, coreRadius * 1.95f, coreRadius * 2.80f, bandSegs, -time * 1.2f, 0.10f,
+                renderAccretionBand(poseStack, glow, coreRadius * 1.95f, coreRadius * 2.85f, bandSegs, -time * 1.2f, 0.10f,
                         0.86f, 0.30f, 0.96f, (0.28f + 0.26f * intensity) * coreDeploy,
                         0.48f, 0.18f, 0.90f, (0.12f + 0.16f * intensity) * coreDeploy);
-                renderAccretionBand(poseStack, glow, coreRadius * 2.65f, coreRadius * 3.55f, bandSegs, time * 0.7f, 0.08f,
+                renderAccretionBand(poseStack, glow, coreRadius * 2.75f, coreRadius * 3.65f, bandSegs, time * 0.7f, 0.08f,
                         0.28f, 0.80f, 0.98f, (0.12f + 0.16f * intensity) * coreDeploy,
                         0.28f, 0.80f, 0.98f, 0.0f);
             }
             poseStack.popPose();
         }
 
-        // 2c. 3 Anneaux gyroscopiques 3D colossaux imbriqués avec nœuds cardinaux
+        // 2c. 3 Anneaux gyroscopiques 3D colossaux (rayons 7.2 -> 12.2)
         if (ringDeploy > 0.02f) {
-            renderGyroRing(poseStack, glow, 2.38f * ringDeploy, 0.082f, lightweight ? 18 : 40,
-                    34.0f, 0.0f, 22.0f, spin * 1.35f,
+            renderGyroRing(poseStack, glow, 7.2f * ringDeploy, 0.18f, lightweight ? 24 : 48,
+                    34.0f, 0.0f, 22.0f, spin * 1.25f,
                     1.00f, 0.82f, 0.22f, (0.58f + 0.28f * intensity) * ringDeploy);
             if (!lightweight) {
-                renderGyroRing(poseStack, glow, 3.16f * ringDeploy, 0.095f, 44,
-                        -42.0f, 26.0f, 54.0f, -spin * 0.95f,
+                renderGyroRing(poseStack, glow, 9.6f * ringDeploy, 0.20f, 52,
+                        -42.0f, 26.0f, 54.0f, -spin * 0.88f,
                         0.78f, 0.44f, 1.00f, (0.48f + 0.30f * intensity) * ringDeploy);
-                renderGyroRing(poseStack, glow, 3.94f * ringDeploy, 0.108f, 48,
-                        18.0f, -28.0f, -26.0f, spin * 0.62f,
+                renderGyroRing(poseStack, glow, 12.2f * ringDeploy, 0.22f, 56,
+                        18.0f, -28.0f, -26.0f, spin * 0.56f,
                         Mth.lerp(intensity, 0.34f, 1.00f),
                         Mth.lerp(intensity, 0.84f, 0.86f),
                         Mth.lerp(intensity, 0.98f, 0.38f),
@@ -157,52 +160,55 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
             }
         }
 
-        // 2d. 8 faisceaux de confinement depuis les 4 pylônes internes (s'allument un par un pendant le boot !)
-        float beamThick = 0.045f + 0.075f * intensity + 0.010f * pulse;
+        // 2d. 8 faisceaux de confinement depuis les bras des 4 satellites (ancres "satellite" orientées !)
+        float beamThick = 0.14f + 0.22f * intensity + 0.025f * pulse;
         float beamAlpha = 0.26f + 0.58f * intensity;
-        for (int i = 0; i < PYLON_OFFSETS.length; i++) {
-            float beamActivation = booting ? Mth.clamp((boot - (0.08f + i * 0.075f)) / 0.18f, 0.0f, 1.0f) : 1.0f;
+        List<Vec3> satAnchors = be.getPattern().resolveAnchorOffsets("satellite", facing);
+        for (int i = 0; i < satAnchors.size(); i++) {
+            float beamActivation = booting ? Mth.clamp((boot - (0.06f + i * 0.07f)) / 0.18f, 0.0f, 1.0f) : 1.0f;
             if (beamActivation <= 0.01f) continue;
-            float[] p = PYLON_OFFSETS[i];
-            boolean upper = i >= 4;
+            Vec3 rel = satAnchors.get(i).subtract(center);
+            boolean upper = (i % 2 == 1);
             float br = upper ? 0.78f : 1.00f;
             float bg = upper ? 0.40f : 0.76f;
             float bb = upper ? 1.00f : 0.24f;
-            float tx = Mth.lerp(beamActivation, p[0], 0.0f);
-            float ty = Mth.lerp(beamActivation, p[1], 0.0f);
-            float tz = Mth.lerp(beamActivation, p[2], 0.0f);
-            renderEnergyBeam(poseStack, glow, p[0], p[1], p[2], tx, ty, tz, beamThick, br, bg, bb, beamAlpha * beamActivation);
-            renderEnergyBeam(poseStack, glow, p[0], p[1], p[2], tx, ty, tz, beamThick * 0.42f, 1.0f, 0.97f, 0.85f, beamAlpha * beamActivation);
+            float tx = Mth.lerp(beamActivation, (float) rel.x, 0.0f);
+            float ty = Mth.lerp(beamActivation, (float) rel.y, 0.0f);
+            float tz = Mth.lerp(beamActivation, (float) rel.z, 0.0f);
+            renderEnergyBeam(poseStack, glow, (float) rel.x, (float) rel.y, (float) rel.z, tx, ty, tz, beamThick, br, bg, bb, beamAlpha * beamActivation);
+            renderEnergyBeam(poseStack, glow, (float) rel.x, (float) rel.y, (float) rel.z, tx, ty, tz, beamThick * 0.42f, 1.0f, 0.97f, 0.85f, beamAlpha * beamActivation);
         }
 
-        // 2e. Rayon vertical du piédestal central (Singularity Stabilizer Core en Y-4.5 -> centre)
+        // 2e. Rayon vertical du piédestal central (Singularity Stabilizer Core -> centre)
         float pedestalAct = booting ? Mth.clamp(boot / 0.35f, 0.0f, 1.0f) : 1.0f;
+        List<Vec3> pedestals = be.getPattern().resolveAnchorOffsets("pedestal", facing);
+        float pedY = pedestals.isEmpty() ? -20.0f : (float) (pedestals.getFirst().y - center.y);
         if (pedestalAct > 0.01f) {
-            float coreBeamThick = 0.095f + 0.130f * intensity;
-            float topY = Mth.lerp(pedestalAct, -4.5f, 0.0f);
-            renderEnergyBeam(poseStack, glow, 0.0f, -4.5f, 0.0f, 0.0f, topY, 0.0f, coreBeamThick, 1.00f, 0.84f, 0.26f, (0.38f + 0.50f * intensity) * pedestalAct);
-            renderEnergyBeam(poseStack, glow, 0.0f, -4.5f, 0.0f, 0.0f, topY, 0.0f, coreBeamThick * 0.45f, 1.00f, 0.98f, 0.92f, (0.48f + 0.50f * intensity) * pedestalAct);
+            float coreBeamThick = 0.22f + 0.30f * intensity;
+            float topY = Mth.lerp(pedestalAct, pedY, 0.0f);
+            renderEnergyBeam(poseStack, glow, 0.0f, pedY, 0.0f, 0.0f, topY, 0.0f, coreBeamThick, 1.00f, 0.84f, 0.26f, (0.38f + 0.50f * intensity) * pedestalAct);
+            renderEnergyBeam(poseStack, glow, 0.0f, pedY, 0.0f, 0.0f, topY, 0.0f, coreBeamThick * 0.45f, 1.00f, 0.98f, 0.92f, (0.48f + 0.50f * intensity) * pedestalAct);
         }
 
-        // 2f. Jet polaire céleste en fin de cycle (perce le dôme vitré 13x13x13 vers le ciel !)
-        if (!booting && intensity > 0.52f) {
-            float jetStrength = Mth.clamp((intensity - 0.52f) / 0.48f, 0.0f, 1.0f);
-            float jetHeight = 5.5f + jetStrength * 14.5f;
-            float jetRadius = 0.18f + 0.28f * jetStrength;
+        // 2f. Jet polaire céleste traversant la couronne zénithale vers le ciel !
+        if (!booting && intensity > 0.45f) {
+            float jetStrength = Mth.clamp((intensity - 0.45f) / 0.55f, 0.0f, 1.0f);
+            float jetHeight = 24.0f + jetStrength * 32.0f;
+            float jetRadius = 0.45f + 0.65f * jetStrength;
             renderEnergyBeam(poseStack, glow, 0.0f, 0.0f, 0.0f, 0.0f, jetHeight, 0.0f, jetRadius, 0.82f, 0.48f, 1.00f, 0.44f * jetStrength);
             renderEnergyBeam(poseStack, glow, 0.0f, 0.0f, 0.0f, 0.0f, jetHeight, 0.0f, jetRadius * 0.45f, 1.00f, 0.96f, 0.78f, 0.72f * jetStrength);
         }
 
-        // 2g. Onde de choc lumineuse colossale au verrouillage final & à chaque complétion d'inversion
+        // 2g. Onde de choc cosmique au verrouillage final & à chaque inversion d'entropie
         if (be.isBurstActive()) {
             float burst = be.getInterpolatedBurstProgress(partialTick);
             float fade = (1.0f - burst) * (1.0f - burst);
-            float shockR = 1.05f + burst * 5.6f;
-            renderGlowSphere(poseStack, glow, shockR, 14, 24, 1.00f, 0.92f, 0.58f, 0.60f * fade);
+            float shockR = 3.2f + burst * 18.0f;
+            renderGlowSphere(poseStack, glow, shockR, 14, 24, 1.00f, 0.92f, 0.58f, 0.58f * fade);
             poseStack.pushPose();
             poseStack.mulPose(Axis.XP.rotationDegrees(15.0f));
-            renderAccretionBand(poseStack, glow, shockR * 0.82f, shockR * 1.18f, 44, time, 0.0f,
-                    1.00f, 0.96f, 0.78f, 0.78f * fade,
+            renderAccretionBand(poseStack, glow, shockR * 0.82f, shockR * 1.18f, 48, time, 0.0f,
+                    1.00f, 0.96f, 0.78f, 0.75f * fade,
                     0.78f, 0.36f, 1.00f, 0.0f);
             poseStack.popPose();
         }
@@ -217,26 +223,26 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
             }
         }
         if (!booting && presentCount > 0) {
-            float orbitRadius = working ? Mth.lerp(progressRatio, 3.45f, 1.35f) : 3.45f;
+            float orbitRadius = working ? Mth.lerp(progressRatio, 9.5f, 3.8f) : 9.5f;
             int idx = 0;
             for (int i = 0; i < 4; i++) {
                 ItemStack stack = be.getClientOrbitItem(i);
                 if (stack.isEmpty()) continue;
-                float angleRad = (float) Math.toRadians(spin * 1.15f + (360.0f * idx) / presentCount);
+                float angleRad = (float) Math.toRadians(spin * 1.05f + (360.0f * idx) / presentCount);
                 float ix = Mth.cos(angleRad) * orbitRadius;
                 float iz = Mth.sin(angleRad) * orbitRadius;
-                float iy = Mth.sin(time * 0.09f + idx * 1.57f) * 0.52f + Mth.cos(angleRad) * 0.48f;
+                float iy = Mth.sin(time * 0.09f + idx * 1.57f) * 1.4f + Mth.cos(angleRad) * 1.2f;
 
                 if (working) {
                     renderEnergyBeam(poseStack, glow, ix, iy, iz, 0.0f, 0.0f, 0.0f,
-                            0.036f + 0.034f * intensity, 1.00f, 0.88f, 0.42f, 0.38f + 0.42f * intensity);
+                            0.09f + 0.08f * intensity, 1.00f, 0.88f, 0.42f, 0.38f + 0.42f * intensity);
                 }
 
                 poseStack.pushPose();
                 poseStack.translate(ix, iy, iz);
                 poseStack.mulPose(Axis.YP.rotationDegrees(-spin * 2.2f + idx * 90.0f));
                 poseStack.mulPose(Axis.XP.rotationDegrees(Mth.sin(time * 0.07f + idx) * 14.0f));
-                float scale = working ? Mth.lerp(progressRatio, 0.86f, 0.56f) : 0.86f;
+                float scale = working ? Mth.lerp(progressRatio, 2.2f, 1.3f) : 2.2f;
                 poseStack.scale(scale, scale, scale);
                 itemRenderer.renderStatic(
                         stack,
@@ -495,10 +501,10 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
 
     @Override
     public AABB getRenderBoundingBox(EntropyReverserBlockEntity be) {
-        double cx = be.getSingularityWorldX();
-        double cy = be.getSingularityWorldY();
-        double cz = be.getSingularityWorldZ();
-        return new AABB(cx - 9.0, cy - 7.0, cz - 9.0, cx + 9.0, cy + 22.0, cz + 9.0);
+        Direction facing = be.getBlockState().hasProperty(AbstractMachineBlock.FACING)
+                ? be.getBlockState().getValue(AbstractMachineBlock.FACING)
+                : Direction.SOUTH;
+        return be.getPattern().computeRenderBounds(be.getBlockPos(), facing, 14.0);
     }
 
     @Override

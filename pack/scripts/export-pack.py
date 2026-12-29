@@ -101,17 +101,31 @@ CURSEFORGE_PROJECT_IDS: dict[str, int] = {
     "ftb-ultimine-forge": 386134,
     "ftb-ultimine-neoforge": 386134,
     "ftb-xmod-compat": 889915,
+    "fusion-connected-textures": 854949,
     "inventory-tweaks-refoxed": 976858,
     "ldlib": 626676,
     "ldlib2": 626676,
     "lionfish-api": 1001614,
+    "papyrus-config-lib": 438332,
     "patchouli": 306770,
     "pipez": 443900,
     "prickle": 1023259,
+    "rechiseled": 558998,
     "rustopt": 1910385,
     "sophisticated-core": 618298,
     "supermartijn642s-config-lib": 438332,
     "supermartijn642s-core-lib": 454372,
+}
+
+# Versions Modrinth / CurseForge épinglées pour éviter des renommages cassants
+# (ex. SuperMartijn642's Config Lib -> Papyrus 1.0+ change le modId en 'papyrus' et casse Trash Cans / Rechiseled)
+PINNED_MODRINTH_VERSIONS: dict[str, str] = {
+    "LN9BxssP": "qKL9jM75",
+    "papyrus-config-lib": "qKL9jM75",
+    "supermartijn642s-config-lib": "qKL9jM75",
+}
+PINNED_CURSEFORGE_FILES: dict[int, int] = {
+    438332: 5546996,
 }
 
 # Dépendances requises des 16 mods CurseForge-only (FTB, Cataclysm, Botania Revived, Powah).
@@ -326,7 +340,11 @@ def resolve_modrinth_recursive(
             return True
         visited.update({canonical_id, slug, project_id_or_slug})
 
-        versions = api_get(f"/project/{canonical_id}/version?loaders={loaders_q}&game_versions={versions_q}")
+        pinned_vid = PINNED_MODRINTH_VERSIONS.get(canonical_id) or PINNED_MODRINTH_VERSIONS.get(slug)
+        if pinned_vid:
+            versions = [api_get(f"/version/{urllib.parse.quote(pinned_vid)}")]
+        else:
+            versions = api_get(f"/project/{canonical_id}/version?loaders={loaders_q}&game_versions={versions_q}")
     except urllib.error.HTTPError as e:
         failed.append((project_id_or_slug, f"HTTP {e.code}"))
         return False
@@ -838,7 +856,11 @@ def resolve_curseforge_official(
                     f"/mods/{pid}/files?gameVersion={urllib.parse.quote(mc_version)}&pageSize=50",
                     api_key,
                 ).get("data", [])
-            best = pick_best_cf_file(files, mc_version, preferred_filename=preferred_filename, is_official_api=True)
+            pinned_fid = PINNED_CURSEFORGE_FILES.get(int(pid))
+            if pinned_fid:
+                best = cf_api_get(f"/mods/{pid}/files/{pinned_fid}", api_key).get("data")
+            else:
+                best = pick_best_cf_file(files, mc_version, preferred_filename=preferred_filename, is_official_api=True)
             if not best:
                 unresolved.append({"slug": mod_data.get("slug", fallback_slug), "projectID": pid, "reason": f"No {mc_version}/NeoForge file"})
                 return

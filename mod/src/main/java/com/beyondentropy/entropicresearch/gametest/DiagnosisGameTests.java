@@ -83,9 +83,9 @@ public final class DiagnosisGameTests {
     }
 
     /** Bout en bout : structure réelle, tick serveur, données de synchronisation et Jade. */
-    @GameTest(template = TEMPLATE, timeoutTicks = 600)
+    @GameTest(template = "empty_15x15x15", timeoutTicks = 600)
     public static void formedComplexPublishesItsDiagnosis(GameTestHelper helper) {
-        BlockPos controller = new BlockPos(4, 2, 2);
+        BlockPos controller = new BlockPos(7, 2, 4);
         helper.setBlock(controller, ERBlocks.PETROCHEMICAL_CONTROLLER.get().defaultBlockState()
                 .setValue(AbstractMachineBlock.FACING, Direction.NORTH));
         PetrochemicalComplexBlockEntity complex = helper.getBlockEntity(controller);
@@ -120,22 +120,22 @@ public final class DiagnosisGameTests {
     private static void build(GameTestHelper helper, BlockPos controller, MultiblockPattern pattern) {
         Direction back = Direction.SOUTH;
         Direction right = Direction.WEST;
-        for (int y = 0; y < pattern.height(); y++) {
-            for (int z = 0; z < pattern.depth(); z++) {
-                for (int x = 0; x < pattern.width(); x++) {
-                    BlockState state = switch (pattern.layers().get(y)[z].charAt(x)) {
-                        case 'S', 'G' -> ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState();
-                        case 'K' -> ERBlocks.PETROCHEMICAL_CORE.get().defaultBlockState();
-                        case ' ' -> Blocks.AIR.defaultBlockState();
-                        default -> null;
-                    };
-                    if (state != null) {
-                        helper.setBlock(controller
-                                .relative(right, x - pattern.controllerX())
-                                .above(y - pattern.controllerY())
-                                .relative(back, z - pattern.controllerZ()), state);
-                    }
-                }
+        for (MultiblockPattern.Cell cell : pattern.cells()) {
+            if (cell.isController()) {
+                continue;
+            }
+            BlockState state = switch (cell.symbol()) {
+                case 'S', 'G' -> ERBlocks.INDUSTRIAL_STEEL_CASING.get().defaultBlockState();
+                case 'P' -> Blocks.COPPER_BLOCK.defaultBlockState();
+                case 'K' -> ERBlocks.PETROCHEMICAL_CORE.get().defaultBlockState();
+                case ' ' -> Blocks.AIR.defaultBlockState();
+                default -> null;
+            };
+            if (state != null) {
+                helper.setBlock(controller
+                        .relative(right, cell.dx())
+                        .above(cell.dy())
+                        .relative(back, cell.dz()), state);
             }
         }
     }

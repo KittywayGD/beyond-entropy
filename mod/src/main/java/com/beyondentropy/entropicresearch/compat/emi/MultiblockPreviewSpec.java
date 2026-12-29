@@ -68,33 +68,42 @@ public final class MultiblockPreviewSpec {
             String noteKey
     ) {
         BlockState controllerState = faceSouth(controllerBlock.defaultBlockState());
-        List<BlockEntry> entries = new ArrayList<>();
+        List<BlockEntry> entries = new ArrayList<>(pattern.cells().size());
 
-        List<String[]> layers = pattern.layers();
-        for (int y = 0; y < layers.size(); y++) {
-            String[] rows = layers.get(y);
-            for (int z = 0; z < rows.length; z++) {
-                String row = rows[z];
-                for (int x = 0; x < row.length(); x++) {
-                    char symbol = row.charAt(x);
-                    if (symbol == ' ' || symbol == '?') {
-                        continue;
-                    }
-                    BlockState state;
-                    if (symbol == 'C') {
-                        state = controllerState;
-                    } else {
-                        BlockPos localPos = new BlockPos(x, y, z);
-                        state = portShowcase.getOrDefault(localPos, symbolStates.get(symbol));
-                    }
-                    if (state != null && !state.isAir()) {
-                        entries.add(new BlockEntry(x, y, z, state));
-                    }
-                }
+        for (MultiblockPattern.Cell cell : pattern.cells()) {
+            if (cell.requireAir()) {
+                continue;
+            }
+            BlockState state;
+            if (cell.isController()) {
+                state = controllerState;
+            } else {
+                BlockPos localPos = new BlockPos(cell.x(), cell.y(), cell.z());
+                state = portShowcase.getOrDefault(localPos, symbolStates.get(cell.symbol()));
+            }
+            if (state != null && !state.isAir()) {
+                entries.add(new BlockEntry(cell.x(), cell.y(), cell.z(), state));
             }
         }
 
         return fromEntries(id, controllerBlock, entries, noteKey);
+    }
+
+    public static MultiblockPreviewSpec fromBlueprint(
+            ResourceLocation id,
+            com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprint blueprint,
+            String noteKey
+    ) {
+        BlockState controllerState = faceSouth(blueprint.anchorBlock().defaultBlockState());
+        List<BlockEntry> entries = new ArrayList<>(blueprint.slots().size() + 1);
+        entries.add(new BlockEntry(blueprint.anchorX(), blueprint.anchorY(), blueprint.anchorZ(), controllerState));
+        for (com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprint.Slot slot : blueprint.slots()) {
+            if (slot.requireAir() || slot.primaryState() == null || slot.primaryState().isAir()) {
+                continue;
+            }
+            entries.add(new BlockEntry(slot.x(), slot.y(), slot.z(), slot.primaryState()));
+        }
+        return fromEntries(id, blueprint.anchorBlock(), entries, noteKey);
     }
 
     public static MultiblockPreviewSpec fromPatternStrings(

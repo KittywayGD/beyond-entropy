@@ -1053,15 +1053,15 @@
 	quest.2000000000000401.quest_desc: [
 		"Welcome to &dTier 4 — Silicon Dreams&r! Your Chemical Reactor, Bees, and HNN infrastructure now fuel two iconic &eEntropic Research&r multiblocks:"
 		""
-		"1. The &b3x5x3 Distillation Tower&r (fractionating Chemical Solvent into Photoresist Resin + Lubricant Oil)."
-		"2. The &f5x4x5 Cleanroom Wafer Fab&r (Czochralski Silicon Boules -> Wafer Slicing -> Photolithography -> Die Cutting -> &dT4 Industrial Microprocessors&r!)."
+		"1. The &b5x9x5 Distillation Tower&r (fractionating Chemical Solvent into Photoresist Resin + Lubricant Oil)."
+		"2. The &f9x4x7 Cleanroom Wafer Fab&r (Czochralski Silicon Boules -> Wafer Slicing -> Photolithography -> Die Cutting -> &dT4 Industrial Microprocessors&r!)."
 	]
 	task.3000000000040101.title: "Entering Cleanroom!"
 
 	quest.2000000000000402.title: "Industrial Steel Casings"
 	quest.2000000000000402.quest_subtitle: "Polymer-reinforced structural walls"
 	quest.2000000000000402.quest_desc: [
-		"Craft &f32+ Industrial Steel Casings&r (Steel Plates, Steel Rods, Polymer Sheets). You need ~36 casings (minus ports) to assemble the 3x5x3 Distillation Tower!"
+		"Craft &f32+ Industrial Steel Casings&r (Steel Plates, Steel Rods, Polymer Sheets). You need ~36 casings (minus ports) to assemble the 5x9x5 Distillation Tower!"
 	]
 
 	quest.2000000000000403.title: "Universal Fluid and Energy Ports"
@@ -1073,10 +1073,10 @@
 		"- &cEnergy Input Port:&r supplies up to 4,096 FE/t (256,000 FE buffer) to any electric multiblock!"
 	]
 
-	quest.2000000000000404.title: "The 3x5x3 Distillation Tower"
+	quest.2000000000000404.title: "The 5x9x5 Distillation Tower"
 	quest.2000000000000404.quest_subtitle: "Multiblock fractional distillation"
 	quest.2000000000000404.quest_desc: [
-		"Build the &b3x5x3 Distillation Tower&r:"
+		"Build the &b5x9x5 Distillation Tower&r:"
 		"- &bLayer 0 (base):&r solid 3x3 of Industrial Steel Casings / Ports."
 		"- &bLayers 1–3 (column):&r hollow 3x3 rings (Air center) with the &bController&r on Layer 1 front-center."
 		"- &bLayer 4 (cap):&r solid 3x3 top."
@@ -1103,13 +1103,13 @@
 	quest.2000000000000407.quest_desc: [
 		"Craft &fCleanroom Casings&r (Polymer Sheets + Steel Plates + Quartz Blocks) and &bCleanroom Glass&r (Polymer Sheets + Glass)."
 		""
-		"The 5x4x5 Cleanroom allows &bCleanroom Glass&r across all window walls and ceiling so you can see right into your sterile chamber!"
+		"The 9x4x7 Cleanroom allows &bCleanroom Glass&r across all window walls and ceiling so you can see right into your sterile chamber!"
 	]
 
-	quest.2000000000000408.title: "The 5x4x5 Cleanroom Wafer Fab"
+	quest.2000000000000408.title: "The 9x4x7 Cleanroom Wafer Fab"
 	quest.2000000000000408.quest_subtitle: "Building your sterile microelectronics chamber"
 	quest.2000000000000408.quest_desc: [
-		"Assemble the &f5x4x5 Cleanroom&r:"
+		"Assemble the &f9x4x7 Cleanroom&r:"
 		"- &bLayer 0 (floor):&r solid 5x5 of Cleanroom Casings / Ports."
 		"- &bLayers 1–2 (walls):&r 5x5 outer shell (Cleanroom Casings, Cleanroom Glass on window panels, and Ports), &fController&r on Layer 1 front-center, hollow &b3x2x3 sterile Air interior&r."
 		"- &bLayer 3 (ceiling):&r solid 5x5 of Casings / Glass / Ports."
@@ -1236,7 +1236,7 @@
 	quest.200000000000041A.quest_desc: [
 		"Congratulations — you have conquered &dTier 4 (Silicon Dreams)&r!"
 		""
-		"Your Distillation Towers, 5x4x5 Cleanrooms, Lithography Lenses, and T4 Microprocessors are online — you are ready to enter &dTier 5 (Technomagic Convergence and AE2 Addons)&r!"
+		"Your Distillation Towers, 9x4x7 Cleanrooms, Lithography Lenses, and T4 Microprocessors are online — you are ready to enter &dTier 5 (Technomagic Convergence and AE2 Addons)&r!"
 	]
 
 	quest.20000000000E0401.title: "Lithography Optical Lens (T4)"
@@ -1251,7 +1251,7 @@
 	quest.2000000000000501.quest_desc: [
 		"Welcome to &5Tier 5 — ARCANA&r! Up to now, your industry, Botania mana pools, and Ars Nouveau Source jars grew side by side."
 		""
-		"In Tier 5, they fuse inside your 4th Entropic Research multiblock: the &d5x5x5 Arcane Convergence Chamber&r, unlocking &dAdvancedAE Quantum Computers&r, &bExtendedAE Assembler Matrices&r, &aMekanism Ultimate/QIO&r, and &cPowah Nitro&r!"
+		"In Tier 5, they fuse inside your 4th Entropic Research multiblock: the &d11x9x11 Arcane Convergence Chamber&r, unlocking &dAdvancedAE Quantum Computers&r, &bExtendedAE Assembler Matrices&r, &aMekanism Ultimate/QIO&r, and &cPowah Nitro&r!"
 	]
 	task.3000000000050101.title: "Begin Technomagic Convergence!"
 
@@ -1280,7 +1280,7 @@
 	quest.2000000000000505.quest_desc: [
 		"Craft the &dArcane Focus Core&r (Terrasteel + T4 Microprocessors + Neural Data Cores + Source Gem Block)."
 		""
-		"It hovers dead-center inside the hollow 3x3x3 cavity of your 5x5x5 Convergence Chamber!"
+		"It hovers dead-center inside the hollow 3x3x3 cavity of your 11x9x11 Convergence Chamber!"
 	]
 
 	quest.2000000000000506.title: "Multiblock Constructor Tool"
@@ -1289,10 +1289,10 @@
 		"Craft (or reuse) the &bMultiblock Constructor&r! Right-click your placed &dConvergence Chamber Controller&r to auto-assemble the entire 5x5x5 multiblock straight from your inventory (works on Mekanism multiblocks too!)."
 	]
 
-	quest.2000000000000507.title: "The 5x5x5 Arcane Convergence Chamber"
+	quest.2000000000000507.title: "The 11x9x11 Arcane Convergence Chamber"
 	quest.2000000000000507.quest_subtitle: "Assembling your Tier 5 Technomagic multiblock"
 	quest.2000000000000507.quest_desc: [
-		"Assemble the &d5x5x5 Arcane Convergence Chamber&r:"
+		"Assemble the &d11x9x11 Arcane Convergence Chamber&r:"
 		"- &bLayer 0:&r solid 5x5 Arcane Casings / Ports."
 		"- &bLayers 1–3:&r 5x5 shell with Arcane Glass windows, Controller at Layer 1 front-center, and the &dArcane Focus Core&r floating at Layer 2 center (2,2,2)."
 		"- &bLayer 4:&r 5x5 ceiling of Arcane Casings / Glass."
@@ -1433,7 +1433,7 @@
 	quest.200000000000051C.quest_desc: [
 		"Congratulations — you have mastered &5Tier 5 (ARCANA)&r!"
 		""
-		"With your 5x5x5 Arcane Convergence Chamber, ExtendedAE Assembler Matrix, and AdvancedAE Quantum Computer online, your factory is ready to unleash &cTier 6 (Mekanism Fission, Polonium, Antimatter SPS, and Fusion)&r — and soon &dTier 7 OmniSequence: Transfinite&r!"
+		"With your 11x9x11 Arcane Convergence Chamber, ExtendedAE Assembler Matrix, and AdvancedAE Quantum Computer online, your factory is ready to unleash &cTier 6 (Mekanism Fission, Polonium, Antimatter SPS, and Fusion)&r — and soon &dTier 7 OmniSequence: Transfinite&r!"
 	]
 
 	quest.20000000000E0501.title: "Arcane Mycelium Culture (T5)"
@@ -1457,7 +1457,7 @@
 		""
 		"1. Build a safe &aMekanism Fission Reactor + Industrial Turbine&r (inspect them in 3D right inside EMI and auto-build with your Multiblock Constructor!)."
 		"2. Reprocess Nuclear Waste into &dPolonium, Plutonium, and SPS Antimatter&r."
-		"3. Assemble Entropic Research's 5th multiblock: the &b5x5x5 High-Energy Plasma Synthesizer&r -> ignite &cFusion&r -> forge &bT6 Singularity Conduits&r to unlock &dTier 7 OmniSequence: Transfinite&r!"
+		"3. Assemble Entropic Research's 5th multiblock: the &b11x13x11 High-Energy Plasma Synthesizer&r -> ignite &cFusion&r -> forge &bT6 Singularity Conduits&r to unlock &dTier 7 OmniSequence: Transfinite&r!"
 	]
 	task.3000000000060101.title: "Enter Tier 6 — Criticality!"
 
@@ -1504,7 +1504,7 @@
 	quest.2000000000000607.title: "Actinide Stockpile: Polonium and Plutonium"
 	quest.2000000000000607.quest_subtitle: "Core nuclear feedstocks for Tier 6"
 	quest.2000000000000607.quest_desc: [
-		"Produce &b8 Polonium Pellets&r and &a8 Plutonium Pellets&r — both feed your new &b5x5x5 High-Energy Plasma Synthesizer&r and your SPS Antimatter facility!"
+		"Produce &b8 Polonium Pellets&r and &a8 Plutonium Pellets&r — both feed your new &b11x13x11 High-Energy Plasma Synthesizer&r and your SPS Antimatter facility!"
 	]
 
 	quest.2000000000000608.title: "Radiation-Shielded Architecture"
@@ -1515,10 +1515,10 @@
 		"Remember: our reusable &cEnergy Input Ports&r now support up to &e32,768 FE/t (1,000,000 FE buffer)&r per port!"
 	]
 
-	quest.2000000000000609.title: "The 5x5x5 High-Energy Plasma Synthesizer"
+	quest.2000000000000609.title: "The 11x13x11 High-Energy Plasma Synthesizer"
 	quest.2000000000000609.quest_subtitle: "Entropic Research Tier 6 Multiblock #5"
 	quest.2000000000000609.quest_desc: [
-		"Assemble the &b5x5x5 High-Energy Plasma Synthesizer&r (press &eR&r on the Controller in EMI for the 3D blueprint, or right-click with your &bMultiblock Constructor&r for instant assembly!):"
+		"Assemble the &b11x13x11 High-Energy Plasma Synthesizer&r (press &eR&r on the Controller in EMI for the 3D blueprint, or right-click with your &bMultiblock Constructor&r for instant assembly!):"
 		"- &bOuter 5x5x5 shell:&r Radiation-Shielded Casings, Borosilicate Glass windows, and Ports."
 		"- &bCenter (Y=3):&r floating &bPlasma Containment Core&r inside the 3x3x3 cavity!"
 	]
@@ -1626,7 +1626,7 @@
 	quest.2000000000000618.title: "Automated Plasma Forge"
 	quest.2000000000000618.quest_subtitle: "Optional: On-demand T6 high-energy production"
 	quest.2000000000000618.quest_desc: [
-		"Automate your 5x5x5 Plasma Synthesizer with AE2 Pattern Providers + Flux Points so &bSingularity Conduits&r and &dAntimatter Catalysts&r craft automatically on demand."
+		"Automate your 11x13x11 Plasma Synthesizer with AE2 Pattern Providers + Flux Points so &bSingularity Conduits&r and &dAntimatter Catalysts&r craft automatically on demand."
 	]
 
 	quest.2000000000000619.title: "Tier 7 Material Readiness"
@@ -1652,7 +1652,7 @@
 	quest.200000000000061C.quest_desc: [
 		"Congratulations — you have conquered &bTier 6 (Criticality)&r!"
 		""
-		"With Nuclear Fission, Fusion, Antimatter SPS, your 5x5x5 High-Energy Plasma Synthesizer, and &cOmniSequence: Transfinite&r unlocked, you are ready for &dTier 7 (Nanotechnologies)&r and &eTier 8 (Ad Astra Space and Quantum Physics)&r!"
+		"With Nuclear Fission, Fusion, Antimatter SPS, your 11x13x11 High-Energy Plasma Synthesizer, and &cOmniSequence: Transfinite&r unlocked, you are ready for &dTier 7 (Nanotechnologies)&r and &eTier 8 (Ad Astra Space and Quantum Physics)&r!"
 	]
 
 	quest.20000000000E0601.title: "Quantum Superconducting Coil (T6)"
@@ -1678,7 +1678,7 @@
 	quest.2000000000000703.title: "Step 1: Nanocarbon Lattices"
 	quest.2000000000000703.quest_subtitle: "HDPE + Refined Obsidian + Arcane Substrate (4,096 FE/t)"
 	quest.2000000000000703.quest_desc: [
-		"Synthesize &a2 Nanocarbon Lattices&r in your 5x5x5 Plasma Synthesizer from &f4 HDPE Sheets + 4 Refined Obsidian + 2 Arcane Substrates + 500 mB Solvent&r!"
+		"Synthesize &a2 Nanocarbon Lattices&r in your 11x13x11 Plasma Synthesizer from &f4 HDPE Sheets + 4 Refined Obsidian + 2 Arcane Substrates + 500 mB Solvent&r!"
 	]
 
 	quest.2000000000000704.title: "Step 2: T7 Photonic Wafers"
@@ -1734,7 +1734,7 @@
 	quest.200000000000070C.title: "Parallel Plasma Synthesis Hall"
 	quest.200000000000070C.quest_subtitle: "Optional: Scaling high-energy throughput"
 	quest.200000000000070C.quest_desc: [
-		"Build a second 5x5x5 Plasma Synthesizer with your Multiblock Constructor so T6 Conduits and T7 Nano-Processors run in parallel with zero queue bottlenecks!"
+		"Build a second 11x13x11 Plasma Synthesizer with your Multiblock Constructor so T6 Conduits and T7 Nano-Processors run in parallel with zero queue bottlenecks!"
 	]
 
 	quest.200000000000070D.title: "Research: Nanoscale Photonics"
@@ -2167,7 +2167,7 @@
 	quest.2000000000000B09.quest_desc: [
 		"Channel &d2 Entropic Inversion Cells + 2 T10 Eternal Convergence Matrices + 2 Event Horizon Shards + 2,000 mB Photoresist&r (32,768 FE/t) into &eT11 Chronos Stabilizers&r!"
 		""
-		"They unlock the components of the final Tier 12 &e13x13x13 Entropy Reverser Monolith&r!"
+		"They unlock the components of the final Tier 12 &e65x49x65 Entropy Reverser Monolith&r!"
 	]
 
 	quest.2000000000000B0A.title: "Research: Event Horizon Mechanics"
@@ -2187,12 +2187,12 @@
 	quest.2000000000000C01.quest_desc: [
 		"Welcome to &eTier 12 — Beyond Entropy&r — the final chapter of your journey from a single Skyblock tree and Forge Hammer to omniversal mastery!"
 		""
-		"Assemble Entropic Research's ultimate cathedral megastructure — the &e13x13x13 Entropy Reverser&r — unite all 12 tiers into the &dOmniversal Archive&r, and synthesize the &eHeart of Beyond Entropy&r!"
+		"Assemble Entropic Research's ultimate cathedral megastructure — the &e65x49x65 Entropy Reverser&r — unite all 12 tiers into the &dOmniversal Archive&r, and synthesize the &eHeart of Beyond Entropy&r!"
 	]
 	task.30000000000C0101.title: "Reverse Entropy Forever!"
 
 	quest.2000000000000C02.title: "Reversed-Entropy Architecture"
-	quest.2000000000000C02.quest_subtitle: "Casings, Draconic Pylons and Horizon Glass for the 13x13x13 monolith"
+	quest.2000000000000C02.quest_subtitle: "Casings, Draconic Pylons and Horizon Glass for the 65x49x65 monument"
 	quest.2000000000000C02.quest_desc: [
 		"Craft &eReversed-Entropy Casings&r, &dEntropic Horizon Glass&r, and &624 Draconic Matter Casings&r for the 4 internal upper/lower containment pylons!"
 		""
@@ -2200,15 +2200,15 @@
 	]
 
 	quest.2000000000000C03.title: "The Singularity Stabilizer Core"
-	quest.2000000000000C03.quest_subtitle: "The central gravitational emitter pedestal of the 13x13x13 monolith"
+	quest.2000000000000C03.quest_subtitle: "The central gravitational emitter pedestal of the 65x49x65 monument"
 	quest.2000000000000C03.quest_desc: [
 		"Forge the &eSingularity Stabilizer Core&r from Chronos Stabilizers T11, Eternal Convergence Matrices T10, and Draconic Singularity Cores T9 — placed on the central floor pedestal of the 13x13x13 cathedral to project the colossal 3D singularity above it!"
 	]
 
-	quest.2000000000000C04.title: "The 13x13x13 Entropy Reverser"
+	quest.2000000000000C04.title: "The 65x49x65 Entropy Reverser"
 	quest.2000000000000C04.quest_subtitle: "Entropic Research's Ultimate Final Megastructure"
 	quest.2000000000000C04.quest_desc: [
-		"Assemble the cathedral &e13x13x13 Entropy Reverser&r (click the Controller with your &bMultiblock Constructor&r to watch the 5-second ignition boot sequence lock the casings and awaken the colossal 3D black hole singularity!)."
+		"Assemble the cathedral &e65x49x65 Entropy Reverser&r (click the Controller with your &bMultiblock Constructor&r to watch the 5-second ignition boot sequence lock the casings and awaken the colossal 3D black hole singularity!)."
 		""
 		"Feed its &cEnergy Input Ports&r with Flux Points (1–2 MFE/t) and its &bFluid/Item Ports&r (or an AE2 Pattern Provider directly on the Controller)!"
 	]
@@ -2216,7 +2216,7 @@
 	quest.2000000000000C05.title: "Step 1: Zero-Entropy Crystals"
 	quest.2000000000000C05.quest_subtitle: "Pure ordered matter (plan 5 crystals total)"
 	quest.2000000000000C05.quest_desc: [
-		"Inside the 13x13x13 Entropy Reverser (1,048,576 FE/t), watch your inputs orbit the Event Horizon as you fuse &eChronos Stabilizers T11 + Infinity Ingots + Eternal Singularities + Entropic Inversion Cells + 4,000 mB Photoresist&r into a &bZero-Entropy Crystal&r!"
+		"Inside the 65x49x65 Entropy Reverser (1,048,576 FE/t), watch your inputs orbit the Event Horizon as you fuse &eChronos Stabilizers T11 + Infinity Ingots + Eternal Singularities + Entropic Inversion Cells + 4,000 mB Photoresist&r into a &bZero-Entropy Crystal&r!"
 		""
 		"You will need &e5 crystals in total&r to finish the chapter: 2 for the two Omniversal Archives, 2 for the Heart of Beyond Entropy, and 1 for the Final Research."
 	]
@@ -2230,7 +2230,7 @@
 	quest.2000000000000C07.title: "The Heart of Beyond Entropy"
 	quest.2000000000000C07.quest_subtitle: "Synthesizing the ultimate artifact of the pack"
 	quest.2000000000000C07.quest_desc: [
-		"Channel &b2 Zero-Entropy Crystals + 2 Omniversal Archives + 4 Infinity Ingots + 2 Chronos Stabilizers T11 + 8,000 mB Photoresist&r (2,097,152 FE/t) inside your 13x13x13 Entropy Reverser to forge the &eHeart of Beyond Entropy&r!"
+		"Channel &b2 Zero-Entropy Crystals + 2 Omniversal Archives + 4 Infinity Ingots + 2 Chronos Stabilizers T11 + 8,000 mB Photoresist&r (2,097,152 FE/t) inside your 65x49x65 Entropy Reverser to forge the &eHeart of Beyond Entropy&r!"
 	]
 
 	quest.2000000000000C08.title: "Final Research: Beyond Entropy"
@@ -2244,7 +2244,7 @@
 	quest.2000000000000C09.quest_desc: [
 		"Congratulations, Grand Architect!"
 		""
-		"From a tiny floating Skyblock island, a Forge Hammer, and an Entropic Sieve, you built cleanrooms, technomagic convergence chambers, nuclear and fusion plants, interplanetary supply lines, draconic singularities, transfinite megastructures, and finally the &e13x13x13 Entropy Reverser Monolith&r."
+		"From a tiny floating Skyblock island, a Forge Hammer, and an Entropic Sieve, you built cleanrooms, technomagic convergence chambers, nuclear and fusion plants, interplanetary supply lines, draconic singularities, transfinite megastructures, and finally the &e65x49x65 Entropy Reverser Monolith&r."
 		""
 		"Entropy has been conquered. Thank you for playing &bBeyond Entropy&r!"
 	]
@@ -3939,10 +3939,10 @@
 	quest.20000000000F010E.quest_subtitle: "Forged in Wyvern-tier Fusion Crafting (250 MFE)"
 	quest.20000000000F010E.quest_desc: [
 		"Fuse a &6Draconic Fusion Crafting Core&r with &e4 Basic Crafting Injectors&r, &62 Awakened Cores&r, and &c2 Draconic Resonance Coils&r in Fusion Crafting to create the &cDraconic Fusion Matrix Core&r."
-		"This core floats at the exact center &e(Y=5)&r of the 9x9x9 Fusion Cathedral, focused by 4 cantilevered injector arches."
+		"This core floats at the exact center &e(Y=5)&r of the 21x27x33 Fusion Cathedral, focused by 4 cantilevered injector arches."
 	]
 
-	quest.20000000000F010F.title: "Step 2: Build the Draconic Fusion Chamber (9x9x9)"
+	quest.20000000000F010F.title: "Step 2: Build the Draconic Fusion Chamber (21x27x33)"
 	quest.20000000000F010F.quest_subtitle: "Check the 3D preview in EMI \\& use the Multiblock Builder!"
 	quest.20000000000F010F.quest_desc: [
 		"Craft the &cDraconic Fusion Chamber Controller&r in Fusion Crafting (requires a Fusion Matrix Core, Awakened Cores, Draconic Singularity Cores T9, and an AE2 Assembler / Pattern Provider)."
@@ -4029,7 +4029,7 @@
 		"Each Creative artifact now requires &e2 Hearts of Beyond Entropy, 4 Zero Entropy Crystals, 16 Infinity Ingots, and 9 base items&r: challenging, automated, and genuinely achievable."
 	]
 
-	quest.20000000000B0301.title: "Petrochemical Complex (5x5x5)"
+	quest.20000000000B0301.title: "Petrochemical Complex (11x7x7)"
 	quest.20000000000B0301.quest_subtitle: "Multi-fluid catalytic cracking \\& closed-loop recycling"
 	quest.20000000000B0301.quest_desc: [
 		"Build the &6Petrochemical Complex 5x5x5&r with 3 central &eCatalytic Cracking Cores&r, 2 Fluid Input Ports, 2 Fluid Output Ports, Energy Port, and Item Ports (or attach an AE2 Pattern Provider directly to the Controller!)."
@@ -4057,7 +4057,7 @@
 		"Polished Wafers also double your AE2 Printed Silicon shortcut (8x per wafer) and serve as the precision substrate for Photolithography."
 	]
 
-	quest.20000000000B0402.title: "Photolithography Unit (5x4x5)"
+	quest.20000000000B0402.title: "Photolithography Unit (7x7x11)"
 	quest.20000000000B0402.quest_subtitle: "Dedicated optical etching from T4 all the way to T10"
 	quest.20000000000B0402.quest_desc: [
 		"Assemble the &bPhotolithography Unit 5x4x5&r with its suspended &3Laser Lithography Optics&r core. It separates optical mask exposure from the Cleanroom with a &adedicated non-consumed Photomask slot&r and recycles Chemical Solvent on every cycle!"
@@ -4071,7 +4071,7 @@
 		"Any structure upgraded above a recipe's required tier also gains a passive &a-15% duration / -10% FE/t bonus per extra tier&r."
 	]
 
-	quest.20000000000C0501.title: "Cryogenic Plant (5x5x5)"
+	quest.20000000000C0501.title: "Cryogenic Plant (13x7x9)"
 	quest.20000000000C0501.quest_subtitle: "Closed-loop cryogenic liquefaction \\& superconducting metallurgy"
 	quest.20000000000C0501.quest_desc: [
 		"Assemble the &bCryogenic Plant 5x5x5&r with 3 central &3Cryogenic Liquefaction Cores&r, Ceramic Composite Casings (T5), 2 Fluid Input Ports, and 2 Fluid Output Ports."
@@ -4085,7 +4085,7 @@
 		"Quench Titanium + Gold in Liquid Nitrogen to forge &bSuperconducting Alloy&r, distill &9Liquid Helium&r, and unlock &3Superconducting Casings (Tier T7)&r."
 	]
 
-	quest.20000000000C0601.title: "Technomagic Bioreactor (5x5x5)"
+	quest.20000000000C0601.title: "Technomagic Bioreactor (13x9x13)"
 	quest.20000000000C0601.quest_subtitle: "Where Botania, Ars Nouveau, Productive Bees \\& Genetics converge"
 	quest.20000000000C0601.quest_desc: [
 		"Assemble the &2Technomagic Bioreactor 5x5x5&r with 3 central &aCulture Column Cores&r, Arcane/Ceramic Casings, and a non-consumed &aStabilized Genetic Matrix&r in the catalyst slot."
@@ -4127,7 +4127,7 @@
 		"Not only does it unlock T7 recipes, every extra tier above a recipe's minimum grants &a-15% cycle time and -10% FE/t&r passively!"
 	]
 
-	quest.20000000000D0901.title: "Exotic Matter Forge (5x5x5)"
+	quest.20000000000D0901.title: "Exotic Matter Forge (19x23x19)"
 	quest.20000000000D0901.quest_subtitle: "High-energy Quark Plasma ignition \\& Draconic alloy metallurgy"
 	quest.20000000000D0901.quest_desc: [
 		"Assemble the &6Exotic Matter Forge 5x5x5&r with 3 central &cExotic Matter Forge Cores&r, Superconducting Casings (T7), and a reusable &eGraviton Crucible&r in the catalyst slot."
@@ -4163,7 +4163,7 @@
 	]
 
 	quest.20000000000D0B02.title: "T12 Preparation: Chronos \\& Zero-Entropy"
-	quest.20000000000D0B02.quest_subtitle: "Fuel your 13x13x13 Entropy Reverser at massive throughput"
+	quest.20000000000D0B02.quest_subtitle: "Fuel your 65x49x65 Entropy Reverser at massive throughput"
 	quest.20000000000D0B02.quest_desc: [
 		"With Stabilized Spacetime Defects, Quantum Capacitors, and Temporal Fluid, your T11 Quantum Stabilizer accelerates &bChronos Stabilizers (2x)&r and prepares &6Zero-Entropy Crystals (2x)&r at 1 MFE/t!"
 		"Pipe them directly into your 13x13x13 &6Entropy Reverser&r to forge the &eHeart of Beyond Entropy&r and post-game Creative artifacts."

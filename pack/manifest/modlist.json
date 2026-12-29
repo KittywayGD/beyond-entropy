@@ -481,6 +481,42 @@
       "tiers": "T0-T12"
     },
     {
+      "id": "supermartijn642configlib",
+      "name": "SuperMartijn642's Config Lib",
+      "category": "library",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "papyrus-config-lib",
+      "pinned_version": "qKL9jM75",
+      "curseforge_id": 438332,
+      "curseforge_file_id": 5546996,
+      "notes": "Épinglé en 1.1.8 : les versions >= 1.0.0 renommées Papyrus changent le modId en 'papyrus' alors que Trash Cans et Rechiseled exigent 'supermartijn642configlib'.",
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "rechiseled",
+      "name": "Rechiseled",
+      "category": "decoration",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "rechiseled",
+      "curseforge_id": 558998,
+      "curseforge_file_id": 10295998,
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "fusion",
+      "name": "Fusion (Connected Textures)",
+      "category": "library",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "fusion-connected-textures",
+      "curseforge_id": 854949,
+      "curseforge_file_id": 10632831,
+      "client_only": true,
+      "tiers": "T0-T12"
+    },
+    {
       "id": "controlling",
       "name": "Controlling",
       "category": "qol",

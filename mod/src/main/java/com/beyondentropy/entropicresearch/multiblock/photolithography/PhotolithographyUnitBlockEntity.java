@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,40 +48,75 @@ public final class PhotolithographyUnitBlockEntity
     public static final int DATA_TIER = 8;
     public static final int DATA_COUNT = 9;
 
-    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer(
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW"
-            )
-            .layer(
-                    "WWCWW",
-                    "G   G",
-                    "G   G",
-                    "G   G",
-                    "WWWWW"
-            )
-            .layer(
-                    "WGGGW",
-                    "G   G",
-                    "G L G",
-                    "G   G",
-                    "WGGGW"
-            )
-            .layer(
-                    "WWWWW",
-                    "WGGGW",
-                    "WGGGW",
-                    "WGGGW",
-                    "WWWWW"
-            )
+    /** Ancien pattern 5x4x5 conservé pour compatibilité des mondes existants. */
+    public static final MultiblockPattern LEGACY_PATTERN = MultiblockPattern.builder()
+            .layer("WWWWW", "WWWWW", "WWWWW", "WWWWW", "WWWWW")
+            .layer("WWCWW", "G   G", "G   G", "G   G", "WWWWW")
+            .layer("WGGGW", "G   G", "G L G", "G   G", "WGGGW")
+            .layer("WWWWW", "WGGGW", "WGGGW", "WGGGW", "WWWWW")
             .whereTiered('W', PhotolithographyUnitBlockEntity::isValidSolidWall, "Cleanroom / Ceramic / Superconducting / Shielded / Draconic / Entropic Casing or Port")
             .where('G', PhotolithographyUnitBlockEntity::isValidWindowOrWall, "Cleanroom/Shielded/Entropic Glass or Casing / Port")
             .where('L', state -> state.is(ERBlocks.PHOTOLITHOGRAPHY_CORE.get()), "Laser Lithography Optics")
             .where(' ', BlockState::isAir, "Air (Optical Chamber)")
             .build();
+
+    /**
+     * Chaîne optique de photolithographie EUV allongée 7x7x11 (T4-T10 — Overhaul P2) :
+     * - Zone basse avant (z=0..6, y=0..3) : chambre d'exposition à plateau wafer mobile & baies vitrées, contrôleur en (3, 1, 0)
+     * - Colonne de lentilles & chambre de photomasque (z=2..6, y=4..6) portant le Photolithography Core (L) en (3, 4, 4)
+     * - Bloc source optique EUV arrière (z=7..10, y=0..6) relié au canon optique supérieur par un pont laser vitré
+     */
+    public static final MultiblockPattern PATTERN = buildPattern();
+
+    private static MultiblockPattern buildPattern() {
+        MultiblockPattern.Builder b = MultiblockPattern.builder();
+
+        // 1. Châssis de précision continu (y=0, x=0..6, z=0..10)
+        b.fill(0, 0, 0, 6, 0, 10, 'D');
+        b.fill(1, 0, 0, 5, 0, 6, 'W');
+
+        // 2. Chambre basse d'exposition Wafer (x=1..5, z=0..6, y=1..3)
+        b.fill(1, 1, 0, 5, 1, 0, 'W');
+        b.controller(3, 1, 0);
+        // Contreforts latéraux de ports (x=0 pour fluides, x=6 pour wafers)
+        b.fill(0, 1, 2, 0, 2, 4, 'W');
+        b.fill(6, 1, 2, 6, 2, 4, 'W');
+        // Enceinte vitrée de la chambre d'exposition
+        b.fill(1, 2, 0, 5, 2, 0, 'G');
+        b.set(1, 2, 0, 'W'); b.set(5, 2, 0, 'W');
+        b.fill(1, 1, 1, 1, 2, 6, 'G');
+        b.fill(5, 1, 1, 5, 2, 6, 'G');
+        b.set(1, 1, 6, 'W'); b.set(5, 1, 6, 'W');
+        // Plateau wafer central (y=1, z=3..4)
+        b.fill(2, 1, 3, 4, 1, 4, 'D');
+        b.fill(1, 3, 0, 5, 3, 6, 'W');
+        b.fill(2, 3, 2, 4, 3, 5, 'G');
+
+        // 3. Tour source optique EUV arrière (x=1..5, z=7..10, y=1..6)
+        b.hollowBox(1, 1, 7, 5, 6, 10, 'W', '?');
+        b.fill(2, 2, 10, 4, 5, 10, 'D');
+        b.fill(1, 3, 8, 1, 5, 9, 'G');
+        b.fill(5, 3, 8, 5, 5, 9, 'G');
+        b.set(3, 5, 7, 'G'); // Fenêtre de sortie du faisceau laser vers le pont optique
+        b.anchor("source", 3.0, 5.5, 8.5);
+
+        // 4. Pont optique & colonne de lentilles supérieure (x=2..4, z=3..7, y=4..6)
+        b.fill(2, 4, 3, 4, 6, 5, 'G');
+        b.pillar(2, 4, 6, 3, 'D'); b.pillar(4, 4, 6, 3, 'D');
+        b.pillar(2, 4, 6, 5, 'D'); b.pillar(4, 4, 6, 5, 'D');
+        b.fill(2, 6, 3, 4, 6, 7, 'W');
+        b.set(3, 5, 6, 'G');
+        b.set(3, 4, 4, 'L'); // Optique Laser Lithography Core alignée au-dessus du wafer !
+        b.anchor("lens", 3.0, 4.5, 4.0);
+        b.anchor("center", 3.0, 2.2, 3.5);
+
+        return b
+                .whereTiered('W', PhotolithographyUnitBlockEntity::isValidSolidWall, "Cleanroom / Ceramic / Superconducting / Shielded / Draconic / Entropic Casing or Port")
+                .where('G', PhotolithographyUnitBlockEntity::isValidWindowOrWall, "Cleanroom/Shielded/Entropic Glass or Casing / Port")
+                .where('D', PhotolithographyUnitBlockEntity::isValidChassisBlock, "Polished Deepslate / Iron Block / Cleanroom Casing")
+                .where('L', state -> state.is(ERBlocks.PHOTOLITHOGRAPHY_CORE.get()), "Laser Lithography Optics")
+                .build();
+    }
 
     private final ContainerData lithoData = new ContainerData() {
         @Override
@@ -145,6 +181,12 @@ public final class PhotolithographyUnitBlockEntity
                 || isValidSolidWall(state);
     }
 
+    public static boolean isValidChassisBlock(BlockState state) {
+        return state.is(Blocks.POLISHED_DEEPSLATE)
+                || state.is(Blocks.IRON_BLOCK)
+                || isValidSolidWall(state);
+    }
+
     @Override
     public String getMultiblockId() {
         return MULTIBLOCK_ID;
@@ -153,6 +195,11 @@ public final class PhotolithographyUnitBlockEntity
     @Override
     public MultiblockPattern getPattern() {
         return PATTERN;
+    }
+
+    @Override
+    protected MultiblockPattern getLegacyPattern() {
+        return LEGACY_PATTERN;
     }
 
     @Override

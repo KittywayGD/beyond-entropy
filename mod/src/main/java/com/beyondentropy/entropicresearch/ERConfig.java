@@ -34,7 +34,7 @@ public final class ERConfig {
     }
 
     public static int multiblockRenderDistance() {
-        return CLIENT_SPEC.isLoaded() ? CLIENT.multiblockRenderDistance.get() : 128;
+        return CLIENT_SPEC.isLoaded() ? CLIENT.multiblockRenderDistance.get() : 160;
     }
 
     public static final class Server {
@@ -68,7 +68,7 @@ public final class ERConfig {
                     .define("lightweightRenderMode", false);
             multiblockRenderDistance = builder
                     .comment("Maximum view distance (in blocks) for multiblock 3D animations.")
-                    .defineInRange("multiblockRenderDistance", 128, 16, 256);
+                    .defineInRange("multiblockRenderDistance", 160, 16, 384);
             builder.pop();
         }
     }

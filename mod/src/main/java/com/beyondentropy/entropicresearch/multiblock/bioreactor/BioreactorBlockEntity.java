@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,47 +48,87 @@ public final class BioreactorBlockEntity extends AbstractMultiblockProcessingBlo
     public static final int DATA_TIER = 9;
     public static final int DATA_COUNT = 10;
 
-    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer(
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW",
-                    "WWWWW"
-            )
-            .layer(
-                    "WWCWW",
-                    "W   W",
-                    "W B W",
-                    "W   W",
-                    "WWWWW"
-            )
-            .layer(
-                    "WGGGW",
-                    "G   G",
-                    "G B G",
-                    "G   G",
-                    "WGGGW"
-            )
-            .layer(
-                    "WGGGW",
-                    "G   G",
-                    "G B G",
-                    "G   G",
-                    "WGGGW"
-            )
-            .layer(
-                    "WWWWW",
-                    "WGGGW",
-                    "WGGGW",
-                    "WGGGW",
-                    "WWWWW"
-            )
+    /** Ancien pattern 5x5x5 conservé pour compatibilité des mondes existants. */
+    public static final MultiblockPattern LEGACY_PATTERN = MultiblockPattern.builder()
+            .layer("WWWWW", "WWWWW", "WWWWW", "WWWWW", "WWWWW")
+            .layer("WWCWW", "W   W", "W B W", "W   W", "WWWWW")
+            .layer("WGGGW", "G   G", "G B G", "G   G", "WGGGW")
+            .layer("WGGGW", "G   G", "G B G", "G   G", "WGGGW")
+            .layer("WWWWW", "WGGGW", "WGGGW", "WGGGW", "WWWWW")
             .whereTiered('W', BioreactorBlockEntity::isValidSolidWall, "Arcane / Ceramic / Superconducting / Shielded Casing or Port")
             .where('G', BioreactorBlockEntity::isValidWindowOrWall, "Arcane / Cleanroom / Shielded Glass or Casing / Port")
             .where('B', state -> state.is(ERBlocks.BIOREACTOR_CORE.get()), "Technomagic Culture Column Core")
             .where(' ', BlockState::isAir, "Air (Culture Vat)")
             .build();
+
+    /**
+     * Dôme biologique octogonal 13x9x13 (T6-T7 — Overhaul P2) :
+     * - Base octogonale de serre (r=6, y=0..1) avec porche de commande frontal (contrôleur en 6, 1, 0)
+     * - 4 chambres de culture périphériques garnies de substrat vivant (mousse) reliées par racines au cœur
+     * - Grand dôme vitré octogonal à nervures organiques s'affinant de y=2 jusqu'à y=8
+     * - Colonne biologique centrale portant les 3 Bioreactor Cores (y=2, 3, 4)
+     */
+    public static final MultiblockPattern PATTERN = buildPattern();
+
+    private static MultiblockPattern buildPattern() {
+        MultiblockPattern.Builder b = MultiblockPattern.builder();
+
+        // 1. Base octogonale de serre (r=6, y=0..1) + substrat biologique intérieur
+        b.octagonFillXZ(6, 0, 6, 6, 3, 'W');
+        b.octagonFillXZ(6, 0, 6, 4, 2, 'M');
+        b.octagonOutlineXZ(6, 1, 6, 6, 3, 'W');
+        b.fill(4, 1, 0, 8, 1, 0, 'W');
+        b.controller(6, 1, 0);
+
+        // 2. Dôme vitré octogonal progressif (y=2..8) 100 % 6-connecté avec nervures organiques cardinales
+        b.octagonOutline6XZ(6, 2, 6, 6, 3, 'G');
+        b.octagonOutline6XZ(6, 3, 6, 6, 3, 'G');
+        b.octagonOutline6XZ(6, 4, 6, 5, 2, 'G');
+        b.octagonOutline6XZ(6, 5, 6, 5, 2, 'G');
+        b.octagonOutline6XZ(6, 6, 6, 4, 2, 'G');
+        b.octagonOutline6XZ(6, 7, 6, 3, 1, 'G');
+        b.octagonFillXZ(6, 8, 6, 2, 1, 'G');
+        b.set(6, 8, 6, 'W');
+
+        // 4 arceaux / nervures organiques en escalier épousant exactement chaque gradin du dôme
+        int[][] dirs = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+        for (int[] d : dirs) {
+            int dx = d[0], dz = d[1];
+            b.pillar(6 + dx * 6, 1, 3, 6 + dz * 6, 'W');
+            b.pillar(6 + dx * 5, 3, 5, 6 + dz * 5, 'W');
+            b.pillar(6 + dx * 4, 5, 6, 6 + dz * 4, 'W');
+            b.pillar(6 + dx * 3, 6, 7, 6 + dz * 3, 'W');
+            b.pillar(6 + dx * 2, 7, 8, 6 + dz * 2, 'W');
+            b.set(6 + dx, 8, 6 + dz, 'W');
+        }
+        b.controller(6, 1, 0); // Réaffirme le contrôleur après l'arceau frontal
+
+        // 3. Quatre chambres de culture périphériques (diagonales internes) + racines vers la colonne centrale
+        int[] pods = {3, 9};
+        for (int px : pods) {
+            for (int pz : pods) {
+                b.set(px, 1, pz, 'M');
+                b.set(px, 2, pz, 'G');
+                b.steppedLine(px, 1, pz, 6, 1, 6, 'M');
+                b.anchor("pod", px, 2.0, pz);
+            }
+        }
+
+        // 4. Colonne biologique centrale continue du sol au sommet du dôme (3x Bioreactor Core en y=2, 3, 4)
+        b.set(6, 1, 6, 'W');
+        b.set(6, 2, 6, 'B');
+        b.set(6, 3, 6, 'B');
+        b.set(6, 4, 6, 'B');
+        b.pillar(6, 5, 7, 6, 'G');
+        b.anchor("center", 6.0, 4.0, 6.0);
+
+        return b
+                .whereTiered('W', BioreactorBlockEntity::isValidSolidWall, "Arcane / Ceramic / Superconducting / Shielded Casing or Port")
+                .where('G', BioreactorBlockEntity::isValidWindowOrWall, "Arcane / Cleanroom / Shielded Glass or Casing / Port")
+                .where('M', BioreactorBlockEntity::isValidLivingSubstrate, "Moss Block / Grass Block / Arcane Casing")
+                .where('B', state -> state.is(ERBlocks.BIOREACTOR_CORE.get()), "Technomagic Culture Column Core")
+                .build();
+    }
 
     private final ContainerData bioData = new ContainerData() {
         @Override
@@ -150,6 +191,12 @@ public final class BioreactorBlockEntity extends AbstractMultiblockProcessingBlo
                 || isValidSolidWall(state);
     }
 
+    public static boolean isValidLivingSubstrate(BlockState state) {
+        return state.is(Blocks.MOSS_BLOCK)
+                || state.is(Blocks.GRASS_BLOCK)
+                || isValidSolidWall(state);
+    }
+
     @Override
     public String getMultiblockId() {
         return MULTIBLOCK_ID;
@@ -158,6 +205,11 @@ public final class BioreactorBlockEntity extends AbstractMultiblockProcessingBlo
     @Override
     public MultiblockPattern getPattern() {
         return PATTERN;
+    }
+
+    @Override
+    protected MultiblockPattern getLegacyPattern() {
+        return LEGACY_PATTERN;
     }
 
     @Override

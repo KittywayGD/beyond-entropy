@@ -55,6 +55,9 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  */
 public final class MultiblockBuilderItem extends Item {
     private static final String TAG_DISMANTLE = "er_dismantle_mode";
+    private static final int MAX_PLACE_PER_CLICK_SURVIVAL = 512;
+    private static final int MAX_PLACE_PER_CLICK_CREATIVE = 4096;
+    private static final int MAX_DISMANTLE_PER_CLICK = 4096;
 
     public MultiblockBuilderItem(Properties properties) {
         super(properties);
@@ -168,7 +171,7 @@ public final class MultiblockBuilderItem extends Item {
                 continue;
             }
             BlockPos wp = blueprint.toWorldPos(anchorPos, facing, slot.x(), slot.y(), slot.z());
-            if (wp.equals(anchorPos) || !level.isInWorldBounds(wp)) {
+            if (wp.equals(anchorPos) || !level.isInWorldBounds(wp) || !level.isLoaded(wp)) {
                 continue;
             }
             BlockState existing = level.getBlockState(wp);
@@ -182,6 +185,9 @@ public final class MultiblockBuilderItem extends Item {
             level.setBlock(wp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             collected.merge(existing.getBlock(), 1, Integer::sum);
             removed++;
+            if (removed >= MAX_DISMANTLE_PER_CLICK) {
+                break;
+            }
         }
 
         if (removed > 0) {
@@ -238,8 +244,13 @@ public final class MultiblockBuilderItem extends Item {
         int obstructions = 0;
         int particleBudget = 40;
 
+        int unloaded = 0;
         for (MultiblockBlueprint.Slot slot : blueprint.slots()) {
             BlockPos wp = blueprint.toWorldPos(anchorPos, facing, slot.x(), slot.y(), slot.z());
+            if (!level.isLoaded(wp)) {
+                unloaded++;
+                continue;
+            }
             BlockState existing = level.getBlockState(wp);
             if (slot.isSatisfiedBy(existing)) {
                 continue;
@@ -262,7 +273,25 @@ public final class MultiblockBuilderItem extends Item {
             }
         }
 
-        if (missing.isEmpty() && obstructions == 0) {
+        player.displayClientMessage(
+                Component.translatable(
+                                "message.entropic_research.builder_footprint",
+                                blueprint.width(),
+                                blueprint.height(),
+                                blueprint.depth(),
+                                blueprint.solidSlotCount() + 1
+                        )
+                        .withStyle(ChatFormatting.AQUA),
+                false
+        );
+        if (unloaded > 0) {
+            player.displayClientMessage(
+                    Component.translatable("message.entropic_research.builder_unloaded_chunks", unloaded)
+                            .withStyle(ChatFormatting.RED),
+                    false
+            );
+        }
+        if (missing.isEmpty() && obstructions == 0 && unloaded == 0) {
             player.displayClientMessage(
                     Component.translatable("message.entropic_research.builder_already_complete")
                             .withStyle(ChatFormatting.GREEN),
@@ -296,8 +325,11 @@ public final class MultiblockBuilderItem extends Item {
             MultiblockBlueprint blueprint
     ) {
         boolean creative = player.getAbilities().instabuild;
+        int placeBudget = creative ? MAX_PLACE_PER_CLICK_CREATIVE : MAX_PLACE_PER_CLICK_SURVIVAL;
         int placed = 0;
         int obstructions = 0;
+        int unloaded = 0;
+        boolean budgetReached = false;
         BlockPos firstObstruction = null;
         Map<Block, Integer> missing = new LinkedHashMap<>();
 
@@ -305,6 +337,10 @@ public final class MultiblockBuilderItem extends Item {
             BlockPos wp = blueprint.toWorldPos(anchorPos, facing, slot.x(), slot.y(), slot.z());
             if (!level.isInWorldBounds(wp)) {
                 obstructions++;
+                continue;
+            }
+            if (!level.isLoaded(wp)) {
+                unloaded++;
                 continue;
             }
             BlockState existing = level.getBlockState(wp);
@@ -326,6 +362,11 @@ public final class MultiblockBuilderItem extends Item {
                 continue;
             }
 
+            if (placed >= placeBudget) {
+                budgetReached = true;
+                continue;
+            }
+
             BlockState chosen = selectAndConsume(player, creative, slot);
             if (chosen == null) {
                 if (slot.primaryState() != null) {
@@ -343,7 +384,7 @@ public final class MultiblockBuilderItem extends Item {
         }
 
         if (placed > 0) {
-            boolean complete = missing.isEmpty() && obstructions == 0;
+            boolean complete = missing.isEmpty() && obstructions == 0 && unloaded == 0 && !budgetReached;
             level.playSound(
                     null,
                     anchorPos,
@@ -355,7 +396,15 @@ public final class MultiblockBuilderItem extends Item {
             triggerEntropicValidation(level, player, anchorPos, anchorState);
         }
 
-        if (missing.isEmpty() && obstructions == 0) {
+        if (unloaded > 0) {
+            player.displayClientMessage(
+                    Component.translatable("message.entropic_research.builder_unloaded_chunks", unloaded)
+                            .withStyle(ChatFormatting.RED),
+                    false
+            );
+        }
+
+        if (missing.isEmpty() && obstructions == 0 && unloaded == 0 && !budgetReached) {
             if (placed > 0) {
                 player.displayClientMessage(
                         Component.translatable("message.entropic_research.builder_complete", placed)

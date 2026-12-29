@@ -56,9 +56,11 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     protected static final int STRUCTURE_CHECK_INTERVAL = 40;
 
     protected boolean formed = false;
+    protected boolean chunksUnloaded = false;
     protected int checkCooldown = 0;
     protected List<BlockPos> structurePositions = List.of();
     protected Set<BlockPos> structurePosSet = Set.of();
+    protected List<BlockPos> portPositions = List.of();
     protected StructuralTier structuralTier = StructuralTier.NONE;
 
     protected int progress = 0;
@@ -193,19 +195,75 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         setChanged();
     }
 
+    public boolean hasUnloadedChunks() {
+        return chunksUnloaded;
+    }
+
+    @Nullable
+    protected MultiblockPattern getLegacyPattern() {
+        return null;
+    }
+
     @Override
     public MultiblockPattern.ValidationResult validateStructure(Level level, BlockState state) {
         boolean wasFormed = this.formed;
-        MultiblockPattern.ValidationResult result = getPattern().validate(
-                level,
-                worldPosition,
-                state.getValue(AbstractMachineBlock.FACING)
-        );
+        Direction facing = state.getValue(AbstractMachineBlock.FACING);
+        MultiblockPattern.ValidationResult result = getPattern().validate(level, worldPosition, facing);
+
+        // Si un chunk requis n'est pas chargé : suspendre proprement sans déformer ni rien détruire
+        if (result.chunksUnloaded()) {
+            this.chunksUnloaded = true;
+            this.diagnosis = new MachineDiagnosis(List.of(MachineDiagnosis.chunksUnloaded(result.unloadedChunkCount())));
+            this.checkCooldown = STRUCTURE_CHECK_INTERVAL;
+            if (this.formed && !level.isClientSide) {
+                updateState(level, worldPosition, state, MachineState.PAUSED, false);
+                syncVisualStateToClient();
+            }
+            return result;
+        }
+
+        // Compatibilité mondes existants : si le nouveau pattern échoue mais un ancien pattern est reconnu
+        if (!result.valid()) {
+            MultiblockPattern legacy = getLegacyPattern();
+            if (legacy != null) {
+                MultiblockPattern.ValidationResult legacyResult = legacy.validate(level, worldPosition, facing);
+                if (legacyResult.valid()) {
+                    result = legacyResult;
+                }
+            }
+        }
+
+        this.chunksUnloaded = false;
+        if (this.diagnosis != null
+                && this.diagnosis.problems().size() == 1
+                && this.diagnosis.problems().getFirst().cause() == MachineDiagnosis.Cause.CHUNKS_UNLOADED) {
+            this.diagnosis = null;
+        }
+
         StructuralTier previousTier = this.structuralTier;
         this.formed = result.valid();
         this.structurePositions = result.structurePositions();
         this.structurePosSet = new HashSet<>(result.structurePositions());
         this.structuralTier = result.structuralTier();
+
+        // Mise en cache des ports réels pour éviter de parcourir 900+ blocs de structure à chaque tick
+        if (this.formed) {
+            List<BlockPos> ports = new ArrayList<>();
+            for (BlockPos p : this.structurePositions) {
+                BlockEntity be = level.getBlockEntity(p);
+                if (be instanceof MultiblockPortBlockEntity
+                        || be instanceof FluidPortBlockEntity
+                        || be instanceof EnergyPortBlockEntity
+                        || be instanceof RedstonePortBlockEntity
+                        || be instanceof com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlockEntity) {
+                    ports.add(p);
+                }
+            }
+            this.portPositions = List.copyOf(ports);
+        } else {
+            this.portPositions = List.of();
+        }
+
         if (!this.formed) {
             this.bootComplete = false;
             this.bootTicks = 0;
@@ -489,14 +547,16 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
             return;
         }
         boolean working = machineState == MachineState.WORKING;
-        Direction back = state.getValue(AbstractMachineBlock.FACING).getOpposite();
+        Direction facing = state.getValue(AbstractMachineBlock.FACING);
+        net.minecraft.world.phys.Vec3 centerOff = getPattern().resolvePrimaryCenterOffset(facing);
+        double cx = pos.getX() + centerOff.x;
+        double cy = pos.getY() + centerOff.y;
+        double cz = pos.getZ() + centerOff.z;
         String id = getMultiblockId();
 
         switch (id) {
             case "blast_furnace" -> {
                 if (working && level.random.nextInt(3) == 0) {
-                    double cx = pos.getX() + 0.5 + back.getStepX();
-                    double cz = pos.getZ() + 0.5 + back.getStepZ();
                     level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE,
                             cx + (level.random.nextDouble() - 0.5) * 0.35,
                             pos.getY() + 2.15,
@@ -511,105 +571,86 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
             }
             case "distillation_tower" -> {
                 if (working && level.random.nextInt(4) == 0) {
-                    double cx = pos.getX() + 0.5 + back.getStepX();
-                    double cz = pos.getZ() + 0.5 + back.getStepZ();
                     level.addParticle(ParticleTypes.CLOUD,
-                            cx + (level.random.nextDouble() - 0.5) * 0.3,
-                            pos.getY() + 4.1,
-                            cz + (level.random.nextDouble() - 0.5) * 0.3,
-                            0.0, 0.045, 0.0);
+                            cx + (level.random.nextDouble() - 0.5) * 0.6,
+                            pos.getY() + 8.1,
+                            cz + (level.random.nextDouble() - 0.5) * 0.6,
+                            0.0, 0.055, 0.0);
                 }
             }
             case "petrochemical_complex" -> {
                 if (working && level.random.nextInt(4) == 0) {
-                    double cx = pos.getX() + 0.5 + back.getStepX() * 2.0;
-                    double cz = pos.getZ() + 0.5 + back.getStepZ() * 2.0;
                     level.addParticle(ParticleTypes.FLAME,
-                            cx + (level.random.nextDouble() - 0.5) * 0.9,
-                            pos.getY() + 0.6 + level.random.nextDouble() * 1.8,
-                            cz + (level.random.nextDouble() - 0.5) * 0.9,
+                            cx + (level.random.nextDouble() - 0.5) * 1.4,
+                            cy + (level.random.nextDouble() - 0.3) * 1.8,
+                            cz + (level.random.nextDouble() - 0.5) * 1.4,
                             0.0, 0.04, 0.0);
                 }
             }
             case "convergence_chamber" -> {
                 if (level.random.nextInt(working ? 2 : 8) == 0) {
-                    double cx = pos.getX() + 0.5 + back.getStepX() * 2.0;
-                    double cz = pos.getZ() + 0.5 + back.getStepZ() * 2.0;
                     level.addParticle(ParticleTypes.ENCHANT,
-                            cx + (level.random.nextDouble() - 0.5) * 2.2,
-                            pos.getY() + 1.5 + (level.random.nextDouble() - 0.5) * 1.6,
-                            cz + (level.random.nextDouble() - 0.5) * 2.2,
+                            cx + (level.random.nextDouble() - 0.5) * 4.2,
+                            cy + (level.random.nextDouble() - 0.5) * 2.8,
+                            cz + (level.random.nextDouble() - 0.5) * 4.2,
                             0.0, 0.05, 0.0);
                 }
             }
             case "cryogenic_plant" -> {
                 if (level.random.nextInt(working ? 2 : 8) == 0) {
-                    double cx = pos.getX() + 0.5 + back.getStepX() * 2.0;
-                    double cz = pos.getZ() + 0.5 + back.getStepZ() * 2.0;
                     level.addParticle(ParticleTypes.SNOWFLAKE,
-                            cx + (level.random.nextDouble() - 0.5) * 1.8,
-                            pos.getY() + 2.5,
-                            cz + (level.random.nextDouble() - 0.5) * 1.8,
+                            cx + (level.random.nextDouble() - 0.5) * 4.5,
+                            cy + 1.5,
+                            cz + (level.random.nextDouble() - 0.5) * 3.0,
                             0.0, -0.03, 0.0);
                 }
             }
             case "technomagic_bioreactor" -> {
                 if (level.random.nextInt(working ? 3 : 10) == 0) {
-                    double cx = pos.getX() + 0.5 + back.getStepX() * 2.0;
-                    double cz = pos.getZ() + 0.5 + back.getStepZ() * 2.0;
                     level.addParticle(ParticleTypes.HAPPY_VILLAGER,
-                            cx + (level.random.nextDouble() - 0.5) * 1.6,
-                            pos.getY() + 0.5 + level.random.nextDouble() * 2.2,
-                            cz + (level.random.nextDouble() - 0.5) * 1.6,
+                            cx + (level.random.nextDouble() - 0.5) * 4.2,
+                            cy + (level.random.nextDouble() - 0.5) * 2.6,
+                            cz + (level.random.nextDouble() - 0.5) * 4.2,
                             0.0, 0.03, 0.0);
                 }
             }
             case "plasma_synthesizer", "particle_accelerator" -> {
                 if (working && level.random.nextInt(3) == 0) {
                     boolean accel = "particle_accelerator".equals(id);
-                    double dist = accel ? 6.0 : 2.0;
-                    double cx = pos.getX() + 0.5 + back.getStepX() * dist;
-                    double cz = pos.getZ() + 0.5 + back.getStepZ() * dist;
-                    double r = accel ? 4.85 : 0.9;
+                    double r = accel ? 11.5 : 2.2;
                     double a = level.random.nextDouble() * Math.PI * 2.0;
                     level.addParticle(ParticleTypes.ELECTRIC_SPARK,
                             cx + Math.cos(a) * r,
-                            pos.getY() + 1.5 + (level.random.nextDouble() - 0.5) * 0.6,
+                            cy + (level.random.nextDouble() - 0.5) * (accel ? 1.0 : 4.0),
                             cz + Math.sin(a) * r,
                             0.0, 0.02, 0.0);
                 }
             }
             case "exotic_matter_forge" -> {
                 if (working && level.random.nextInt(2) == 0) {
-                    double cx = pos.getX() + 0.5 + back.getStepX() * 2.0;
-                    double cz = pos.getZ() + 0.5 + back.getStepZ() * 2.0;
                     level.addParticle(ParticleTypes.SOUL_FIRE_FLAME,
-                            cx + (level.random.nextDouble() - 0.5) * 1.6,
-                            pos.getY() + 0.6 + level.random.nextDouble() * 2.0,
-                            cz + (level.random.nextDouble() - 0.5) * 1.6,
+                            cx + (level.random.nextDouble() - 0.5) * 3.0,
+                            cy + (level.random.nextDouble() - 0.5) * 4.5,
+                            cz + (level.random.nextDouble() - 0.5) * 3.0,
                             0.0, 0.04, 0.0);
                 }
             }
             case "fusion_chamber", "quantum_stabilizer" -> {
                 if (working && level.random.nextInt(3) == 0) {
-                    double dist = "quantum_stabilizer".equals(id) ? 5.0 : 4.0;
-                    double cx = pos.getX() + 0.5 + back.getStepX() * dist;
-                    double cz = pos.getZ() + 0.5 + back.getStepZ() * dist;
+                    double spread = "quantum_stabilizer".equals(id) ? 5.5 : 4.8;
                     level.addParticle(ParticleTypes.DRAGON_BREATH,
-                            cx + (level.random.nextDouble() - 0.5) * 3.2,
-                            pos.getY() + 3.5 + (level.random.nextDouble() - 0.5) * 2.4,
-                            cz + (level.random.nextDouble() - 0.5) * 3.2,
+                            cx + (level.random.nextDouble() - 0.5) * spread,
+                            cy + (level.random.nextDouble() - 0.5) * 4.0,
+                            cz + (level.random.nextDouble() - 0.5) * spread,
                             0.0, 0.02, 0.0);
                 }
             }
             case "extreme_assembler", "photolithography_unit", "cleanroom" -> {
                 if (working && level.random.nextInt(4) == 0) {
-                    double cx = pos.getX() + 0.5 + back.getStepX() * 2.0;
-                    double cz = pos.getZ() + 0.5 + back.getStepZ() * 2.0;
                     level.addParticle(ParticleTypes.END_ROD,
-                            cx + (level.random.nextDouble() - 0.5) * 1.2,
-                            pos.getY() + 1.0 + (level.random.nextDouble() - 0.5) * 0.8,
-                            cz + (level.random.nextDouble() - 0.5) * 1.2,
+                            cx + (level.random.nextDouble() - 0.5) * 3.0,
+                            cy + (level.random.nextDouble() - 0.5) * 1.4,
+                            cz + (level.random.nextDouble() - 0.5) * 3.0,
                             0.0, 0.015, 0.0);
                 }
             }
@@ -794,8 +835,11 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     // -------------------------------------------------------------------------
 
     protected boolean isRedstonePaused(Level level) {
-        for (BlockPos p : structurePositions) {
-            if (level.getBlockEntity(p) instanceof RedstonePortBlockEntity rp && rp.shouldPause(level)) {
+        if (chunksUnloaded) {
+            return true;
+        }
+        for (BlockPos p : portPositions) {
+            if (level.isLoaded(p) && level.getBlockEntity(p) instanceof RedstonePortBlockEntity rp && rp.shouldPause(level)) {
                 return true;
             }
         }
@@ -804,13 +848,13 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
 
     protected void updateRedstonePorts(Level level) {
         int signal = 0;
-        if (formed && machineState == MachineState.WORKING) {
+        if (formed && !chunksUnloaded && machineState == MachineState.WORKING) {
             signal = maxProgress > 0
                     ? Math.max(1, Mth.clamp((progress * 15) / maxProgress, 1, 15))
                     : 15;
         }
-        for (BlockPos p : structurePositions) {
-            if (level.getBlockEntity(p) instanceof RedstonePortBlockEntity rp) {
+        for (BlockPos p : portPositions) {
+            if (level.isLoaded(p) && level.getBlockEntity(p) instanceof RedstonePortBlockEntity rp) {
                 rp.updateComparatorSignal(level, signal);
             }
         }
@@ -822,8 +866,8 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
 
     protected long getTotalStructureEnergy(Level level) {
         long total = 0;
-        for (BlockPos p : structurePositions) {
-            if (level.getBlockEntity(p) instanceof EnergyPortBlockEntity ep) {
+        for (BlockPos p : portPositions) {
+            if (level.isLoaded(p) && level.getBlockEntity(p) instanceof EnergyPortBlockEntity ep) {
                 total += ep.getEnergyStored();
             }
         }
@@ -833,8 +877,8 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     protected void updateEnergyPercent(Level level) {
         long stored = 0;
         long cap = 0;
-        for (BlockPos p : structurePositions) {
-            if (level.getBlockEntity(p) instanceof EnergyPortBlockEntity ep) {
+        for (BlockPos p : portPositions) {
+            if (level.isLoaded(p) && level.getBlockEntity(p) instanceof EnergyPortBlockEntity ep) {
                 stored += ep.getEnergyStored();
                 cap += EnergyPortBlockEntity.CAPACITY;
             }
@@ -850,9 +894,9 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
             return false;
         }
         int remaining = required;
-        for (BlockPos p : structurePositions) {
+        for (BlockPos p : portPositions) {
             if (remaining <= 0) break;
-            if (level.getBlockEntity(p) instanceof EnergyPortBlockEntity ep) {
+            if (level.isLoaded(p) && level.getBlockEntity(p) instanceof EnergyPortBlockEntity ep) {
                 remaining -= ep.consumeEnergy(remaining);
             }
         }
@@ -874,8 +918,8 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     // -------------------------------------------------------------------------
 
     protected void pullItemsFromPorts(Level level, ItemStackHandler inventory, int inputStart, int inputEndExclusive) {
-        for (BlockPos p : structurePositions) {
-            if (level.getBlockEntity(p) instanceof MultiblockPortBlockEntity ip
+        for (BlockPos p : portPositions) {
+            if (level.isLoaded(p) && level.getBlockEntity(p) instanceof MultiblockPortBlockEntity ip
                     && ip.getMode() == MultiblockPortBlockEntity.PortMode.ITEM_INPUT) {
                 ItemStackHandler portInv = ip.getInternalInventory();
                 for (int slot = 0; slot < portInv.getSlots(); slot++) {
@@ -916,8 +960,8 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         for (int outSlot = outStart; outSlot < outEndExclusive; outSlot++) {
             ItemStack out = inventory.getStackInSlot(outSlot);
             if (out.isEmpty()) continue;
-            for (BlockPos p : structurePositions) {
-                if (level.getBlockEntity(p) instanceof MultiblockPortBlockEntity ip
+            for (BlockPos p : portPositions) {
+                if (level.isLoaded(p) && level.getBlockEntity(p) instanceof MultiblockPortBlockEntity ip
                         && ip.getMode() == MultiblockPortBlockEntity.PortMode.ITEM_OUTPUT) {
                     ItemStack rem = ItemHandlerHelper.insertItemStacked(ip.getInternalInventory(), out.copy(), false);
                     inventory.setStackInSlot(outSlot, rem);
@@ -962,8 +1006,8 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         if (inputTanks.isEmpty()) {
             return;
         }
-        for (BlockPos p : structurePositions) {
-            if (!(level.getBlockEntity(p) instanceof FluidPortBlockEntity fp)
+        for (BlockPos p : portPositions) {
+            if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof FluidPortBlockEntity fp)
                     || fp.getMode() != FluidPortBlockEntity.FluidPortMode.FLUID_INPUT) {
                 continue;
             }
@@ -1009,9 +1053,9 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
             return;
         }
         // Passe 1 : port fluide sortie contenant déjà le même fluide
-        for (BlockPos p : structurePositions) {
+        for (BlockPos p : portPositions) {
             if (sourceTank.isEmpty()) return;
-            if (level.getBlockEntity(p) instanceof FluidPortBlockEntity fp
+            if (level.isLoaded(p) && level.getBlockEntity(p) instanceof FluidPortBlockEntity fp
                     && fp.getMode() == FluidPortBlockEntity.FluidPortMode.FLUID_OUTPUT) {
                 FluidStack existing = fp.getInternalTank().getFluid();
                 if (!existing.isEmpty() && FluidStack.isSameFluidSameComponents(existing, sourceTank.getFluid())) {
@@ -1024,9 +1068,9 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
             }
         }
         // Passe 2 : port fluide sortie vide
-        for (BlockPos p : structurePositions) {
+        for (BlockPos p : portPositions) {
             if (sourceTank.isEmpty()) return;
-            if (level.getBlockEntity(p) instanceof FluidPortBlockEntity fp
+            if (level.isLoaded(p) && level.getBlockEntity(p) instanceof FluidPortBlockEntity fp
                     && fp.getMode() == FluidPortBlockEntity.FluidPortMode.FLUID_OUTPUT
                     && fp.getInternalTank().isEmpty()) {
                 FluidStack sim = sourceTank.drain(maxTransfer, IFluidHandler.FluidAction.SIMULATE);
