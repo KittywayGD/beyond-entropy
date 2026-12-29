@@ -3,7 +3,16 @@
 Toutes les évolutions notables du mod **Entropic Research** et du modpack **Beyond Entropy** sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [Semantic Versioning](https://semver.org/lang/fr/) (`MAJOR.MINOR.PATCH`).
 
+## [0.4.2] - 2026-12-29
+
+### Corrigé
+- **Export CurseForge complet avec `CURSEFORGE_API_KEY` (`pack/scripts/export-pack.py`)** : ajout de tous les `projectID` CurseForge canoniques dans `CURSEFORGE_PROJECT_IDS`, repli automatique sur `1.21` quand l'API CurseForge ne renvoie aucun fichier taggé `1.21.1`, retries HTTP 429/5xx, repli de secours sur `cflock.json`, et **garde-fou bloquant en mode `--cf-strict`** interdisant la publication si un seul mod de `modlist.json` manque dans le `manifest.json` CurseForge. Corrige l'absence des ~35 mods (KubeJS, Mekanism, Powah, Productive Bees, Ars Nouveau, Functional Storage, Jade, Trash Cans, etc.) dans l'archive CurseForge `0.4.1`.
+- **Entropic Research `0.4.2` — Priorité des recettes de plus haut tier sur les 15 multiblocks** : sélectionne systématiquement la recette de plus haut `StructuralTier` / `tier`, puis la plus spécifique (catalyseur, nombre d'entrées, quantités, température min), vérifié par 26/26 GameTests.
+
 ## [0.4.1] - 2026-12-29
+
+### Corrigé
+- **Priorité des recettes de plus haut tier sur les 15 multiblocks** : lorsque plusieurs recettes correspondent aux mêmes entrées (ex. `blast_furnace/direct_steel_t3` vs `blast_furnace/cast_iron_ingot`), les contrôleurs sélectionnent désormais systématiquement la recette de **plus haut tier** (`StructuralTier` / `tier`), puis la plus spécifique (catalyseur, nombre d'entrées items/fluides, quantités totales, température minimale), avec réinitialisation propre de la progression si la recette active change (vérifié par le GameTest `blastFurnacePrefersHighestTierRecipeWhenOverlapping`, 26/26 tests réussis).
 
 ### Modifié
 - **Release de synchronisation CurseForge (`0.4.1`)** : republie proprement **Entropic Research 0.4.1** et le modpack **Beyond Entropy v0.4.1** (avec Server Pack) incluant l'ensemble de l'overhaul 14 multiblocks zéro bloc flottant, **Rechiseled + Fusion**, le correctif **Trash Cans** (`supermartijn642configlib 1.1.8`) et les quêtes **Productive Bees Skyblock / Bee-Tree**.

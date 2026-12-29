@@ -511,12 +511,17 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         }
         recipeDirty = false;
         cachedEpoch = epoch;
+        RecipeHolder<BlastFurnaceRecipe> previous = cachedRecipe;
         Optional<RecipeHolder<BlastFurnaceRecipe>> found = level.getRecipeManager()
                 .getRecipesFor(ERRecipes.BLAST_FURNACE_TYPE.get(), input, level)
                 .stream()
                 .filter(h -> structuralTier.meets(h.value().minTier()))
-                .findFirst();
+                .min(BlastFurnaceControllerBlockEntity::compareBlastRecipePriority);
         cachedRecipe = found.orElse(null);
+        if (previous != null && (cachedRecipe == null || !previous.id().equals(cachedRecipe.id()))) {
+            progress = 0;
+            activeBatch = 1;
+        }
         if (cachedRecipe != null) {
             diagnosis = null;
         } else if (diagnosisStale) {
@@ -530,6 +535,27 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                     .orElse(null);
         }
         return cachedRecipe != null ? cachedRecipe.value() : null;
+    }
+
+    /**
+     * Priorise toujours la recette de Haut-Fourneau de plus haut grade structurel
+     * (ex. Acier direct T3 avant Fonte T1 quand les 2 correspondent), puis la plus spécifique
+     * (nombre d'entrées, quantités totales, température minimale) et enfin l'ID.
+     */
+    private static int compareBlastRecipePriority(RecipeHolder<BlastFurnaceRecipe> a, RecipeHolder<BlastFurnaceRecipe> b) {
+        BlastFurnaceRecipe ra = a.value();
+        BlastFurnaceRecipe rb = b.value();
+        int cmp = Integer.compare(rb.minTier().level(), ra.minTier().level());
+        if (cmp != 0) return cmp;
+        cmp = Integer.compare(rb.inputs().size(), ra.inputs().size());
+        if (cmp != 0) return cmp;
+        int itemsA = ra.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        int itemsB = rb.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        cmp = Integer.compare(itemsB, itemsA);
+        if (cmp != 0) return cmp;
+        cmp = Integer.compare(rb.minTemperature(), ra.minTemperature());
+        if (cmp != 0) return cmp;
+        return a.id().compareTo(b.id());
     }
 
     private void completeRecipe(Level level, BlastFurnaceRecipe recipe) {

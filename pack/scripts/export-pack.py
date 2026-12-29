@@ -69,29 +69,50 @@ CF_LOADER_NEOFORGE = 6
 CF_REL_REQUIRED = 3
 USER_AGENT = "BeyondEntropyExporter/1.0 (https://github.com/beyond-entropy)"
 
-# Correspondance canonique slug -> projectID CurseForge lorsque le slug diffère de Modrinth
-# ou que CFWidget nécessite l'ID numérique direct.
+# Correspondance canonique slug -> projectID CurseForge pour éviter les recherches par slug
+# fragiles sur l'API CurseForge Core v1 (les slugs Modrinth/CurseForge diffèrent souvent).
 CURSEFORGE_PROJECT_IDS: dict[str, int] = {
+    "ad-astra": 635042,
+    "advancedae": 1084104,
     "ae2": 223794,
-    "applied-energistics-2": 223794,
     "appflux": 965012,
+    "appleskin": 248787,
+    "applied-energistics-2": 223794,
+    "applied-enhancements": 1665696,
     "applied-flux": 965012,
     "architectury": 419699,
     "architectury-api": 419699,
+    "ars-nouveau": 401955,
     "balm": 531761,
     "better-advanced-tooltips": 1637623,
     "bookshelf": 228525,
     "bookshelf-lib": 228525,
+    "botania-revived": 1725641,
     "botany-pots": 353928,
     "botany-trees": 411357,
+    "brandons-core": 231382,
+    "building-gadgets": 298187,
     "cloth-config": 348521,
+    "cobblegen-galore": 1108467,
+    "codechicken-lib": 242818,
+    "codechicken-lib-1-8": 242818,
     "common-storage-lib": 1028211,
+    "construction-sticks": 1156098,
+    "controlling": 250398,
+    "corpse": 316582,
+    "crafting-tweaks": 233071,
     "curios": 309927,
+    "draconic-evolution": 223565,
+    "emi": 580555,
+    "emi-loot": 681783,
+    "emi-qol-tweaks": 1623482,
     "entityculling": 448233,
     "entropic-research": 1910394,
     "ex-pattern-provider": 892005,
+    "farmers-delight": 398521,
     "ferrite-core": 429235,
     "ferritecore": 429235,
+    "flux-networks": 248020,
     "ftb-chunks-forge": 314906,
     "ftb-chunks-neoforge": 314906,
     "ftb-library-forge": 404465,
@@ -101,20 +122,60 @@ CURSEFORGE_PROJECT_IDS: dict[str, int] = {
     "ftb-ultimine-forge": 386134,
     "ftb-ultimine-neoforge": 386134,
     "ftb-xmod-compat": 889915,
+    "functional-storage": 556861,
     "fusion-connected-textures": 854949,
+    "fzzy-config": 1005914,
+    "geckolib": 388172,
+    "glodium": 957920,
+    "guideme": 1173950,
+    "hostile-neural-networks": 552574,
+    "immediatelyfast": 686911,
     "inventory-tweaks-refoxed": 976858,
+    "iron-furnaces": 237664,
+    "jade": 324717,
+    "jei": 238222,
+    "kotlin-for-forge": 351264,
+    "kubejs": 238086,
+    "laserio": 626839,
     "ldlib": 626676,
     "ldlib2": 626676,
+    "lendercataclysm": 551586,
     "lionfish-api": 1001614,
+    "lithium": 360438,
+    "mekanism": 268560,
+    "mekanism-generators": 268566,
+    "mezzconfig": 1689768,
+    "modernfix": 790626,
+    "mouse-tweaks": 60089,
+    "omnisequence-transfinite": 1624558,
+    "openblocks-elevator": 250832,
     "papyrus-config-lib": 438332,
     "patchouli": 306770,
     "pipez": 443900,
+    "placebo": 283644,
+    "polymorph": 388800,
+    "powah-rearchitected": 633483,
     "prickle": 1023259,
+    "productivebees": 377897,
+    "re-avaritia": 623969,
     "rechiseled": 558998,
+    "resourceful-config": 714059,
+    "resourceful-lib": 570073,
+    "rhino": 416294,
     "rustopt": 1910385,
+    "searchables": 858542,
+    "sodium": 394468,
+    "sophisticated-backpacks": 422301,
     "sophisticated-core": 618298,
+    "sophisticated-storage": 619320,
+    "spark": 361579,
+    "squat-grow": 515698,
     "supermartijn642s-config-lib": 438332,
     "supermartijn642s-core-lib": 454372,
+    "titanium": 287342,
+    "trash-cans": 394535,
+    "xaeros-minimap": 263420,
+    "xaeros-world-map": 317780,
 }
 
 # Versions Modrinth / CurseForge épinglées pour éviter des renommages cassants
@@ -678,16 +739,32 @@ def build_server_pack(
 
 
 def cf_api_get(path: str, api_key: str) -> dict:
-    req = urllib.request.Request(
-        f"{CF_API_BASE}{path}",
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-            "x-api-key": api_key,
-        },
-    )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    last_err: Exception | None = None
+    for attempt in range(3):
+        req = urllib.request.Request(
+            f"{CF_API_BASE}{path}",
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json",
+                "x-api-key": api_key,
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+        except urllib.error.URLError as e:
+            last_err = e
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+    raise RuntimeError(f"CurseForge API error on {path}: {last_err}")
 
 
 def cfwidget_get(project_id_or_slug: int | str) -> dict:
@@ -781,16 +858,22 @@ def pick_best_cf_file(
     return None
 
 
-def collect_cf_targets(manifest: dict, modrinth_lock: dict) -> list[dict]:
+def collect_cf_targets(manifest: dict, modrinth_lock: dict, existing_cf_lock: dict | None = None) -> list[dict]:
     """Construit la liste complète de tous les mods à résoudre sur CurseForge."""
     targets_by_key: dict[str, dict] = {}
     modrinth_filenames: dict[str, str] = {}
+    lock_pid_by_slug: dict[str, int] = {}
+    if existing_cf_lock:
+        for entry in existing_cf_lock.get("files", []):
+            s = str(entry.get("slug", "")).strip().lower()
+            if s and entry.get("projectID"):
+                lock_pid_by_slug[s] = int(entry["projectID"])
 
     for mf in modrinth_lock.get("modrinth_files", []):
         slug = mf["slug"]
         fname = Path(mf["path"]).name
         modrinth_filenames[slug] = fname
-        pid = CURSEFORGE_PROJECT_IDS.get(slug)
+        pid = CURSEFORGE_PROJECT_IDS.get(slug) or lock_pid_by_slug.get(slug.lower())
         key = f"id:{pid}" if pid else f"slug:{slug}"
         targets_by_key[key] = {
             "slug": slug,
@@ -806,7 +889,7 @@ def collect_cf_targets(manifest: dict, modrinth_lock: dict) -> list[dict]:
         slug = mod.get("slug")
         if not slug:
             continue
-        pid = mod.get("curseforge_id") or CURSEFORGE_PROJECT_IDS.get(slug)
+        pid = mod.get("curseforge_id") or CURSEFORGE_PROJECT_IDS.get(slug) or lock_pid_by_slug.get(slug.lower())
         key = f"id:{pid}" if pid else f"slug:{slug}"
         if key not in targets_by_key:
             targets_by_key[key] = {
@@ -835,10 +918,43 @@ def resolve_curseforge_official(
     targets: list[dict],
     mc_version: str,
     api_key: str,
+    existing_lock: dict | None = None,
 ) -> tuple[list[dict], list[dict]]:
     resolved_by_pid: dict[int, dict] = {}
     unresolved: list[dict] = []
     visited_pids: set[int] = set()
+    lock_by_pid: dict[int, dict] = {
+        int(e["projectID"]): e for e in (existing_lock or {}).get("files", []) if e.get("projectID")
+    }
+    mc_minor = ".".join(mc_version.split(".")[:2])
+
+    def fetch_candidate_files(pid: int) -> list[dict]:
+        # Cherche d'abord 1.21.1 + NeoForge, puis 1.21 + NeoForge, puis 1.21.1/1.21 sans filtre loader
+        queries = [
+            f"/mods/{pid}/files?gameVersion={urllib.parse.quote(mc_version)}&modLoaderType={CF_LOADER_NEOFORGE}&pageSize=50",
+        ]
+        if mc_minor != mc_version:
+            queries.append(
+                f"/mods/{pid}/files?gameVersion={urllib.parse.quote(mc_minor)}&modLoaderType={CF_LOADER_NEOFORGE}&pageSize=50"
+            )
+        queries.append(f"/mods/{pid}/files?gameVersion={urllib.parse.quote(mc_version)}&pageSize=50")
+        if mc_minor != mc_version:
+            queries.append(f"/mods/{pid}/files?gameVersion={urllib.parse.quote(mc_minor)}&pageSize=50")
+        queries.append(f"/mods/{pid}/files?pageSize=50")
+
+        collected: list[dict] = []
+        seen_ids: set[int] = set()
+        for q in queries:
+            chunk = cf_api_get(q, api_key).get("data", [])
+            for f in chunk:
+                fid = int(f.get("id", 0))
+                if fid and fid not in seen_ids:
+                    seen_ids.add(fid)
+                    collected.append(f)
+            # Dès qu'on a déjà au moins un candidat exploitable par pick_best_cf_file, on s'arrête
+            if collected and pick_best_cf_file(collected, mc_version, is_official_api=True) is not None:
+                return collected
+        return collected
 
     def resolve_pid(pid: int, fallback_slug: str, preferred_filename: str | None, client_only: bool) -> None:
         if pid in visited_pids:
@@ -846,22 +962,17 @@ def resolve_curseforge_official(
         visited_pids.add(pid)
         try:
             mod_data = cf_api_get(f"/mods/{pid}", api_key).get("data", {})
-            files_resp = cf_api_get(
-                f"/mods/{pid}/files?gameVersion={urllib.parse.quote(mc_version)}&modLoaderType={CF_LOADER_NEOFORGE}&pageSize=50",
-                api_key,
-            )
-            files = files_resp.get("data", [])
-            if not files:
-                files = cf_api_get(
-                    f"/mods/{pid}/files?gameVersion={urllib.parse.quote(mc_version)}&pageSize=50",
-                    api_key,
-                ).get("data", [])
             pinned_fid = PINNED_CURSEFORGE_FILES.get(int(pid))
             if pinned_fid:
                 best = cf_api_get(f"/mods/{pid}/files/{pinned_fid}", api_key).get("data")
             else:
+                files = fetch_candidate_files(pid)
                 best = pick_best_cf_file(files, mc_version, preferred_filename=preferred_filename, is_official_api=True)
             if not best:
+                if pid in lock_by_pid:
+                    print(f"[WARN] Aucun fichier {mc_version}/NeoForge via API pour {fallback_slug} ({pid}) — repli sur cflock.json")
+                    resolved_by_pid[pid] = lock_by_pid[pid]
+                    return
                 unresolved.append({"slug": mod_data.get("slug", fallback_slug), "projectID": pid, "reason": f"No {mc_version}/NeoForge file"})
                 return
             slug = mod_data.get("slug", fallback_slug)
@@ -881,7 +992,11 @@ def resolve_curseforge_official(
                     if dep_pid not in visited_pids:
                         resolve_pid(dep_pid, f"cf-{dep_pid}", None, False)
         except Exception as e:
-            unresolved.append({"slug": fallback_slug, "projectID": pid, "reason": str(e)})
+            if pid in lock_by_pid:
+                print(f"[WARN] Erreur API pour {fallback_slug} ({pid}): {e} — repli sur cflock.json")
+                resolved_by_pid[pid] = lock_by_pid[pid]
+            else:
+                unresolved.append({"slug": fallback_slug, "projectID": pid, "reason": str(e)})
 
     for t in targets:
         pid = t.get("project_id")
@@ -892,6 +1007,11 @@ def resolve_curseforge_official(
                     f"/mods/search?gameId={CF_GAME_MINECRAFT}&classId={CF_CLASS_MODS}&slug={urllib.parse.quote(slug)}",
                     api_key,
                 ).get("data", [])
+                if not search:
+                    search = cf_api_get(
+                        f"/mods/search?gameId={CF_GAME_MINECRAFT}&slug={urllib.parse.quote(slug)}",
+                        api_key,
+                    ).get("data", [])
                 if search:
                     pid = int(search[0]["id"])
             except Exception as e:
@@ -1050,10 +1170,10 @@ def resolve_or_load_curseforge(
         return None
 
     mc_version = manifest["minecraft"]
-    targets = collect_cf_targets(manifest, modrinth_lock)
+    targets = collect_cf_targets(manifest, modrinth_lock, existing_cf_lock=existing_lock)
     if cf_api_key:
         source = "curseforge_api"
-        files, unresolved = resolve_curseforge_official(targets, mc_version, cf_api_key)
+        files, unresolved = resolve_curseforge_official(targets, mc_version, cf_api_key, existing_lock=existing_lock)
     else:
         source = "cfwidget"
         files, unresolved = resolve_curseforge_cfwidget(targets, mc_version)
@@ -1156,6 +1276,29 @@ def build_curseforge_zip(
             "publie d'abord Entropic Research et RustOpt sur CurseForge, puis passe --er-cf PROJECT_ID:FILE_ID "
             "et --rustopt-cf PROJECT_ID:FILE_ID (ou renseigne curseforge_id/curseforge_file_id dans modlist.json)."
         )
+
+    # Garde-fou anti-pack tronqué en mode --cf-strict : vérifie que 100 % des mods de modlist.json sont résolus
+    if cf_strict:
+        unresolved_cf = cf_data.get("unresolved") or []
+        if unresolved_cf:
+            sample = ", ".join(f"{u.get('slug', u.get('projectID'))} ({u.get('reason')})" for u in unresolved_cf[:10])
+            raise RuntimeError(
+                f"Mode --cf-strict : {len(unresolved_cf)} mod(s) CurseForge non résolu(s) — publication bloquée "
+                f"pour éviter un modpack incomplet ! Exemples : {sample}"
+            )
+        missing_manifest_mods = []
+        for mod in manifest.get("mods", []):
+            if mod.get("status") == "local":
+                continue
+            slug = mod.get("slug", "")
+            expected_pid = mod.get("curseforge_id") or CURSEFORGE_PROJECT_IDS.get(slug)
+            if expected_pid and int(expected_pid) not in existing_pids:
+                missing_manifest_mods.append(f"{mod.get('id', slug)} (projectID={expected_pid})")
+        if missing_manifest_mods:
+            raise RuntimeError(
+                f"Mode --cf-strict : {len(missing_manifest_mods)} mod(s) de modlist.json absent(s) du manifest CurseForge : "
+                f"{', '.join(missing_manifest_mods[:10])}"
+            )
 
     cf_manifest = {
         "minecraft": {

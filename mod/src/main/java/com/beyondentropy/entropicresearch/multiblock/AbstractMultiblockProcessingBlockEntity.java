@@ -11,6 +11,7 @@ import com.beyondentropy.entropicresearch.recipe.IngredientWithCount;
 import com.beyondentropy.entropicresearch.recipe.MachineRecipeInput;
 import com.beyondentropy.entropicresearch.recipe.RecipeCacheInvalidator;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -346,12 +347,17 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
         }
         recipeDirty = false;
         cachedEpoch = epoch;
+        RecipeHolder<R> previous = cachedRecipe;
         Optional<RecipeHolder<R>> found = level.getRecipeManager()
                 .getRecipesFor(getRecipeType(), input, level)
                 .stream()
                 .filter(h -> matchesRecipe(h.value(), input, level))
-                .findFirst();
+                .min(AbstractMultiblockProcessingBlockEntity::compareRecipePriority);
         cachedRecipe = found.orElse(null);
+        if (previous != null && (cachedRecipe == null || !previous.id().equals(cachedRecipe.id()))) {
+            progress = 0;
+            activeBatch = 1;
+        }
         if (cachedRecipe != null) {
             diagnosis = null;
         } else if (diagnosisStale) {
@@ -362,6 +368,31 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
                     input, inputTanks, getCatalystStack(), structuralTier, level);
         }
         return cachedRecipe != null ? cachedRecipe.value() : null;
+    }
+
+    /**
+     * Priorise toujours la recette de plus haut grade structurel ({@link StructuralTier}),
+     * puis la plus spécifique (catalyseur, nombre d'entrées items/fluides, quantités totales),
+     * avec un départage déterministe par identifiant.
+     */
+    private static <R extends IMultiblockRecipe> int compareRecipePriority(RecipeHolder<R> a, RecipeHolder<R> b) {
+        R ra = a.value();
+        R rb = b.value();
+        int cmp = Integer.compare(rb.minTier().level(), ra.minTier().level());
+        if (cmp != 0) return cmp;
+        cmp = Boolean.compare(rb.catalyst().isPresent(), ra.catalyst().isPresent());
+        if (cmp != 0) return cmp;
+        cmp = Integer.compare(rb.inputs().size() + rb.fluidInputs().size(), ra.inputs().size() + ra.fluidInputs().size());
+        if (cmp != 0) return cmp;
+        int itemsA = ra.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        int itemsB = rb.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        cmp = Integer.compare(itemsB, itemsA);
+        if (cmp != 0) return cmp;
+        int fluidsA = ra.fluidInputs().stream().mapToInt(FluidStack::getAmount).sum();
+        int fluidsB = rb.fluidInputs().stream().mapToInt(FluidStack::getAmount).sum();
+        cmp = Integer.compare(fluidsB, fluidsA);
+        if (cmp != 0) return cmp;
+        return a.id().compareTo(b.id());
     }
 
     protected int computeParallelBatch(R recipe) {

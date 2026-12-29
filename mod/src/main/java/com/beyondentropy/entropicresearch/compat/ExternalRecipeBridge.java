@@ -205,11 +205,15 @@ public final class ExternalRecipeBridge {
             }
         }
 
-        // Priorise les recettes les plus spécifiques (plus d'ingrédients, puis tier supérieur)
-        fusions.sort(Comparator.comparingInt(FusionEntry::totalIngredientCount).reversed()
-                .thenComparing(Comparator.comparingInt(FusionEntry::tier).reversed()));
-        extremes.sort(Comparator.comparingInt(ExtremeTableEntry::totalIngredientCount).reversed()
-                .thenComparing(Comparator.comparingInt(ExtremeTableEntry::tier).reversed()));
+        // Priorise toujours le tier le plus élevé en premier, puis la recette la plus spécifique
+        fusions.sort(Comparator.comparingInt(FusionEntry::tier).reversed()
+                .thenComparing(Comparator.comparingInt((FusionEntry e) -> e.requirements().size()).reversed())
+                .thenComparing(Comparator.comparingInt(FusionEntry::totalIngredientCount).reversed())
+                .thenComparing(FusionEntry::id));
+        extremes.sort(Comparator.comparingInt(ExtremeTableEntry::tier).reversed()
+                .thenComparing(Comparator.comparingInt((ExtremeTableEntry e) -> e.requirements().size()).reversed())
+                .thenComparing(Comparator.comparingInt(ExtremeTableEntry::totalIngredientCount).reversed())
+                .thenComparing(ExtremeTableEntry::id));
 
         fusionCache = List.copyOf(fusions);
         extremeCache = List.copyOf(extremes);

@@ -32,6 +32,8 @@ import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBloc
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlockEntity;
+import com.beyondentropy.entropicresearch.material.ERMaterials;
+import com.beyondentropy.entropicresearch.material.MaterialForm;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERItems;
 import java.util.List;
@@ -463,6 +465,68 @@ public final class MultiblockLifecycleGameTests {
                 "Once recipe finishes, electric heater must stop consuming FE");
         helper.assertFalse(helper.getBlockState(heaterPos).getValue(ElectricHeaterPortBlock.LIT),
                 "Once recipe finishes, electric heater must turn off");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void blastFurnacePrefersHighestTierRecipeWhenOverlapping(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.BLAST_FURNACE_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        BlastFurnaceControllerBlockEntity bf = helper.getBlockEntity(anchor);
+        helper.assertTrue(bf.isFormed(), "Blast furnace should form");
+
+        // Ajoute un Port de chauffage électrique pour chauffer rapidement à 1400°C
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        MultiblockBlueprint.Slot wallSlot = bp.slots().stream()
+                .filter(s -> !s.requireAir() && s.primaryState() != null
+                        && s.primaryState().is(ERBlocks.FIREBRICK_CASING.get())
+                        && s.y() == 1)
+                .findFirst()
+                .orElseThrow();
+        BlockPos heaterPos = bp.toWorldPos(anchor, Direction.NORTH, wallSlot.x(), wallSlot.y(), wallSlot.z());
+        helper.setBlock(heaterPos, ERBlocks.ELECTRIC_HEATER_PORT.get().defaultBlockState());
+
+        // Améliore la structure au grade T3 (Alliage renforcé) : direct_steel_t3 (T3) et cast_iron_ingot (T1) correspondent tous les 2 !
+        replaceWalls(helper, anchor, controllerBlock,
+                ERBlocks.FIREBRICK_CASING.get(), ERBlocks.REINFORCED_ALLOY_CASING.get());
+        bf.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(bf.isFormed() && bf.getStructuralTier() == StructuralTier.T3_REINFORCED,
+                "Expected T3_REINFORCED, got " + bf.getStructuralTier());
+
+        ElectricHeaterPortBlockEntity heater = helper.getBlockEntity(heaterPos);
+        heater.getEnergyStorage(null).receiveEnergy(200_000, false);
+
+        // 2x Iron Ingot + 2x Coal : doit choisir direct_steel_t3 (T3 -> 2x Steel Ingot), jamais cast_iron_ingot (T1)
+        bf.getInventory().setStackInSlot(BlastFurnaceControllerBlockEntity.INPUT_SLOT_0, new ItemStack(Items.IRON_INGOT, 2));
+        bf.getInventory().setStackInSlot(BlastFurnaceControllerBlockEntity.INPUT_SLOT_1, new ItemStack(Items.COAL, 2));
+
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        var steelItem = ERMaterials.STEEL.requireItem(MaterialForm.INGOT).get();
+        ItemStack produced = ItemStack.EMPTY;
+        for (int i = 0; i < 600 && produced.isEmpty(); i++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            ItemStack ctrlOut = bf.getInventory().getStackInSlot(BlastFurnaceControllerBlockEntity.OUTPUT_SLOT);
+            if (!ctrlOut.isEmpty()) {
+                produced = ctrlOut.copy();
+                break;
+            }
+            for (MultiblockBlueprint.Slot s : bp.slots()) {
+                if (s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_OUTPUT_PORT.get())) {
+                    BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                    if (helper.getBlockEntity(p) instanceof MultiblockPortBlockEntity port) {
+                        for (int k = 0; k < port.getInternalInventory().getSlots(); k++) {
+                            ItemStack st = port.getInternalInventory().getStackInSlot(k);
+                            if (!st.isEmpty()) {
+                                produced = st.copy();
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        helper.assertTrue(!produced.isEmpty() && produced.is(steelItem) && produced.getCount() == 2,
+                "T3 Blast Furnace with 2x Iron + 2x Coal must run direct_steel_t3 (2x Steel), got: " + produced);
         helper.succeed();
     }
 
