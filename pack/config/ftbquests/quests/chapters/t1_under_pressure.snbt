@@ -888,17 +888,17 @@
 		{
 			dependencies: ["2000000000000121"]
 			icon: {
-				id: "minecraft:ancient_debris"
+				id: "minecraft:blaze_rod"
 			}
 			id: "20000000000F0106"
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "400000000F010601"
 					item: {
 						count: 1
-						id: "minecraft:golden_apple"
+						id: "minecraft:nether_wart"
 					}
 					type: "item"
 				}
@@ -911,19 +911,20 @@
 			shape: "diamond"
 			tasks: [
 				{
-					count: 10L
+					count: 4L
 					id: "300000000F010601"
 					item: {
 						count: 1
-						id: "minecraft:obsidian"
+						id: "minecraft:blaze_rod"
 					}
 					type: "item"
 				}
 				{
+					count: 16L
 					id: "300000000F010602"
 					item: {
 						count: 1
-						id: "minecraft:flint_and_steel"
+						id: "minecraft:soul_sand"
 					}
 					type: "item"
 				}

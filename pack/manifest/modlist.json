@@ -184,6 +184,36 @@
       "tiers": "T5-T10"
     },
     {
+      "id": "merequester",
+      "name": "ME Requester",
+      "category": "ae2_addon",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "merequester",
+      "curseforge_id": 688367,
+      "tiers": "T3-T12"
+    },
+    {
+      "id": "appmek",
+      "name": "Applied Mekanistics",
+      "category": "ae2_addon",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "applied-mekanistics",
+      "curseforge_id": 574300,
+      "tiers": "T3-T10"
+    },
+    {
+      "id": "megacells",
+      "name": "MEGA Cells",
+      "category": "ae2_addon",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "mega-cells",
+      "curseforge_id": 622112,
+      "tiers": "T6-T10"
+    },
+    {
       "id": "appliedenhancements",
       "name": "Applied Enhancements",
       "category": "ae2_addon",
@@ -228,6 +258,16 @@
       "platform": "modrinth",
       "slug": "mekanism-generators",
       "tiers": "T6-T10"
+    },
+    {
+      "id": "mekanism_extras",
+      "name": "Mekanism Extras",
+      "category": "tech",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "mekanism-extras",
+      "curseforge_id": 1026040,
+      "tiers": "T7-T10"
     },
     {
       "id": "powah",
@@ -284,6 +324,26 @@
       "tiers": "T1-T10"
     },
     {
+      "id": "appliedbotanicalmachinery",
+      "name": "Applied Botanical Machinery",
+      "category": "magic",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "applied-botanical-machinery",
+      "curseforge_id": 1766519,
+      "tiers": "T3-T10"
+    },
+    {
+      "id": "libx",
+      "name": "LibX",
+      "category": "library",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "libx",
+      "curseforge_id": 412525,
+      "tiers": "T3-T10"
+    },
+    {
       "id": "ars_nouveau",
       "name": "Ars Nouveau",
       "category": "magic",
@@ -293,13 +353,14 @@
       "tiers": "T2-T10"
     },
     {
-      "id": "cataclysm",
-      "name": "L_Ender's Cataclysm",
-      "category": "exploration",
+      "id": "arseng",
+      "name": "Ars Énergistique",
+      "category": "magic",
       "status": "essential",
-      "platform": "curseforge",
-      "slug": "lendercataclysm",
-      "tiers": "T3-T9"
+      "platform": "modrinth",
+      "slug": "ars-energistique",
+      "curseforge_id": 905641,
+      "tiers": "T3-T10"
     },
     {
       "id": "ad_astra",

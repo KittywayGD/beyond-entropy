@@ -62,6 +62,14 @@ public final class ERFluidTagsProvider extends FluidTagsProvider {
             Registries.FLUID,
             ResourceLocation.fromNamespaceAndPath("c", "temporal_fluid")
     );
+    public static final TagKey<Fluid> C_MANA = TagKey.create(
+            Registries.FLUID,
+            ResourceLocation.fromNamespaceAndPath("c", "mana")
+    );
+    public static final TagKey<Fluid> C_SOURCE = TagKey.create(
+            Registries.FLUID,
+            ResourceLocation.fromNamespaceAndPath("c", "source")
+    );
 
     public ERFluidTagsProvider(
             PackOutput output,
@@ -115,5 +123,11 @@ public final class ERFluidTagsProvider extends FluidTagsProvider {
         tag(C_TEMPORAL_FLUID)
                 .add(ERFluids.TEMPORAL_FLUID_SOURCE.get())
                 .add(ERFluids.TEMPORAL_FLUID_FLOWING.get());
+        tag(C_MANA)
+                .add(ERFluids.LIQUID_MANA_SOURCE.get())
+                .add(ERFluids.LIQUID_MANA_FLOWING.get());
+        tag(C_SOURCE)
+                .add(ERFluids.LIQUID_SOURCE_SOURCE.get())
+                .add(ERFluids.LIQUID_SOURCE_FLOWING.get());
     }
 }

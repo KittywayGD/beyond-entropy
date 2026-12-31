@@ -64,16 +64,18 @@ public final class PetrochemicalMenu extends AbstractContainerMenu implements Di
             @Override
             public boolean mayPlace(ItemStack stack) { return false; }
         });
-        // Slot catalyseur dédié (centré au-dessus de la barre de progression)
-        addSlot(new SlotItemHandler(blockEntity.getInventory(), PetrochemicalComplexBlockEntity.CATALYST_SLOT, 79, 17));
+        // Rack catalyseurs dédié (4 slots non consommés — multi-recettes sans swap)
+        for (int i = 0; i < PetrochemicalComplexBlockEntity.CATALYST_SLOT_COUNT; i++) {
+            addSlot(new SlotItemHandler(blockEntity.getInventory(), PetrochemicalComplexBlockEntity.CATALYST_SLOT + i, 52 + i * 18, 74));
+        }
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 104 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
+            addSlot(new Slot(playerInventory, col, 8 + col * 18, 162));
         }
 
         addDataSlots(data);

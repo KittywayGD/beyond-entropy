@@ -76,6 +76,8 @@ public final class FusionChamberBlockEntity
             b.pillar(tx, 23, 25, 2, 'S');
             b.set(tx, 26, 2, 'L');
             b.pillar(tx, 2, 16, 0, 'S');
+            b.anchor("front_spire_base", tx, 2.0, 2.0);
+            b.anchor("front_spire_tip", tx, 26.5, 2.0);
         }
         // Grand arc de façade + linteau + rosace vitrée entièrement connectée (z=2) + liaison vers la nef
         b.fill(5, 13, 2, 15, 13, 2, 'S');
@@ -114,6 +116,9 @@ public final class FusionChamberBlockEntity
             b.steppedLine(20, 10, bz, 16, 15, bz, 'S');
             b.steppedLine(0, 5, bz, 4, 9, bz, 'D');
             b.steppedLine(20, 5, bz, 16, 9, bz, 'D');
+            b.anchor("vault_key", 10.0, 24.0, bz);
+            b.anchor("buttress_left", 0.0, 11.5, bz);
+            b.anchor("buttress_right", 20.0, 11.5, bz);
         }
 
         // Clé de voûte longitudinale + murets bas (y=1..3) + lancettes vitrées continues (y=4..13) + corniche (y=14)
@@ -149,6 +154,9 @@ public final class FusionChamberBlockEntity
         b.steppedLine(10, 20, 32, 10, 26, 28, 'A');
         b.steppedLine(10, 24, 26, 10, 26, 28, 'A');
         b.set(10, 26, 28, 'L');
+        b.anchor("choir_spire", 10.0, 26.5, 28.0);
+        b.anchor("aisle_start", 10.0, 1.2, 3.0);
+        b.anchor("aisle_end", 10.0, 1.2, 16.0);
 
         // 6. Autel central & colonne vitrée continue sol->voûte portant le Noyau de Fusion Draconique (10, 12, 16)
         b.octagonFillXZ(10, 1, 16, 2, 1, 'S');

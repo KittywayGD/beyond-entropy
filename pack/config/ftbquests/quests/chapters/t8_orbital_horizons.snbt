@@ -185,6 +185,8 @@
 			dependencies: [
 				"2000000000000805"
 				"2000000000000809"
+				"20000000000E0801"
+				"20000000000E0802"
 			]
 			id: "2000000000000806"
 			rewards: [
@@ -382,9 +384,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["200000000000080B"]
+			dependencies: [
+				"200000000000080B"
+				"20000000000E0801"
+			]
 			id: "200000000000080C"
-			optional: true
 			rewards: [
 				{
 					id: "4000000000080C01"
@@ -392,13 +396,13 @@
 					xp: 1600
 				}
 			]
-			shape: "circle"
+			shape: "diamond"
 			tasks: [
 				{
 					id: "3000000000080C01"
 					item: {
 						count: 1
-						id: "draconicevolution:crafting_core"
+						id: "entropic_research:graviton_crucible"
 					}
 					type: "item"
 				}
@@ -466,7 +470,10 @@
 			y: -2.5d
 		}
 		{
-			dependencies: ["200000000000080D"]
+			dependencies: [
+				"200000000000080C"
+				"200000000000080D"
+			]
 			icon: {
 				id: "entropic_research:stellar_navigation_core_t8"
 			}
@@ -512,7 +519,7 @@
 					id: "3000000000080F02"
 					item: {
 						count: 1
-						id: "draconicevolution:crafting_core"
+						id: "entropic_research:graviton_crucible"
 					}
 					type: "item"
 				}
@@ -521,7 +528,10 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["200000000000080B"]
+			dependencies: [
+				"2000000000000809"
+				"200000000000080A"
+			]
 			id: "20000000000E0801"
 			rewards: [
 				{
@@ -554,7 +564,7 @@
 			y: 4.75d
 		}
 		{
-			dependencies: ["200000000000080B"]
+			dependencies: ["2000000000000801"]
 			id: "20000000000E0802"
 			rewards: [
 				{
@@ -610,14 +620,6 @@
 			]
 			tasks: [
 				{
-					id: "300000000C080101"
-					item: {
-						count: 1
-						id: "entropic_research:superconducting_coil"
-					}
-					type: "item"
-				}
-				{
 					count: 8L
 					id: "300000000C080102"
 					item: {
@@ -637,43 +639,6 @@
 				}
 			]
 			x: 2.5d
-			y: 6.75d
-		}
-		{
-			dependencies: ["20000000000C0801"]
-			icon: {
-				id: "entropic_research:superconducting_casing"
-			}
-			id: "20000000000C0802"
-			rewards: [
-				{
-					count: 1
-					id: "400000000C080201"
-					item: {
-						count: 1
-						id: "entropic_research:parallel_upgrade_t3"
-					}
-					type: "item"
-				}
-				{
-					id: "400000000C080202"
-					type: "xp"
-					xp: 2000
-				}
-			]
-			shape: "hexagon"
-			tasks: [
-				{
-					count: 16L
-					id: "300000000C080201"
-					item: {
-						count: 1
-						id: "entropic_research:superconducting_casing"
-					}
-					type: "item"
-				}
-			]
-			x: 5.5d
 			y: 6.75d
 		}
 	]

@@ -46,26 +46,6 @@
                                "fileSize":  4791255
                            },
                            {
-                               "project_id":  "EsAfCjCV",
-                               "slug":  "appleskin",
-                               "title":  "AppleSkin",
-                               "version_id":  "uAKA6Laj",
-                               "version_number":  "3.0.9+mc1.21",
-                               "path":  "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
-                               "hashes":  {
-                                              "sha1":  "81cf0e668f991f83ac8820c386fbd6c9c3602246",
-                                              "sha512":  "f4ea46273e407334b63e262e2555c9a8204f7b5e60f23f272fbaa83ad9e88800e0ee186aca840710df2dbe0a18b37758695fef2ae1a902c10b3706e3de772937"
-                                          },
-                               "env":  {
-                                           "client":  "optional",
-                                           "server":  "unsupported"
-                                       },
-                               "downloads":  [
-                                                 "https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar"
-                                             ],
-                               "fileSize":  75804
-                           },
-                           {
                                "project_id":  "XxWD5pD3",
                                "slug":  "ae2",
                                "title":  "Applied Energistics 2",
@@ -104,6 +84,46 @@
                                                  "https://cdn.modrinth.com/data/oMgZ004U/versions/4x40hq9D/AppliedFlux-1.21-2.1.5-neoforge.jar"
                                              ],
                                "fileSize":  345117
+                           },
+                           {
+                               "project_id":  "EsAfCjCV",
+                               "slug":  "appleskin",
+                               "title":  "AppleSkin",
+                               "version_id":  "uAKA6Laj",
+                               "version_number":  "3.0.9+mc1.21",
+                               "path":  "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
+                               "hashes":  {
+                                              "sha1":  "81cf0e668f991f83ac8820c386fbd6c9c3602246",
+                                              "sha512":  "f4ea46273e407334b63e262e2555c9a8204f7b5e60f23f272fbaa83ad9e88800e0ee186aca840710df2dbe0a18b37758695fef2ae1a902c10b3706e3de772937"
+                                          },
+                               "env":  {
+                                           "client":  "optional",
+                                           "server":  "unsupported"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar"
+                                             ],
+                               "fileSize":  75804
+                           },
+                           {
+                               "project_id":  "IiATswDj",
+                               "slug":  "applied-mekanistics",
+                               "title":  "Applied Mekanistics",
+                               "version_id":  "TpUCzFaW",
+                               "version_number":  "1.6.3",
+                               "path":  "mods/Applied-Mekanistics-1.6.3.jar",
+                               "hashes":  {
+                                              "sha1":  "bec4a47269ec23bca2329742e13409bfde69c5c3",
+                                              "sha512":  "1a693c3c05862805bd88cf1265fd4b9b98b2da4efe986c9ff26efa0e675df14373983ffdf7ededb26f07864b6702fabc299ac1a06fb8fa35de0b341b596dbf9b"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/IiATswDj/versions/TpUCzFaW/Applied-Mekanistics-1.6.3.jar"
+                                             ],
+                               "fileSize":  149709
                            },
                            {
                                "project_id":  "TKB6INcv",
@@ -406,26 +426,6 @@
                                "fileSize":  6046229
                            },
                            {
-                               "project_id":  "qbbO7Jns",
-                               "slug":  "emi-loot",
-                               "title":  "EMI Loot",
-                               "version_id":  "kOwbrV11",
-                               "version_number":  "0.7.10+1.21+neoforge",
-                               "path":  "mods/emi_loot-0.7.10+1.21+neoforge.jar",
-                               "hashes":  {
-                                              "sha1":  "cbf4d9c414835fcb9b33b41bcac2044a14d41372",
-                                              "sha512":  "9672e9a052a3999524f7b4a432eca8461f892b8f239616bdae1326bf153f67479269b14b385e69656d948639c704d7bca1dbe7a3431fc0255dd501062ff20e95"
-                                          },
-                               "env":  {
-                                           "client":  "required",
-                                           "server":  "required"
-                                       },
-                               "downloads":  [
-                                                 "https://cdn.modrinth.com/data/qbbO7Jns/versions/kOwbrV11/emi_loot-0.7.10%2B1.21%2Bneoforge.jar"
-                                             ],
-                               "fileSize":  466654
-                           },
-                           {
                                "project_id":  "fRiHVvU7",
                                "slug":  "emi",
                                "title":  "EMI",
@@ -444,6 +444,26 @@
                                                  "https://cdn.modrinth.com/data/fRiHVvU7/versions/5sIPA1To/emi-1.1.24%2B1.21.1%2Bneoforge.jar"
                                              ],
                                "fileSize":  1111538
+                           },
+                           {
+                               "project_id":  "qbbO7Jns",
+                               "slug":  "emi-loot",
+                               "title":  "EMI Loot",
+                               "version_id":  "kOwbrV11",
+                               "version_number":  "0.7.10+1.21+neoforge",
+                               "path":  "mods/emi_loot-0.7.10+1.21+neoforge.jar",
+                               "hashes":  {
+                                              "sha1":  "cbf4d9c414835fcb9b33b41bcac2044a14d41372",
+                                              "sha512":  "9672e9a052a3999524f7b4a432eca8461f892b8f239616bdae1326bf153f67479269b14b385e69656d948639c704d7bca1dbe7a3431fc0255dd501062ff20e95"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/qbbO7Jns/versions/kOwbrV11/emi_loot-0.7.10%2B1.21%2Bneoforge.jar"
+                                             ],
+                               "fileSize":  466654
                            },
                            {
                                "project_id":  "vrv0jJyI",
@@ -728,7 +748,7 @@
                            {
                                "project_id":  "nvQzSEkH",
                                "slug":  "jade",
-                               "title":  "Jade 🔍",
+                               "title":  "Jade ðŸ”",
                                "version_id":  "eYz2YBGT",
                                "version_number":  "15.10.6+neoforge",
                                "path":  "mods/Jade-1.21.1-NeoForge-15.10.6.jar",
@@ -884,6 +904,26 @@
                                                  "https://cdn.modrinth.com/data/OFVYKsAk/versions/iOQs2QhH/MekanismGenerators-1.21.1-10.7.20.86.jar"
                                              ],
                                "fileSize":  1151100
+                           },
+                           {
+                               "project_id":  "E6BFl96N",
+                               "slug":  "merequester",
+                               "title":  "ME Requester",
+                               "version_id":  "aDF1ew8Y",
+                               "version_number":  "1.21.1-1.5.1+neoforge",
+                               "path":  "mods/merequester-neoforge-1.21.1-1.5.1.jar",
+                               "hashes":  {
+                                              "sha1":  "e3a7fdb4c931afd4f132b99e349c2c619d7b68e5",
+                                              "sha512":  "681e24f40dd215dd99bc912469019d40aa55c6e7d63d76303bfb5bfbeb0d6f0e89eb57a4b47a563c15a095dbd0225fa2bf3fb895bb69e4657d1f989a4acef239"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/E6BFl96N/versions/aDF1ew8Y/merequester-neoforge-1.21.1-1.5.1.jar"
+                                             ],
+                               "fileSize":  187816
                            },
                            {
                                "project_id":  "7tEfOcA7",
@@ -1475,13 +1515,6 @@
                                   "name":  "Botania Revived",
                                   "slug":  "botania-revived",
                                   "category":  "magic",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "cataclysm",
-                                  "name":  "L_Ender\u0027s Cataclysm",
-                                  "slug":  "lendercataclysm",
-                                  "category":  "exploration",
                                   "client_only":  false
                               },
                               {

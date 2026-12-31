@@ -21,15 +21,18 @@ public final class PetrochemicalScreen extends AbstractContainerScreen<Petrochem
     private static final int BAR_H = 52;
 
     private static final int PROG_X = 72;
-    private static final int PROG_Y = 41;
+    private static final int PROG_Y = 36;
     private static final int PROG_W = 30;
     private static final int PROG_H = 8;
+
+    private static final int CAT_RACK_X = 51;
+    private static final int CAT_RACK_Y = 73;
 
     public PetrochemicalScreen(PetrochemicalMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 166;
-        this.inventoryLabelY = 73;
+        this.imageHeight = 186;
+        this.inventoryLabelY = 93;
     }
 
     @Override
@@ -50,16 +53,18 @@ public final class PetrochemicalScreen extends AbstractContainerScreen<Petrochem
         drawSlotBox(graphics, x + 49, y + 43, 0xFF8D8D8D, 0xFF4E342E);
         drawSlotBox(graphics, x + 107, y + 21, 0xFF8D8D8D, 0xFF4E342E);
         drawSlotBox(graphics, x + 107, y + 43, 0xFF8D8D8D, 0xFF4E342E);
-        // Slot catalyseur dédié mis en valeur
-        drawSlotBox(graphics, x + 78, y + 16, 0xFFB58900, 0xFFE65100);
+        // Rack catalyseurs dédié (4 slots) mis en valeur
+        for (int i = 0; i < PetrochemicalComplexBlockEntity.CATALYST_SLOT_COUNT; i++) {
+            drawSlotBox(graphics, x + CAT_RACK_X + i * 18, y + CAT_RACK_Y, 0xFFB58900, 0xFFE65100);
+        }
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                drawSlotBox(graphics, x + 7 + col * 18, y + 83 + row * 18, 0xFF8D8D8D, 0xFF4E342E);
+                drawSlotBox(graphics, x + 7 + col * 18, y + 103 + row * 18, 0xFF8D8D8D, 0xFF4E342E);
             }
         }
         for (int col = 0; col < 9; col++) {
-            drawSlotBox(graphics, x + 7 + col * 18, y + 141, 0xFF8D8D8D, 0xFF4E342E);
+            drawSlotBox(graphics, x + 7 + col * 18, y + 161, 0xFF8D8D8D, 0xFF4E342E);
         }
 
         int energyH = (menu.getEnergyPct() * BAR_H) / 100;
@@ -77,7 +82,7 @@ public final class PetrochemicalScreen extends AbstractContainerScreen<Petrochem
 
         MachineState state = menu.getMachineState();
         graphics.drawString(font, MachineStatusText.label(state, menu.getDiagnosis()),
-                x + 68, y + 58, MachineStatusText.color(state, menu.getDiagnosis()), false);
+                x + 68, y + 53, MachineStatusText.color(state, menu.getDiagnosis()), false);
     }
 
     private void drawBar(GuiGraphics graphics, int bx, int by, int fillH, int color) {
@@ -97,7 +102,7 @@ public final class PetrochemicalScreen extends AbstractContainerScreen<Petrochem
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
         MachineStatusText.renderTooltip(graphics, font, menu.getMachineState(), menu.getDiagnosis(),
-                leftPos + 68, topPos + 58, mouseX, mouseY);
+                leftPos + 68, topPos + 53, mouseX, mouseY);
 
         if (isHovering(ENERGY_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.energy_pct", menu.getEnergyPct())), Optional.empty(), mouseX, mouseY);
@@ -109,8 +114,14 @@ public final class PetrochemicalScreen extends AbstractContainerScreen<Petrochem
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.fluid_out", menu.getOutFluid0(), PetrochemicalComplexBlockEntity.FLUID_CAPACITY)), Optional.empty(), mouseX, mouseY);
         } else if (isHovering(OUT_F1_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.fluid_out", menu.getOutFluid1(), PetrochemicalComplexBlockEntity.FLUID_CAPACITY)), Optional.empty(), mouseX, mouseY);
-        } else if (isHovering(78, 16, 18, 18, mouseX, mouseY) && menu.getSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT).getItem().isEmpty()) {
-            graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.catalyst_slot")), Optional.empty(), mouseX, mouseY);
+        } else {
+            for (int i = 0; i < PetrochemicalComplexBlockEntity.CATALYST_SLOT_COUNT; i++) {
+                if (isHovering(CAT_RACK_X + i * 18, CAT_RACK_Y, 18, 18, mouseX, mouseY)
+                        && menu.getSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT + i).getItem().isEmpty()) {
+                    graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.catalyst_slot")), Optional.empty(), mouseX, mouseY);
+                    break;
+                }
+            }
         }
     }
 }

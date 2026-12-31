@@ -1032,7 +1032,7 @@
 					id: "3000000000303401"
 					item: {
 						count: 1
-						id: "ars_nouveau:ritual_challenge"
+						id: "ars_nouveau:ritual_wilden_summon"
 					}
 					type: "item"
 				}
@@ -1067,6 +1067,140 @@
 			]
 			x: 12.5d
 			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000003004"]
+			id: "2000000000003035"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000303501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000303501"
+					item: {
+						count: 1
+						id: "arseng:me_source_jar"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000303502"
+					item: {
+						count: 1
+						id: "arseng:source_storage_cell_1k"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000003035"]
+			id: "2000000000003036"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000303601"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000303601"
+					item: {
+						count: 1
+						id: "arseng:source_acceptor"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000303602"
+					item: {
+						count: 1
+						id: "arseng:source_p2p_tunnel"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000003036"]
+			id: "2000000000003037"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000303701"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000303701"
+					item: {
+						count: 1
+						id: "ars_nouveau:wixie_charm"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000303702"
+					item: {
+						count: 1
+						id: "ars_nouveau:enchanting_apparatus"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000003037"]
+			id: "2000000000003038"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000303801"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 16L
+					id: "3000000000303801"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_gem"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000303802"
+					item: {
+						count: 1
+						id: "ars_nouveau:manipulation_essence"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 6.0d
 		}
 	]
 }

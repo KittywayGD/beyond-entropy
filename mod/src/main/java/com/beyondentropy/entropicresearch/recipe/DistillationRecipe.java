@@ -47,6 +47,12 @@ public final class DistillationRecipe implements IMultiblockRecipe {
             int energyPerTick,
             StructuralTier minTier
     ) {
+        if (durationTicks <= 0) {
+            throw new IllegalArgumentException("durationTicks must be > 0");
+        }
+        if (energyPerTick < 0) {
+            throw new IllegalArgumentException("energyPerTick must be >= 0");
+        }
         this.fluidInput = fluidInput.copy();
         this.fluidOutputs = fluidOutputs.stream().map(FluidStack::copy).toList();
         this.itemOutputs = List.copyOf(itemOutputs);

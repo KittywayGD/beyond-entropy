@@ -2,8 +2,9 @@
 // Chaque mod majeur exige les composants et machines signatures des autres mods tout en restant 100 % automatisable.
 // DAG vérifié sans cycle :
 //   T1 Acier -> Botania (Manasteel/Runes) -> T2 Ars + Powah (Steel Energized) + AE2 de base
-//   -> T3 Mekanism (Alloys/Circuits/PRC) + Bees/HNN + Botania (Terra Plate via Ars) -> T4 Cleanroom + Powah Niotic + Mek Elite
-//   -> T5 Convergence Chamber + Addons AE2 (ExtendedAE/AdvancedAE/Applied Flux) + Flux Networks + Powah Spirited/Nitro + Mek Ultimate.
+//   -> T3 Mekanism (Alloys/Circuits/PRC) + Bees/HNN + Botania (Terra Plate via Ars) + Addons AE2 de base (Crystal Assembler / Reaction Chamber / Flux Accessor)
+//   -> T4 Cleanroom + Powah Niotic/Spirited + Mek Elite + Flux Core
+//   -> T5 Convergence Chamber + Addons AE2 scaling (Assembler Matrix / Quantum Core) + Flux Controller + Powah Nitro + Mek Ultimate.
 
 ServerEvents.recipes(event => {
     const hasBotania = Platform.isLoaded('botania')
@@ -16,8 +17,8 @@ ServerEvents.recipes(event => {
     const hasExtAE = Platform.isLoaded('extendedae')
     const hasAdvAE = Platform.isLoaded('advanced_ae')
     const hasAppFlux = Platform.isLoaded('appflux')
+    const hasMERequester = Platform.isLoaded('merequester')
     const hasFlux = Platform.isLoaded('fluxnetworks')
-    const hasCataclysm = Platform.isLoaded('cataclysm')
 
     // =========================================================================
     // 1. BOTANIA (T1 -> T5) — Métallurgie T1/T2 + Ars Nouveau + Industrie
@@ -36,7 +37,7 @@ ServerEvents.recipes(event => {
             G: '#c:gears/copper'
         }).id('beyond_entropy:expert/botania_mana_spreader')
 
-        // Mana Pool : Livingrock + plaques d'acier du Haut-Fourneau T1
+        // Mana Pool & Diluted Mana Pool : Livingrock + plaques d'acier du Haut-Fourneau T1
         event.remove({ id: 'botania:mana_pool' })
         event.shaped('botania:mana_pool', [
             'LSL',
@@ -45,6 +46,15 @@ ServerEvents.recipes(event => {
             L: 'botania:livingrock',
             S: '#c:plates/steel'
         }).id('beyond_entropy:expert/botania_mana_pool')
+
+        event.remove({ output: 'botania:diluted_pool' })
+        event.shaped('botania:diluted_pool', [
+            'LSL',
+            'LLL'
+        ], {
+            L: 'botania:livingrock_slab',
+            S: '#c:plates/steel'
+        }).id('beyond_entropy:expert/botania_diluted_pool')
 
         // Manasteel : exige de l'Acier (et pas du simple fer) — pas de bypass via bloc !
         event.remove({ id: 'botania:mana_infusion/manasteel' })
@@ -98,7 +108,7 @@ ServerEvents.recipes(event => {
         event.remove({ id: 'ars_nouveau:imbuement_chamber' })
         event.shaped('ars_nouveau:imbuement_chamber', [
             'AGA',
-            'MC ',
+            'MCM',
             'AGA'
         ], {
             A: 'ars_nouveau:archwood_planks',
@@ -133,8 +143,14 @@ ServerEvents.recipes(event => {
             B: 'entropic_research:basic_circuit'
         }).id('beyond_entropy:expert/ars_enchanting_apparatus')
 
-        // Sourcelinks ancrés sur l'acier et les bobines T2
-        var sourcelinkIds = ['ars_nouveau:agronomic_sourcelink', 'ars_nouveau:volcanic_sourcelink', 'ars_nouveau:alchemical_sourcelink'];
+        // Sourcelinks ancrés sur les plaques d'or T2
+        var sourcelinkIds = [
+            'ars_nouveau:agronomic_sourcelink',
+            'ars_nouveau:volcanic_sourcelink',
+            'ars_nouveau:alchemical_sourcelink',
+            'ars_nouveau:mycelial_sourcelink',
+            'ars_nouveau:vitalic_sourcelink'
+        ];
         sourcelinkIds.forEach(id => {
             event.replaceInput({ id: id }, '#c:ingots/gold', '#c:plates/gold')
         })
@@ -165,8 +181,8 @@ ServerEvents.recipes(event => {
             ingredients: [
                 { tag: 'c:ingots/steel' },
                 { tag: 'c:ingots/gold' },
-                { item: hasBotania ? 'botania:manasteel_ingot' : 'entropic_research:bronze_ingot' },
-                { item: hasArs ? 'ars_nouveau:source_gem' : 'minecraft:redstone' }
+                hasBotania ? { item: 'botania:manasteel_ingot' } : { tag: 'c:ingots/bronze' },
+                hasArs ? { item: 'ars_nouveau:source_gem' } : { tag: 'c:dusts/redstone' }
             ],
             result: { id: 'powah:steel_energized', count: 2 }
         }).id('beyond_entropy:expert/powah_energized_steel')
@@ -192,7 +208,7 @@ ServerEvents.recipes(event => {
             type: 'powah:energizing',
             energy: 450000,
             ingredients: [
-                { item: hasBotania ? 'botania:mana_diamond' : 'minecraft:diamond' },
+                hasBotania ? { item: 'botania:mana_diamond' } : { tag: 'c:gems/diamond' },
                 { item: 'powah:crystal_blazing' },
                 { item: hasMek ? 'mekanism:alloy_reinforced' : 'entropic_research:neural_data_core' },
                 { item: 'entropic_research:polymer_sheet' }
@@ -208,7 +224,7 @@ ServerEvents.recipes(event => {
             ingredients: [
                 { tag: 'c:gems/emerald' },
                 { item: 'powah:crystal_niotic' },
-                { item: hasBotania ? 'botania:terrasteel_ingot' : 'minecraft:diamond_block' },
+                hasBotania ? { item: 'botania:terrasteel_ingot' } : { tag: 'c:storage_blocks/diamond' },
                 { item: 'entropic_research:microprocessor_t4' },
                 { item: hasArs ? 'ars_nouveau:manipulation_essence' : 'entropic_research:neural_data_core' }
             ],
@@ -386,7 +402,7 @@ ServerEvents.recipes(event => {
             S: '#c:plates/steel',
             F: 'minecraft:blast_furnace',
             E: hasPowah ? 'powah:steel_energized' : '#c:ingots/steel',
-            O: 'mekanism:ingot_osmium',
+            O: '#c:ingots/osmium',
             B: 'entropic_research:basic_circuit'
         }).id('beyond_entropy:expert/mek_metallurgic_infuser')
 
@@ -399,9 +415,9 @@ ServerEvents.recipes(event => {
         ], {
             S: '#c:plates/steel',
             P: 'entropic_research:polymer_sheet',
-            M: hasBotania ? 'botania:manasteel_ingot' : 'mekanism:ingot_osmium',
+            M: hasBotania ? 'botania:manasteel_ingot' : '#c:ingots/osmium',
             D: hasPowah ? 'powah:dielectric_casing' : 'entropic_research:industrial_steel_casing',
-            O: 'mekanism:ingot_osmium'
+            O: '#c:ingots/osmium'
         }).id('beyond_entropy:expert/mek_steel_casing')
 
         // Infused Alloy : exige Energized Steel (Powah) + 20mB Redstone !
@@ -409,7 +425,7 @@ ServerEvents.recipes(event => {
         event.custom({
             type: 'mekanism:metallurgic_infusing',
             chemical_input: { amount: 20, tag: 'mekanism:redstone' },
-            item_input: { count: 1, item: hasPowah ? 'powah:steel_energized' : 'entropic_research:steel_ingot' },
+            item_input: hasPowah ? { count: 1, item: 'powah:steel_energized' } : { count: 1, tag: 'c:ingots/steel' },
             output: { count: 1, id: 'mekanism:alloy_infused' },
             per_tick_usage: false
         }).id('beyond_entropy:expert/mek_alloy_infused')
@@ -512,7 +528,7 @@ ServerEvents.recipes(event => {
                 B: '#c:plates/bronze',
                 F: 'entropic_research:solid_generator',
                 C: 'entropic_research:copper_coil',
-                R: 'mekanism:ingot_osmium'
+                R: '#c:ingots/osmium'
             }).id('beyond_entropy:expert/mek_heat_generator')
 
             event.remove({ id: 'mekanismgenerators:generator/solar' })
@@ -587,7 +603,7 @@ ServerEvents.recipes(event => {
                 { item: 'botania:manasteel_ingot' },
                 { item: 'botania:mana_pearl' },
                 { item: 'botania:mana_diamond' },
-                { item: hasPowah ? 'powah:steel_energized' : 'entropic_research:steel_ingot' },
+                hasPowah ? { item: 'powah:steel_energized' } : { tag: 'c:ingots/steel' },
                 { item: 'ars_nouveau:source_gem' },
                 { item: 'entropic_research:polymer_pellet' }
             ],
@@ -699,6 +715,122 @@ ServerEvents.recipes(event => {
             C: hasAE2 ? 'ae2:controller' : 'entropic_research:industrial_steel_casing',
             N: hasPowah ? 'powah:crystal_niotic' : 'entropic_research:neural_data_core'
         }).id('beyond_entropy:expert/hnn_data_center')
+
+        // Accordement Skyblock des Data Models du Nether (le Nether est scellé dans Beyond Entropy)
+        // Permet d'obtenir des modèles Basic (data=6) prêts pour la Simulation Chamber dès le T3
+        // afin de produire Nether Predictions, Blaze Rods, Larmes de Ghast, Crânes Wither et Nether Stars.
+        var netherModels = [
+            ['blaze', 'hostilenetworks:blaze', { item: 'minecraft:blaze_rod' }, { item: 'minecraft:netherrack' }],
+            ['wither_skeleton', 'hostilenetworks:wither_skeleton', { item: 'minecraft:coal_block' }, { item: 'minecraft:soul_sand' }],
+            ['ghast', 'hostilenetworks:ghast', { item: 'minecraft:ghast_tear' }, { item: 'minecraft:gunpowder' }],
+            ['magma_cube', 'hostilenetworks:magma_cube', { item: 'minecraft:magma_cream' }, { item: 'minecraft:magma_block' }],
+            ['zombified_piglin', 'hostilenetworks:zombified_piglin', { tag: 'c:ingots/gold' }, { item: 'minecraft:rotten_flesh' }],
+            ['hoglin', 'hostilenetworks:hoglin', { item: 'minecraft:crimson_fungus' }, { item: 'minecraft:porkchop' }]
+        ];
+        netherModels.forEach(function (entry) {
+            event.custom({
+                type: 'minecraft:crafting_shaped',
+                pattern: [
+                    'ABA',
+                    'NMN',
+                    'ABA'
+                ],
+                key: {
+                    A: entry[2],
+                    B: entry[3],
+                    N: { item: 'entropic_research:neural_data_core' },
+                    M: { item: 'hostilenetworks:blank_data_model' }
+                },
+                result: {
+                    id: 'hostilenetworks:data_model',
+                    count: 1,
+                    components: {
+                        'hostilenetworks:data_model': entry[1],
+                        'hostilenetworks:data': 6
+                    }
+                }
+            }).id('beyond_entropy:skyblock/hnn_' + entry[0] + '_model')
+        })
+
+        // Wither Data Model (Basic, data=6) après un 1er kill légitime du Wither (invoqué en Overworld)
+        event.custom({
+            type: 'minecraft:crafting_shaped',
+            pattern: [
+                'SNS',
+                'WMW',
+                'SRS'
+            ],
+            key: {
+                S: { item: 'minecraft:soul_sand' },
+                N: { item: 'minecraft:nether_star' },
+                W: { item: 'minecraft:wither_skeleton_skull' },
+                M: { item: 'hostilenetworks:blank_data_model' },
+                R: { item: 'entropic_research:neural_data_core' }
+            },
+            result: {
+                id: 'hostilenetworks:data_model',
+                count: 1,
+                components: {
+                    'hostilenetworks:data_model': 'hostilenetworks:wither',
+                    'hostilenetworks:data': 6
+                }
+            }
+        }).id('beyond_entropy:skyblock/hnn_wither_model')
+
+        // Accordement alternatif des Data Models boss (Gaia Guardian & Chaos Guardian)
+        // Permet d'obtenir un modèle Basic (data=6) après un premier kill légitime,
+        // sans avoir à clic-droit un boss volant en plein combat.
+        if (hasBotania) {
+            event.custom({
+                type: 'minecraft:crafting_shaped',
+                pattern: [
+                    'LNL',
+                    'TMT',
+                    'LPL'
+                ],
+                key: {
+                    L: { item: 'botania:life_essence' },
+                    N: { item: 'entropic_research:neural_data_core' },
+                    T: { item: 'botania:terrasteel_ingot' },
+                    M: { item: 'hostilenetworks:blank_data_model' },
+                    P: { item: 'botania:pixie_dust' }
+                },
+                result: {
+                    id: 'hostilenetworks:data_model',
+                    count: 1,
+                    components: {
+                        'hostilenetworks:data_model': 'hostilenetworks:botania/gaia_guardian',
+                        'hostilenetworks:data': 6
+                    }
+                }
+            }).id('beyond_entropy:expert/hnn_gaia_guardian_model')
+        }
+
+        if (Platform.isLoaded('draconicevolution')) {
+            event.custom({
+                type: 'minecraft:crafting_shaped',
+                pattern: [
+                    'ACA',
+                    'NMN',
+                    'AHA'
+                ],
+                key: {
+                    A: { item: 'draconicevolution:awakened_draconium_ingot' },
+                    C: { item: 'draconicevolution:chaos_shard' },
+                    N: { item: 'entropic_research:neural_data_core' },
+                    M: { item: 'hostilenetworks:blank_data_model' },
+                    H: { item: 'draconicevolution:dragon_heart' }
+                },
+                result: {
+                    id: 'hostilenetworks:data_model',
+                    count: 1,
+                    components: {
+                        'hostilenetworks:data_model': 'hostilenetworks:draconicevolution/chaos_guardian',
+                        'hostilenetworks:data': 6
+                    }
+                }
+            }).id('beyond_entropy:expert/hnn_chaos_guardian_model')
+        }
     }
 
     // =========================================================================
@@ -722,9 +854,9 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:expert/cleanroom_microprocessor_t4')
     }
 
-    // Flux Networks (T5) : Flux Core via Powah Energizing (plus de wireless infini gratuit en T1 !)
+    // Flux Networks (T4 -> T5) : Flux Core dès T4 via Powah Energizing, Flux Controller verrouillé T5 (plus de wireless infini gratuit en T1 !)
     if (hasFlux && hasPowah) {
-        event.remove({ id: 'fluxnetworks:flux_core' })
+        event.remove({ output: 'fluxnetworks:flux_core' })
         event.custom({
             type: 'powah:energizing',
             energy: 600000,
@@ -738,7 +870,7 @@ ServerEvents.recipes(event => {
             result: { id: 'fluxnetworks:flux_core', count: 4 }
         }).id('beyond_entropy:expert/flux_core_energizing')
 
-        event.remove({ id: 'fluxnetworks:flux_controller' })
+        event.remove({ output: 'fluxnetworks:flux_controller' })
         event.shaped('fluxnetworks:flux_controller', [
             'BCB',
             'ASA',
@@ -751,31 +883,31 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:expert/flux_controller')
     }
 
-    // ExtendedAE (T5) : Machine Frame, Crystal Assembler & Assembler Matrix ancrés sur T4/T5
+    // ExtendedAE : Machine Frame & Crystal Assembler dès T3 (cohérent avec les quêtes T3 032B/032C) ;
+    // l'Assembler Matrix (méga-crafter) reste verrouillé en T5.
     if (hasExtAE && hasAE2) {
         event.remove({ id: 'extendedae:machine_frame' })
         event.remove({ id: 'extendedae:machine_frame_mirror' })
         event.shaped('extendedae:machine_frame', [
-            'MEM',
-            'AFA',
-            'MSM'
+            'PEP',
+            'NFN',
+            'PCP'
         ], {
-            M: 'entropic_research:microprocessor_t4',
-            E: hasMek ? 'mekanism:elite_control_circuit' : 'ae2:engineering_processor',
-            A: 'entropic_research:arcane_substrate',
+            P: 'entropic_research:polymer_sheet',
+            E: 'ae2:engineering_processor',
+            N: 'entropic_research:neural_data_core',
             F: 'ae2:fluix_block',
-            S: hasPowah ? 'powah:crystal_spirited' : 'entropic_research:neural_data_core'
+            C: hasMek ? 'mekanism:advanced_control_circuit' : 'entropic_research:basic_circuit'
         }).id('beyond_entropy:expert/extendedae_machine_frame')
 
         event.remove({ id: 'extendedae:crystal_assembler' })
         event.shaped('extendedae:crystal_assembler', [
-            'GLG',
-            'PMP',
+            'GNG',
+            'SMS',
             'SCS'
         ], {
             G: 'ae2:quartz_glass',
-            L: 'entropic_research:lithography_lens',
-            P: 'entropic_research:microprocessor_t4',
+            N: 'entropic_research:neural_data_core',
             M: 'extendedae:machine_frame',
             S: '#c:plates/steel',
             C: 'ae2:fluix_smart_cable'
@@ -794,24 +926,26 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:expert/extendedae_assembler_matrix_frame')
     }
 
-    // AdvancedAE (T5) : Reaction Chamber + Quantum Alloy + Quantum Core (croisé Mek + Botania + HNN + ER T5)
+    // AdvancedAE : Reaction Chamber dès T3 (Chemical Reactor + Neural Data Core, cohérent avec quête T3 032C) ;
+    // Quantum Alloy & Quantum Core restent en T5 (croisé Mek + Botania + HNN + ER T5).
     if (hasAdvAE && hasAE2) {
         event.remove({ output: 'advanced_ae:reaction_chamber' })
         event.shaped('advanced_ae:reaction_chamber', [
-            'APA',
+            'NPN',
             'RCM',
-            'PSP'
+            'SBS'
         ], {
-            A: 'entropic_research:arcane_processor_t5',
-            P: hasMek ? 'mekanism:pressurized_reaction_chamber' : 'entropic_research:chemical_reactor',
+            N: 'entropic_research:neural_data_core',
+            P: 'entropic_research:polymer_sheet',
             R: 'entropic_research:chemical_reactor',
             C: 'ae2:condenser',
             M: hasExtAE ? 'extendedae:machine_frame' : 'ae2:controller',
-            S: hasPowah ? 'powah:crystal_spirited' : 'ae2:fluix_block'
+            S: '#c:plates/steel',
+            B: hasPowah ? 'powah:crystal_blazing' : 'ae2:fluix_block'
         }).id('beyond_entropy:expert/advanced_ae_reaction_chamber')
 
         // Quantum Alloy : exige Atomic Alloy + Terrasteel + Shattered Singularity + AE2 Singularity
-        event.remove({ id: 'advanced_ae:quantum_alloy' })
+        event.remove({ type: 'advanced_ae:reaction', output: 'advanced_ae:quantum_alloy' })
         event.custom({
             type: 'advanced_ae:reaction',
             input_energy: 500000,
@@ -820,7 +954,7 @@ ServerEvents.recipes(event => {
                 ingredient: { fluid: 'advanced_ae:quantum_infusion_source' }
             },
             input_items: [
-                { amount: 4, ingredient: { item: hasMek ? 'mekanism:alloy_atomic' : 'minecraft:netherite_ingot' } },
+                { amount: 4, ingredient: hasMek ? { item: 'mekanism:alloy_atomic' } : { tag: 'c:ingots/netherite' } },
                 { amount: 4, ingredient: { item: 'advanced_ae:shattered_singularity' } },
                 { amount: 4, ingredient: { item: 'ae2:singularity' } },
                 { amount: 2, ingredient: { item: hasBotania ? 'botania:terrasteel_ingot' : 'entropic_research:arcane_substrate' } }
@@ -844,115 +978,36 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:expert/advanced_ae_quantum_core')
     }
 
-    // Applied Flux (T5) : ancré sur Flux Networks + Arcane Processor T5
+    // Applied Flux : Flux Accessor dès T3 (Neural Data Core + Polymer Sheet, cohérent avec quête T3 032C)
     if (hasAppFlux && hasAE2) {
         event.remove({ output: 'appflux:flux_accessor' })
         event.shaped('appflux:flux_accessor', [
-            'AFA',
+            'NPN',
             'CEC',
-            'AFA'
+            'NPN'
         ], {
-            A: 'entropic_research:arcane_processor_t5',
-            F: hasFlux ? 'fluxnetworks:flux_core' : 'powah:ender_core',
+            N: 'entropic_research:neural_data_core',
+            P: 'entropic_research:polymer_sheet',
             C: 'appflux:charged_redstone',
             E: 'ae2:energy_acceptor'
         }).id('beyond_entropy:expert/appflux_flux_accessor')
     }
 
-    // =========================================================================
-    // 9. SKYBLOCK ANTI-SOFTLOCK CATACLYSM (Synthèse des boss Overworld via boss Nether/End + Ars + HNN)
-    // Ignis (Nether), Netherite Monstrosity (Nether) & Ender Guardian (End) sont explorables normalement ;
-    // les reliques des boss Overworld (Witherite, Cursium, Abyssal Sacrifice, Essence of the Storm)
-    // se synthétisent dans l'Enchanting Apparatus à partir des trophées Nether/End + prédictions HNN.
-    // =========================================================================
-    if (hasCataclysm && hasArs) {
-        // Witherite Ingot (Harbinger) : Netherite + Monstrous Horn (Netherite Monstrosity) + Nether Prediction + Mek Atomic
-        event.custom({
-            type: 'ars_nouveau:enchanting_apparatus',
-            keepNbtOfReagent: false,
-            reagent: { item: 'minecraft:netherite_ingot' },
-            pedestalItems: [
-                { item: 'cataclysm:monstrous_horn' },
-                { item: hasMek ? 'mekanism:alloy_atomic' : 'minecraft:wither_skeleton_skull' },
-                { item: hasHNN ? 'hostilenetworks:nether_prediction' : 'minecraft:nether_star' },
-                { item: 'entropic_research:stabilized_plasma_cell' }
-            ],
-            result: { id: 'cataclysm:witherite_ingot', count: 2 },
-            sourceCost: 4000
-        }).id('beyond_entropy:skyblock/cataclysm_witherite_synthesis')
-
-        // Réplication durable (après 1er kill) des trophées Cataclysm Nether/End via Enchanting Apparatus
-        event.custom({
-            type: 'ars_nouveau:enchanting_apparatus',
-            keepNbtOfReagent: false,
-            reagent: { item: 'cataclysm:ignitium_ingot' },
-            pedestalItems: [
-                { item: 'minecraft:netherite_ingot' },
-                { item: 'minecraft:blaze_rod' },
-                { item: hasHNN ? 'hostilenetworks:nether_prediction' : 'minecraft:nether_star' },
-                { item: 'entropic_research:stabilized_plasma_cell' }
-            ],
-            result: { id: 'cataclysm:ignitium_ingot', count: 2 },
-            sourceCost: 3000
-        }).id('beyond_entropy:skyblock/cataclysm_ignitium_replication')
-
-        event.custom({
-            type: 'ars_nouveau:enchanting_apparatus',
-            keepNbtOfReagent: false,
-            reagent: { item: 'cataclysm:monstrous_horn' },
-            pedestalItems: [
-                { item: 'minecraft:netherite_scrap' },
-                { item: 'minecraft:obsidian' },
-                { item: hasHNN ? 'hostilenetworks:nether_prediction' : 'minecraft:magma_cream' },
-                { item: 'entropic_research:enriched_actinide_pellet' }
-            ],
-            result: { id: 'cataclysm:monstrous_horn', count: 2 },
-            sourceCost: 3000
-        }).id('beyond_entropy:skyblock/cataclysm_monstrous_horn_replication')
-
-        event.custom({
-            type: 'ars_nouveau:enchanting_apparatus',
-            keepNbtOfReagent: false,
-            reagent: { item: 'cataclysm:void_core' },
-            pedestalItems: [
-                { item: 'minecraft:shulker_shell' },
-                { item: 'minecraft:ender_eye' },
-                { item: hasHNN ? 'hostilenetworks:end_prediction' : 'minecraft:chorus_fruit' },
-                { item: 'entropic_research:antimatter_catalyst' }
-            ],
-            result: { id: 'cataclysm:void_core', count: 2 },
-            sourceCost: 4000
-        }).id('beyond_entropy:skyblock/cataclysm_void_core_replication')
-
-        // Cursium Ingot (Maledictus) : Ignitium + Void Core (Ender Guardian) + End Prediction + Gaia Ingot
-        event.custom({
-            type: 'ars_nouveau:enchanting_apparatus',
-            keepNbtOfReagent: false,
-            reagent: { item: 'cataclysm:ignitium_ingot' },
-            pedestalItems: [
-                { item: 'cataclysm:void_core' },
-                { item: hasBotania ? 'botania:gaia_ingot' : 'minecraft:nether_star' },
-                { item: hasHNN ? 'hostilenetworks:end_prediction' : 'minecraft:ender_eye' },
-                { item: 'entropic_research:antimatter_catalyst' }
-            ],
-            result: { id: 'cataclysm:cursium_ingot', count: 2 },
-            sourceCost: 6000
-        }).id('beyond_entropy:skyblock/cataclysm_cursium_synthesis')
-
-        // Abyssal Sacrifice (Leviathan) : Heart of the Sea + Monstrous Horn + Void Core + Water Rune
-        event.custom({
-            type: 'ars_nouveau:enchanting_apparatus',
-            keepNbtOfReagent: false,
-            reagent: { item: 'minecraft:heart_of_the_sea' },
-            pedestalItems: [
-                { item: 'cataclysm:monstrous_horn' },
-                { item: 'cataclysm:void_core' },
-                { item: hasBotania ? 'botania:rune_water' : 'minecraft:prismarine_crystals' },
-                { item: 'entropic_research:entropic_infusion_matrix' }
-            ],
-            result: { id: 'cataclysm:abyssal_sacrifice', count: 1 },
-            sourceCost: 4000
-        }).id('beyond_entropy:skyblock/cataclysm_abyssal_sacrifice')
+    // ME Requester : maintien automatique de stocks AE2 dès T3 (Polymer Sheet + Neural Data Core + Crafting Co-Processing Unit)
+    if (hasMERequester && hasAE2) {
+        event.remove({ output: 'merequester:requester' })
+        event.shaped('merequester:requester', [
+            'PIP',
+            'AEA',
+            'NSN'
+        ], {
+            P: 'entropic_research:polymer_sheet',
+            I: '#ae2:interface',
+            A: 'ae2:crafting_accelerator',
+            E: 'ae2:engineering_processor',
+            N: 'entropic_research:neural_data_core',
+            S: hasArs ? 'ars_nouveau:source_gem' : '#c:plates/steel'
+        }).id('beyond_entropy:expert/merequester_requester')
     }
 
     console.info('[Beyond Entropy] Expert T1 -> T5 cross-mod engineering overhaul applied.')

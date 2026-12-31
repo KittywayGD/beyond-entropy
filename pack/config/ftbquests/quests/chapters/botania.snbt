@@ -957,7 +957,7 @@
 					id: "3000000000401C01"
 					item: {
 						count: 1
-						id: "botania:livingwood_funnel"
+						id: "botania:open_crate"
 					}
 					type: "item"
 				}
@@ -1071,6 +1071,204 @@
 			]
 			x: 17.5d
 			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000004008"]
+			id: "2000000000004021"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000402101"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000402101"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:fluix_mana_pool"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000402102"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:mana_cell_1k"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000004021"]
+			id: "2000000000004022"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000402201"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000402201"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:mechanical_daisy"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000402202"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:mechanical_apothecary"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000004022"]
+			id: "2000000000004023"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000402301"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000402301"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:mechanical_mana_pool"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000402302"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:mechanical_runic_altar"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000004023"]
+			id: "2000000000004024"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000402401"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000402401"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:industrial_agglomeration_factory"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000402402"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:alfheim_market"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000004024"]
+			id: "2000000000004025"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000402501"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000402501"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:mana_battery"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000402502"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:greenhouse"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2000000000004025"]
+			id: "2000000000004026"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000402601"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000402601"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:mana_p2p_tunnel"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000402602"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:base_mana_pool"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 6.0d
 		}
 	]
 }

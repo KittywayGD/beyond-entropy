@@ -37,7 +37,10 @@ ServerEvents.recipes(event => {
     }
 
     // =========================================================================
-    // 5. Phase B — Synergies Complexe pétrochimique (Mekanism HDPE & Ad Astra Fuel)
+    // 5. Phase B — Synergies Complexe pétrochimique (Mekanism HDPE)
+    // Note : le carburant fusée Ad Astra (ad_astra:fuel) passe exclusivement par le pétrole synthétique
+    //        (07_skyblock_loop.js) -> Fuel Refinery T7 (11_expert_t6_t12_endgame.js) afin d'éviter toute
+    //        collision sans item en entrée dans le Complexe pétrochimique et tout contournement T3 du palier T7.
     // =========================================================================
     if (Platform.isLoaded('mekanism')) {
         event.custom({
@@ -61,23 +64,5 @@ ServerEvents.recipes(event => {
                 { item: { id: 'mekanism:hdpe_pellet', count: 8 } }
             ]
         }).id('beyond_entropy:phase_b/petrochemical_mek_hdpe')
-    }
-
-    if (Platform.isLoaded('ad_astra')) {
-        event.custom({
-            type: 'entropic_research:petrochemical_processing',
-            duration: 160,
-            energy_per_tick: 320,
-            min_tier: 2,
-            catalyst: { ingredient: { item: 'entropic_research:catalytic_bed' } },
-            fluid_inputs: [
-                { id: 'entropic_research:cracked_hydrocarbon', amount: 1000 },
-                { id: 'entropic_research:chemical_solvent', amount: 500 }
-            ],
-            fluid_outputs: [
-                { id: 'ad_astra:fuel', amount: 1000 },
-                { id: 'entropic_research:lubricant_oil', amount: 250 }
-            ]
-        }).id('beyond_entropy:phase_b/petrochemical_ad_astra_fuel')
     }
 })

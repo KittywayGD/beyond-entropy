@@ -38,12 +38,72 @@ public interface IMultiblockRecipe extends Recipe<MachineRecipeInput> {
         return catalyst().map(req -> req.matches(catalystStack)).orElse(true);
     }
 
+    default boolean matchesCatalyst(List<ItemStack> catalystStacks) {
+        Optional<CatalystRequirement> reqOpt = catalyst();
+        if (reqOpt.isEmpty()) {
+            return true;
+        }
+        CatalystRequirement req = reqOpt.get();
+        for (ItemStack stack : catalystStacks) {
+            if (req.matches(stack)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     default boolean matchesFluids(List<FluidTank> inputTanks) {
         return firstMissingFluid(inputTanks).isEmpty();
     }
 
+    /**
+     * Appariement biparti exact (sans ordre imposé) des fluides requis aux cuves d'entrée.
+     * Retourne les indices de cuves assignés dans l'ordre de {@link #fluidInputs()}, ou {@code null} si incomplet.
+     */
+    default int[] matchFluidTanks(List<FluidTank> inputTanks) {
+        List<FluidStack> reqs = fluidInputs();
+        int[] assigned = new int[reqs.size()];
+        boolean[] used = new boolean[inputTanks.size()];
+        return backtrackFluids(reqs, inputTanks, 0, used, assigned) ? assigned : null;
+    }
+
+    private static boolean backtrackFluids(
+            List<FluidStack> reqs,
+            List<FluidTank> inputTanks,
+            int idx,
+            boolean[] used,
+            int[] assigned
+    ) {
+        if (idx >= reqs.size()) {
+            return true;
+        }
+        FluidStack req = reqs.get(idx);
+        if (req.isEmpty()) {
+            assigned[idx] = -1;
+            return backtrackFluids(reqs, inputTanks, idx + 1, used, assigned);
+        }
+        for (int i = 0; i < inputTanks.size(); i++) {
+            if (used[i]) continue;
+            FluidStack present = inputTanks.get(i).getFluid();
+            if (!present.isEmpty()
+                    && FluidStack.isSameFluidSameComponents(present, req)
+                    && present.getAmount() >= req.getAmount()) {
+                used[i] = true;
+                assigned[idx] = i;
+                if (backtrackFluids(reqs, inputTanks, idx + 1, used, assigned)) {
+                    return true;
+                }
+                used[i] = false;
+            }
+        }
+        return false;
+    }
+
     /** Premier fluide requis qu'aucune cuve libre ne fournit en quantité suffisante, ou vide. */
     default FluidStack firstMissingFluid(List<FluidTank> inputTanks) {
+        if (matchFluidTanks(inputTanks) != null) {
+            return FluidStack.EMPTY;
+        }
         boolean[] used = new boolean[inputTanks.size()];
         for (FluidStack req : fluidInputs()) {
             if (req.isEmpty()) continue;

@@ -11,19 +11,28 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 public final class SidedItemHandler implements IItemHandler {
     private final ItemStackHandler delegate;
     private final int inputSlotCount;
+    private final int extractEndExclusive;
 
     public SidedItemHandler(ItemStackHandler delegate, int inputSlotCount) {
+        this(delegate, inputSlotCount, delegate.getSlots());
+    }
+
+    public SidedItemHandler(ItemStackHandler delegate, int inputSlotCount, int extractEndExclusive) {
         this.delegate = delegate;
         this.inputSlotCount = inputSlotCount;
+        this.extractEndExclusive = Math.min(extractEndExclusive, delegate.getSlots());
     }
 
     @Override
     public int getSlots() {
-        return delegate.getSlots();
+        return extractEndExclusive;
     }
 
     @Override
     public ItemStack getStackInSlot(int slot) {
+        if (slot < 0 || slot >= extractEndExclusive) {
+            return ItemStack.EMPTY;
+        }
         return delegate.getStackInSlot(slot);
     }
 
@@ -37,7 +46,7 @@ public final class SidedItemHandler implements IItemHandler {
 
     @Override
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
-        if (slot < inputSlotCount || slot >= delegate.getSlots()) {
+        if (slot < inputSlotCount || slot >= extractEndExclusive) {
             return ItemStack.EMPTY;
         }
         return delegate.extractItem(slot, amount, simulate);
@@ -45,6 +54,9 @@ public final class SidedItemHandler implements IItemHandler {
 
     @Override
     public int getSlotLimit(int slot) {
+        if (slot < 0 || slot >= extractEndExclusive) {
+            return 0;
+        }
         return delegate.getSlotLimit(slot);
     }
 

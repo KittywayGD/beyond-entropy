@@ -3,6 +3,7 @@ package com.beyondentropy.entropicresearch.compat.emi;
 import com.beyondentropy.entropicresearch.EntropicResearch;
 import com.beyondentropy.entropicresearch.client.IHasSideConfigWidget;
 import com.beyondentropy.entropicresearch.client.SideConfigWidget;
+import com.beyondentropy.entropicresearch.compat.ExternalRecipeBridge;
 import com.beyondentropy.entropicresearch.multiblock.accelerator.ParticleAcceleratorBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.bioreactor.BioreactorBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.blastfurnace.BlastFurnaceControllerBlockEntity;
@@ -48,8 +49,11 @@ import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.Bounds;
+import java.util.List;
 import java.util.Map;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 
@@ -145,6 +149,16 @@ public final class EREmiPlugin implements EmiPlugin {
             EmiStack.of(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get())
     );
 
+    public static final EmiRecipeCategory FUSION_CHAMBER_CATEGORY = new EmiRecipeCategory(
+            EntropicResearch.id("draconic_fusion_chamber"),
+            EmiStack.of(ERBlocks.FUSION_CHAMBER_CONTROLLER.get())
+    );
+
+    public static final EmiRecipeCategory EXTREME_ASSEMBLER_CATEGORY = new EmiRecipeCategory(
+            EntropicResearch.id("extreme_molecular_assembly"),
+            EmiStack.of(ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get())
+    );
+
     public static final EmiRecipeCategory BLAST_FURNACE_CATEGORY = new EmiRecipeCategory(
             EntropicResearch.id("blast_furnace"),
             EmiStack.of(ERBlocks.BLAST_FURNACE_CONTROLLER.get())
@@ -186,6 +200,8 @@ public final class EREmiPlugin implements EmiPlugin {
         registry.addCategory(CONVERGENCE_CATEGORY);
         registry.addCategory(PLASMA_SYNTHESIS_CATEGORY);
         registry.addCategory(ENTROPY_REVERSAL_CATEGORY);
+        registry.addCategory(FUSION_CHAMBER_CATEGORY);
+        registry.addCategory(EXTREME_ASSEMBLER_CATEGORY);
         registry.addCategory(BLAST_FURNACE_CATEGORY);
         registry.addCategory(RESEARCH_CATEGORY);
         registry.addCategory(SIEVE_CATEGORY);
@@ -232,6 +248,10 @@ public final class EREmiPlugin implements EmiPlugin {
         registry.addWorkstation(PLASMA_SYNTHESIS_CATEGORY, EmiStack.of(ERBlocks.SHIELDED_CASING.get()));
         registry.addWorkstation(ENTROPY_REVERSAL_CATEGORY, EmiStack.of(ERBlocks.ENTROPY_REVERSER_CONTROLLER.get()));
         registry.addWorkstation(ENTROPY_REVERSAL_CATEGORY, EmiStack.of(ERBlocks.ENTROPIC_CASING.get()));
+        registry.addWorkstation(FUSION_CHAMBER_CATEGORY, EmiStack.of(ERBlocks.FUSION_CHAMBER_CONTROLLER.get()));
+        registry.addWorkstation(FUSION_CHAMBER_CATEGORY, EmiStack.of(ERBlocks.FUSION_MATRIX_CORE.get()));
+        registry.addWorkstation(EXTREME_ASSEMBLER_CATEGORY, EmiStack.of(ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get()));
+        registry.addWorkstation(EXTREME_ASSEMBLER_CATEGORY, EmiStack.of(ERBlocks.EXTREME_ASSEMBLY_CORE.get()));
         registry.addWorkstation(BLAST_FURNACE_CATEGORY, EmiStack.of(ERBlocks.BLAST_FURNACE_CONTROLLER.get()));
         registry.addWorkstation(BLAST_FURNACE_CATEGORY, EmiStack.of(ERBlocks.FIREBRICK_CASING.get()));
         registry.addWorkstation(RESEARCH_CATEGORY, EmiStack.of(ERBlocks.RESEARCH_BENCH.get()));
@@ -332,6 +352,34 @@ public final class EREmiPlugin implements EmiPlugin {
             registry.addRecipe(new SieveEmiRecipe(holder.id(), holder.value()));
         }
 
+        // 3b. Recettes externes automatisées par nos multiblocks (Chambre de Fusion Draconique & Assembleur Transfini)
+        HolderLookup.Provider registries = resolveClientRegistries();
+        List<ExternalRecipeBridge.FusionEntry> fusionRecipes =
+                ExternalRecipeBridge.collectFusionRecipes(manager, registries);
+        for (ExternalRecipeBridge.FusionEntry entry : fusionRecipes) {
+            registry.addRecipe(ExternalMultiblockEmiRecipe.forFusion(
+                    FUSION_CHAMBER_CATEGORY,
+                    EntropicResearch.id("/fusion_chamber/" + entry.id().getNamespace() + "/" + entry.id().getPath()),
+                    entry
+            ));
+        }
+        List<ExternalRecipeBridge.ExtremeTableEntry> extremeRecipes =
+                ExternalRecipeBridge.collectExtremeTableRecipes(manager, registries);
+        for (ExternalRecipeBridge.ExtremeTableEntry entry : extremeRecipes) {
+            registry.addRecipe(ExternalMultiblockEmiRecipe.forExtreme(
+                    EXTREME_ASSEMBLER_CATEGORY,
+                    EntropicResearch.id("/extreme_assembler/" + entry.id().getNamespace() + "/" + entry.id().getPath()),
+                    entry
+            ));
+        }
+        if (!fusionRecipes.isEmpty() || !extremeRecipes.isEmpty()) {
+            EntropicResearch.LOGGER.info(
+                    "EREmiPlugin: registered {} Draconic Fusion Chamber recipes and {} Extreme Molecular Assembler recipes in EMI.",
+                    fusionRecipes.size(),
+                    extremeRecipes.size()
+            );
+        }
+
         // 4. Nœuds de recherche consultables dans EMI
         for (ResearchDefinition research : ERResearches.all()) {
             registry.addRecipe(new ResearchEmiRecipe(research));
@@ -340,6 +388,18 @@ public final class EREmiPlugin implements EmiPlugin {
         // 5. Previews 3D interactives des structures multiblocks dans EMI (Entropic Research + Mekanism + OmniSequence)
         registerMultiblockPreviews(registry);
         ExternalMultiblockPreviews.registerAll(registry);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static HolderLookup.Provider resolveClientRegistries() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null) {
+            return mc.level.registryAccess();
+        }
+        if (mc.getConnection() != null) {
+            return mc.getConnection().registryAccess();
+        }
+        return null;
     }
 
     private static void registerMultiblockPreviews(EmiRegistry registry) {

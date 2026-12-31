@@ -559,13 +559,25 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
     }
 
     private void completeRecipe(Level level, BlastFurnaceRecipe recipe) {
-        boolean[] used = new boolean[2];
-        for (IngredientWithCount req : recipe.inputs()) {
-            for (int slot = 0; slot < 2; slot++) {
-                if (!used[slot] && req.test(inventory.getStackInSlot(slot))) {
-                    inventory.extractItem(slot, req.count(), false);
-                    used[slot] = true;
-                    break;
+        MachineRecipeInput input = new MachineRecipeInput(List.of(
+                inventory.getStackInSlot(INPUT_SLOT_0),
+                inventory.getStackInSlot(INPUT_SLOT_1)
+        ));
+        int[] matchedSlots = recipe.matchSlots(input);
+        if (matchedSlots != null) {
+            List<IngredientWithCount> inputs = recipe.inputs();
+            for (int i = 0; i < inputs.size(); i++) {
+                inventory.extractItem(matchedSlots[i], inputs.get(i).count(), false);
+            }
+        } else {
+            boolean[] used = new boolean[2];
+            for (IngredientWithCount req : recipe.inputs()) {
+                for (int slot = 0; slot < 2; slot++) {
+                    if (!used[slot] && req.test(inventory.getStackInSlot(slot))) {
+                        inventory.extractItem(slot, req.count(), false);
+                        used[slot] = true;
+                        break;
+                    }
                 }
             }
         }

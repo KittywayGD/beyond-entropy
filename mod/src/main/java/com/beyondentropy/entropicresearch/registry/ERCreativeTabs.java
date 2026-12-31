@@ -130,6 +130,8 @@ public final class ERCreativeTabs {
                         output.accept(ERFluids.ARCANE_BIOMASS_BUCKET.get());
                         output.accept(ERFluids.QUARK_PLASMA_BUCKET.get());
                         output.accept(ERFluids.TEMPORAL_FLUID_BUCKET.get());
+                        output.accept(ERFluids.LIQUID_MANA_BUCKET.get());
+                        output.accept(ERFluids.LIQUID_SOURCE_BUCKET.get());
                         output.accept(ERBlocks.RESEARCH_BENCH.get());
                         output.accept(ERBlocks.ENTROPIC_SIEVE.get());
                         output.accept(ERBlocks.ENRICHED_FARMLAND.get());

@@ -1,7 +1,9 @@
 package com.beyondentropy.entropicresearch.event;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.compat.MagicFluidBridge;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -150,8 +152,23 @@ public final class ERCapabilities {
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.DISTILLATION_TOWER.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.DISTILLATION_TOWER.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.CLEANROOM.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.CLEANROOM.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
@@ -159,9 +176,19 @@ public final class ERCapabilities {
                 (be, side) -> be.getAutomationItemHandler(side)
         );
         event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.PETROCHEMICAL_COMPLEX.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
+        );
+        event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.PHOTOLITHOGRAPHY_UNIT.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.PHOTOLITHOGRAPHY_UNIT.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
@@ -169,9 +196,19 @@ public final class ERCapabilities {
                 (be, side) -> be.getAutomationItemHandler(side)
         );
         event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.CRYOGENIC_PLANT.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
+        );
+        event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.TECHNOMAGIC_BIOREACTOR.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.TECHNOMAGIC_BIOREACTOR.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
@@ -179,9 +216,19 @@ public final class ERCapabilities {
                 (be, side) -> be.getAutomationItemHandler(side)
         );
         event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.PARTICLE_ACCELERATOR.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
+        );
+        event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.EXOTIC_MATTER_FORGE.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.EXOTIC_MATTER_FORGE.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
@@ -189,9 +236,19 @@ public final class ERCapabilities {
                 (be, side) -> be.getAutomationItemHandler(side)
         );
         event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.QUANTUM_STABILIZER.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
+        );
+        event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.CONVERGENCE_CHAMBER.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.CONVERGENCE_CHAMBER.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
@@ -199,9 +256,19 @@ public final class ERCapabilities {
                 (be, side) -> be.getAutomationItemHandler(side)
         );
         event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.PLASMA_SYNTHESIZER.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
+        );
+        event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.ENTROPY_REVERSER.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ERBlockEntities.ENTROPY_REVERSER.get(),
+                (be, side) -> be.getAutomationFluidHandler(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
@@ -213,5 +280,10 @@ public final class ERCapabilities {
                 ERBlockEntities.EXTREME_ASSEMBLER.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
         );
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void registerCompatFluidCapabilities(RegisterCapabilitiesEvent event) {
+        MagicFluidBridge.registerCapabilities(event);
     }
 }

@@ -4,11 +4,23 @@
 
 ServerEvents.recipes(event => {
     // 1. Crafts de survie Skyblock T0 (Terre, Ficelle, Argile, Cuir, Slime, Netherrack, Soul Sand, End Stone)
-    event.shapeless('2x minecraft:dirt', ['8x #minecraft:leaves'])
-        .id('beyond_entropy:skyblock/dirt_from_leaves')
+    event.shapeless('2x minecraft:dirt', [
+        '#minecraft:leaves',
+        '#minecraft:leaves',
+        '#minecraft:leaves',
+        '#minecraft:leaves',
+        '#minecraft:leaves',
+        '#minecraft:leaves',
+        '#minecraft:leaves',
+        '#minecraft:leaves'
+    ]).id('beyond_entropy:skyblock/dirt_from_leaves')
 
-    event.shapeless('minecraft:string', ['4x #minecraft:leaves'])
-        .id('beyond_entropy:skyblock/string_from_leaves')
+    event.shapeless('minecraft:string', [
+        '#minecraft:leaves',
+        '#minecraft:leaves',
+        '#minecraft:leaves',
+        '#minecraft:leaves'
+    ]).id('beyond_entropy:skyblock/string_from_leaves')
 
     event.shapeless('minecraft:clay', ['entropic_research:crushed_dust', 'minecraft:water_bucket'])
         .replaceIngredient('minecraft:water_bucket', 'minecraft:bucket')
@@ -27,7 +39,10 @@ ServerEvents.recipes(event => {
 
     event.shapeless('minecraft:lava_bucket', [
         'minecraft:bucket',
-        '4x minecraft:cobblestone',
+        'minecraft:cobblestone',
+        'minecraft:cobblestone',
+        'minecraft:cobblestone',
+        'minecraft:cobblestone',
         'minecraft:blaze_powder'
     ]).id('beyond_entropy:skyblock/lava_bucket_t0_blaze')
 
@@ -65,7 +80,7 @@ ServerEvents.recipes(event => {
         fluid_output: { id: 'minecraft:lava', amount: 1000 }
     }).id('beyond_entropy:skyblock/lava_fluid_chemical_reactor')
 
-    event.smelting('minecraft:leather', 'minecraft:rotten_flesh', 0.35, 100)
+    event.smelting('minecraft:leather', 'minecraft:rotten_flesh').xp(0.35).cookingTime(100)
         .id('beyond_entropy:skyblock/leather_from_rotten_flesh')
 
     event.shapeless('2x minecraft:slime_ball', ['minecraft:clay_ball', 'minecraft:cactus'])
@@ -81,6 +96,90 @@ ServerEvents.recipes(event => {
 
     event.shapeless('minecraft:soul_sand', ['minecraft:sand', 'minecraft:bone_meal'])
         .id('beyond_entropy:skyblock/soul_sand')
+
+    // Ressources du Nether synthétisables en Skyblock (le Nether est scellé dans Beyond Entropy)
+    event.shapeless('2x minecraft:soul_soil', ['minecraft:soul_sand', 'minecraft:dirt'])
+        .id('beyond_entropy:skyblock/soul_soil')
+
+    event.shaped('4x minecraft:basalt', [
+        'CS',
+        'SC'
+    ], {
+        C: 'minecraft:cobblestone',
+        S: 'minecraft:soul_soil'
+    }).id('beyond_entropy:skyblock/basalt')
+
+    event.shaped('4x minecraft:blackstone', [
+        'CK',
+        'KC'
+    ], {
+        C: 'minecraft:cobblestone',
+        K: '#minecraft:coals'
+    }).id('beyond_entropy:skyblock/blackstone')
+
+    event.shapeless('minecraft:crimson_nylium', ['minecraft:netherrack', 'minecraft:crimson_fungus'])
+        .id('beyond_entropy:skyblock/crimson_nylium')
+
+    event.shapeless('minecraft:warped_nylium', ['minecraft:netherrack', 'minecraft:warped_fungus'])
+        .id('beyond_entropy:skyblock/warped_nylium')
+
+    // Blaze Rod industriel (Presse mécanique : 4 Poudres -> 1 Bâton, non exploitable car 1 bâton = 2 poudres)
+    event.custom({
+        type: 'entropic_research:mechanical_pressing',
+        duration: 80,
+        energy_per_tick: 30,
+        inputs: [
+            { ingredient: { item: 'minecraft:blaze_powder' }, count: 4 }
+        ],
+        outputs: [
+            { item: { id: 'minecraft:blaze_rod', count: 1 }, chance: 1.0 }
+        ]
+    }).id('beyond_entropy:skyblock/blaze_rod_pressing')
+
+    // Larme de Ghast industrielle (T3 Réacteur chimique)
+    event.custom({
+        type: 'entropic_research:chemical_reaction',
+        duration: 140,
+        energy_per_tick: 120,
+        fluid_input: { id: 'entropic_research:chemical_solvent', amount: 250 },
+        inputs: [
+            { ingredient: { item: 'minecraft:gunpowder' }, count: 4 },
+            { ingredient: { item: 'minecraft:soul_sand' }, count: 2 }
+        ],
+        outputs: [
+            { item: { id: 'minecraft:ghast_tear', count: 2 }, chance: 1.0 }
+        ]
+    }).id('beyond_entropy:skyblock/ghast_tear_chemical')
+
+    // Crâne de Wither Squelette (Haut-Fourneau 1200 °C : permet d'invoquer le Wither directement en Overworld)
+    event.custom({
+        type: 'entropic_research:blast_furnace',
+        duration: 240,
+        min_temperature: 1200,
+        min_tier: 1,
+        inputs: [
+            { ingredient: { item: 'minecraft:skeleton_skull' }, count: 1 },
+            { ingredient: { item: 'minecraft:coal_block' }, count: 4 }
+        ],
+        outputs: [
+            { item: { id: 'minecraft:wither_skeleton_skull', count: 1 }, chance: 1.0 }
+        ]
+    }).id('beyond_entropy:skyblock/wither_skull_blast_furnace')
+
+    // Débris antiques (Haut-Fourneau Grade T3 Alliage renforcé, 2000 °C : Obsidienne + Titane -> métallurgie T3-T4)
+    event.custom({
+        type: 'entropic_research:blast_furnace',
+        duration: 320,
+        min_temperature: 2000,
+        min_tier: 2,
+        inputs: [
+            { ingredient: { item: 'minecraft:obsidian' }, count: 4 },
+            { ingredient: { tag: 'c:ingots/titanium' }, count: 2 }
+        ],
+        outputs: [
+            { item: { id: 'minecraft:ancient_debris', count: 1 }, chance: 1.0 }
+        ]
+    }).id('beyond_entropy:skyblock/ancient_debris_t3_blast_furnace')
 
     event.shaped('4x minecraft:end_stone', [
         'SS',
@@ -185,6 +284,21 @@ ServerEvents.recipes(event => {
                 biomes: '#c:is_overworld'
             }).id('beyond_entropy:skyblock/bee_spawning_overworld_' + shortName)
         })
+
+        // Prismarine Bee obtenable sans pêcher en Skyblock (croisement Crystalline + Slimy OU conversion via Prismarine Shard)
+        event.custom({
+            type: 'productivebees:bee_breeding',
+            parent1: 'productivebees:crystalline',
+            parent2: 'productivebees:slimy',
+            offspring: 'productivebees:prismarine'
+        }).id('beyond_entropy:skyblock/bee_breeding_prismarine')
+
+        event.custom({
+            type: 'productivebees:bee_conversion',
+            source: 'productivebees:crystalline',
+            result: 'productivebees:prismarine',
+            item: { item: 'minecraft:prismarine_shard' }
+        }).id('beyond_entropy:skyblock/bee_conversion_prismarine')
     }
 
     // Pétrole brut renouvelable en Skyblock pour le 1er décollage Ad Astra (pas de puits océaniques dans le vide Overworld)
@@ -275,9 +389,9 @@ ServerEvents.recipes(event => {
         // 4 Presses d'Inscriber craftables en Skyblock
         var presses = [
             ['ae2:calculation_processor_press', 'ae2:certus_quartz_crystal'],
-            ['ae2:engineering_processor_press', 'minecraft:diamond'],
-            ['ae2:logic_processor_press', 'minecraft:gold_ingot'],
-            ['ae2:silicon_press', 'entropic_research:silicon_ingot']
+            ['ae2:engineering_processor_press', '#c:gems/diamond'],
+            ['ae2:logic_processor_press', '#c:ingots/gold'],
+            ['ae2:silicon_press', '#c:silicon']
         ]
         presses.forEach(([press, core]) => {
             event.shaped(press, [
@@ -285,7 +399,7 @@ ServerEvents.recipes(event => {
                 'ICI',
                 'III'
             ], {
-                I: 'minecraft:iron_ingot',
+                I: '#c:ingots/iron',
                 C: core
             }).id('beyond_entropy:skyblock/' + press.split(':')[1])
         })
@@ -360,8 +474,8 @@ ServerEvents.recipes(event => {
             energy_per_tick: 100,
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 250 },
             inputs: [
-                { ingredient: { item: 'minecraft:quartz' }, count: 4 },
-                { ingredient: { item: 'minecraft:lapis_lazuli' }, count: 2 }
+                { ingredient: { tag: 'c:gems/quartz' }, count: 4 },
+                { ingredient: { item: 'minecraft:bone_meal' }, count: 4 }
             ],
             outputs: [
                 { item: { id: 'mekanism:fluorite_gem', count: 4 } }
@@ -429,10 +543,32 @@ ServerEvents.recipes(event => {
         outputs: dustDrops
     }).id('beyond_entropy:skyblock/sieve_crushed_dust')
 
+    // Sable des âmes : Verrues du Nether, Quartz, Flore du Nether (Crimson/Warped), Shroomlight, Larmes de Ghast rares
+    // (Débris antiques verrouillés derrière le Haut-Fourneau Grade T3 à 2000 °C — zéro bypass T0)
+    event.remove({ id: 'entropic_research:sieving/soul_sand' })
+    event.custom({
+        type: 'entropic_research:sieving',
+        duration: 25,
+        energy_per_tick: 25,
+        input: { item: 'minecraft:soul_sand' },
+        outputs: [
+            { item: { id: 'minecraft:quartz', count: 1 }, chance: 0.25 },
+            { item: { id: 'minecraft:nether_wart', count: 1 }, chance: 0.18 },
+            { item: { id: 'minecraft:bone_meal', count: 1 }, chance: 0.20 },
+            { item: { id: 'minecraft:gunpowder', count: 1 }, chance: 0.15 },
+            { item: { id: 'minecraft:crimson_fungus', count: 1 }, chance: 0.08 },
+            { item: { id: 'minecraft:warped_fungus', count: 1 }, chance: 0.08 },
+            { item: { id: 'minecraft:weeping_vines', count: 1 }, chance: 0.06 },
+            { item: { id: 'minecraft:twisting_vines', count: 1 }, chance: 0.06 },
+            { item: { id: 'minecraft:shroomlight', count: 1 }, chance: 0.04 },
+            { item: { id: 'minecraft:ghast_tear', count: 1 }, chance: 0.03 }
+        ]
+    }).id('beyond_entropy:skyblock/sieve_soul_sand')
+
     // 4. Cobblegen Galore (Skyblock : générateurs échelonnés T0 -> T5 + Gravier/Sable/Poussière/End Stone auto)
     if (Platform.isLoaded('cobblegengalore')) {
         // Tier 1 (Stone) reste 100 % accessible dès T0 ; les tiers suivants s'améliorent en escalier sans bloquer la cobble
-        event.remove({ id: 'cobblegengalore:crafting/block_gen_copper' })
+        event.remove({ output: 'cobblegengalore:block_gen_copper' })
         event.shaped('cobblegengalore:block_gen_copper', [
             'CCC',
             'GSG',
@@ -444,7 +580,7 @@ ServerEvents.recipes(event => {
             R: '#c:gears/copper'
         }).id('beyond_entropy:skyblock/cobblegen_copper')
 
-        event.remove({ id: 'cobblegengalore:crafting/block_gen_iron' })
+        event.remove({ output: 'cobblegengalore:block_gen_iron' })
         event.shaped('cobblegengalore:block_gen_iron', [
             'BBB',
             'GCG',
@@ -456,7 +592,7 @@ ServerEvents.recipes(event => {
             S: '#c:plates/steel'
         }).id('beyond_entropy:skyblock/cobblegen_iron')
 
-        event.remove({ id: 'cobblegengalore:crafting/block_gen_gold' })
+        event.remove({ output: 'cobblegengalore:block_gen_gold' })
         event.shaped('cobblegengalore:block_gen_gold', [
             'PBP',
             'GIG',
@@ -469,7 +605,7 @@ ServerEvents.recipes(event => {
             M: 'entropic_research:electric_motor'
         }).id('beyond_entropy:skyblock/cobblegen_gold')
 
-        event.remove({ id: 'cobblegengalore:crafting/block_gen_emerald' })
+        event.remove({ output: 'cobblegengalore:block_gen_emerald' })
         event.shaped('cobblegengalore:block_gen_emerald', [
             'EPE',
             'GOG',
@@ -481,7 +617,7 @@ ServerEvents.recipes(event => {
             O: 'cobblegengalore:block_gen_gold'
         }).id('beyond_entropy:skyblock/cobblegen_emerald')
 
-        event.remove({ id: 'cobblegengalore:crafting/block_gen_diamond' })
+        event.remove({ output: 'cobblegengalore:block_gen_diamond' })
         event.shaped('cobblegengalore:block_gen_diamond', [
             'DMD',
             'GEG',
@@ -493,7 +629,7 @@ ServerEvents.recipes(event => {
             E: 'cobblegengalore:block_gen_emerald'
         }).id('beyond_entropy:skyblock/cobblegen_diamond')
 
-        event.remove({ id: 'cobblegengalore:crafting/block_gen_netherite' })
+        event.remove({ output: 'cobblegengalore:block_gen_netherite' })
         event.shaped('cobblegengalore:block_gen_netherite', [
             'NAN',
             'GDG',
@@ -507,7 +643,7 @@ ServerEvents.recipes(event => {
 
         // Blocs Skyblock renouvelables au Cobblegen Galore une fois le bloc modificateur posé dessous
         // (Gravier, Sable, Poussière broyée, Terre, Soul Sand, Argile et End Stone)
-        event.remove({ id: 'cobblegengalore:blockgen/end_stone' })
+        event.remove({ type: 'cobblegengalore:blockgen', output: 'minecraft:end_stone' })
         var skyblockGens = [
             ['gravel', 'minecraft:gravel'],
             ['sand', 'minecraft:sand'],

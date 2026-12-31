@@ -123,6 +123,8 @@ public final class ERItemModelProvider extends ItemModelProvider {
         basicItem(ERFluids.ARCANE_BIOMASS_BUCKET.get());
         basicItem(ERFluids.QUARK_PLASMA_BUCKET.get());
         basicItem(ERFluids.TEMPORAL_FLUID_BUCKET.get());
+        basicItem(ERFluids.LIQUID_MANA_BUCKET.get());
+        basicItem(ERFluids.LIQUID_SOURCE_BUCKET.get());
         for (MaterialEntry material : ERMaterials.all()) {
             material.items().values().forEach(item -> basicItem(item.get()));
         }

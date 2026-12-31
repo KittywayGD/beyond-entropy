@@ -80,7 +80,7 @@ public final class FluidPortBlock extends BaseEntityBlock {
             BlockHitResult hitResult
     ) {
         if (level.getBlockEntity(pos) instanceof FluidPortBlockEntity port
-                && FluidUtil.interactWithFluidHandler(player, hand, port.getInternalTank())) {
+                && FluidUtil.interactWithFluidHandler(player, hand, port.getBucketInteractionHandler())) {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
@@ -95,17 +95,39 @@ public final class FluidPortBlock extends BaseEntityBlock {
             BlockHitResult hitResult
     ) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof FluidPortBlockEntity port) {
-            var stack = port.getInternalTank().getFluid();
-            if (stack.isEmpty()) {
+            var nonEmpty = port.getInternalTanks().stream()
+                    .map(net.neoforged.neoforge.fluids.capability.templates.FluidTank::getFluid)
+                    .filter(f -> !f.isEmpty())
+                    .toList();
+            if (nonEmpty.isEmpty()) {
                 player.displayClientMessage(Component.translatable("message.entropic_research.fluid_port_empty"), true);
-            } else {
+            } else if (nonEmpty.size() == 1) {
+                var f = nonEmpty.getFirst();
                 player.displayClientMessage(
                         Component.translatable(
                                 "message.entropic_research.fluid_port_status",
-                                stack.getHoverName(),
-                                stack.getAmount(),
+                                f.getHoverName(),
+                                f.getAmount(),
                                 FluidPortBlockEntity.CAPACITY
                         ),
+                        true
+                );
+            } else {
+                var f0 = nonEmpty.get(0);
+                var f1 = nonEmpty.get(1);
+                player.displayClientMessage(
+                        Component.translatable(
+                                "message.entropic_research.fluid_port_status",
+                                f0.getHoverName(),
+                                f0.getAmount(),
+                                FluidPortBlockEntity.CAPACITY
+                        ).append(Component.literal(" | "))
+                                .append(Component.translatable(
+                                        "message.entropic_research.fluid_port_status",
+                                        f1.getHoverName(),
+                                        f1.getAmount(),
+                                        FluidPortBlockEntity.CAPACITY
+                                )),
                         true
                 );
             }

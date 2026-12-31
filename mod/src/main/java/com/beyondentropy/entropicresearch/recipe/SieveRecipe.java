@@ -27,6 +27,12 @@ public final class SieveRecipe implements Recipe<MachineRecipeInput> {
     private final int energyPerTick;
 
     public SieveRecipe(Ingredient input, List<ChanceOutput> outputs, int durationTicks, int energyPerTick) {
+        if (durationTicks <= 0) {
+            throw new IllegalArgumentException("durationTicks must be > 0");
+        }
+        if (energyPerTick < 0) {
+            throw new IllegalArgumentException("energyPerTick must be >= 0");
+        }
         this.input = input;
         this.outputs = List.copyOf(outputs);
         this.durationTicks = durationTicks;

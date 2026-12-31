@@ -20,15 +20,18 @@ public final class PhotolithographyScreen extends AbstractContainerScreen<Photol
     private static final int BAR_H = 52;
 
     private static final int PROG_X = 75;
-    private static final int PROG_Y = 41;
+    private static final int PROG_Y = 36;
     private static final int PROG_W = 30;
     private static final int PROG_H = 8;
+
+    private static final int CAT_RACK_X = 51;
+    private static final int CAT_RACK_Y = 73;
 
     public PhotolithographyScreen(PhotolithographyMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 166;
-        this.inventoryLabelY = 73;
+        this.imageHeight = 186;
+        this.inventoryLabelY = 93;
     }
 
     @Override
@@ -49,16 +52,18 @@ public final class PhotolithographyScreen extends AbstractContainerScreen<Photol
         drawSlotBox(graphics, x + 49, y + 43, 0xFF90A4AE, 0xFF0D47A1);
         drawSlotBox(graphics, x + 113, y + 21, 0xFF90A4AE, 0xFF0D47A1);
         drawSlotBox(graphics, x + 113, y + 43, 0xFF90A4AE, 0xFF0D47A1);
-        // Slot Photomasque dédié mis en valeur
-        drawSlotBox(graphics, x + 81, y + 16, 0xFF4DD0E1, 0xFF006064);
+        // Rack Photomasques dédié (4 slots) mis en valeur
+        for (int i = 0; i < PhotolithographyUnitBlockEntity.MASK_SLOT_COUNT; i++) {
+            drawSlotBox(graphics, x + CAT_RACK_X + i * 18, y + CAT_RACK_Y, 0xFF4DD0E1, 0xFF006064);
+        }
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                drawSlotBox(graphics, x + 7 + col * 18, y + 83 + row * 18, 0xFF90A4AE, 0xFF0D47A1);
+                drawSlotBox(graphics, x + 7 + col * 18, y + 103 + row * 18, 0xFF90A4AE, 0xFF0D47A1);
             }
         }
         for (int col = 0; col < 9; col++) {
-            drawSlotBox(graphics, x + 7 + col * 18, y + 141, 0xFF90A4AE, 0xFF0D47A1);
+            drawSlotBox(graphics, x + 7 + col * 18, y + 161, 0xFF90A4AE, 0xFF0D47A1);
         }
 
         int energyH = (menu.getEnergyPct() * BAR_H) / 100;
@@ -75,7 +80,7 @@ public final class PhotolithographyScreen extends AbstractContainerScreen<Photol
 
         MachineState state = menu.getMachineState();
         graphics.drawString(font, MachineStatusText.label(state, menu.getDiagnosis()),
-                x + 70, y + 58, MachineStatusText.color(state, menu.getDiagnosis()), false);
+                x + 70, y + 53, MachineStatusText.color(state, menu.getDiagnosis()), false);
     }
 
     private void drawBar(GuiGraphics graphics, int bx, int by, int fillH, int color) {
@@ -95,7 +100,7 @@ public final class PhotolithographyScreen extends AbstractContainerScreen<Photol
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
         MachineStatusText.renderTooltip(graphics, font, menu.getMachineState(), menu.getDiagnosis(),
-                leftPos + 70, topPos + 58, mouseX, mouseY);
+                leftPos + 70, topPos + 53, mouseX, mouseY);
 
         if (isHovering(ENERGY_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.energy_pct", menu.getEnergyPct())), Optional.empty(), mouseX, mouseY);
@@ -105,8 +110,14 @@ public final class PhotolithographyScreen extends AbstractContainerScreen<Photol
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.fluid_in", menu.getInFluid1(), PhotolithographyUnitBlockEntity.FLUID_CAPACITY)), Optional.empty(), mouseX, mouseY);
         } else if (isHovering(OUT_F0_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.fluid_out", menu.getOutFluid0(), PhotolithographyUnitBlockEntity.FLUID_CAPACITY)), Optional.empty(), mouseX, mouseY);
-        } else if (isHovering(81, 16, 18, 18, mouseX, mouseY) && menu.getSlot(PhotolithographyUnitBlockEntity.MASK_SLOT).getItem().isEmpty()) {
-            graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.photomask_slot")), Optional.empty(), mouseX, mouseY);
+        } else {
+            for (int i = 0; i < PhotolithographyUnitBlockEntity.MASK_SLOT_COUNT; i++) {
+                if (isHovering(CAT_RACK_X + i * 18, CAT_RACK_Y, 18, 18, mouseX, mouseY)
+                        && menu.getSlot(PhotolithographyUnitBlockEntity.MASK_SLOT + i).getItem().isEmpty()) {
+                    graphics.renderTooltip(font, List.of(Component.translatable("tooltip.entropic_research.photomask_slot")), Optional.empty(), mouseX, mouseY);
+                    break;
+                }
+            }
         }
     }
 }

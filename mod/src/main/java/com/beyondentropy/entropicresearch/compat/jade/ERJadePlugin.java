@@ -32,7 +32,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.fml.ModList;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
@@ -66,6 +68,16 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, EntropicSieveBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, RedstonePortBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ElectricHeaterPortBlockEntity.class);
+        if (ModList.get().isLoaded("hostilenetworks")) {
+            try {
+                @SuppressWarnings("unchecked")
+                Class<? extends BlockEntity> lootFabTile = (Class<? extends BlockEntity>)
+                        Class.forName("dev.shadowsoffire.hostilenetworks.tile.LootFabTileEntity");
+                registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, lootFabTile);
+            } catch (Throwable t) {
+                EntropicResearch.LOGGER.warn("[ERJadePlugin] Unable to register HNN LootFabTileEntity data provider", t);
+            }
+        }
     }
 
     @Override
@@ -75,6 +87,16 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, EntropicSieveBlock.class);
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, RedstonePortBlock.class);
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, ElectricHeaterPortBlock.class);
+        if (ModList.get().isLoaded("hostilenetworks")) {
+            try {
+                @SuppressWarnings("unchecked")
+                Class<? extends Block> lootFabBlock = (Class<? extends Block>)
+                        Class.forName("dev.shadowsoffire.hostilenetworks.block.LootFabBlock");
+                registration.registerBlockComponent(MachineComponentProvider.INSTANCE, lootFabBlock);
+            } catch (Throwable t) {
+                EntropicResearch.LOGGER.warn("[ERJadePlugin] Unable to register HNN LootFabBlock component provider", t);
+            }
+        }
     }
 
     private enum MachineDataProvider implements IServerDataProvider<BlockAccessor> {

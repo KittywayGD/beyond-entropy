@@ -35,7 +35,8 @@ public final class QuantumStabilizerBlockEntity
     public static final int OUTPUT_SLOT_0 = 2;
     public static final int OUTPUT_SLOT_1 = 3;
     public static final int CATALYST_SLOT = 4;
-    public static final int SLOT_COUNT = 5;
+    public static final int CATALYST_SLOT_COUNT = DEFAULT_CATALYST_SLOTS;
+    public static final int SLOT_COUNT = 4 + CATALYST_SLOT_COUNT;
     public static final int FLUID_CAPACITY = 64_000;
 
     public static final int DATA_PROGRESS = 0;
@@ -149,6 +150,9 @@ public final class QuantumStabilizerBlockEntity
                 b.steppedLine(dx + sx * 4, 24, dz + sz * 4, 15, 34, 15, 'G');
                 // Ailette verticale d'émission accrochée directement sous le coude de l'arche (y=20..24)
                 b.pillar(dx + sx * 4, 20, 24, dz + sz * 4, 'A');
+                b.anchor("buttress_base", dx, 1.2, dz);
+                b.anchor("buttress_knee", dx, 10.5, dz);
+                b.anchor("buttress_elbow", dx + sx * 4.0, 24.2, dz + sz * 4.0);
                 b.anchor("pylon", dx + sx * 4.0, 20.5, dz + sz * 4.0);
             }
         }

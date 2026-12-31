@@ -4,12 +4,13 @@
 // - T7-T8 : Ad Astra (NASA Workbench, Engines, 4 Tiers de fusées) & OmniSequence: Transfinite
 // - T9 : Draconic Evolution (tous les Cores, Injectors, Awakened Draconium & Reactor en Fusion Crafting croisé)
 // - T10-T12 : Re-Avaritia (4 Tables de craft, Crystal Matrix, Neutron Collector/Compressor, Infinity Catalyst 9x9,
-//             Infinity Ingot 9x9, Entropy Reverser 7x7x7 & Items Créatifs post-T12)
+//             Infinity Ingot 9x9, Entropy Reverser 65x49x65 & Items Créatifs post-T12)
 // + Synthèse active du Neutronium (zéro AFK > 10 min une fois la production amorcée !).
 
 ServerEvents.recipes(event => {
     const hasMek = Platform.isLoaded('mekanism')
     const hasMekGen = Platform.isLoaded('mekanismgenerators')
+    const hasMekExtras = Platform.isLoaded('mekanism_extras')
     const hasPowah = Platform.isLoaded('powah')
     const hasBotania = Platform.isLoaded('botania')
     const hasArs = Platform.isLoaded('ars_nouveau')
@@ -17,10 +18,10 @@ ServerEvents.recipes(event => {
     const hasExtAE = Platform.isLoaded('extendedae')
     const hasAdvAE = Platform.isLoaded('advanced_ae')
     const hasAppFlux = Platform.isLoaded('appflux')
+    const hasMegaCells = Platform.isLoaded('megacells')
     const hasFlux = Platform.isLoaded('fluxnetworks')
     const hasBees = Platform.isLoaded('productivebees')
     const hasHNN = Platform.isLoaded('hostilenetworks')
-    const hasCataclysm = Platform.isLoaded('cataclysm')
     const hasAdAstra = Platform.isLoaded('ad_astra')
     const hasDraconic = Platform.isLoaded('draconicevolution')
     const hasAvaritia = Platform.isLoaded('avaritia')
@@ -100,7 +101,7 @@ ServerEvents.recipes(event => {
             P: 'mekanism:pellet_polonium'
         }).id('beyond_entropy:expert/mek_fusion_frame')
 
-        // Fusion Reactor Controller : exige Monstrous Horn (Cataclysm Nether) + Stabilized Plasma + Convergence Core T5
+        // Fusion Reactor Controller : exige Catalyseur d'antimatière (T6 Plasma + Antimatière) + Stabilized Plasma + Convergence Core T5
         event.remove({ output: 'mekanismgenerators:fusion_reactor_controller' })
         event.shaped('mekanismgenerators:fusion_reactor_controller', [
             'UPU',
@@ -110,9 +111,230 @@ ServerEvents.recipes(event => {
             U: 'mekanism:ultimate_control_circuit',
             P: 'entropic_research:stabilized_plasma_cell',
             F: 'mekanismgenerators:fusion_reactor_frame',
-            H: hasCataclysm ? 'cataclysm:monstrous_horn' : 'entropic_research:antimatter_catalyst',
+            H: 'entropic_research:antimatter_catalyst',
             C: 'entropic_research:convergence_core_t5'
         }).id('beyond_entropy:expert/mek_fusion_controller')
+    }
+
+    // =========================================================================
+    // 1b. T6 — MEGA CELLS (Stockage 1M -> 256M, Bulk Cell & MEGA Crafting CPUs)
+    // =========================================================================
+    if (hasAE2 && hasMegaCells) {
+        // Presse d'Accumulation : porte d'entrée T6 de MEGA Cells (Quantum Coil + Stabilized Plasma Cell + Singularity)
+        event.remove({ id: 'megacells:inscriber/accumulation_processor_press' })
+        event.shaped('megacells:accumulation_processor_press', [
+            'AQA',
+            'ECS',
+            'APA'
+        ], {
+            A: hasMek ? 'mekanism:alloy_atomic' : 'entropic_research:arcane_processor_t5',
+            Q: 'entropic_research:quantum_coil',
+            E: 'ae2:engineering_processor_press',
+            C: 'ae2:singularity',
+            S: 'ae2:calculation_processor_press',
+            P: 'entropic_research:stabilized_plasma_cell'
+        }).id('beyond_entropy:expert/megacells_accumulation_press')
+
+        // Composant de stockage 1M : ancré T6 (chaîne naturellement 4M -> 256M, Bulk & cellules fluides/chimiques/mana/source)
+        event.remove({ id: 'megacells:cells/cell_component_1m' })
+        event.shaped('megacells:cell_component_1m', [
+            'QPQ',
+            'CGC',
+            'ACA'
+        ], {
+            Q: 'entropic_research:quantum_coil',
+            P: 'megacells:accumulation_processor',
+            C: 'ae2:cell_component_256k',
+            G: 'ae2:quartz_vibrant_glass',
+            A: 'entropic_research:arcane_processor_t5'
+        }).id('beyond_entropy:expert/megacells_component_1m')
+
+        // MEGA Crafting Unit : ancrée T6 (Quantum Coil + Ultimate Circuit + Accumulation Processor)
+        event.remove({ id: 'megacells:crafting/mega_crafting_unit' })
+        event.shaped('megacells:mega_crafting_unit', [
+            'UQU',
+            'FBF',
+            'UCU'
+        ], {
+            U: 'ae2:crafting_unit',
+            Q: 'entropic_research:quantum_coil',
+            F: 'ae2:fluix_smart_cable',
+            B: 'megacells:accumulation_processor',
+            C: hasMek ? 'mekanism:ultimate_control_circuit' : 'entropic_research:arcane_processor_t5'
+        }).id('beyond_entropy:expert/megacells_crafting_unit')
+    }
+
+    // =========================================================================
+    // 1C. T7-T10 — MEKANISM EXTRAS (Radiance T7 -> Thermonuclear/Naquadah T8 -> Shining/Reactor T9 -> Spectrum T10)
+    // =========================================================================
+    if (hasMek && hasMekExtras) {
+        // --- T7 : Radiance Alloy & Absolute Control Circuit ---
+        event.remove({ id: 'mekanism_extras:metallurgic_infusing/alloy/radiance' })
+        event.remove({ id: 'mekanism_extras:control_circuit/absolute' })
+        event.remove({ id: 'mekanism_extras:control_circuit/infused_absolute' })
+
+        event.custom({
+            type: 'mekanism:metallurgic_infusing',
+            chemical_input: { amount: 40, tag: 'mekanism_extras:radiance' },
+            item_input: { count: 1, item: 'entropic_research:nanocarbon_lattice' },
+            output: { count: 1, id: 'mekanism_extras:alloy_radiance' },
+            per_tick_usage: false
+        }).id('beyond_entropy:expert/mek_extras_alloy_radiance')
+
+        event.shaped('mekanism_extras:absolute_control_circuit', [
+            'RHR',
+            'UNU',
+            'CAC'
+        ], {
+            R: 'mekanism_extras:alloy_radiance',
+            H: 'mekanism:hdpe_sheet',
+            U: 'mekanism:ultimate_control_circuit',
+            N: 'entropic_research:nano_processor_t7',
+            C: 'entropic_research:antimatter_catalyst',
+            A: 'mekanism:alloy_atomic'
+        }).id('beyond_entropy:expert/mek_extras_circuit_absolute')
+
+        // --- T8 : Route Skyblock Raw Naquadah + Thermonuclear Alloy & Supreme Control Circuit ---
+        event.custom({
+            type: 'entropic_research:particle_acceleration',
+            duration: 240,
+            energy_per_tick: 163840,
+            min_tier: 4,
+            catalyst: { ingredient: { item: 'entropic_research:transmutation_catalyst' } },
+            inputs: [
+                { ingredient: { item: 'mekanism:raw_uranium' }, count: 4 },
+                { ingredient: { item: 'entropic_research:orbital_alloy_t8' }, count: 2 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:liquid_helium', amount: 500 },
+                { id: 'entropic_research:liquid_nitrogen', amount: 500 }
+            ],
+            fluid_outputs: [
+                { id: 'entropic_research:nitrogen_gas', amount: 500 }
+            ],
+            outputs: [
+                { item: { id: 'mekanism_extras:raw_naquadah', count: 4 } }
+            ]
+        }).id('beyond_entropy:expert/mek_extras_skyblock_raw_naquadah')
+
+        event.remove({ id: 'mekanism_extras:metallurgic_infusing/alloy/thermonuclear' })
+        event.remove({ id: 'mekanism_extras:control_circuit/supreme' })
+        event.remove({ id: 'mekanism_extras:control_circuit/infused_supreme' })
+
+        event.custom({
+            type: 'entropic_research:high_energy_synthesis',
+            duration: 240,
+            energy_per_tick: 163840,
+            fluid_input: { id: 'entropic_research:photoresist_resin', amount: 500 },
+            inputs: [
+                { ingredient: { item: 'mekanism_extras:alloy_radiance' }, count: 4 },
+                { ingredient: { item: 'mekanism_extras:enriched_thermonuclear' }, count: 4 },
+                { ingredient: { item: 'entropic_research:orbital_alloy_t8' }, count: 2 }
+            ],
+            outputs: [
+                { item: { id: 'mekanism_extras:alloy_thermonuclear', count: 4 } }
+            ]
+        }).id('beyond_entropy:expert/mek_extras_alloy_thermonuclear')
+
+        event.shaped('mekanism_extras:supreme_control_circuit', [
+            'TQT',
+            'ASA',
+            'NQN'
+        ], {
+            T: 'mekanism_extras:alloy_thermonuclear',
+            Q: 'entropic_research:cryogenic_quantum_chip',
+            A: 'mekanism_extras:absolute_control_circuit',
+            S: 'entropic_research:stellar_navigation_core_t8',
+            N: 'mekanism_extras:ingot_naquadah'
+        }).id('beyond_entropy:expert/mek_extras_circuit_supreme')
+
+        // --- T9 : Shining Alloy, Cosmic Control Circuit & Naquadah Reactor Controller ---
+        event.remove({ id: 'mekanism_extras:metallurgic_infusing/alloy/shining' })
+        event.remove({ id: 'mekanism_extras:control_circuit/cosmic' })
+        event.remove({ id: 'mekanism_extras:control_circuit/infused_cosmic' })
+
+        event.custom({
+            type: 'entropic_research:exotic_forging',
+            duration: 240,
+            energy_per_tick: 327680,
+            min_tier: 5,
+            catalyst: { ingredient: { item: 'entropic_research:graviton_crucible' } },
+            inputs: [
+                { ingredient: { item: 'mekanism_extras:alloy_thermonuclear' }, count: 4 },
+                { ingredient: { item: 'mekanism_extras:enriched_shining' }, count: 4 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:quark_plasma', amount: 1000 }
+            ],
+            fluid_outputs: [],
+            outputs: [
+                { item: { id: 'mekanism_extras:alloy_shining', count: 4 } }
+            ]
+        }).id('beyond_entropy:expert/mek_extras_alloy_shining')
+
+        event.shaped('mekanism_extras:cosmic_control_circuit', [
+            'HRH',
+            'SDS',
+            'WRW'
+        ], {
+            H: 'mekanism_extras:alloy_shining',
+            R: 'entropic_research:draconic_resonance_coil',
+            S: 'mekanism_extras:supreme_control_circuit',
+            D: 'entropic_research:draconic_singularity_core_t9',
+            W: hasDraconic ? 'draconicevolution:awakened_core' : 'entropic_research:chaotic_flux_stabilizer'
+        }).id('beyond_entropy:expert/mek_extras_circuit_cosmic')
+
+        if (hasMekGen) {
+            event.remove({ id: 'mekanism_extras:naquadah_reactor/controller' })
+            event.shaped('mekanism_extras:naquadah_reactor_controller', [
+                'CDC',
+                'FTF',
+                'FXF'
+            ], {
+                C: 'mekanism_extras:cosmic_control_circuit',
+                D: 'entropic_research:draconic_singularity_core_t9',
+                F: 'mekanism_extras:naquadah_reactor_casing',
+                T: 'mekanism_extras:absolute_chemical_tank',
+                X: 'entropic_research:chaotic_flux_stabilizer'
+            }).id('beyond_entropy:expert/mek_extras_naquadah_reactor_controller')
+        }
+
+        // --- T10 : Spectrum Alloy & Infinite Control Circuit ---
+        event.remove({ id: 'mekanism_extras:metallurgic_infusing/alloy/spectrum' })
+        event.remove({ id: 'mekanism_extras:control_circuit/infinite' })
+        event.remove({ id: 'mekanism_extras:control_circuit/infused_infinite' })
+
+        event.custom({
+            type: 'entropic_research:quantum_stabilization',
+            duration: 280,
+            energy_per_tick: 458752,
+            min_tier: 5,
+            catalyst: { ingredient: { item: 'entropic_research:spacetime_anchor' } },
+            inputs: [
+                { ingredient: { item: 'mekanism_extras:alloy_shining' }, count: 4 },
+                { ingredient: { item: 'mekanism_extras:enriched_spectrum' }, count: 4 }
+            ],
+            fluid_inputs: [
+                { id: 'entropic_research:temporal_fluid', amount: 1000 },
+                { id: 'entropic_research:quark_plasma', amount: 500 }
+            ],
+            fluid_outputs: [],
+            outputs: [
+                { item: { id: 'mekanism_extras:alloy_spectrum', count: 4 } }
+            ]
+        }).id('beyond_entropy:expert/mek_extras_alloy_spectrum')
+
+        event.shaped('mekanism_extras:infinite_control_circuit', [
+            'PMP',
+            'CEC',
+            'QMQ'
+        ], {
+            P: 'mekanism_extras:alloy_spectrum',
+            M: hasAvaritia ? 'avaritia:crystal_matrix_ingot' : 'entropic_research:transfinite_logic_cube',
+            C: 'mekanism_extras:cosmic_control_circuit',
+            E: 'entropic_research:eternal_convergence_matrix_t10',
+            Q: 'entropic_research:quantum_capacitor'
+        }).id('beyond_entropy:expert/mek_extras_circuit_infinite')
     }
 
     // =========================================================================
@@ -168,7 +390,7 @@ ServerEvents.recipes(event => {
             'PEP',
             'CFC'
         ], {
-            S: '#ad_astra:steel_plates',
+            S: '#c:plates/steel',
             N: 'entropic_research:nano_processor_t7',
             P: 'entropic_research:nanocarbon_lattice',
             E: 'ad_astra:engine_frame',
@@ -176,7 +398,7 @@ ServerEvents.recipes(event => {
             F: 'ad_astra:fan'
         }).id('beyond_entropy:expert/ad_astra_steel_engine')
 
-        // Moteur Tier 2 (Mars) : Desh + Steel Engine + Gaia Ingot + Ignitium (Cataclysm Ignis) + Photonic Wafer
+        // Moteur Tier 2 (Mars) : Desh + Steel Engine + Gaia Ingot + Conduit de singularité T6 + Photonic Wafer
         event.remove({ output: 'ad_astra:desh_engine' })
         event.shaped('ad_astra:desh_engine', [
             'DWD',
@@ -187,11 +409,11 @@ ServerEvents.recipes(event => {
             W: 'entropic_research:photonic_wafer_t7',
             G: hasBotania ? 'botania:gaia_ingot' : 'entropic_research:arcane_processor_t5',
             E: 'ad_astra:steel_engine',
-            I: hasCataclysm ? 'cataclysm:ignitium_ingot' : 'minecraft:netherite_ingot',
+            I: 'entropic_research:singularity_conduit_t6',
             F: 'ad_astra:fan'
         }).id('beyond_entropy:expert/ad_astra_desh_engine')
 
-        // Moteur Tier 3 (Vénus) : Ostrum + Desh Engine + Witherite + Antimatter + Cryogenic Quantum Chip
+        // Moteur Tier 3 (Vénus/Mercure) : Ostrum + Desh Engine + Aimant supraconducteur T7 + Antimatter + Cryogenic Quantum Chip
         event.remove({ output: 'ad_astra:ostrum_engine' })
         event.shaped('ad_astra:ostrum_engine', [
             'OCO',
@@ -200,13 +422,13 @@ ServerEvents.recipes(event => {
         ], {
             O: '#ad_astra:ostrum_plates',
             C: 'entropic_research:cryogenic_quantum_chip',
-            W: hasCataclysm ? 'cataclysm:witherite_ingot' : 'minecraft:netherite_ingot',
+            W: 'entropic_research:superconducting_magnet',
             E: 'ad_astra:desh_engine',
             A: hasMek ? 'mekanism:pellet_antimatter' : 'entropic_research:antimatter_catalyst',
             F: 'ad_astra:fan'
         }).id('beyond_entropy:expert/ad_astra_ostrum_engine')
 
-        // Moteur Tier 4 (Mercure/Glacio) : Calorite + Ostrum Engine + Void Core + Stellar Emitter T8 + Quantum Core
+        // Moteur Tier 4 (Glacio) : Calorite + Ostrum Engine + Brin génomique draconique T8 + Stellar Emitter T8 + Quantum Core
         event.remove({ output: 'ad_astra:calorite_engine' })
         event.shaped('ad_astra:calorite_engine', [
             'COC',
@@ -215,7 +437,7 @@ ServerEvents.recipes(event => {
         ], {
             C: '#ad_astra:calorite_plates',
             O: 'entropic_research:stellar_emitter',
-            V: hasCataclysm ? 'cataclysm:void_core' : 'minecraft:dragon_breath',
+            V: 'entropic_research:draconic_genome_strand',
             E: 'ad_astra:ostrum_engine',
             Q: hasAdvAE ? 'advanced_ae:quantum_core' : 'entropic_research:singularity_conduit_t6',
             F: 'ad_astra:fan'
@@ -242,7 +464,7 @@ ServerEvents.recipes(event => {
             }).id('beyond_entropy:expert/' + id)
         }
 
-        makeRocket('rocket_t1', 'ad_astra:tier_1_rocket', { tag: 'ad_astra:steel_blocks' }, 'entropic_research:nanocarbon_lattice', 'ad_astra:steel_tank', 'ad_astra:steel_engine')
+        makeRocket('rocket_t1', 'ad_astra:tier_1_rocket', { tag: 'c:storage_blocks/steel' }, 'entropic_research:nanocarbon_lattice', 'ad_astra:steel_tank', 'ad_astra:steel_engine')
         makeRocket('rocket_t2', 'ad_astra:tier_2_rocket', { tag: 'ad_astra:desh_blocks' }, 'entropic_research:nano_processor_t7', 'ad_astra:desh_tank', 'ad_astra:desh_engine')
         makeRocket('rocket_t3', 'ad_astra:tier_3_rocket', { tag: 'ad_astra:ostrum_blocks' }, 'entropic_research:cryogenic_quantum_chip', 'ad_astra:ostrum_tank', 'ad_astra:ostrum_engine')
         makeRocket('rocket_t4', 'ad_astra:tier_4_rocket', { tag: 'ad_astra:calorite_blocks' }, 'entropic_research:orbital_alloy_t8', 'ad_astra:calorite_tank', 'ad_astra:calorite_engine')
@@ -296,8 +518,8 @@ ServerEvents.recipes(event => {
     // =========================================================================
     if (hasDraconic) {
         // Draconium Core : dans le Powah Energizing Orb (5M FE) avec Brin génomique draconique + Orbital Alloy T8 + Gaia + Nitro !
-        event.remove({ id: 'draconicevolution:components/draconium_core' })
         if (hasPowah) {
+            event.remove({ id: 'draconicevolution:components/draconium_core' })
             event.custom({
                 type: 'powah:energizing',
                 energy: 5000000,
@@ -329,7 +551,7 @@ ServerEvents.recipes(event => {
             R: 'draconicevolution:draconium_block'
         }).id('beyond_entropy:expert/draconic_basic_injector')
 
-        // Fusion Crafting Core : Draconium Core + Stellar Emitter T8 + Stellar Navigation Core T8 + Void Core + Nucleosynthesizer + Quantum Core
+        // Fusion Crafting Core : Draconium Core + Stellar Emitter T8 + Stellar Navigation Core T8 + Creuset à gravitons + Nucleosynthesizer + Quantum Core
         event.remove({ id: 'draconicevolution:machines/crafting_core' })
         event.shaped('draconicevolution:crafting_core', [
             'EVE',
@@ -338,7 +560,7 @@ ServerEvents.recipes(event => {
         ], {
             E: 'entropic_research:stellar_emitter',
             D: 'draconicevolution:draconium_core',
-            V: hasCataclysm ? 'cataclysm:void_core' : 'draconicevolution:draconium_block',
+            V: 'entropic_research:graviton_crucible',
             S: 'entropic_research:stellar_navigation_core_t8',
             N: hasMek ? 'mekanism:antiprotonic_nucleosynthesizer' : 'entropic_research:plasma_synthesizer_controller',
             Q: hasAdvAE ? 'advanced_ae:quantum_core' : 'entropic_research:singularity_conduit_t6',
@@ -353,8 +575,8 @@ ServerEvents.recipes(event => {
             ingredients: [
                 { consume: true, ingredient: { item: 'draconicevolution:draconium_core' } },
                 { consume: true, ingredient: { item: 'draconicevolution:draconium_core' } },
-                { consume: true, ingredient: { item: hasCataclysm ? 'cataclysm:ignitium_ingot' : 'minecraft:nether_star' } },
-                { consume: true, ingredient: { item: hasCataclysm ? 'cataclysm:ignitium_ingot' : 'minecraft:nether_star' } },
+                { consume: true, ingredient: { item: 'entropic_research:stellar_emitter' } },
+                { consume: true, ingredient: { item: 'entropic_research:stellar_emitter' } },
                 { consume: true, ingredient: { item: hasMek ? 'mekanism:pellet_antimatter' : 'entropic_research:antimatter_catalyst' } },
                 { consume: true, ingredient: { item: hasMek ? 'mekanism:pellet_antimatter' : 'entropic_research:antimatter_catalyst' } },
                 { consume: true, ingredient: { item: 'entropic_research:cryogenic_quantum_chip' } },
@@ -365,7 +587,7 @@ ServerEvents.recipes(event => {
             totalEnergy: 25000000
         }).id('beyond_entropy:expert/draconic_wyvern_core')
 
-        // Awakened Draconium Block (x4 = 36 lingots par fusion, équilibré et rentable !)
+        // Awakened Draconium Block (x4 = 36 lingots par fusion, ancré sur l'Alliage exotique T9 de la Forge exotique !)
         event.remove({ id: 'draconicevolution:awakened_draconium_block' })
         event.custom({
             type: 'draconicevolution:fusion_crafting',
@@ -376,7 +598,7 @@ ServerEvents.recipes(event => {
                 { consume: true, ingredient: { item: 'draconicevolution:draconium_core' } },
                 { consume: true, ingredient: { item: 'draconicevolution:draconium_core' } },
                 { consume: true, ingredient: { item: 'draconicevolution:draconium_core' } },
-                { consume: true, ingredient: { item: hasCataclysm ? 'cataclysm:ignitium_ingot' : 'minecraft:netherite_ingot' } },
+                { consume: true, ingredient: { item: 'entropic_research:exotic_alloy_ingot' } },
                 { consume: true, ingredient: { item: 'entropic_research:orbital_alloy_t8' } },
                 { consume: true, ingredient: { item: hasMek ? 'mekanism:pellet_antimatter' : 'entropic_research:antimatter_catalyst' } }
             ],
@@ -385,7 +607,7 @@ ServerEvents.recipes(event => {
             totalEnergy: 500000000
         }).id('beyond_entropy:expert/draconic_awakened_blocks')
 
-        // Awakened Core : Fusion Crafting (wyvern, 250M FE) avec Cursium + Gaia + Source Gem Block + Resonance Coil
+        // Awakened Core : Fusion Crafting (wyvern, 250M FE) avec Matrice chaotique (Forge T9) + Gaia + Source Gem Block + Resonance Coil
         event.remove({ id: 'draconicevolution:components/awakened_core' })
         event.custom({
             type: 'draconicevolution:fusion_crafting',
@@ -397,8 +619,8 @@ ServerEvents.recipes(event => {
                 { consume: true, ingredient: { item: 'draconicevolution:wyvern_core' } },
                 { consume: true, ingredient: { tag: 'c:ingots/draconium_awakened' } },
                 { consume: true, ingredient: { tag: 'c:ingots/draconium_awakened' } },
-                { consume: true, ingredient: { item: hasCataclysm ? 'cataclysm:cursium_ingot' : 'minecraft:nether_star' } },
-                { consume: true, ingredient: { item: hasCataclysm ? 'cataclysm:cursium_ingot' : 'minecraft:nether_star' } },
+                { consume: true, ingredient: { item: 'entropic_research:chaotic_matrix' } },
+                { consume: true, ingredient: { item: 'entropic_research:chaotic_matrix' } },
                 { consume: true, ingredient: { item: hasBotania ? 'botania:gaia_ingot' : 'entropic_research:convergence_core_t5' } },
                 { consume: true, ingredient: { item: hasArs ? 'ars_nouveau:source_gem_block' : 'entropic_research:entropic_infusion_matrix' } }
             ],
@@ -407,7 +629,7 @@ ServerEvents.recipes(event => {
             totalEnergy: 250000000
         }).id('beyond_entropy:expert/draconic_awakened_core')
 
-        // Chaotic Core : Fusion Crafting (draconic, 2G FE) unissant Chaos Shard + Awakened Core + Stabilizer + Witherite + Star Marrow !
+        // Chaotic Core : Fusion Crafting (draconic, 2G FE) unissant Chaos Shard + Awakened Core + Stabilizer + Condensateur quantique + Star Marrow !
         event.remove({ id: 'draconicevolution:components/chaotic_core' })
         event.custom({
             type: 'draconicevolution:fusion_crafting',
@@ -423,7 +645,7 @@ ServerEvents.recipes(event => {
                 { consume: true, ingredient: { item: 'entropic_research:draconic_resonance_coil' } },
                 { consume: true, ingredient: { item: 'draconicevolution:large_chaos_frag' } },
                 { consume: true, ingredient: { item: 'draconicevolution:large_chaos_frag' } },
-                { consume: true, ingredient: { item: hasCataclysm ? 'cataclysm:witherite_ingot' : 'draconicevolution:awakened_draconium_block' } },
+                { consume: true, ingredient: { item: 'entropic_research:quantum_capacitor' } },
                 { consume: true, ingredient: { item: hasOmni ? 'molecularmanipulator:star_marrow_crystal' : 'entropic_research:stellar_navigation_core_t8' } }
             ],
             result: { id: 'draconicevolution:chaotic_core', count: 1 },
@@ -507,7 +729,7 @@ ServerEvents.recipes(event => {
             W: hasDraconic ? 'draconicevolution:wyvern_core' : 'entropic_research:stellar_navigation_core_t8',
             C: 'minecraft:sculk_catalyst',
             X: 'avaritia:double_compressed_crafting_table',
-            V: hasCataclysm ? 'cataclysm:void_core' : 'minecraft:echo_shard'
+            V: 'entropic_research:graviton_crucible'
         }).id('beyond_entropy:expert/avaritia_sculk_table')
 
         // Tier 2 : Nether Crafting Table (craftée en table Tier 1)
@@ -521,7 +743,7 @@ ServerEvents.recipes(event => {
                 'MPM'
             ],
             key: {
-                I: { item: hasCataclysm ? 'cataclysm:ignitium_ingot' : 'minecraft:netherite_ingot' },
+                I: { item: 'entropic_research:exotic_alloy_ingot' },
                 A: { item: hasDraconic ? 'draconicevolution:awakened_core' : 'entropic_research:draconic_resonance_coil' },
                 N: { item: hasPowah ? 'powah:crystal_nitro' : 'minecraft:nether_star' },
                 S: { item: 'avaritia:sculk_crafting_table' },
@@ -594,10 +816,10 @@ ServerEvents.recipes(event => {
                 'CMMMMMC'
             ],
             key: {
-                C: { item: hasCataclysm ? 'cataclysm:cursium_block' : 'avaritia:crystal_matrix' },
+                C: { item: 'entropic_research:chaotic_matrix' },
                 M: { item: 'avaritia:crystal_matrix_ingot' },
                 S: { item: hasOmni ? 'molecularmanipulator:star_marrow_crystal_block' : 'avaritia:crystal_matrix' },
-                I: { item: hasCataclysm ? 'cataclysm:ignitium_block' : 'minecraft:netherite_block' },
+                I: { item: 'entropic_research:quantum_capacitor' },
                 K: { item: hasDraconic ? 'draconicevolution:chaotic_core' : 'entropic_research:chaotic_flux_stabilizer' },
                 Q: { item: hasAdvAE ? 'advanced_ae:quantum_core' : 'entropic_research:singularity_conduit_t6' },
                 D: { item: 'entropic_research:draconic_singularity_core_t9' },
@@ -688,7 +910,7 @@ ServerEvents.recipes(event => {
             pattern: [
                 'NMWBTBWMN',
                 'MC12345CM',
-                'W6QAEAQ7W',
+                'W6QZEZQ7W',
                 'M8OPLPO9M',
                 'KRUXSXURK',
                 'M8OPLPO9M',
@@ -704,10 +926,10 @@ ServerEvents.recipes(event => {
                 B: { item: hasBotania ? 'botania:gaia_ingot' : 'entropic_research:convergence_core_t5' },
                 T: { item: 'entropic_research:eternal_convergence_matrix_t10' },
                 C: { item: hasDraconic ? 'draconicevolution:chaos_shard' : 'avaritia:endest_pearl' },
-                1: { item: hasCataclysm ? 'cataclysm:ignitium_ingot' : 'minecraft:netherite_ingot' },
-                2: { item: hasCataclysm ? 'cataclysm:cursium_ingot' : 'minecraft:netherite_ingot' },
-                3: { item: hasCataclysm ? 'cataclysm:witherite_ingot' : 'minecraft:netherite_ingot' },
-                4: { item: hasCataclysm ? 'cataclysm:void_core' : 'minecraft:end_crystal' },
+                1: { item: 'entropic_research:exotic_alloy_ingot' },
+                2: { item: 'entropic_research:chaotic_matrix' },
+                3: { item: 'entropic_research:degenerate_matter' },
+                4: { item: 'entropic_research:spacetime_anchor' },
                 5: { item: hasAdAstra ? 'ad_astra:calorite_engine' : 'entropic_research:orbital_alloy_t8' },
                 6: { item: hasBees ? 'productivebees:draconic_chunk' : 'minecraft:dragon_egg' },
                 7: { item: hasHNN ? 'hostilenetworks:end_prediction' : 'minecraft:nether_star' },
@@ -715,6 +937,7 @@ ServerEvents.recipes(event => {
                 9: { item: hasFlux ? 'fluxnetworks:flux_controller' : 'entropic_research:singularity_conduit_t6' },
                 Q: { item: hasAdvAE ? 'advanced_ae:quantum_core' : 'entropic_research:singularity_conduit_t6' },
                 A: { item: hasMek ? 'mekanism:pellet_antimatter' : 'entropic_research:antimatter_catalyst' },
+                Z: { item: hasMekExtras ? 'mekanism_extras:infinite_control_circuit' : (hasMek ? 'mekanism:pellet_antimatter' : 'entropic_research:antimatter_catalyst') },
                 E: { item: hasExtAE ? 'extendedae:assembler_matrix_crafter' : 'ae2:controller' },
                 O: { item: hasOmni ? 'molecularmanipulator:star_marrow_crystal_block' : 'avaritia:crystal_matrix' },
                 P: { item: hasArs ? 'ars_nouveau:source_gem_block' : 'entropic_research:entropic_infusion_matrix' },
@@ -898,6 +1121,7 @@ ServerEvents.recipes(event => {
                 result: {
                     id: 'botania:mana_tablet',
                     count: 1,
+                    // Note : à vérifier en jeu avec Botania Revived 1.21.1 (minecraft:custom_data vs DataComponentType dédié botania:*)
                     components: {
                         'minecraft:custom_data': { creative: 1, mana: 500000 },
                         'minecraft:rarity': 'epic'
@@ -905,20 +1129,35 @@ ServerEvents.recipes(event => {
                 }
             }).id('beyond_entropy:postgame/creative_mana_tablet')
         }
+        // [oldId, outputItem, baseItem, extraComponents]
         var creativeGates = [
-            ['avaritia:ae2_creative_energy_cell', 'ae2:creative_energy_cell', 'ae2:dense_energy_cell'],
-            ['avaritia:botania_creative_pool', 'botania:creative_pool', 'botania:fabulous_pool'],
-            ['avaritia:mek_creative_energy_cube', 'mekanism:creative_energy_cube', 'mekanism:ultimate_energy_cube'],
-            ['avaritia:mek_creative_fluid_tank', 'mekanism:creative_fluid_tank', 'mekanism:ultimate_fluid_tank'],
-            ['avaritia:mek_creative_chemical_tank', 'mekanism:creative_chemical_tank', 'mekanism:ultimate_chemical_tank'],
-            ['avaritia:de_creative_capacitor', 'draconicevolution:creative_capacitor', 'draconicevolution:chaotic_capacitor'],
-            ['avaritia:de_creative_op_capacitor', 'draconicevolution:creative_op_capacitor', 'draconicevolution:chaotic_core']
+            ['avaritia:ae2_creative_energy_cell', 'ae2:creative_energy_cell', 'ae2:dense_energy_cell', null],
+            ['avaritia:botania_creative_pool', 'botania:creative_pool', 'botania:fabulous_pool', null],
+            ['avaritia:botania_corporea_spark_creative', 'botania:corporea_spark_creative', 'botania:corporea_spark_master', null],
+            [
+                'avaritia:mek_creative_energy_cube',
+                'mekanism:creative_energy_cube',
+                'mekanism:ultimate_energy_cube',
+                // Mekanism 1.21.1 (AttachedEnergy) : energy_containers non vide => source infinie (sinon cube vide = puits d'énergie).
+                // Utilise Number.MAX_SAFE_INTEGER (exact en JS/Rhino/JSON) — vérifier en jeu si Mekanism 10.7 affiche "Infinite" ou exige Long.MAX_VALUE.
+                { 'mekanism:energy': { energy_containers: [9007199254740991] } }
+            ],
+            ['avaritia:mek_creative_fluid_tank', 'mekanism:creative_fluid_tank', 'mekanism:ultimate_fluid_tank', null],
+            ['avaritia:mek_creative_chemical_tank', 'mekanism:creative_chemical_tank', 'mekanism:ultimate_chemical_tank', null],
+            ['avaritia:de_creative_capacitor', 'draconicevolution:creative_capacitor', 'draconicevolution:chaotic_capacitor', null],
+            ['avaritia:de_creative_op_capacitor', 'draconicevolution:creative_op_capacitor', 'draconicevolution:chaotic_core', null]
         ]
-        creativeGates.forEach(([oldId, outputItem, baseItem]) => {
+        creativeGates.forEach(([oldId, outputItem, baseItem, extraComponents]) => {
             var ns = outputItem.split(':')[0]
             if (Platform.isLoaded(ns)) {
                 event.remove({ id: oldId })
                 event.remove({ output: outputItem })
+                var resultObj = { id: outputItem, count: 1 }
+                if (extraComponents) {
+                    resultObj.components = extraComponents
+                }
+                var itemName = outputItem.split(':')[1]
+                var recipeSuffix = itemName.indexOf('creative') !== -1 ? itemName : 'creative_' + itemName
                 event.custom({
                     type: 'avaritia:shaped_table',
                     tier: 4,
@@ -940,8 +1179,8 @@ ServerEvents.recipes(event => {
                         B: { item: baseItem },
                         H: { item: 'entropic_research:heart_of_beyond_entropy' }
                     },
-                    result: { id: outputItem, count: 1 }
-                }).id('beyond_entropy:postgame/creative_' + outputItem.split(':')[1])
+                    result: resultObj
+                }).id('beyond_entropy:postgame/' + recipeSuffix)
             }
         })
     }

@@ -627,25 +627,98 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
                 }
             }
             case "exotic_matter_forge" -> {
-                if (working && level.random.nextInt(2) == 0) {
-                    level.addParticle(ParticleTypes.SOUL_FIRE_FLAME,
-                            cx + (level.random.nextDouble() - 0.5) * 3.0,
-                            cy + (level.random.nextDouble() - 0.5) * 4.5,
-                            cz + (level.random.nextDouble() - 0.5) * 3.0,
-                            0.0, 0.04, 0.0);
+                if (working) {
+                    double a = level.random.nextDouble() * Math.PI * 2.0;
+                    double r = 2.6 + level.random.nextDouble() * 2.4;
+                    double px = cx + Math.cos(a) * r;
+                    double py = cy + (level.random.nextDouble() - 0.5) * 6.0;
+                    double pz = cz + Math.sin(a) * r;
+                    level.addParticle(ParticleTypes.FLAME,
+                            px, py, pz,
+                            (cx - px) * 0.06, 0.04, (cz - pz) * 0.06);
+                    if (level.random.nextInt(2) == 0) {
+                        level.addParticle(ParticleTypes.SOUL_FIRE_FLAME,
+                                cx + (level.random.nextDouble() - 0.5) * 3.0,
+                                cy + (level.random.nextDouble() - 0.5) * 4.5,
+                                cz + (level.random.nextDouble() - 0.5) * 3.0,
+                                0.0, 0.06, 0.0);
+                    }
                 }
             }
-            case "fusion_chamber", "quantum_stabilizer" -> {
-                if (working && level.random.nextInt(3) == 0) {
-                    double spread = "quantum_stabilizer".equals(id) ? 5.5 : 4.8;
+            case "fusion_chamber" -> {
+                if (working) {
+                    double a = level.random.nextDouble() * Math.PI * 2.0;
+                    double r = 4.2 + level.random.nextDouble() * 3.2;
+                    double px = cx + Math.cos(a) * r;
+                    double py = cy + (level.random.nextDouble() - 0.5) * 5.0;
+                    double pz = cz + Math.sin(a) * r;
                     level.addParticle(ParticleTypes.DRAGON_BREATH,
-                            cx + (level.random.nextDouble() - 0.5) * spread,
-                            cy + (level.random.nextDouble() - 0.5) * 4.0,
-                            cz + (level.random.nextDouble() - 0.5) * spread,
-                            0.0, 0.02, 0.0);
+                            px, py, pz,
+                            (cx - px) * 0.05, (cy - py) * 0.05, (cz - pz) * 0.05);
+                    if (level.random.nextInt(2) == 0) {
+                        level.addParticle(ParticleTypes.ELECTRIC_SPARK,
+                                cx + (level.random.nextDouble() - 0.5) * 4.0,
+                                cy + (level.random.nextDouble() - 0.5) * 4.0,
+                                cz + (level.random.nextDouble() - 0.5) * 4.0,
+                                0.0, 0.03, 0.0);
+                    }
                 }
             }
-            case "extreme_assembler", "photolithography_unit", "cleanroom" -> {
+            case "quantum_stabilizer" -> {
+                if (working) {
+                    double a = level.random.nextDouble() * Math.PI * 2.0;
+                    double r = 2.0 + level.random.nextDouble() * 5.0;
+                    level.addParticle(ParticleTypes.END_ROD,
+                            cx + Math.cos(a) * r,
+                            cy + (level.random.nextDouble() - 0.5) * 14.0,
+                            cz + Math.sin(a) * r,
+                            -Math.sin(a) * 0.06, 0.09, Math.cos(a) * 0.06);
+                    if (level.random.nextInt(2) == 0) {
+                        level.addParticle(ParticleTypes.REVERSE_PORTAL,
+                                cx + (level.random.nextDouble() - 0.5) * 7.5,
+                                cy + (level.random.nextDouble() - 0.5) * 9.0,
+                                cz + (level.random.nextDouble() - 0.5) * 7.5,
+                                0.0, 0.08, 0.0);
+                    }
+                }
+            }
+            case "extreme_assembler" -> {
+                if (working) {
+                    double a = level.random.nextDouble() * Math.PI * 2.0;
+                    double r = 3.5 + level.random.nextDouble() * 3.5;
+                    level.addParticle(ParticleTypes.END_ROD,
+                            cx + Math.cos(a) * r,
+                            cy + (level.random.nextDouble() - 0.5) * 4.0,
+                            cz + Math.sin(a) * r,
+                            -Math.sin(a) * 0.05, 0.02, Math.cos(a) * 0.05);
+                    if (level.random.nextInt(2) == 0) {
+                        level.addParticle(ParticleTypes.ENCHANT,
+                                cx + (level.random.nextDouble() - 0.5) * 6.0,
+                                cy + (level.random.nextDouble() - 0.5) * 3.5,
+                                cz + (level.random.nextDouble() - 0.5) * 6.0,
+                                0.0, 0.05, 0.0);
+                    }
+                }
+            }
+            case "entropy_reverser" -> {
+                if (working || clientIntensity > 0.2f) {
+                    int bursts = working ? 3 : 1;
+                    for (int k = 0; k < bursts; k++) {
+                        double a = level.random.nextDouble() * Math.PI * 2.0;
+                        double r = 7.5 + level.random.nextDouble() * 8.0;
+                        double px = cx + Math.cos(a) * r;
+                        double py = cy + (level.random.nextDouble() - 0.5) * 12.0;
+                        double pz = cz + Math.sin(a) * r;
+                        // Aspiration spiralée vers la singularité + éclats antigravité
+                        level.addParticle(k == 0 ? ParticleTypes.REVERSE_PORTAL : ParticleTypes.END_ROD,
+                                px, py, pz,
+                                (cx - px) * 0.055 - Math.sin(a) * 0.08,
+                                (cy - py) * 0.045 + 0.03,
+                                (cz - pz) * 0.055 + Math.cos(a) * 0.08);
+                    }
+                }
+            }
+            case "photolithography_unit", "cleanroom" -> {
                 if (working && level.random.nextInt(4) == 0) {
                     level.addParticle(ParticleTypes.END_ROD,
                             cx + (level.random.nextDouble() - 0.5) * 3.0,
@@ -1011,21 +1084,23 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
                     || fp.getMode() != FluidPortBlockEntity.FluidPortMode.FLUID_INPUT) {
                 continue;
             }
-            FluidStack sim = fp.getInternalTank().drain(maxPerPort, IFluidHandler.FluidAction.SIMULATE);
-            if (sim.isEmpty()) {
-                continue;
-            }
-            FluidTank target = findMatchingInputTank(inputTanks, sim);
-            if (target != null) {
-                int accepted = target.fill(sim, IFluidHandler.FluidAction.EXECUTE);
-                if (accepted > 0) {
-                    fp.getInternalTank().drain(accepted, IFluidHandler.FluidAction.EXECUTE);
+            for (FluidTank portTank : fp.getInternalTanks()) {
+                FluidStack sim = portTank.drain(maxPerPort, IFluidHandler.FluidAction.SIMULATE);
+                if (sim.isEmpty()) {
+                    continue;
+                }
+                FluidTank target = findMatchingInputTank(inputTanks, sim);
+                if (target != null) {
+                    int accepted = target.fill(sim, IFluidHandler.FluidAction.EXECUTE);
+                    if (accepted > 0) {
+                        portTank.drain(accepted, IFluidHandler.FluidAction.EXECUTE);
+                    }
                 }
             }
         }
     }
 
-    private static FluidTank findMatchingInputTank(List<FluidTank> inputTanks, FluidStack incoming) {
+    protected static FluidTank findMatchingInputTank(List<FluidTank> inputTanks, FluidStack incoming) {
         // Passe 1 : privilégier une cuve contenant déjà le même fluide (évite de dupliquer le même fluide sur 2 cuves)
         for (FluidTank tank : inputTanks) {
             FluidStack existing = tank.getFluid();
@@ -1052,31 +1127,66 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         if (sourceTank.isEmpty()) {
             return;
         }
-        // Passe 1 : port fluide sortie contenant déjà le même fluide
+        // Passe 1 : cuve d'un port fluide sortie contenant déjà le même fluide
         for (BlockPos p : portPositions) {
             if (sourceTank.isEmpty()) return;
             if (level.isLoaded(p) && level.getBlockEntity(p) instanceof FluidPortBlockEntity fp
                     && fp.getMode() == FluidPortBlockEntity.FluidPortMode.FLUID_OUTPUT) {
-                FluidStack existing = fp.getInternalTank().getFluid();
-                if (!existing.isEmpty() && FluidStack.isSameFluidSameComponents(existing, sourceTank.getFluid())) {
-                    FluidStack sim = sourceTank.drain(maxTransfer, IFluidHandler.FluidAction.SIMULATE);
-                    int moved = fp.getInternalTank().fill(sim, IFluidHandler.FluidAction.EXECUTE);
-                    if (moved > 0) {
-                        sourceTank.drain(moved, IFluidHandler.FluidAction.EXECUTE);
+                for (FluidTank portTank : fp.getInternalTanks()) {
+                    if (sourceTank.isEmpty()) return;
+                    FluidStack existing = portTank.getFluid();
+                    if (!existing.isEmpty() && FluidStack.isSameFluidSameComponents(existing, sourceTank.getFluid())) {
+                        FluidStack sim = sourceTank.drain(maxTransfer, IFluidHandler.FluidAction.SIMULATE);
+                        int moved = portTank.fill(sim, IFluidHandler.FluidAction.EXECUTE);
+                        if (moved > 0) {
+                            sourceTank.drain(moved, IFluidHandler.FluidAction.EXECUTE);
+                        }
                     }
                 }
             }
         }
-        // Passe 2 : port fluide sortie vide
+        // Passe 2 : cuve vide d'un port fluide sortie
         for (BlockPos p : portPositions) {
             if (sourceTank.isEmpty()) return;
             if (level.isLoaded(p) && level.getBlockEntity(p) instanceof FluidPortBlockEntity fp
-                    && fp.getMode() == FluidPortBlockEntity.FluidPortMode.FLUID_OUTPUT
-                    && fp.getInternalTank().isEmpty()) {
-                FluidStack sim = sourceTank.drain(maxTransfer, IFluidHandler.FluidAction.SIMULATE);
-                int moved = fp.getInternalTank().fill(sim, IFluidHandler.FluidAction.EXECUTE);
-                if (moved > 0) {
-                    sourceTank.drain(moved, IFluidHandler.FluidAction.EXECUTE);
+                    && fp.getMode() == FluidPortBlockEntity.FluidPortMode.FLUID_OUTPUT) {
+                for (FluidTank portTank : fp.getInternalTanks()) {
+                    if (sourceTank.isEmpty()) return;
+                    if (portTank.isEmpty()) {
+                        FluidStack sim = sourceTank.drain(maxTransfer, IFluidHandler.FluidAction.SIMULATE);
+                        int moved = portTank.fill(sim, IFluidHandler.FluidAction.EXECUTE);
+                        if (moved > 0) {
+                            sourceTank.drain(moved, IFluidHandler.FluidAction.EXECUTE);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    protected void pushFluidsToAdjacentHandlers(
+            Level level,
+            BlockPos pos,
+            List<FluidTank> outputTanks,
+            int maxPerTank
+    ) {
+        for (FluidTank sourceTank : outputTanks) {
+            if (sourceTank.isEmpty()) continue;
+            for (Direction dir : Direction.values()) {
+                if (sourceTank.isEmpty()) break;
+                BlockPos adj = pos.relative(dir);
+                if (structurePosSet.contains(adj)) {
+                    continue;
+                }
+                IFluidHandler target = level.getCapability(Capabilities.FluidHandler.BLOCK, adj, dir.getOpposite());
+                if (target != null) {
+                    FluidStack sim = sourceTank.drain(maxPerTank, IFluidHandler.FluidAction.SIMULATE);
+                    if (!sim.isEmpty()) {
+                        int moved = target.fill(sim, IFluidHandler.FluidAction.EXECUTE);
+                        if (moved > 0) {
+                            sourceTank.drain(moved, IFluidHandler.FluidAction.EXECUTE);
+                        }
+                    }
                 }
             }
         }

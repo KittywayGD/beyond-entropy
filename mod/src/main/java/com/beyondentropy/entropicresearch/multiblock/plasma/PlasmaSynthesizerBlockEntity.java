@@ -134,8 +134,7 @@ public final class PlasmaSynthesizerBlockEntity extends AbstractMultiblockProces
     }
 
     public static boolean isValidCoilBlock(BlockState state) {
-        return state.is(Blocks.COPPER_BLOCK)
-                || state.is(Blocks.CUT_COPPER)
+        return MultiblockPattern.isAnyCopperBlock(state)
                 || isValidSolidWall(state);
     }
 

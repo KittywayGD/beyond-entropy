@@ -14,6 +14,7 @@ public final class ERMixinPlugin implements IMixinConfigPlugin {
     private boolean hasBotaniaAndProductiveBees;
     private boolean hasPowahAndPipez;
     private boolean hasAe2;
+    private boolean hasHostileNetworks;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -26,6 +27,8 @@ public final class ERMixinPlugin implements IMixinConfigPlugin {
                 && modList.getModFileById("pipez") != null;
         this.hasAe2 = modList != null
                 && modList.getModFileById("ae2") != null;
+        this.hasHostileNetworks = modList != null
+                && modList.getModFileById("hostilenetworks") != null;
     }
 
     @Override
@@ -41,8 +44,13 @@ public final class ERMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains("PowahPipezCompat")) {
             return hasPowahAndPipez;
         }
-        if (mixinClassName.contains("AE2SecondaryOutputs")) {
+        if (mixinClassName.contains("AE2SecondaryOutputs")
+                || mixinClassName.contains("AE2CraftingCalculation")
+                || mixinClassName.contains("AE2CraftingTreeNode")) {
             return hasAe2;
+        }
+        if (mixinClassName.contains("HnnLootFab")) {
+            return hasHostileNetworks;
         }
         return true;
     }

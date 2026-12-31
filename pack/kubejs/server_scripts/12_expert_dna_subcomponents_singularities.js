@@ -6,12 +6,9 @@ ServerEvents.recipes(event => {
     var hasBotania = Platform.isLoaded('botania')
     var hasArs = Platform.isLoaded('ars_nouveau')
     var hasMek = Platform.isLoaded('mekanism')
-    var hasPowah = Platform.isLoaded('powah')
     var hasAE2 = Platform.isLoaded('ae2')
-    var hasExtAE = Platform.isLoaded('extendedae')
     var hasHNN = Platform.isLoaded('hostilenetworks')
     var hasAdAstra = Platform.isLoaded('ad_astra')
-    var hasDraconic = Platform.isLoaded('draconicevolution')
     var hasAvaritia = Platform.isLoaded('avaritia')
 
     // =========================================================================
@@ -45,8 +42,9 @@ ServerEvents.recipes(event => {
             ]
         }).id('beyond_entropy:expert/dna_enzyme_from_treat')
 
-        // Ferme la voie de secours au souffle de dragon lorsque Productive Bees est installé (force le Draconic Chunk)
+        // Ferme la voie de secours au souffle de dragon et le bypass Bioréacteur lorsque Productive Bees est installé (force le Draconic Chunk)
         event.remove({ id: 'entropic_research:dna_sequencing/draconic_genome_strand' })
+        event.remove({ id: 'entropic_research:bioreactor/draconic_genome_amplification' })
         event.custom({
             type: 'entropic_research:dna_sequencing',
             duration: 180,
@@ -138,7 +136,7 @@ ServerEvents.recipes(event => {
             inputs: [
                 { ingredient: { item: 'mekanism:pellet_antimatter' }, count: 4 },
                 { ingredient: { item: 'entropic_research:stabilized_plasma_cell' }, count: 16 },
-                { ingredient: { item: hasPowah ? 'powah:crystal_nitro' : 'entropic_research:quantum_coil' }, count: 16 }
+                { ingredient: { item: 'entropic_research:transfinite_logic_cube' }, count: 1 }
             ],
             outputs: [{ item: { id: 'entropic_research:singularity_nuclear', count: 1 } }]
         }).id('beyond_entropy:expert/singularity_nuclear')
@@ -152,9 +150,9 @@ ServerEvents.recipes(event => {
             energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 2000 },
             inputs: [
-                { ingredient: { item: 'entropic_research:microprocessor_t4' }, count: 16 },
+                { ingredient: { item: 'entropic_research:photonic_wafer_t7' }, count: 8 },
                 { ingredient: { item: 'ae2:engineering_processor' }, count: 32 },
-                { ingredient: { item: 'entropic_research:photonic_wafer_t7' }, count: 8 }
+                { ingredient: { item: 'entropic_research:transfinite_logic_cube' }, count: 1 }
             ],
             outputs: [{ item: { id: 'entropic_research:singularity_microelectronics', count: 1 } }]
         }).id('beyond_entropy:expert/singularity_microelectronics')
@@ -168,9 +166,9 @@ ServerEvents.recipes(event => {
             energy_per_tick: 393216,
             fluid_input: { id: 'entropic_research:photoresist_resin', amount: 2000 },
             inputs: [
-                { ingredient: { item: 'entropic_research:arcane_processor_t5' }, count: 16 },
                 { ingredient: { item: 'botania:gaia_ingot' }, count: 4 },
-                { ingredient: { item: 'ars_nouveau:source_gem_block' }, count: 16 }
+                { ingredient: { item: 'ars_nouveau:source_gem_block' }, count: 16 },
+                { ingredient: { item: 'entropic_research:transfinite_logic_cube' }, count: 1 }
             ],
             outputs: [{ item: { id: 'entropic_research:singularity_arcana', count: 1 } }]
         }).id('beyond_entropy:expert/singularity_arcana')
@@ -185,8 +183,8 @@ ServerEvents.recipes(event => {
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 2000 },
             inputs: [
                 { ingredient: { item: 'entropic_research:draconic_genome_strand' }, count: 8 },
-                { ingredient: { item: 'entropic_research:arcane_mycelium_culture' }, count: 16 },
-                { ingredient: { item: 'productivebees:draconic_chunk' }, count: 16 }
+                { ingredient: { item: 'productivebees:draconic_chunk' }, count: 16 },
+                { ingredient: { item: 'entropic_research:transfinite_logic_cube' }, count: 1 }
             ],
             outputs: [{ item: { id: 'entropic_research:singularity_genetics', count: 1 } }]
         }).id('beyond_entropy:expert/singularity_genetics')
@@ -202,7 +200,7 @@ ServerEvents.recipes(event => {
             inputs: [
                 { ingredient: { item: 'entropic_research:neural_data_core' }, count: 32 },
                 { ingredient: { item: 'hostilenetworks:end_prediction' }, count: 32 },
-                { ingredient: { item: 'entropic_research:nano_processor_t7' }, count: 8 }
+                { ingredient: { item: 'entropic_research:transfinite_logic_cube' }, count: 1 }
             ],
             outputs: [{ item: { id: 'entropic_research:singularity_simulation', count: 1 } }]
         }).id('beyond_entropy:expert/singularity_simulation')
@@ -218,7 +216,7 @@ ServerEvents.recipes(event => {
             inputs: [
                 { ingredient: { item: 'entropic_research:orbital_alloy_t8' }, count: 16 },
                 { ingredient: { item: 'ad_astra:calorite_plate' }, count: 32 },
-                { ingredient: { item: 'entropic_research:stellar_emitter' }, count: 8 }
+                { ingredient: { item: 'entropic_research:transfinite_logic_cube' }, count: 1 }
             ],
             outputs: [{ item: { id: 'entropic_research:singularity_orbital', count: 1 } }]
         }).id('beyond_entropy:expert/singularity_orbital')

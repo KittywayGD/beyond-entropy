@@ -1,0 +1,19 @@
+{
+  "values": [
+    "#c:buckets/steam",
+    "#c:buckets/chemical_solvent",
+    "#c:buckets/photoresist_resin",
+    "#c:buckets/lubricant_oil",
+    "#c:buckets/cracked_hydrocarbon",
+    "#c:buckets/etching_acid",
+    "#c:buckets/purified_coolant",
+    "#c:buckets/liquid_nitrogen",
+    "#c:buckets/nitrogen_gas",
+    "#c:buckets/liquid_helium",
+    "#c:buckets/arcane_biomass",
+    "#c:buckets/quark_plasma",
+    "#c:buckets/temporal_fluid",
+    "#c:buckets/liquid_mana",
+    "#c:buckets/liquid_source"
+  ]
+}

@@ -4,6 +4,7 @@ import com.beyondentropy.entropicresearch.fluid.IFluidPurgeable;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.machine.SidedItemHandler;
+import com.beyondentropy.entropicresearch.recipe.AbstractProcessingRecipe;
 import com.beyondentropy.entropicresearch.recipe.CatalystRequirement;
 import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
 import com.beyondentropy.entropicresearch.recipe.IMultiblockRecipe;
@@ -53,19 +54,24 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
     public static final int DATA_STATE = 5;
     public static final int DATA_COUNT = 6;
 
+    public static final int DEFAULT_CATALYST_SLOTS = 4;
+
     protected final int inputSlotCount;
     protected final int outputSlotCount;
     protected final int outputSlotStart;
-    protected final int catalystSlot;
+    protected final int catalystSlotStart;
+    protected final int catalystSlotCount;
     protected final int fluidTransferRate;
 
     protected final ItemStackHandler inventory;
     protected final IItemHandler automationHandler;
     protected final List<FluidTank> inputTanks;
     protected final List<FluidTank> outputTanks;
+    protected final IFluidHandler automationFluidHandler;
 
     @Nullable
     protected RecipeHolder<R> cachedRecipe;
+    private int portSyncCooldown = 0;
 
     protected final ContainerData containerData = new ContainerData() {
         @Override
@@ -115,14 +121,15 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
         this.inputSlotCount = inputSlotCount;
         this.outputSlotCount = outputSlotCount;
         this.outputSlotStart = inputSlotCount;
-        this.catalystSlot = hasCatalystSlot ? (inputSlotCount + outputSlotCount) : -1;
+        this.catalystSlotCount = hasCatalystSlot ? DEFAULT_CATALYST_SLOTS : 0;
+        this.catalystSlotStart = hasCatalystSlot ? (inputSlotCount + outputSlotCount) : -1;
         this.fluidTransferRate = fluidTransferRate;
 
-        int totalSlots = inputSlotCount + outputSlotCount + (hasCatalystSlot ? 1 : 0);
+        int totalSlots = inputSlotCount + outputSlotCount + catalystSlotCount;
         this.inventory = new ItemStackHandler(totalSlots) {
             @Override
             protected void onContentsChanged(int slot) {
-                if (slot < inputSlotCount || slot == catalystSlot) {
+                if (slot < inputSlotCount || isCatalystSlot(slot)) {
                     recipeDirty = true;
                 }
                 setChanged();
@@ -130,10 +137,10 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
 
             @Override
             public int getSlotLimit(int slot) {
-                return slot == catalystSlot ? 1 : super.getSlotLimit(slot);
+                return isCatalystSlot(slot) ? 1 : super.getSlotLimit(slot);
             }
         };
-        this.automationHandler = new SidedItemHandler(inventory, inputSlotCount);
+        this.automationHandler = new SidedItemHandler(inventory, inputSlotCount, outputSlotStart + outputSlotCount);
 
         List<FluidTank> inTanks = new ArrayList<>(inputTankCount);
         for (int i = 0; i < inputTankCount; i++) {
@@ -157,6 +164,75 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
             });
         }
         this.outputTanks = List.copyOf(outTanks);
+
+        this.automationFluidHandler = new IFluidHandler() {
+            @Override
+            public int getTanks() {
+                return inputTanks.size() + outputTanks.size();
+            }
+
+            @Override
+            public FluidStack getFluidInTank(int tank) {
+                if (tank < 0) return FluidStack.EMPTY;
+                if (tank < inputTanks.size()) return inputTanks.get(tank).getFluid();
+                int outIdx = tank - inputTanks.size();
+                return outIdx < outputTanks.size() ? outputTanks.get(outIdx).getFluid() : FluidStack.EMPTY;
+            }
+
+            @Override
+            public int getTankCapacity(int tank) {
+                if (tank < 0) return 0;
+                if (tank < inputTanks.size()) return inputTanks.get(tank).getCapacity();
+                int outIdx = tank - inputTanks.size();
+                return outIdx < outputTanks.size() ? outputTanks.get(outIdx).getCapacity() : 0;
+            }
+
+            @Override
+            public boolean isFluidValid(int tank, FluidStack stack) {
+                return tank >= 0 && tank < inputTanks.size();
+            }
+
+            @Override
+            public int fill(FluidStack resource, FluidAction action) {
+                if (resource.isEmpty() || inputTanks.isEmpty()) return 0;
+                FluidTank target = findMatchingInputTank(inputTanks, resource);
+                return target != null ? target.fill(resource, action) : 0;
+            }
+
+            @Override
+            public FluidStack drain(FluidStack resource, FluidAction action) {
+                if (resource.isEmpty() || outputTanks.isEmpty()) return FluidStack.EMPTY;
+                for (FluidTank tank : outputTanks) {
+                    if (!tank.isEmpty() && FluidStack.isSameFluidSameComponents(tank.getFluid(), resource)) {
+                        return tank.drain(resource, action);
+                    }
+                }
+                return FluidStack.EMPTY;
+            }
+
+            @Override
+            public FluidStack drain(int maxDrain, FluidAction action) {
+                if (maxDrain <= 0 || outputTanks.isEmpty()) return FluidStack.EMPTY;
+                for (FluidTank tank : outputTanks) {
+                    if (!tank.isEmpty()) {
+                        return tank.drain(maxDrain, action);
+                    }
+                }
+                return FluidStack.EMPTY;
+            }
+        };
+    }
+
+    protected boolean isCatalystSlot(int slot) {
+        return catalystSlotStart >= 0 && slot >= catalystSlotStart && slot < catalystSlotStart + catalystSlotCount;
+    }
+
+    public int getCatalystSlotStart() {
+        return catalystSlotStart;
+    }
+
+    public int getCatalystSlotCount() {
+        return catalystSlotCount;
     }
 
     protected abstract RecipeType<R> getRecipeType();
@@ -176,6 +252,11 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
     @Nullable
     public IItemHandler getAutomationItemHandler(@Nullable Direction side) {
         return formed ? automationHandler : null;
+    }
+
+    @Nullable
+    public IFluidHandler getAutomationFluidHandler(@Nullable Direction side) {
+        return (formed && (!inputTanks.isEmpty() || !outputTanks.isEmpty())) ? automationFluidHandler : null;
     }
 
     @Override
@@ -217,9 +298,12 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
             return;
         }
 
-        if ((level.getGameTime() % 5L) == 0L) {
+        if (portSyncCooldown <= 0) {
+            portSyncCooldown = 4;
             syncAllPorts(level, pos);
             updateEnergyPercent(level);
+        } else {
+            portSyncCooldown--;
         }
 
         R recipe = resolveActiveRecipe(level);
@@ -306,6 +390,7 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
         }
         if (!outputTanks.isEmpty()) {
             pushFluidsToPorts(level, outputTanks, fluidTransferRate);
+            pushFluidsToAdjacentHandlers(level, pos, outputTanks, fluidTransferRate);
         }
         if (outputSlotCount > 0) {
             pushItemsToPorts(level, inventory, outputSlotStart, outputSlotStart + outputSlotCount);
@@ -321,15 +406,36 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
         return new MachineRecipeInput(stacks);
     }
 
-    protected ItemStack getCatalystStack() {
-        return catalystSlot >= 0 ? inventory.getStackInSlot(catalystSlot) : ItemStack.EMPTY;
+    protected List<ItemStack> getCatalystStacks() {
+        if (catalystSlotStart < 0 || catalystSlotCount <= 0) {
+            return List.of();
+        }
+        List<ItemStack> list = new ArrayList<>(catalystSlotCount);
+        for (int i = 0; i < catalystSlotCount; i++) {
+            list.add(inventory.getStackInSlot(catalystSlotStart + i));
+        }
+        return list;
+    }
+
+    protected int findMatchingCatalystSlot(R recipe) {
+        if (catalystSlotStart < 0 || recipe.catalyst().isEmpty()) {
+            return -1;
+        }
+        CatalystRequirement req = recipe.catalyst().get();
+        for (int i = 0; i < catalystSlotCount; i++) {
+            int slot = catalystSlotStart + i;
+            if (req.matches(inventory.getStackInSlot(slot))) {
+                return slot;
+            }
+        }
+        return -1;
     }
 
     protected boolean matchesRecipe(R recipe, MachineRecipeInput input, Level level) {
         return recipe.matchesTier(structuralTier)
                 && recipe.matches(input, level)
                 && recipe.matchesFluids(inputTanks)
-                && recipe.matchesCatalyst(getCatalystStack());
+                && recipe.matchesCatalyst(getCatalystStacks());
     }
 
     @Nullable
@@ -365,7 +471,7 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
                     level.getRecipeManager().getAllRecipesFor(getRecipeType()).stream()
                             .map(RecipeHolder::value)
                             .toList(),
-                    input, inputTanks, getCatalystStack(), structuralTier, level);
+                    input, inputTanks, getCatalystStacks(), structuralTier, level);
         }
         return cachedRecipe != null ? cachedRecipe.value() : null;
     }
@@ -398,31 +504,54 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
     protected int computeParallelBatch(R recipe) {
         int available = upgrades.maxParallel();
         if (available <= 1) return 1;
-        for (IngredientWithCount req : recipe.inputs()) {
-            int total = 0;
-            for (int slot = 0; slot < inputSlotCount; slot++) {
-                ItemStack st = inventory.getStackInSlot(slot);
-                if (!st.isEmpty() && req.ingredient().test(st)) {
-                    total += st.getCount();
-                }
+        int[] itemMatch = (recipe instanceof AbstractProcessingRecipe apr)
+                ? apr.matchSlots(buildRecipeInput())
+                : null;
+        if (itemMatch != null) {
+            List<IngredientWithCount> inputs = recipe.inputs();
+            for (int i = 0; i < inputs.size(); i++) {
+                ItemStack st = inventory.getStackInSlot(itemMatch[i]);
+                available = Math.min(available, st.getCount() / Math.max(1, inputs.get(i).count()));
             }
-            available = Math.min(available, total / Math.max(1, req.count()));
-        }
-        for (FluidStack reqFluid : recipe.fluidInputs()) {
-            if (reqFluid.isEmpty()) continue;
-            int totalFluid = 0;
-            for (FluidTank tank : inputTanks) {
-                FluidStack present = tank.getFluid();
-                if (!present.isEmpty() && FluidStack.isSameFluidSameComponents(present, reqFluid)) {
-                    totalFluid += present.getAmount();
+        } else {
+            for (IngredientWithCount req : recipe.inputs()) {
+                int total = 0;
+                for (int slot = 0; slot < inputSlotCount; slot++) {
+                    ItemStack st = inventory.getStackInSlot(slot);
+                    if (!st.isEmpty() && req.ingredient().test(st)) {
+                        total += st.getCount();
+                    }
                 }
+                available = Math.min(available, total / Math.max(1, req.count()));
             }
-            available = Math.min(available, totalFluid / Math.max(1, reqFluid.getAmount()));
         }
-        if (catalystSlot >= 0 && recipe.catalyst().isPresent()) {
+        int[] tankMatch = recipe.matchFluidTanks(inputTanks);
+        if (tankMatch != null) {
+            List<FluidStack> reqFluids = recipe.fluidInputs();
+            for (int i = 0; i < reqFluids.size(); i++) {
+                FluidStack reqFluid = reqFluids.get(i);
+                if (reqFluid.isEmpty()) continue;
+                int present = inputTanks.get(tankMatch[i]).getFluidAmount();
+                available = Math.min(available, present / Math.max(1, reqFluid.getAmount()));
+            }
+        } else {
+            for (FluidStack reqFluid : recipe.fluidInputs()) {
+                if (reqFluid.isEmpty()) continue;
+                int totalFluid = 0;
+                for (FluidTank tank : inputTanks) {
+                    FluidStack present = tank.getFluid();
+                    if (!present.isEmpty() && FluidStack.isSameFluidSameComponents(present, reqFluid)) {
+                        totalFluid += present.getAmount();
+                    }
+                }
+                available = Math.min(available, totalFluid / Math.max(1, reqFluid.getAmount()));
+            }
+        }
+        int catSlot = findMatchingCatalystSlot(recipe);
+        if (catSlot >= 0 && recipe.catalyst().isPresent()) {
             CatalystRequirement cat = recipe.catalyst().get();
             if (cat.consumeDurability() && cat.durabilityCost() > 0) {
-                ItemStack st = inventory.getStackInSlot(catalystSlot);
+                ItemStack st = inventory.getStackInSlot(catSlot);
                 if (st.isDamageableItem()) {
                     int remainingDurability = st.getMaxDamage() - st.getDamageValue();
                     available = Math.min(available, Math.max(1, remainingDurability / cat.durabilityCost()));
@@ -433,34 +562,56 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
     }
 
     protected void completeRecipe(Level level, R recipe) {
-        for (IngredientWithCount req : recipe.inputs()) {
-            int remaining = req.count();
-            for (int slot = 0; slot < inputSlotCount && remaining > 0; slot++) {
-                ItemStack stack = inventory.getStackInSlot(slot);
-                if (!stack.isEmpty() && req.ingredient().test(stack)) {
-                    int take = Math.min(remaining, stack.getCount());
-                    inventory.extractItem(slot, take, false);
-                    remaining -= take;
+        int[] itemMatch = (recipe instanceof AbstractProcessingRecipe apr)
+                ? apr.matchSlots(buildRecipeInput())
+                : null;
+        if (itemMatch != null) {
+            List<IngredientWithCount> inputs = recipe.inputs();
+            for (int i = 0; i < inputs.size(); i++) {
+                inventory.extractItem(itemMatch[i], inputs.get(i).count(), false);
+            }
+        } else {
+            for (IngredientWithCount req : recipe.inputs()) {
+                int remaining = req.count();
+                for (int slot = 0; slot < inputSlotCount && remaining > 0; slot++) {
+                    ItemStack stack = inventory.getStackInSlot(slot);
+                    if (!stack.isEmpty() && req.ingredient().test(stack)) {
+                        int take = Math.min(remaining, stack.getCount());
+                        inventory.extractItem(slot, take, false);
+                        remaining -= take;
+                    }
                 }
             }
         }
-        for (FluidStack reqFluid : recipe.fluidInputs()) {
-            if (reqFluid.isEmpty()) continue;
-            int remaining = reqFluid.getAmount();
-            for (FluidTank tank : inputTanks) {
-                if (remaining <= 0) break;
-                FluidStack present = tank.getFluid();
-                if (!present.isEmpty() && FluidStack.isSameFluidSameComponents(present, reqFluid)) {
-                    FluidStack drained = tank.drain(remaining, IFluidHandler.FluidAction.EXECUTE);
-                    remaining -= drained.getAmount();
+        int[] tankMatch = recipe.matchFluidTanks(inputTanks);
+        if (tankMatch != null) {
+            List<FluidStack> reqFluids = recipe.fluidInputs();
+            for (int i = 0; i < reqFluids.size(); i++) {
+                FluidStack reqFluid = reqFluids.get(i);
+                if (!reqFluid.isEmpty() && tankMatch[i] >= 0) {
+                    inputTanks.get(tankMatch[i]).drain(reqFluid.getAmount(), IFluidHandler.FluidAction.EXECUTE);
+                }
+            }
+        } else {
+            for (FluidStack reqFluid : recipe.fluidInputs()) {
+                if (reqFluid.isEmpty()) continue;
+                int remaining = reqFluid.getAmount();
+                for (FluidTank tank : inputTanks) {
+                    if (remaining <= 0) break;
+                    FluidStack present = tank.getFluid();
+                    if (!present.isEmpty() && FluidStack.isSameFluidSameComponents(present, reqFluid)) {
+                        FluidStack drained = tank.drain(remaining, IFluidHandler.FluidAction.EXECUTE);
+                        remaining -= drained.getAmount();
+                    }
                 }
             }
         }
-        if (catalystSlot >= 0 && recipe.catalyst().isPresent()) {
-            ItemStack current = inventory.getStackInSlot(catalystSlot);
+        int catSlot = findMatchingCatalystSlot(recipe);
+        if (catSlot >= 0 && recipe.catalyst().isPresent()) {
+            ItemStack current = inventory.getStackInSlot(catSlot);
             ItemStack after = recipe.catalyst().get().applyAfterCraft(current);
             if (after != current) {
-                inventory.setStackInSlot(catalystSlot, after);
+                inventory.setStackInSlot(catSlot, after);
             }
         }
         fillFluidOutputs(outputTanks, recipe.fluidOutputs());
@@ -483,7 +634,9 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
         if (level != null) {
             for (BlockPos p : structurePositions) {
                 if (level.getBlockEntity(p) instanceof FluidPortBlockEntity fp) {
-                    fp.getInternalTank().setFluid(FluidStack.EMPTY);
+                    for (FluidTank portTank : fp.getInternalTanks()) {
+                        portTank.setFluid(FluidStack.EMPTY);
+                    }
                 }
             }
         }
@@ -518,7 +671,13 @@ public abstract class AbstractMultiblockProcessingBlockEntity<R extends IMultibl
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains("Inventory")) {
-            inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+            // Rétrocompatibilité mondes existants : préserve la taille courante (ex. 5 -> 8 slots catalyseurs)
+            int expectedSlots = inventory.getSlots();
+            ItemStackHandler tmp = new ItemStackHandler(expectedSlots);
+            tmp.deserializeNBT(registries, tag.getCompound("Inventory"));
+            for (int i = 0; i < expectedSlots; i++) {
+                inventory.setStackInSlot(i, i < tmp.getSlots() ? tmp.getStackInSlot(i) : ItemStack.EMPTY);
+            }
         }
         if (inputTanks.size() == 1 && tag.contains("InputTank")) {
             inputTanks.getFirst().readFromNBT(registries, tag.getCompound("InputTank"));

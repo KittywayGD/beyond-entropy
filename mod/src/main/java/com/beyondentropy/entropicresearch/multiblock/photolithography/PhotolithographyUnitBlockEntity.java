@@ -34,7 +34,8 @@ public final class PhotolithographyUnitBlockEntity
     public static final int OUTPUT_SLOT_0 = 2;
     public static final int OUTPUT_SLOT_1 = 3;
     public static final int MASK_SLOT = 4;
-    public static final int SLOT_COUNT = 5;
+    public static final int MASK_SLOT_COUNT = DEFAULT_CATALYST_SLOTS;
+    public static final int SLOT_COUNT = 4 + MASK_SLOT_COUNT;
     public static final int FLUID_CAPACITY = 16_000;
 
     public static final int DATA_PROGRESS = 0;

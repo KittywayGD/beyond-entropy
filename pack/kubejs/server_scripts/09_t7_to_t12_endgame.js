@@ -1,13 +1,12 @@
 // Beyond Entropy — Progression Endgame T7 -> T12
-// T7 Nanoscale (Mekanism + OmniSequence) -> T8 Orbital Horizons (Ad Astra) -> T9 Draconic Singularity (Draconic + Cataclysm)
+// T7 Nanoscale (Mekanism + OmniSequence) -> T8 Orbital Horizons (Ad Astra) -> T9 Draconic Singularity (Draconic + Forge Exotique)
 // -> T10 Transfinite Matter (Avaritia Neutronium + Star Orrery) -> T11 Event Horizon (Infinity + Singularity Hub)
-// -> T12 Beyond Entropy (Inverseur d'Entropie 7x7x7 & Cœur de Beyond Entropy).
+// -> T12 Beyond Entropy (Inverseur d'Entropie 65x49x65 & Cœur de Beyond Entropy).
 
 ServerEvents.recipes(event => {
     const hasMek = Platform.isLoaded('mekanism')
     const hasAdAstra = Platform.isLoaded('ad_astra')
     const hasDraconic = Platform.isLoaded('draconicevolution')
-    const hasCataclysm = Platform.isLoaded('cataclysm')
     const hasAvaritia = Platform.isLoaded('avaritia')
     const hasOmni = Platform.isLoaded('molecularmanipulator')
     const hasAdvAE = Platform.isLoaded('advanced_ae')
@@ -17,6 +16,8 @@ ServerEvents.recipes(event => {
     // =========================================================================
     if (hasMek) {
         event.remove({ id: 'entropic_research:high_energy_synthesis/nanocarbon_lattice' })
+        // Ferme le bypass Bioréacteur (saute Mekanism HDPE + Refined Obsidian)
+        event.remove({ id: 'entropic_research:bioreactor/nanocarbon_bio_lattice' })
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 240,
@@ -38,6 +39,8 @@ ServerEvents.recipes(event => {
     // =========================================================================
     if (hasAdAstra) {
         event.remove({ id: 'entropic_research:high_energy_synthesis/orbital_alloy_t8' })
+        // Ferme le bypass Accélérateur T7 (saute les fusées et minerais Ad Astra)
+        event.remove({ id: 'entropic_research:accelerator/orbital_alloy_collider' })
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 260,
@@ -54,6 +57,8 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t8/orbital_alloy_t8')
 
         event.remove({ id: 'entropic_research:high_energy_synthesis/cryogenic_quantum_chip' })
+        // Ferme le bypass Cryogénie (saute Ice Shards Ad Astra & Quantum Processor)
+        event.remove({ id: 'entropic_research:cryogenic/cryogenic_quantum_chip_cryo' })
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 280,
@@ -75,6 +80,8 @@ ServerEvents.recipes(event => {
     // =========================================================================
     if (hasDraconic) {
         event.remove({ id: 'entropic_research:high_energy_synthesis/draconic_resonance_coil' })
+        // Ferme le bypass Forge exotique (saute Awakened Draconium & Stellar Navigation Core T8)
+        event.remove({ id: 'entropic_research:exotic_forge/draconic_resonance_coil_forge' })
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 320,
@@ -83,7 +90,7 @@ ServerEvents.recipes(event => {
             inputs: [
                 { ingredient: { item: 'draconicevolution:awakened_draconium_ingot' }, count: 4 },
                 { ingredient: { item: 'entropic_research:stellar_navigation_core_t8' }, count: 1 },
-                { ingredient: { item: hasCataclysm ? 'cataclysm:ignitium_ingot' : 'draconicevolution:wyvern_core' }, count: 2 }
+                { ingredient: { item: 'entropic_research:exotic_alloy_ingot' }, count: 2 }
             ],
             outputs: [
                 { item: { id: 'entropic_research:draconic_resonance_coil', count: 2 } }
@@ -91,6 +98,8 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t9/draconic_resonance_coil')
 
         event.remove({ id: 'entropic_research:high_energy_synthesis/chaotic_flux_stabilizer' })
+        // Ferme le bypass Forge exotique (saute Chaos Shard & Awakened Core)
+        event.remove({ id: 'entropic_research:exotic_forge/chaotic_flux_stabilizer_forge' })
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 360,
@@ -144,6 +153,8 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t10/neutronium_wafer')
 
         event.remove({ id: 'entropic_research:high_energy_synthesis/transfinite_logic_cube' })
+        // Ferme le bypass Stabilisateur quantique (saute Draconic Singularity Core T9 & Star Marrow)
+        event.remove({ id: 'entropic_research:quantum_stabilizer/transfinite_logic_cube_quantum' })
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 400,
@@ -179,6 +190,8 @@ ServerEvents.recipes(event => {
         // T11 — EVENT HORIZON (Avaritia Infinity & OmniSequence Singularity Hub)
         // =====================================================================
         event.remove({ id: 'entropic_research:high_energy_synthesis/event_horizon_shard' })
+        // Ferme le bypass Accélérateur (saute Infinity Catalyst, T10 Matrix & Miniature Supernova)
+        event.remove({ id: 'entropic_research:accelerator/event_horizon_precursor' })
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 440,
@@ -211,7 +224,7 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t11/entropic_inversion_cell')
 
         // =====================================================================
-        // T12 — BEYOND ENTROPY (Inverseur d'Entropie 7x7x7 & Apothéose finale)
+        // T12 — BEYOND ENTROPY (Inverseur d'Entropie 65x49x65 & Apothéose finale)
         // =====================================================================
         event.remove({ id: 'entropic_research:entropy_reversal/zero_entropy_crystal' })
         event.custom({
@@ -248,8 +261,12 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t12/heart_of_beyond_entropy')
     }
 
+    // Ferme les bypasses Stabilisateur quantique de T11/T12 (exigent Inverseur d'Entropie T12 & entropic_inversion_cell)
+    event.remove({ id: 'entropic_research:quantum_stabilizer/zero_entropy_precursor' })
+    event.remove({ id: 'entropic_research:quantum_stabilizer/chronos_stabilizer_t11_accelerated' })
+
     // =========================================================================
-    // PHASE C — Synergies Accélérateur de particules 7x3x7 (Mekanism Polonium -> Antimatière & Ad Astra)
+    // PHASE C — Synergies Accélérateur de particules 31x7x31 (Mekanism Polonium -> Antimatière & Ad Astra)
     // =========================================================================
     if (hasMek) {
         event.custom({
@@ -323,28 +340,11 @@ ServerEvents.recipes(event => {
             ]
         }).id('beyond_entropy:phase_d/exotic_forge_chaotic_matrix_draconic')
 
-        event.custom({
-            type: 'entropic_research:exotic_forging',
-            duration: 280,
-            energy_per_tick: 327680,
-            min_tier: 5,
-            catalyst: { ingredient: { item: 'entropic_research:graviton_crucible' } },
-            inputs: [
-                { ingredient: { item: 'entropic_research:chaotic_matrix' }, count: 2 },
-                { ingredient: { item: 'draconicevolution:chaos_shard' }, count: 2 }
-            ],
-            fluid_inputs: [
-                { id: 'entropic_research:quark_plasma', amount: 1000 },
-                { id: 'entropic_research:liquid_helium', amount: 500 }
-            ],
-            fluid_outputs: [],
-            outputs: [
-                { item: { id: 'draconicevolution:chaotic_core', count: 2 } }
-            ]
-        }).id('beyond_entropy:phase_d/exotic_forge_chaotic_core_boost')
+        // Note : draconicevolution:chaotic_core est exclusivement crafté via Draconic Fusion dans 11_expert_t6_t12_endgame.js (aucun bypass Forge exotique).
     }
 
     if (hasAvaritia) {
+        // Accélérateur fin-T10/T11 (non-bypass initial : le Quantum Stabilizer exige déjà eternal_convergence_matrix_t10 -> neutron_ingot)
         event.custom({
             type: 'entropic_research:quantum_stabilization',
             duration: 280,
@@ -364,26 +364,7 @@ ServerEvents.recipes(event => {
                 { item: { id: 'avaritia:neutron_ingot', count: 8 } }
             ]
         }).id('beyond_entropy:phase_d/quantum_stabilizer_neutron_boost')
-
-        event.custom({
-            type: 'entropic_research:quantum_stabilization',
-            duration: 360,
-            energy_per_tick: 786432,
-            min_tier: 6,
-            catalyst: { ingredient: { item: 'entropic_research:spacetime_anchor' } },
-            inputs: [
-                { ingredient: { item: 'entropic_research:stabilized_spacetime_defect' }, count: 2 },
-                { ingredient: { item: 'avaritia:eternal_singularity' }, count: 1 }
-            ],
-            fluid_inputs: [
-                { id: 'entropic_research:temporal_fluid', amount: 2000 },
-                { id: 'entropic_research:quark_plasma', amount: 1000 }
-            ],
-            fluid_outputs: [],
-            outputs: [
-                { item: { id: 'avaritia:infinity_catalyst', count: 2 } }
-            ]
-        }).id('beyond_entropy:phase_d/quantum_stabilizer_infinity_catalyst')
+        // Note : avaritia:infinity_catalyst est exclusivement crafté via la Grande Convergence 9x9 dans 11_expert_t6_t12_endgame.js.
     }
 
     if (hasOmni) {

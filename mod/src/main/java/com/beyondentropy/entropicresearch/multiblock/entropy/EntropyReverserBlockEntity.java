@@ -103,6 +103,7 @@ public final class EntropyReverserBlockEntity extends AbstractMultiblockProcessi
         b.fill(31, 2, 31, 33, 3, 33, 'E');
         b.set(32, 4, 32, 'K');
         b.anchor("pedestal", 32.0, 4.5, 32.0);
+        b.anchor("front_avenue", 32.0, 1.6, 2.0);
         b.anchor("center", 32.0, 24.5, 32.0);
 
         // 3. Quatre Citadelles Satellites diagonales ancrées au sol (8,8), (56,8), (8,56), (56,56)
@@ -130,6 +131,7 @@ public final class EntropyReverserBlockEntity extends AbstractMultiblockProcessi
                 b.pillar(sx + ix, 2, 36, sz + iz, 'G');
                 b.set(sx, 43, sz, 'A');
                 b.set(sx, 44, sz, 'G');
+                b.anchor("outer_base", sx, 1.8, sz);
                 b.anchor("outer_satellite", sx, 44.5, sz);
 
                 // Bras de confinement inférieur 6-connecté (y=16)

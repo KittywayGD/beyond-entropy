@@ -474,6 +474,77 @@ public final class ERFluids {
         ).bucket(TEMPORAL_FLUID_BUCKET);
     }
 
+    // --- Compatibilité transport par tuyaux (Pipez / Mekanism / AE2) : Mana (Botania) & Source (Ars Nouveau) ---
+    public static final DeferredHolder<FluidType, FluidType> LIQUID_MANA_TYPE = FLUID_TYPES.register(
+            "liquid_mana",
+            () -> new FluidType(FluidType.Properties.create()
+                    .density(900)
+                    .viscosity(400)
+                    .temperature(300)
+                    .lightLevel(10)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY))
+    );
+
+    public static final DeferredHolder<Fluid, FlowingFluid> LIQUID_MANA_SOURCE = FLUIDS.register(
+            "liquid_mana",
+            () -> new BaseFlowingFluid.Source(liquidManaProperties())
+    );
+
+    public static final DeferredHolder<Fluid, FlowingFluid> LIQUID_MANA_FLOWING = FLUIDS.register(
+            "flowing_liquid_mana",
+            () -> new BaseFlowingFluid.Flowing(liquidManaProperties())
+    );
+
+    public static final DeferredItem<BucketItem> LIQUID_MANA_BUCKET = ERItems.ITEMS.register(
+            "liquid_mana_bucket",
+            () -> new BucketItem(
+                    LIQUID_MANA_SOURCE.get(),
+                    new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
+            )
+    );
+
+    private static BaseFlowingFluid.Properties liquidManaProperties() {
+        return new BaseFlowingFluid.Properties(
+                LIQUID_MANA_TYPE, LIQUID_MANA_SOURCE, LIQUID_MANA_FLOWING
+        ).bucket(LIQUID_MANA_BUCKET);
+    }
+
+    public static final DeferredHolder<FluidType, FluidType> LIQUID_SOURCE_TYPE = FLUID_TYPES.register(
+            "liquid_source",
+            () -> new FluidType(FluidType.Properties.create()
+                    .density(950)
+                    .viscosity(450)
+                    .temperature(300)
+                    .lightLevel(12)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY))
+    );
+
+    public static final DeferredHolder<Fluid, FlowingFluid> LIQUID_SOURCE_SOURCE = FLUIDS.register(
+            "liquid_source",
+            () -> new BaseFlowingFluid.Source(liquidSourceProperties())
+    );
+
+    public static final DeferredHolder<Fluid, FlowingFluid> LIQUID_SOURCE_FLOWING = FLUIDS.register(
+            "flowing_liquid_source",
+            () -> new BaseFlowingFluid.Flowing(liquidSourceProperties())
+    );
+
+    public static final DeferredItem<BucketItem> LIQUID_SOURCE_BUCKET = ERItems.ITEMS.register(
+            "liquid_source_bucket",
+            () -> new BucketItem(
+                    LIQUID_SOURCE_SOURCE.get(),
+                    new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
+            )
+    );
+
+    private static BaseFlowingFluid.Properties liquidSourceProperties() {
+        return new BaseFlowingFluid.Properties(
+                LIQUID_SOURCE_TYPE, LIQUID_SOURCE_SOURCE, LIQUID_SOURCE_FLOWING
+        ).bucket(LIQUID_SOURCE_BUCKET);
+    }
+
     private ERFluids() {}
 
     public static void register(IEventBus modEventBus) {

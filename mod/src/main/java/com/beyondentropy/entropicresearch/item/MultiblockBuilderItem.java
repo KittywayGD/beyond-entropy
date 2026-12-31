@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.item;
 
 import com.beyondentropy.entropicresearch.advancement.ERTriggers;
+import com.beyondentropy.entropicresearch.compat.ae2.AE2BuilderBridge;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockBlueprint;
@@ -18,10 +19,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -55,9 +59,15 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  */
 public final class MultiblockBuilderItem extends Item {
     private static final String TAG_DISMANTLE = "er_dismantle_mode";
-    private static final int MAX_PLACE_PER_CLICK_SURVIVAL = 512;
+    private static final String TAG_AE2_DIM = "er_ae2_dim";
+    private static final String TAG_AE2_X = "er_ae2_x";
+    private static final String TAG_AE2_Y = "er_ae2_y";
+    private static final String TAG_AE2_Z = "er_ae2_z";
+    private static final int MAX_PLACE_PER_CLICK_SURVIVAL = 2048;
     private static final int MAX_PLACE_PER_CLICK_CREATIVE = 4096;
     private static final int MAX_DISMANTLE_PER_CLICK = 4096;
+
+    public record AE2Link(ResourceKey<Level> dimension, BlockPos pos) {}
 
     public MultiblockBuilderItem(Properties properties) {
         super(properties);
@@ -70,6 +80,42 @@ public final class MultiblockBuilderItem extends Item {
 
     public static void setDismantleMode(ItemStack stack, boolean dismantle) {
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(TAG_DISMANTLE, dismantle));
+    }
+
+    public static @Nullable AE2Link getAE2Link(ItemStack stack) {
+        CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
+        if (custom == null) {
+            return null;
+        }
+        CompoundTag tag = custom.copyTag();
+        if (!tag.contains(TAG_AE2_DIM)) {
+            return null;
+        }
+        ResourceLocation dimLoc = ResourceLocation.tryParse(tag.getString(TAG_AE2_DIM));
+        if (dimLoc == null) {
+            return null;
+        }
+        ResourceKey<Level> dimKey = ResourceKey.create(Registries.DIMENSION, dimLoc);
+        BlockPos pos = new BlockPos(tag.getInt(TAG_AE2_X), tag.getInt(TAG_AE2_Y), tag.getInt(TAG_AE2_Z));
+        return new AE2Link(dimKey, pos);
+    }
+
+    public static void setAE2Link(ItemStack stack, ResourceKey<Level> dimension, BlockPos pos) {
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+            tag.putString(TAG_AE2_DIM, dimension.location().toString());
+            tag.putInt(TAG_AE2_X, pos.getX());
+            tag.putInt(TAG_AE2_Y, pos.getY());
+            tag.putInt(TAG_AE2_Z, pos.getZ());
+        });
+    }
+
+    public static void clearAE2Link(ItemStack stack) {
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+            tag.remove(TAG_AE2_DIM);
+            tag.remove(TAG_AE2_X);
+            tag.remove(TAG_AE2_Y);
+            tag.remove(TAG_AE2_Z);
+        });
     }
 
     @Override
@@ -122,6 +168,37 @@ public final class MultiblockBuilderItem extends Item {
 
         Optional<MultiblockBlueprint> bpOpt = MultiblockBlueprints.findByAnchor(anchorState.getBlock());
         if (bpOpt.isEmpty()) {
+            // Maj + Clic droit sur n'importe quel bloc du réseau AE2 : lie (ou délie) le constructeur au réseau ME !
+            if (player.isShiftKeyDown() && AE2BuilderBridge.isAE2GridHost(level, anchorPos)) {
+                if (!level.isClientSide) {
+                    AE2Link current = getAE2Link(stack);
+                    if (current != null
+                            && current.dimension().equals(level.dimension())
+                            && current.pos().equals(anchorPos)) {
+                        clearAE2Link(stack);
+                        level.playSound(null, anchorPos, SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.65F, 0.75F);
+                        player.displayClientMessage(
+                                Component.translatable("message.entropic_research.builder_ae2_unlinked")
+                                        .withStyle(ChatFormatting.YELLOW),
+                                false
+                        );
+                    } else {
+                        setAE2Link(stack, level.dimension(), anchorPos);
+                        level.playSound(null, anchorPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85F, 1.35F);
+                        player.displayClientMessage(
+                                Component.translatable(
+                                        "message.entropic_research.builder_ae2_linked",
+                                        anchorPos.getX(),
+                                        anchorPos.getY(),
+                                        anchorPos.getZ(),
+                                        level.dimension().location().getPath()
+                                ).withStyle(ChatFormatting.AQUA),
+                                false
+                        );
+                    }
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             // Rotation en 1 clic des machines mono-blocs orientables sans les casser
             if (anchorState.getBlock() instanceof AbstractMachineBlock
                     && anchorState.hasProperty(AbstractMachineBlock.FACING)) {
@@ -146,9 +223,9 @@ public final class MultiblockBuilderItem extends Item {
         if (player.isShiftKeyDown()) {
             runPreviewScan(serverLevel, player, anchorPos, facing, blueprint);
         } else if (isDismantleMode(stack)) {
-            runDismantle(serverLevel, player, anchorPos, anchorState, facing, blueprint);
+            runDismantle(serverLevel, player, stack, anchorPos, anchorState, facing, blueprint);
         } else {
-            runAutoBuild(serverLevel, player, anchorPos, anchorState, facing, blueprint);
+            runAutoBuild(serverLevel, player, stack, anchorPos, anchorState, facing, blueprint);
         }
 
         return InteractionResult.CONSUME;
@@ -157,12 +234,17 @@ public final class MultiblockBuilderItem extends Item {
     private void runDismantle(
             ServerLevel level,
             Player player,
+            ItemStack builderStack,
             BlockPos anchorPos,
             BlockState anchorState,
             Direction facing,
             MultiblockBlueprint blueprint
     ) {
         boolean creative = player.getAbilities().instabuild;
+        AE2Link ae2Link = creative ? null : getAE2Link(builderStack);
+        AE2BuilderBridge.GridHandle ae2 = ae2Link != null
+                ? AE2BuilderBridge.resolveGrid(level.getServer(), ae2Link.dimension(), ae2Link.pos(), player)
+                : null;
         Map<Block, Integer> collected = new LinkedHashMap<>();
         int removed = 0;
 
@@ -191,9 +273,18 @@ public final class MultiblockBuilderItem extends Item {
         }
 
         if (removed > 0) {
+            long storedInAe2 = 0L;
             if (!creative) {
                 for (Map.Entry<Block, Integer> entry : collected.entrySet()) {
-                    giveBlocksToPlayer(player, entry.getKey(), entry.getValue());
+                    int remaining = entry.getValue();
+                    if (ae2 != null) {
+                        long inserted = AE2BuilderBridge.insertItem(ae2, entry.getKey().asItem(), remaining);
+                        storedInAe2 += inserted;
+                        remaining -= (int) inserted;
+                    }
+                    if (remaining > 0) {
+                        giveBlocksToPlayer(player, entry.getKey(), remaining);
+                    }
                 }
             }
             triggerEntropicValidation(level, player, anchorPos, anchorState);
@@ -203,6 +294,13 @@ public final class MultiblockBuilderItem extends Item {
                             .withStyle(ChatFormatting.GOLD),
                     false
             );
+            if (storedInAe2 > 0L) {
+                player.displayClientMessage(
+                        Component.translatable("message.entropic_research.builder_ae2_stored", storedInAe2)
+                                .withStyle(ChatFormatting.AQUA),
+                        false
+                );
+            }
             return;
         }
 
@@ -213,7 +311,10 @@ public final class MultiblockBuilderItem extends Item {
         }
         level.setBlock(anchorPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         if (!creative) {
-            giveBlocksToPlayer(player, anchorState.getBlock(), 1);
+            long ins = ae2 != null ? AE2BuilderBridge.insertItem(ae2, anchorState.getBlock().asItem(), 1L) : 0L;
+            if (ins == 0L) {
+                giveBlocksToPlayer(player, anchorState.getBlock(), 1);
+            }
         }
         level.playSound(null, anchorPos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.85F, 1.1F);
         player.displayClientMessage(
@@ -319,14 +420,28 @@ public final class MultiblockBuilderItem extends Item {
     private void runAutoBuild(
             ServerLevel level,
             Player player,
+            ItemStack builderStack,
             BlockPos anchorPos,
             BlockState anchorState,
             Direction facing,
             MultiblockBlueprint blueprint
     ) {
         boolean creative = player.getAbilities().instabuild;
+        AE2Link ae2Link = creative ? null : getAE2Link(builderStack);
+        AE2BuilderBridge.GridHandle ae2 = ae2Link != null
+                ? AE2BuilderBridge.resolveGrid(level.getServer(), ae2Link.dimension(), ae2Link.pos(), player)
+                : null;
+        if (ae2Link != null && ae2 == null) {
+            player.displayClientMessage(
+                    Component.translatable("message.entropic_research.builder_ae2_offline")
+                            .withStyle(ChatFormatting.GOLD),
+                    false
+            );
+        }
+
         int placeBudget = creative ? MAX_PLACE_PER_CLICK_CREATIVE : MAX_PLACE_PER_CLICK_SURVIVAL;
         int placed = 0;
+        int[] fromAe2 = {0};
         int obstructions = 0;
         int unloaded = 0;
         boolean budgetReached = false;
@@ -367,7 +482,7 @@ public final class MultiblockBuilderItem extends Item {
                 continue;
             }
 
-            BlockState chosen = selectAndConsume(player, creative, slot);
+            BlockState chosen = selectAndConsume(player, creative, ae2, fromAe2, slot);
             if (chosen == null) {
                 if (slot.primaryState() != null) {
                     missing.merge(slot.primaryState().getBlock(), 1, Integer::sum);
@@ -411,10 +526,17 @@ public final class MultiblockBuilderItem extends Item {
                                 .withStyle(ChatFormatting.GREEN),
                         false
                 );
+                if (fromAe2[0] > 0) {
+                    player.displayClientMessage(
+                            Component.translatable("message.entropic_research.builder_ae2_pulled", fromAe2[0])
+                                    .withStyle(ChatFormatting.AQUA),
+                            false
+                    );
+                }
                 return;
             }
             // Structure déjà complète : tenter une amélioration structurelle sur place si le joueur tient un bloc de grade supérieur en main secondaire
-            if (tryInPlaceTierUpgrade(level, player, anchorPos, anchorState, facing, blueprint, creative)) {
+            if (tryInPlaceTierUpgrade(level, player, ae2, anchorPos, anchorState, facing, blueprint, creative)) {
                 return;
             }
             triggerEntropicValidation(level, player, anchorPos, anchorState);
@@ -432,6 +554,13 @@ public final class MultiblockBuilderItem extends Item {
                             .withStyle(ChatFormatting.AQUA),
                     false
             );
+            if (fromAe2[0] > 0) {
+                player.displayClientMessage(
+                        Component.translatable("message.entropic_research.builder_ae2_pulled", fromAe2[0])
+                                .withStyle(ChatFormatting.AQUA),
+                        false
+                );
+            }
         }
         if (!missing.isEmpty()) {
             player.displayClientMessage(
@@ -439,6 +568,10 @@ public final class MultiblockBuilderItem extends Item {
                             .withStyle(ChatFormatting.YELLOW),
                     false
             );
+            // Déclenche automatiquement l'autocraft AE2 pour tous les blocs manquants disposant d'un pattern !
+            if (!creative && ae2 != null && player instanceof ServerPlayer serverPlayer) {
+                AE2BuilderBridge.queueAutocrafts(serverPlayer, ae2, missing);
+            }
         }
         if (obstructions > 0 && firstObstruction != null) {
             player.displayClientMessage(
@@ -457,11 +590,12 @@ public final class MultiblockBuilderItem extends Item {
 
     /**
      * Remplace sur place les revêtements de grade inférieur par le bloc de grade supérieur tenu en main secondaire,
-     * sans démonter la structure et en restituant les anciens blocs au joueur (Section 6).
+     * sans démonter la structure et en restituant les anciens blocs au joueur ou dans AE2 (Section 6).
      */
     private boolean tryInPlaceTierUpgrade(
             ServerLevel level,
             Player player,
+            @Nullable AE2BuilderBridge.GridHandle ae2,
             BlockPos anchorPos,
             BlockState anchorState,
             Direction facing,
@@ -495,14 +629,21 @@ public final class MultiblockBuilderItem extends Item {
             if (currentTier == StructuralTier.NONE || currentTier.level() >= targetTier.level()) {
                 continue;
             }
-            if (!creative && !consumeBlockItem(player.getInventory(), targetBlock)) {
-                remainingNeeded++;
-                continue;
+            if (!creative) {
+                boolean consumed = consumeBlockItem(player.getInventory(), targetBlock)
+                        || (ae2 != null && AE2BuilderBridge.extractItem(ae2, targetBlock.asItem(), 1L) == 1L);
+                if (!consumed) {
+                    remainingNeeded++;
+                    continue;
+                }
             }
             BlockState oriented = MultiblockBlueprint.rotateFromSouth(targetState, facing);
             level.setBlock(wp, oriented, Block.UPDATE_ALL);
             if (!creative) {
-                ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(existing.getBlock()));
+                long ins = ae2 != null ? AE2BuilderBridge.insertItem(ae2, existing.getBlock().asItem(), 1L) : 0L;
+                if (ins == 0L) {
+                    ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(existing.getBlock()));
+                }
             }
             if (upgraded < 48) {
                 spawnParticle(level, wp, false);
@@ -538,11 +679,20 @@ public final class MultiblockBuilderItem extends Item {
                     ).withStyle(ChatFormatting.YELLOW),
                     false
             );
+            if (!creative && ae2 != null && player instanceof ServerPlayer serverPlayer) {
+                AE2BuilderBridge.queueAutocrafts(serverPlayer, ae2, Map.of(targetBlock, remainingNeeded));
+            }
         }
         return true;
     }
 
-    private static BlockState selectAndConsume(Player player, boolean creative, MultiblockBlueprint.Slot slot) {
+    private static BlockState selectAndConsume(
+            Player player,
+            boolean creative,
+            @Nullable AE2BuilderBridge.GridHandle ae2,
+            int[] fromAe2Counter,
+            MultiblockBlueprint.Slot slot
+    ) {
         BlockState primary = slot.primaryState();
         BlockState fallback = slot.fallbackState();
         if (primary == null) {
@@ -554,7 +704,31 @@ public final class MultiblockBuilderItem extends Item {
         if (consumeBlockItem(player.getInventory(), primary.getBlock())) {
             return primary;
         }
+        if (ae2 != null && AE2BuilderBridge.extractItem(ae2, primary.getBlock().asItem(), 1L) == 1L) {
+            fromAe2Counter[0]++;
+            return primary;
+        }
+        // Accepte aussi toutes les variantes de cuivre (cirées / oxydées / taillées) sur les slots de cuivre
+        if (primary.is(Blocks.COPPER_BLOCK)) {
+            for (Block copper : MultiblockPattern.COPPER_BLOCK_VARIANTS) {
+                if (copper == Blocks.COPPER_BLOCK) {
+                    continue;
+                }
+                if (consumeBlockItem(player.getInventory(), copper)) {
+                    return copper.defaultBlockState();
+                }
+                if (ae2 != null && AE2BuilderBridge.extractItem(ae2, copper.asItem(), 1L) == 1L) {
+                    fromAe2Counter[0]++;
+                    return copper.defaultBlockState();
+                }
+            }
+        }
         if (fallback != null && consumeBlockItem(player.getInventory(), fallback.getBlock())) {
+            return fallback;
+        }
+        if (fallback != null && ae2 != null
+                && AE2BuilderBridge.extractItem(ae2, fallback.getBlock().asItem(), 1L) == 1L) {
+            fromAe2Counter[0]++;
             return fallback;
         }
         return null;
@@ -639,6 +813,19 @@ public final class MultiblockBuilderItem extends Item {
                         ? "tooltip.entropic_research.builder.mode_dismantle"
                         : "tooltip.entropic_research.builder.mode_build")
                 .withStyle(dismantle ? ChatFormatting.GOLD : ChatFormatting.GREEN));
+        AE2Link ae2Link = getAE2Link(stack);
+        if (ae2Link != null) {
+            tooltip.add(Component.translatable(
+                    "tooltip.entropic_research.builder.ae2_linked",
+                    ae2Link.pos().getX(),
+                    ae2Link.pos().getY(),
+                    ae2Link.pos().getZ(),
+                    ae2Link.dimension().location().getPath()
+            ).withStyle(ChatFormatting.AQUA));
+        } else if (AE2BuilderBridge.isLoaded()) {
+            tooltip.add(Component.translatable("tooltip.entropic_research.builder.ae2_hint")
+                    .withStyle(ChatFormatting.DARK_AQUA));
+        }
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.use").withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.upgrade").withStyle(ChatFormatting.GREEN));
         tooltip.add(Component.translatable("tooltip.entropic_research.builder.dismantle").withStyle(ChatFormatting.YELLOW));

@@ -1,7 +1,11 @@
 package com.beyondentropy.entropicresearch.skyblock;
 
+import com.beyondentropy.entropicresearch.ERConfig;
 import com.beyondentropy.entropicresearch.EntropicResearch;
 import com.mojang.brigadier.Command;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -10,12 +14,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -24,11 +34,65 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * - Génération unique de l'île de départ sur les mondes `entropic_research:skyblock`
  * - Téléportation sûre à la 1ʳᵉ connexion
  * - Filet de sécurité anti-chute dans le vide (Y < -58 -> retour sur l'île)
+ * - Scellement complet du Nether (portails + voyage dimensionnel) configurable via ERConfig
  * - Commande `/be_island home | regenerate | info`
  */
 @EventBusSubscriber(modid = EntropicResearch.MOD_ID)
 public final class SkyblockEvents {
+    private static final Map<UUID, Long> LAST_NETHER_WARN_TICK = new ConcurrentHashMap<>();
+
     private SkyblockEvents() {}
+
+    @SubscribeEvent
+    public static void onPortalSpawn(BlockEvent.PortalSpawnEvent event) {
+        if (ERConfig.isNetherDisabled()) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRightClickObsidian(PlayerInteractEvent.RightClickBlock event) {
+        if (!ERConfig.isNetherDisabled() || event.getLevel().isClientSide()) {
+            return;
+        }
+        ItemStack stack = event.getItemStack();
+        if (!stack.is(Items.FLINT_AND_STEEL) && !stack.is(Items.FIRE_CHARGE)) {
+            return;
+        }
+        if (event.getLevel().getBlockState(event.getPos()).is(Blocks.OBSIDIAN)) {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                notifyNetherDisabled(player);
+            }
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDimensionTravel(EntityTravelToDimensionEvent event) {
+        if (!ERConfig.isNetherDisabled()) {
+            return;
+        }
+        if (event.getDimension().equals(Level.NETHER)) {
+            event.setCanceled(true);
+            if (event.getEntity() instanceof ServerPlayer player) {
+                notifyNetherDisabled(player);
+            }
+        }
+    }
+
+    private static void notifyNetherDisabled(ServerPlayer player) {
+        long now = player.serverLevel().getGameTime();
+        Long last = LAST_NETHER_WARN_TICK.get(player.getUUID());
+        if (last != null && now - last < 40L) {
+            return;
+        }
+        LAST_NETHER_WARN_TICK.put(player.getUUID(), now);
+        player.displayClientMessage(
+                Component.translatable("message.entropic_research.nether_disabled")
+                        .withStyle(ChatFormatting.RED),
+                false
+        );
+    }
 
     public static boolean isSkyblockOverworld(ServerLevel level) {
         return level.dimension() == Level.OVERWORLD

@@ -149,5 +149,23 @@ public final class ERFluidClientExtensions {
             @Override
             public int getTintColor() { return 0xDDC084FC; }
         }, ERFluids.TEMPORAL_FLUID_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDD26D0FF; }
+        }, ERFluids.LIQUID_MANA_TYPE.get());
+
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() { return WATER_STILL; }
+            @Override
+            public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+            @Override
+            public int getTintColor() { return 0xDDB84DFF; }
+        }, ERFluids.LIQUID_SOURCE_TYPE.get());
     }
 }

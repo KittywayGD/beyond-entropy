@@ -21,7 +21,7 @@
 	chapter.2000000000006000.title: "Productive Bees — ADN"
 	chapter.2000000000006500.title: "Arbre des Abeilles (Bee-Tree)"
 	chapter.2000000000007000.title: "Hostile Neural Networks"
-	chapter.2000000000008000.title: "Expéditions et Cataclysm"
+	chapter.2000000000008000.title: "Expéditions et Défis"
 	chapter_group.1000000000000001.title: "Progression principale"
 	chapter_group.1000000000000002.title: "Branches de mods"
 	chapter_group.1000000000000003.title: "Exploration et Défis"
@@ -68,10 +68,10 @@
 	]
 	task.3000000000009401.title: "Prêt à miner !"
 
-	quest.2000000000000095.title: "Carte de progression (T0 à T10)"
+	quest.2000000000000095.title: "Carte de progression (T0 à T12)"
 	quest.2000000000000095.quest_subtitle: "Comment toutes les branches convergent"
 	quest.2000000000000095.quest_desc: [
-		"&aAxe principal :&r T0 Métallurgie -> T1 Vapeur -> T2 Numérique (AE2+Powah) -> T3 Chimie/ADN/HNN -> T4 Microélectronique -> T5 Technomagie + Addons AE2 -> T6 Nucléaire -> T7 Nano -> T8 Espace -> T9 Draconique -> T10 Beyond Entropy."
+		"&aAxe principal :&r T0 Métallurgie -> T1 Vapeur -> T2 Numérique (AE2+Powah) -> T3 Chimie/ADN/HNN + Addons AE2 de base -> T4 Microélectronique -> T5 Technomagie + Scaling AE2 -> T6 Nucléaire -> T7 Nano -> T8 Espace -> T9 Draconique -> T10 Transfini -> T11 Horizon des événements -> T12 Beyond Entropy."
 		""
 		"&dBranches parallèles :&r Ouvre le groupe &eBranches de mods&r quand tu veux pour les guides complets d'AE2, Powah!, Ars Nouveau, Botania, Mekanism, Productive Bees et HNN !"
 	]
@@ -88,13 +88,13 @@
 	quest.2000000000000097.title: "Atelier de poche"
 	quest.2000000000000097.quest_subtitle: "Sac en fer et Amélioration d'établi"
 	quest.2000000000000097.quest_desc: [
-		"Passe au &fSac en fer&r et insère une &eAmélioration d'établi&r pour crafter partout en grotte sans poser de table de craft."
+		"Passe au &fSac en fer&r et insère une &eAmélioration d'établi&r pour crafter partout sur ton île ou en expédition sans poser de table de craft."
 	]
 
-	quest.2000000000000098.title: "Minage mains libres"
+	quest.2000000000000098.title: "Collecte mains libres"
 	quest.2000000000000098.quest_subtitle: "Aimant et Alimentation automatique"
 	quest.2000000000000098.quest_desc: [
-		"Ajoute une &bAmélioration Aimant&r pour aspirer tes minerais dans ton sac, et une &aAmélioration d'alimentation&r pour manger automatiquement !"
+		"Ajoute une &bAmélioration Aimant&r pour aspirer tes objets au sol, bûches et drops de tamisage (puis tes minerais planétaires) dans ton sac, et une &aAmélioration d'alimentation&r pour manger automatiquement !"
 	]
 
 	quest.2000000000000099.title: "Capacité colossale"
@@ -174,22 +174,22 @@
 	quest.20000000000000A3.title: "Coffres Sophisticated Storage"
 	quest.20000000000000A3.quest_subtitle: "Tampons filtrables pour tes usines"
 	quest.20000000000000A3.quest_desc: [
-		"Besoin d'un gros coffre tampon à côté d'un multiblock ou d'un Digital Miner ? Les coffres &eSophisticated Storage&r acceptent les mêmes Stack et Compacting Upgrades que ton Sac à dos !"
+		"Besoin d'un gros coffre tampon à côté d'un multiblock ou d'un Digital Miner ? Les coffres &eSophisticated Storage&r acceptent les mêmes Stack, Compacting et Magnet Upgrades que ton Sac à dos !"
 	]
 
 	quest.20000000000000A4.title: "Énergie endgame : Flux Networks"
-	quest.20000000000000A4.quest_subtitle: "FE sans fil illimités interdimensionnels"
+	quest.20000000000000A4.quest_subtitle: "FE sans fil illimités interdimensionnels (Palier 4+)"
 	quest.20000000000000A4.quest_desc: [
-		"Quand tes réacteurs nucléaires dépassent la capacité des câbles classiques, &cFlux Networks&r transfère des FE quasi illimités sans fil entre toutes les dimensions !"
+		"Débloqué dès le &dPalier 4&r (le &6Flux Core&r se forge dans l'&bEnergizing Orb Powah&r à 600 000 FE : Flux Dust + Ender Core + Microprocesseur T4 + Alloy Reinforced + Nether Prediction -> 4x), &cFlux Networks&r transfère des FE quasi illimités sans fil entre toutes les dimensions !"
 		""
-		"- &6Flux Dust :&r jette de la Redstone sur de la Bedrock sous de l'Obsidienne et fais clic gauche sur l'Obsidienne."
+		"- &6Flux Dust (Skyblock) :&r pas de Bedrock en Overworld et le Nether est scellé — écrase de la Redstone sous de l'Obsidienne sur la &efontaine de sortie de l'End&r (accessible via les Cadres de portail de l'End craftables dès le T3) ou directement sur un &6Flux Block&r !"
 		"- &cFlux Plug :&r injecte les FE. &aFlux Point :&r alimente les machines."
 	]
 
 	quest.20000000000000A5.title: "Flux Controller et recharge globale"
-	quest.20000000000000A5.quest_subtitle: "Réseau énergétique global et recharge d'inventaire"
+	quest.20000000000000A5.quest_subtitle: "Réseau énergétique global et recharge d'inventaire (Palier 5)"
 	quest.20000000000000A5.quest_desc: [
-		"Ajoute un &cFlux Controller&r à ton réseau pour recharger sans fil ton armure, barre d'action et curios dans toutes les dimensions, et un &6Flux Storage&r pour un buffer massif."
+		"Débloqué en &5Palier 5&r (Flux Block + Flux Core + Processeur arcanique T5 + Cristal Spirited), le &cFlux Controller&r recharge sans fil ton armure, ta barre d'action et tes curios dans toutes les dimensions, et un &6Flux Storage&r offre un buffer massif."
 	]
 
 	quest.20000000000000A6.title: "En route vers le Palier 0 !"
@@ -235,7 +235,7 @@
 	quest.2000000000000011.quest_subtitle: "Manuel au clic droit maintenant, auto à 20 FE/t ensuite !"
 	quest.2000000000000011.quest_desc: [
 		"Clic droit sur ton &eTamis entropique&r avec du &7Gravier&r, &eSable&r, de la &fPoussière minérale&r ou de la &2Terre&r en main :"
-		"- &7Gravier :&r Fer, Cuivre, &fÉtain&r, Charbon, Silex, Lapis, Diamant, Osmium, Uranium."
+		"- &7Gravier :&r Fer, Cuivre, &fÉtain&r, Charbon, Silex, Lapis, Diamant, Émeraude, Osmium, Plomb."
 		"- &eSable :&r Or, Quartz, &bCertus Quartz&r, Sky Dust, Sel."
 		"- &fPoussière minérale :&r Redstone, Argile, Glowstone, &aEngrais Botania&r, &dSource Gems Ars&r !"
 		""
@@ -378,9 +378,9 @@
 	]
 
 	quest.200000000000001F.title: "Travailler la Fonte"
-	quest.200000000000001F.quest_subtitle: "Plaques lourdes pour châssis"
+	quest.200000000000001F.quest_subtitle: "Optionnel : presse et stockage de Fonte"
 	quest.200000000000001F.quest_desc: [
-		"Presse quelques &7Plaques de fonte&r — utiles pour les châssis lourds et blocs de stockage."
+		"La Fonte sert avant tout à affiner l'&fAcier&r (ou à compacter des Blocs de fonte). Tu peux aussi presser quelques &7Plaques de fonte&r pour t'exercer avec la Presse mécanique !"
 	]
 
 	quest.2000000000000020.title: "Blocs de métaux"
@@ -392,7 +392,7 @@
 	quest.2000000000000007.title: "Gate T0 : Âge de l'acier"
 	quest.2000000000000007.quest_subtitle: "Dépasser 1200 °C pour débloquer le Palier 1"
 	quest.2000000000000007.quest_desc: [
-		"Laisse ton Haut-fourneau dépasser &c1200 °C&r et affine &71 Lingot de fonte + 2 Charbons&r en &f8 Lingots d'acier&r !"
+		"Laisse ton Haut-fourneau dépasser &c1200 °C&r et affine &71 Lingot de fonte + 2 Charbons -> 1 Lingot d'acier&r pour forger tes &f8 premiers Lingots d'acier&r !"
 		""
 		"Bravo — tu as bouclé le &ePalier 0 (From Dust)&r ! L'acier ouvre la Vapeur, le Laveur à fluides et l'automatisation Pipez en &6Palier 1 (Under Pressure)&r."
 	]
@@ -402,7 +402,7 @@
 	quest.20000000000E0001.quest_desc: [
 		"Fabriquez un &6Générateur de blocs en pierre&r (Cobblegen Galore) pour ne plus miner de cobble à la main."
 		"Placez de l'&bEau&r d'un côté, de la &cLave&r de l'autre et un Coffre ou Drawer au-dessus : il exporte la Cobblestone tout seul !"
-		"Astuce Skyblock : acheminez sa Cobblestone dans votre chaîne de &eBroyeurs&r (Cobble -> Gravier -> Sable -> Poussière minérale) pour alimenter vos Tamis, ou placez une &ePierre de l'End&r &adessous&r une fois obtenue pour la générer directement !"
+		"Astuce Skyblock : acheminez sa Cobblestone dans votre chaîne de &eBroyeurs&r (broyer du Sable donne 50 % de Poussière de silicium bonus), ou placez &7Gravier, Sable, Poussière minérale, Terre, Sable des âmes, Argile ou Pierre de l'End&r &adessous&r en bloc modificateur pour les générer directement !"
 	]
 
 	quest.20000000000E0002.title: "Scaler la production primaire"
@@ -445,7 +445,7 @@
 		"Fabrique une &6Chaudière à vapeur&r."
 		""
 		"&aMise en route :&r"
-		"1. Remplis son réservoir de 8 000 mB d'eau (clic droit au seau ou tuyau depuis une source infinie 2x2)."
+		"1. Remplis son réservoir de 8 000 mB d'eau (clic droit au seau ou tuyau depuis une &bPompe à eau&r posée sur un bassin infini 2x2)."
 		"2. Ajoute du charbon."
 		"3. Passé &c100 °C&r, elle transforme &b10 mB/t d'eau&r en &f40 mB/t de vapeur&r poussés automatiquement !"
 	]
@@ -461,7 +461,7 @@
 	quest.2000000000000114.title: "Capturer la Vapeur"
 	quest.2000000000000114.quest_subtitle: "Tester le fluide Vapeur"
 	quest.2000000000000114.quest_desc: [
-		"Clic droit avec un seau vide sur une Chaudière active pour obtenir un &fSeau de vapeur&r (`#c:steam`), compatible Pipez, AE2 et Mekanism !"
+		"Laisse ta Chaudière pousser (ou achemine par tuyau) sa Vapeur dans une cuve fluide adjacente ou un Port Fluide, puis fais clic droit sur cette cuve avec un seau vide pour obtenir un &fSeau de vapeur&r (`#c:steam`), compatible Pipez, AE2 et Mekanism !"
 	]
 
 	quest.2000000000000103.title: "Sous-payé, sous pression"
@@ -501,7 +501,7 @@
 	quest.2000000000000118.title: "Lavage du gravier"
 	quest.2000000000000118.quest_subtitle: "Silex garanti et pépites de fer"
 	quest.2000000000000118.quest_desc: [
-		"Laver du Gravier garantit du Silex plus 35% de chance de 2 Pépites de fer — idéal pour recycler tes déblais de mine."
+		"Laver du Gravier garantit du Silex plus 35% de chance de 2 Pépites de fer — idéal pour recycler ton surplus de gravier broyé."
 	]
 
 	quest.2000000000000119.title: "Silicium pur depuis le sable"
@@ -562,10 +562,10 @@
 		"Broie et presse de l'Or en &ePlaques d'or&r — utilisées pour l'Enchanting Apparatus d'Ars Nouveau et l'électronique avancée."
 	]
 
-	quest.2000000000000121.title: "Préparation vers le Nether"
+	quest.2000000000000121.title: "Réserve de Quartz et Redstone"
 	quest.2000000000000121.quest_subtitle: "Quartz et Redstone pour le Palier 2"
 	quest.2000000000000121.quest_desc: [
-		"Récolte du &fQuartz du Nether&r et de la &cRedstone&r : indispensables pour le Fluix (AE2), les Moteurs électriques, les Circuits de base et Powah !"
+		"Le &cNether étant scellé&r en Skyblock, tamise du &eSable&r (ou Sable des âmes) pour obtenir du &fQuartz du Nether&r et de la &fPoussière minérale&r pour la &cRedstone&r : indispensables pour le Fluix (AE2), les Moteurs électriques, les Circuits de base et Powah !"
 	]
 
 	quest.2000000000000122.title: "Recherche : Métallurgie de l'acier"
@@ -698,7 +698,7 @@
 	quest.2000000000000216.title: "Powah Étape 1 : Châssis diélectriques"
 	quest.2000000000000216.quest_subtitle: "Châssis Powah renforcés à l'acier"
 	quest.2000000000000216.quest_desc: [
-		"Fabrique de la &8Dielectric Paste&r (Charbon + Argile + Seau de lave) et des &eDielectric Casings&r (Plaques d'acier dans Beyond Entropy)."
+		"Fabrique de la &8Dielectric Paste&r (Charbon + Argile + Seau de lave) et des &eDielectric Casings&r (Plaques d'acier + Bobine de cuivre dans Beyond Entropy)."
 		""
 		"Ouvre le chapitre dédié &cPowah!&r dans Branches de mods pour le guide complet !"
 	]
@@ -736,7 +736,7 @@
 	quest.200000000000021A.title: "Upgrade chaleur Blazing"
 	quest.200000000000021A.quest_subtitle: "280% de rendement sur le Thermo Generator"
 	quest.200000000000021A.quest_desc: [
-		"Énergise des Bâtons/Poudres de Blaze en &eBlazing Crystals&r et place un &eBlazing Crystal Block&r sous ton Thermo Generator pour booster sa sortie à &a280%&r !"
+		"Énergise &e1 Bâton de Blaze + 1 Energized Steel + 1 Fire Essence (Ars Nouveau) + 1 Circuit logique de base&r (150 000 FE) pour forger &e4 Blazing Crystals&r, puis place un &eBlazing Crystal Block&r sous ton Thermo Generator pour booster sa sortie à &a280%&r !"
 	]
 
 	quest.200000000000021B.title: "Production en série de circuits"
@@ -799,7 +799,7 @@
 	quest.20000000000E0202.title: "Overclocking : Vitesse et Efficacité"
 	quest.20000000000E0202.quest_subtitle: "Clic droit sur n'importe quelle machine ou contrôleur multiblock !"
 	quest.20000000000E0202.quest_desc: [
-		"Installez jusqu'à &b4 Modules de vitesse&r (jusqu'à &evitesse x4.0&r) et &a4 Modules d'efficacité&r (jusqu'à &e-75% FE/t&r) sur TOUTES les machines et multiblocks d'Entropic Research."
+		"Installez jusqu'à &b4 Modules de vitesse&r (jusqu'à &evitesse x4.0&r) et &a4 Modules d'efficacité&r (jusqu'à &e-50% FE/t&r) sur TOUTES les machines et multiblocks d'Entropic Research."
 		"&6Utilisation :&r Clic droit avec un module pour l'installer, Maj + clic droit main vide pour le retirer. Regardez le bloc avec &bJade&r pour voir les modules actifs !"
 	]
 
@@ -820,16 +820,16 @@
 		"- Séquençage ADN &6Productive Bees&r pour des ressources renouvelables."
 		"- &dHostile Neural Networks&r pour simuler tes loots de mobs et boss sans lag !"
 		""
-		"Note : les &dAddons AE2 T5&r (ExtendedAE, AdvancedAE, Applied Flux) sont verrouillés derrière les Cœurs neuraux et le Réacteur chimique."
+		"Note : les &dAddons AE2&r (ExtendedAE, Reaction Chamber AdvancedAE, Applied Flux) se débloquent dès le T3 derrière les Cœurs neuraux et le Réacteur chimique (l'Assembler Matrix et le Quantum Core restent en T5)."
 	]
 	task.3000000000030101.title: "Passons à la synthèse !"
 
 	quest.2000000000000302.title: "Le Réacteur chimique"
-	quest.2000000000000302.quest_subtitle: "2 items + fluide -> items + fluide auto-poussé"
+	quest.2000000000000302.quest_subtitle: "2 items + fluide -> items + sortie fluide configurable"
 	quest.2000000000000302.quest_desc: [
 		"Fabrique le &bRéacteur chimique&r (Plaques d'acier, Circuits de base, Moteur électrique, Verre, Seau)."
 		""
-		"Il accepte 2 entrées items + une cuve fluide de 8 000 mB, et sort items + une cuve de 8 000 mB qui &epousse automatiquement&r vers les tuyaux ou cuves adjacentes !"
+		"Il accepte 2 entrées items + une cuve fluide de 8 000 mB, et sort items + une cuve de 8 000 mB qui &epousse automatiquement&r items et fluides vers les tuyaux ou cuves adjacents dès que tu actives la ou les faces de sortie dans son interface !"
 	]
 
 	quest.2000000000000303.title: "Solvant et Catalyseur industriel"
@@ -867,17 +867,17 @@
 	]
 
 	quest.2000000000000306.title: "Mekanism Étape 1 : Alliages infusés"
-	quest.2000000000000306.quest_subtitle: "Metallurgic Infuser ancré sur l'acier"
+	quest.2000000000000306.quest_subtitle: "Metallurgic Infuser ancré sur l'acier et Powah"
 	quest.2000000000000306.quest_desc: [
-		"Fabrique le &aMetallurgic Infuser&r (Plaques d'acier) et infuse de la Redstone dans Fer et Osmium pour créer &cInfused Alloys&r et &aBasic Control Circuits&r."
+		"Fabrique le &aMetallurgic Infuser&r (Plaques d'acier, Energized Steel, Osmium, Circuit de base T2) et infuse de la Redstone dans l'&eEnergized Steel (Powah)&r -> &cInfused Alloys&r, et dans tes &aCircuits logiques de base (Entropic Research)&r -> &aBasic Control Circuits&r !"
 		""
-		"Ouvre le chapitre dédié &aMekanism&r dans Branches de mods pour le guide complet de 36 quêtes !"
+		"Ouvre le chapitre dédié &aMekanism&r dans Branches de mods pour le guide complet de 34 quêtes !"
 	]
 
 	quest.2000000000000322.title: "Mekanism Étape 2 : Chimie des gaz"
 	quest.2000000000000322.quest_subtitle: "Steel Casings polymères et Électrolyse"
 	quest.2000000000000322.quest_desc: [
-		"Fabrique des &fSteel Casings&r (Feuilles de polymère dans Beyond Entropy !), une &aEnrichment Chamber&r (compresse Redstone/Carbone x8 pour l'Infuser !) et un &bElectrolytic Separator&r."
+		"Fabrique des &fSteel Casings&r (Plaques d'acier, Feuille de polymère, Manasteel Botania, Dielectric Casing Powah et Osmium dans Beyond Entropy !), une &aEnrichment Chamber&r (compresse Redstone/Carbone x8 pour l'Infuser !) et un &bElectrolytic Separator&r."
 	]
 
 	quest.2000000000000323.title: "Mekanism Étape 3 : Minerais x3 et HDPE"
@@ -889,7 +889,7 @@
 	quest.2000000000000324.title: "Palier Reinforced Mekanism"
 	quest.2000000000000324.quest_subtitle: "Alliages au diamant et circuits avancés"
 	quest.2000000000000324.quest_desc: [
-		"Enrichis des Diamants et infuse-les dans des Infused Alloys pour forger &bReinforced Alloys&r et &cAdvanced Control Circuits&r."
+		"Enrichis des Diamants et infuse-les dans des Infused Alloys pour forger des &bReinforced Alloys&r, et fabrique les &cAdvanced Control Circuits&r en table de craft (&fFeuilles de polymère + Infused Alloys + Hardened Capacitors Powah + Basic Control Circuit&r)."
 	]
 
 	quest.2000000000000309.title: "Génétique tout à fait éthique"
@@ -909,7 +909,7 @@
 	quest.2000000000000310.title: "Séquençage d'ADN apicole"
 	quest.2000000000000310.quest_subtitle: "Extraire tes Échantillons d'ADN séquencé"
 	quest.2000000000000310.quest_desc: [
-		"Fabrique &f4 Fioles d'ADN vides&r (Vitres + Granulé de polymère), puis passe &f1 Fiole vide + 1 Rayon de miel&r (ou Cire d'abeille / Honey Treat) dans ton &aSéquenceur ADN&r pour obtenir des &aÉchantillons d'ADN séquencé&r !"
+		"Fabrique &f4 Fioles d'ADN vides&r (Vitres + Granulé de polymère), puis passe &f1 Fiole vide + 2 Rayons de miel&r (ou 4 Cires d'abeille) dans ton &aSéquenceur ADN&r pour obtenir &a2 Échantillons d'ADN séquencé&r !"
 	]
 
 	quest.2000000000000326.title: "Passer le rucher à l'électrique"
@@ -919,11 +919,11 @@
 	]
 
 	quest.2000000000000308.title: "Cœurs de données neurales"
-	quest.2000000000000308.quest_subtitle: "Pont vers HNN et les Addons AE2 T5"
+	quest.2000000000000308.quest_subtitle: "Pont vers HNN et les Addons AE2 T3"
 	quest.2000000000000308.quest_desc: [
-		"Assemble &a2 Circuits logiques de base + 1 Feuille de polymère&r dans ton &bAssembleur de circuits&r pour produire &d4 Cœurs de données neurales&r."
+		"Assemble &a2 Circuits logiques de base + 1 Feuille de polymère -> 1 Cœur de données neurales&r dans ton &bAssembleur de circuits&r et produis-en &d4&r."
 		""
-		"Ils alimentent &dHostile Neural Networks&r maintenant et verrouillent les &dAddons AE2 T5&r !"
+		"Ils alimentent &dHostile Neural Networks&r maintenant et débloquent les &dAddons AE2 T3&r (ExtendedAE, Reaction Chamber AdvancedAE, Applied Flux) !"
 	]
 
 	quest.2000000000000327.title: "Collecte de données terrain"
@@ -931,7 +931,7 @@
 	quest.2000000000000327.quest_desc: [
 		"Fabrique un &bDeep Learner&r et des &eBlank Data Models&r (Feuilles de polymère !)."
 		""
-		"Clic droit sur un mob (Blaze, Enderman, Creeper...) avec le modèle vierge, place-le dans le Deep Learner et élimine 6 spécimens pour atteindre le niveau &aBasic&r !"
+		"Clic droit sur un mob (Enderman, Creeper, Squelette...) avec le modèle vierge, place-le dans le Deep Learner et élimine 6 spécimens pour atteindre le niveau &aBasic&r ! &eAstuce Skyblock :&r le Nether étant scellé, tous les Data Models du Nether (Blaze, Ghast, Wither Skeleton...) se craftent directement au niveau &aBasic&r en table de craft avec des Cœurs neuraux (vérifie EMI !)."
 	]
 
 	quest.2000000000000311.title: "Violence simulée"
@@ -987,9 +987,9 @@
 	]
 
 	quest.200000000000032E.title: "Montée en puissance FE"
-	quest.200000000000032E.quest_subtitle: "Paliers Niotic et Spirited de Powah"
+	quest.200000000000032E.quest_subtitle: "Paliers Blazing et Niotic de Powah"
 	quest.200000000000032E.quest_desc: [
-		"Entre Mekanism, les Simulation Chambers HNN et tes Réacteurs chimiques, passe aux paliers &bNiotic&r / &aSpirited&r ou monte un Réacteur Powah 3x4x3 !"
+		"Entre Mekanism, les Simulation Chambers HNN et tes Réacteurs chimiques, passe aux paliers &6Blazing&r / &bNiotic&r ou monte un Réacteur Powah 3x4x3 !"
 	]
 
 	quest.2000000000000312.title: "Recherche : Systèmes bio-neuraux"
@@ -1020,11 +1020,11 @@
 		"Ton usine combine maintenant Chimie des polymères, gaz Mekanism, Séquençage ADN apicole, Simulation HNN et AE2 Fluides — tout est prêt pour le &bPalier 4 — Silicon Dreams&r !"
 	]
 
-	quest.20000000000E0301.title: "Pompe de précision (T3)"
-	quest.20000000000E0301.quest_subtitle: "Pompe haute pression pour Séquenceur ADN, Centrifugeuses et PRC"
+	quest.20000000000E0301.title: "Pompes de précision \\& Revêtements acier industriel (T3)"
+	quest.20000000000E0301.quest_subtitle: "Composants clés T3 pour Séquenceur ADN, Pétrochimie et PRC"
 	quest.20000000000E0301.quest_desc: [
-		"Assemblez des &6Pompes de précision&r à partir de plaques de bronze, engrenages d'acier, feuilles de polymère et moteurs."
-		"Requises pour le Séquenceur ADN, les Centrifugeuses alimentées, le PRC Mekanism et le Module parallèle Mk.I."
+		"Assemblez des &6Pompes de précision&r et des &fRevêtements en acier industriel&r à partir de plaques/tiges d'acier, plaques de bronze, engrenages d'acier, feuilles de polymère et moteurs."
+		"Requis pour le Séquenceur ADN, le Complexe pétrochimique, la Tour de distillation, les Centrifugeuses alimentées, le PRC Mekanism et le Module parallèle Mk.I."
 	]
 
 	quest.20000000000E0302.title: "Le Séquenceur ADN"
@@ -1061,25 +1061,23 @@
 	quest.2000000000000402.title: "Revêtements en acier industriel"
 	quest.2000000000000402.quest_subtitle: "Parois renforcées aux polymères"
 	quest.2000000000000402.quest_desc: [
-		"Fabrique &f32+ Revêtements en acier industriel&r (Plaques d'acier, Tiges d'acier, Feuilles de polymère). Il en faut environ 36 (moins les ports) pour la Tour de distillation 5x9x5 !"
+		"Fabrique des &fRevêtements en acier industriel&r (Plaques d'acier, Tiges d'acier, Feuilles de polymère). La Tour de distillation 5x9x5 demande &e58 revêtements&r (63 moins 5 ports), plus &634 Blocs de cuivre&r et &b10 Vitres de salle blanche&r !"
 	]
 
 	quest.2000000000000403.title: "Ports universels Fluides et Énergie"
-	quest.2000000000000403.quest_subtitle: "Réutilisables sur tous les multiblocks T3–T10"
+	quest.2000000000000403.quest_subtitle: "Réutilisables sur tous les multiblocks T3–T12"
 	quest.2000000000000403.quest_desc: [
 		"Fabrique les nouveaux ports multiblocks universels :"
-		"- &bPort d'entrée de fluides :&r accepte tuyaux, AE2 ou seaux (16 000 mB)."
-		"- &dPort de sortie de fluides :&r pousse automatiquement vers tes tuyaux (mets &e2 Ports de sortie de fluides&r sur la Tour pour séparer les deux fractions !)."
-		"- &cPort d'entrée d'énergie :&r jusqu'à 4 096 FE/t (buffer 256 000 FE) !"
+		"- &bPort d'entrée de fluides :&r accepte tuyaux, AE2 ou seaux (2 cuves indépendantes de 32 000 mB, soit 64 000 mB)."
+		"- &dPort de sortie de fluides :&r 2 cuves de 32 000 mB qui poussent automatiquement vers tes tuyaux (mets &e2 Ports de sortie de fluides&r sur la Tour pour séparer les deux fractions !)."
+		"- &cPort d'entrée d'énergie :&r jusqu'à 8 MFE/t (buffer 100 MFE) !"
 	]
 
 	quest.2000000000000404.title: "La Tour de distillation 5x9x5"
 	quest.2000000000000404.quest_subtitle: "Distillation fractionnée en multiblock"
 	quest.2000000000000404.quest_desc: [
-		"Construis la &bTour de distillation 5x9x5&r :"
-		"- &bCouche 0 (base) :&r carré plein 3x3 de Revêtements en acier industriel / Ports."
-		"- &bCouches 1–3 (colonne) :&r anneaux 3x3 creux (Air au centre), &bContrôleur&r couche 1 face avant."
-		"- &bCouche 4 (sommet) :&r carré plein 3x3."
+		"Construis la &bTour de distillation 5x9x5&r (touche &eR&r sur le Contrôleur dans EMI pour la preview 3D, ou clic droit avec le &bConstructeur de multiblocks&r !) :"
+		"Colonne fractionnée à 3 plateaux internes en Revêtements en acier industriel avec conduites de reflux en cuivre (tous les stades d'oxydation sont acceptés !)."
 		""
 		"Intègre &b1 Port Fluide Entrée&r, &d2 Ports Fluide Sortie&r, &c1 Port Énergie&r et &61 Port Item Sortie&r ! Clic droit sur le Contrôleur pour le guidage par particules."
 	]
@@ -1103,16 +1101,14 @@
 	quest.2000000000000407.quest_desc: [
 		"Fabrique des &fRevêtements de salle blanche&r (Polymères + Acier + Quartz) et des &bVitres de salle blanche&r."
 		""
-		"La Salle blanche 9x4x7 autorise les &bVitres&r sur les parois et le plafond pour un look laboratoire ultra propre !"
+		"La Salle blanche 9x4x7 autorise les &bVitres&r sur les parois et le plafond pour un look laboratoire ultra propre — le plan complet demande environ &f106 Revêtements&r (+ 4 ports), &b56 Vitres de salle blanche&r, &f30 Quartz lisse&r au sol et &e3 Lanternes aquatiques&r (vérifie la liste exacte avec &eR&r dans EMI) !"
 	]
 
 	quest.2000000000000408.title: "La Salle blanche 9x4x7"
 	quest.2000000000000408.quest_subtitle: "Construire ton usine à wafers stérile"
 	quest.2000000000000408.quest_desc: [
-		"Assemble la &fSalle blanche 9x4x7&r :"
-		"- &bCouche 0 (sol) :&r carré plein 5x5 de Revêtements / Ports."
-		"- &bCouches 1–2 (murs) :&r contour 5x5 (Revêtements, Vitres sur les panneaux fenêtres, Ports), &fContrôleur&r couche 1 devant au centre, intérieur &b3x2x3 d'Air stérile&r."
-		"- &bCouche 3 (plafond) :&r carré plein 5x5 de Revêtements / Vitres / Ports."
+		"Assemble la &fSalle blanche 9x4x7&r (touche &eR&r sur le Contrôleur dans EMI pour la preview 3D, ou clic droit avec le &bConstructeur de multiblocks&r !) :"
+		"Laboratoire stérile horizontal avec vestibule frontal, Revêtements/Vitres de salle blanche, plafond HEPA et accès direct au Contrôleur depuis l'extérieur."
 		""
 		"Ajoute &bPorts Items E/S&r, &bPort Fluide Entrée&r et &cPort Énergie&r sur la coque ! Clic droit sur le Contrôleur pour le guidage par particules."
 	]
@@ -1162,11 +1158,11 @@
 	]
 
 	quest.200000000000040F.title: "Étape 5 : Microprocesseurs industriels T4"
-	quest.200000000000040F.quest_subtitle: "Encapsulation finale Polymère et Résine"
+	quest.200000000000040F.quest_subtitle: "Encapsulation finale avec Cristal Niotic et Résine"
 	quest.200000000000040F.quest_desc: [
-		"Encapsule &e2 Puces logiques + 1 Feuille de polymère + 250 mB de Résine&r en Salle blanche (400 FE/t) pour produire &d2 Microprocesseurs industriels T4&r !"
+		"Encapsule &e2 Puces logiques + 1 Cristal Niotic + 250 mB de Résine&r en Salle blanche (512 FE/t) pour produire &d2 Microprocesseurs industriels T4&r !"
 		""
-		"Ils débloquent le &dCrystal Assembler d'ExtendedAE&r, le Palier 5 Technomagique et les usines autonomes !"
+		"Ils débloquent la &dPhotolithographie&r, le Palier 5 Technomagique, Flux Networks et les usines autonomes !"
 	]
 
 	quest.2000000000000410.title: "Processeurs AE2 boostés aux Wafers"
@@ -1181,16 +1177,16 @@
 		"Grâce à tes processeurs boostés aux wafers, passe aux &bCellules 64k&r et à un &bCrafting CPU 64k&r pour le T5 !"
 	]
 
-	quest.2000000000000412.title: "Pont T4–T5 : ExtendedAE Crystal Assembler"
-	quest.2000000000000412.quest_subtitle: "Optionnel dès le Substrat arcanique T5 obtenu"
+	quest.2000000000000412.title: "Passer à l'échelle : Crystal Assembler ExtendedAE"
+	quest.2000000000000412.quest_subtitle: "Optionnel — déjà fabricable dès le T3 !"
 	quest.2000000000000412.quest_desc: [
-		"Une fois ton premier &5Substrat arcanique T5&r et tes cristaux &aSpirited&r produits en Palier 5, assemble le &dCrystal Assembler&r d'ExtendedAE (Microprocesseurs T4 + Lentille de lithographie + Machine Frame ExtendedAE) !"
+		"Fabrique le &dCrystal Assembler&r d'ExtendedAE (Machine Frame + Cœurs neuraux + Quartz Glass + Plaques d'acier + Fluix Smart Cable) et passe tes Pattern Providers en &bExtended Pattern Providers&r pour suivre la cadence T4–T5 !"
 	]
 
 	quest.2000000000000413.title: "Cap sur le Quantum Computer AdvancedAE"
-	quest.2000000000000413.quest_subtitle: "Tremplin vers OmniSequence: Transfinite"
+	quest.2000000000000413.quest_subtitle: "Reaction Chamber \\& Singularités AE2 pour le Palier 5"
 	quest.2000000000000413.quest_desc: [
-		"Construis la &dReaction Chamber&r et le &dQuantum Core&r d'AdvancedAE — l'étape clé qui mènera vers &cOmniSequence: Transfinite&r en T7–T8 !"
+		"Construis la &dReaction Chamber&r d'AdvancedAE et condense &d4 Singularités AE2&r dans un Matter Condenser — la préparation directe pour les Shattered Singularities, Quantum Alloys et le &dQuantum Core&r en Palier 5 !"
 	]
 
 	quest.2000000000000414.title: "Usine de Salles blanches dédiées"
@@ -1236,14 +1232,14 @@
 	quest.200000000000041A.quest_desc: [
 		"Félicitations — tu as conquis le &dPalier 4 (Silicon Dreams)&r !"
 		""
-		"Tes Tours de distillation, Salles blanches 9x4x7, Lentilles de lithographie et Microprocesseurs T4 tournent : tu es prêt pour le &dPalier 5 (Convergence technomagique et Addons AE2)&r !"
+		"Tes Tours de distillation, Salles blanches 9x4x7, Lentilles de lithographie et Microprocesseurs T4 tournent : tu es prêt pour le &dPalier 5 (Convergence technomagique et Scaling AE2)&r !"
 	]
 
 	quest.20000000000E0401.title: "Lentille de lithographie (T4)"
-	quest.20000000000E0401.quest_subtitle: "Optique diamant-quartz pour ExtendedAE et le Parallèle Mk.II"
+	quest.20000000000E0401.quest_subtitle: "Optique diamant-quartz pour la Photolithographie et le Parallèle Mk.II"
 	quest.20000000000E0401.quest_desc: [
 		"Fabriquez des &bLentilles de lithographie&r avec vitres de salle blanche, diamants, wafers de silicium et polymères."
-		"Indispensables pour le Crystal Assembler d'ExtendedAE et le futur &dModule parallèle Mk.II (x4)&r au Palier 5 !"
+		"Indispensables pour le &bCœur de photolithographie&r (T4), le &dPhotomasque arcanique&r (T5) et le &dModule parallèle Mk.II (x4)&r (T5) !"
 	]
 
 	quest.2000000000000501.title: "Bienvenue en Palier 5 — ARCANA"
@@ -1251,7 +1247,7 @@
 	quest.2000000000000501.quest_desc: [
 		"Bienvenue dans le &5Palier 5 — ARCANA&r ! Jusqu'ici, ton industrie, le Mana de Botania et la Source d'Ars Nouveau évoluaient en parallèle."
 		""
-		"En Palier 5, tout fusionne dans ton 4ᵉ multiblock Entropic Research : la &dChambre de convergence arcanique 11x9x11&r, ouvrant &dAdvancedAE Quantum Computer&r, &bExtendedAE Assembler Matrix&r, &aMekanism QIO&r et &cPowah Nitro&r !"
+		"En Palier 5, tout fusionne dans ton multiblock Entropic Research de Palier 5 : la &dChambre de convergence arcanique 11x9x11&r, ouvrant &dAdvancedAE Quantum Computer&r, &bExtendedAE Assembler Matrix&r, &aMekanism Ultimate/QIO&r et &cPowah Nitro&r !"
 	]
 	task.3000000000050101.title: "Démarrer la Convergence technomagique !"
 
@@ -1268,50 +1264,47 @@
 	]
 
 	quest.2000000000000504.title: "Revêtements et Vitres arcaniques"
-	quest.2000000000000504.quest_subtitle: "Parois obsidienne-or infusées de Livingrock et Source"
+	quest.2000000000000504.quest_subtitle: "Parois acier-polymère infusées de Livingrock et Source"
 	quest.2000000000000504.quest_desc: [
-		"Fabrique des &5Revêtements arcaniques&r (Acier + Livingrock + Polymères + Source Gems) et des &dVitres arcaniques&r."
+		"Fabrique des &5Revêtements arcaniques&r (Acier + Livingrock + Polymères + Source Gems) et des &dVitres arcaniques&r (Vitres de salle blanche + Éclats d'améthyste)."
 		""
 		"Astuce : appuie sur &eR&r sur le Contrôleur dans EMI pour voir la preview 3D couche par couche !"
 	]
 
 	quest.2000000000000505.title: "Le Noyau de focalisation arcanique"
-	quest.2000000000000505.quest_subtitle: "Le cœur résonant suspendu au centre (Y=3)"
+	quest.2000000000000505.quest_subtitle: "Le cœur résonant de la Chambre de convergence 11x9x11"
 	quest.2000000000000505.quest_desc: [
 		"Fabrique le &dNoyau de focalisation arcanique&r (Terrasteel + Microprocesseurs T4 + Cœurs neuraux + Bloc de Source)."
 		""
-		"Il flotte pile au centre de la cavité 3x3x3 de ta Chambre de convergence 11x9x11 !"
+		"Il ancre le centre de ta Chambre de convergence arcanique 11x9x11 !"
 	]
 
 	quest.2000000000000506.title: "Constructeur de multiblocks"
 	quest.2000000000000506.quest_subtitle: "Optionnel : assemblage automatique en un clic"
 	quest.2000000000000506.quest_desc: [
-		"Fabrique (ou réutilise) le &bConstructeur de multiblocks&r ! Clic droit sur ton &dContrôleur de chambre de convergence&r pour monter le 11x9x11 automatiquement depuis ton inventaire (compatible Mekanism aussi !)."
+		"Fabrique (ou réutilise) le &bConstructeur de multiblocks&r ! Clic droit sur ton &dContrôleur de chambre de convergence&r pour monter le 11x9x11 automatiquement depuis ton inventaire ou ton réseau AE2 lié (compatible Mekanism aussi !)."
 	]
 
 	quest.2000000000000507.title: "La Chambre de convergence 11x9x11"
 	quest.2000000000000507.quest_subtitle: "Assembler ton multiblock technomagique T5"
 	quest.2000000000000507.quest_desc: [
-		"Assemble la &dChambre de convergence arcanique 11x9x11&r :"
-		"- &bCouche 0 :&r sol 5x5 plein (Revêtements / Ports)."
-		"- &bCouches 1–3 :&r coque 5x5 avec Vitres arcaniques, Contrôleur couche 1 devant, et le &dNoyau de focalisation&r suspendu au centre de la couche 2."
-		"- &bCouche 4 :&r plafond 5x5."
+		"Assemble la &dChambre de convergence arcanique 11x9x11&r (sanctuaire ouvert à 4 obélisques runiques, Revêtements/Vitres arcaniques et &dNoyau de focalisation&r central — touche &eR&r sur le Contrôleur dans EMI pour la preview 3D ou utilise le &bConstructeur de multiblocks&r !)."
 		""
-		"Intègre &bPorts Items E/S&r, &bPort Fluide&r et &cPort Énergie&r sur la coque (ou utilise le Constructeur !)."
+		"Intègre &bPorts Items E/S&r, &bPort Fluide&r et &cPort Énergie&r sur la coque !"
 	]
 
 	quest.2000000000000508.title: "Étape 1 : Substrats arcaniques"
 	quest.2000000000000508.quest_subtitle: "Infuser des Wafers gravés de Manasteel et Source"
 	quest.2000000000000508.quest_desc: [
-		"Dans ta Chambre de convergence, fusionne &b2 Wafers gravés + 2 Manasteel + 2 Source Gems + 250 mB de Résine&r (512 FE/t) pour créer &d2 Substrats arcaniques&r !"
+		"Dans ta Chambre de convergence, fusionne &b2 Wafers gravés + 2 Manasteel + 2 Source Gems + 250 mB de Résine&r (1 024 FE/t) pour créer &d2 Substrats arcaniques&r !"
 	]
 
 	quest.2000000000000509.title: "Étape 2 : Processeurs arcaniques T5"
 	quest.2000000000000509.quest_subtitle: "Puces logiques technomagiques liées au Terrasteel"
 	quest.2000000000000509.quest_desc: [
-		"Fusionne &d2 Microprocesseurs T4 + 2 Substrats arcaniques + 1 Lingot de Terrasteel + 500 mB de Résine&r (640 FE/t) pour forger &52 Processeurs arcaniques T5&r !"
+		"Fusionne &d2 Microprocesseurs T4 + 2 Substrats arcaniques + 1 Lingot de Terrasteel + 500 mB de Résine&r (2 048 FE/t) pour forger &52 Processeurs arcaniques T5&r !"
 		""
-		"Ils débloquent la &dReaction Chamber d'AdvancedAE&r et un raccourci pour les &aUltimate Control Circuits Mekanism&r !"
+		"Ils débloquent l'&bAssembler Matrix d'ExtendedAE&r, la &bCentrale cryogénique&r, les &cCristaux Nitro Powah&r et les &aUltimate Control Circuits Mekanism&r !"
 	]
 
 	quest.200000000000050A.title: "Métallurgie elfique : Elementium"
@@ -1323,7 +1316,7 @@
 	quest.200000000000050B.title: "Étape 3 : Matrices d'infusion entropique"
 	quest.200000000000050B.quest_subtitle: "Elementium + Magebloom + Processeurs T5"
 	quest.200000000000050B.quest_desc: [
-		"Combine &52 Processeurs arcaniques T5 + 2 Elementium + 2 Fibres de Magebloom + 500 mB de Solvant&r (800 FE/t) en Chambre de convergence pour obtenir des &bMatrices d'infusion entropique&r !"
+		"Combine &52 Processeurs arcaniques T5 + 2 Elementium + 2 Fibres de Magebloom + 500 mB de Solvant&r (3 072 FE/t) en Chambre de convergence pour obtenir des &bMatrices d'infusion entropique&r !"
 		""
 		"Elles alimentent les &dQuantum Cores d'AdvancedAE&r et les &aQIO Drive Arrays de Mekanism&r."
 	]
@@ -1337,21 +1330,21 @@
 	quest.200000000000050D.title: "Étape 4 : Cœurs de convergence T5"
 	quest.200000000000050D.quest_subtitle: "L'apogée de la synthèse technomagique"
 	quest.200000000000050D.quest_desc: [
-		"Canalise &52 Processeurs T5 + 2 Matrices d'infusion + 2 Esprits de Gaia + 1 000 mB de Résine&r (1 024 FE/t) dans ta Chambre de convergence pour forger un &dCœur de convergence T5&r !"
+		"Canalise &52 Processeurs T5 + 2 Matrices d'infusion + 2 Esprits de Gaia + 1 000 mB de Résine&r (4 096 FE/t) dans ta Chambre de convergence pour forger un &dCœur de convergence T5&r !"
 		""
 		"Ce cœur couronne le Palier 5 et ouvre le &dQuantum Computer d'AdvancedAE&r ainsi que le Palier 6 Nucléaire / Antimatière."
 	]
 
 	quest.200000000000050E.title: "Reaction Chamber d'AdvancedAE"
-	quest.200000000000050E.quest_subtitle: "Processeurs T5 + PRC Mekanism + Machine Frame ExtendedAE"
+	quest.200000000000050E.quest_subtitle: "Débloquée dès le T3 — prête pour les Quantum Alloys T5 !"
 	quest.200000000000050E.quest_desc: [
-		"Fabrique la &dReaction Chamber&r d'AdvancedAE (requiert &5Processeurs arcaniques T5&r, une &bPressurized Reaction Chamber&r Mekanism, un &bMachine Frame ExtendedAE&r et un cristal &aSpirited&r) pour produire Shattered Singularities et Quantum Alloys !"
+		"Utilise la &dReaction Chamber&r d'AdvancedAE (fabricable dès le T3 avec Réacteur chimique, Cœurs neuraux, Condenser, Machine Frame ExtendedAE et Cristal Blazing) pour produire &dShattered Singularities&r et &bQuantum Alloys&r !"
 	]
 
 	quest.200000000000050F.title: "Quantum Alloys et Quantum Processors"
 	quest.200000000000050F.quest_subtitle: "Forger les composants de calcul quantique AE2"
 	quest.200000000000050F.quest_desc: [
-		"Fais tourner ta Reaction Chamber pour fabriquer &dShattered Singularities&r, &bQuantum Alloys&r et &dQuantum Processors&r — la base du Quantum Computer d'AdvancedAE !"
+		"Fais tourner ta Reaction Chamber pour fabriquer &dShattered Singularities&r et &bQuantum Alloys&r, puis presse tes &dQuantum Processors&r — la base du Quantum Computer d'AdvancedAE !"
 	]
 
 	quest.2000000000000510.title: "Le Multiblock Quantum Computer"
@@ -1387,7 +1380,7 @@
 	quest.2000000000000515.title: "Raccourci Convergence : Circuits Ultimate"
 	quest.2000000000000515.quest_subtitle: "Boost technomagique T5 pour Mekanism"
 	quest.2000000000000515.quest_desc: [
-		"Profite de la recette T5 de la Chambre de convergence : &a2 Elite Control Circuits + 1 Processeur T5 + 2 Atomic Alloys + 250 mB Solvant -> 2 Ultimate Control Circuits&r !"
+		"Profite de la recette T5 de la Chambre de convergence : &a2 Elite Control Circuits + 4 Atomic Alloys + 2 Lingots de Terrasteel + 500 mB Solvant&r (2 048 FE/t) -> &a2 Ultimate Control Circuits&r !"
 	]
 
 	quest.2000000000000516.title: "Hyper-stockage Mekanism QIO"
@@ -1396,10 +1389,10 @@
 		"Fabrique le &aQIO Drive Array&r (nécessite une &bMatrice d'infusion entropique&r !) et un &aQIO Dashboard&r pour compléter ton réseau AE2."
 	]
 
-	quest.2000000000000517.title: "Raccourci Convergence : Cristaux Nitro"
-	quest.2000000000000517.quest_subtitle: "Optionnel : produire du Powah Nitro en masse"
+	quest.2000000000000517.title: "Énergisation : Cristaux Nitro Powah"
+	quest.2000000000000517.quest_subtitle: "Optionnel : forger 16 Cristaux Nitro dans l'Energizing Orb (25 MFE)"
 	quest.2000000000000517.quest_desc: [
-		"Passe &c1 Cristal Spirited + 1 Substrat arcanique + 2 Blaze Rods + 250 mB Résine&r en Chambre de convergence pour obtenir &c4 Cristaux Nitro&r d'un coup !"
+		"Énergise &c1 Étoile du Nether + 1 Cristal Spirited + 1 Bloc de Cristal Blazing + 1 Processeur arcanique T5 + 1 Atomic Alloy + 1 Lingot d'Elementium&r dans ton &bEnergizing Orb Powah&r (&e25 MFE&r) pour forger &c16 Cristaux Nitro&r d'un coup !"
 	]
 
 	quest.2000000000000518.title: "Réseau électrique sans fil Nitro"
@@ -1423,9 +1416,9 @@
 	]
 
 	quest.200000000000051B.title: "Usine ARCANA 100 % autonome"
-	quest.200000000000051B.quest_subtitle: "Optionnel : autocraft AE2 complet du Palier 5"
+	quest.200000000000051B.quest_subtitle: "Optionnel : autocraft AE2 T5 \\& Photomasque arcanique"
 	quest.200000000000051B.quest_desc: [
-		"Vérifie que ta boucle Salle blanche + Botania + Ars Nouveau + Chambre de convergence sait autocrafter &532 Processeurs T5&r et &b8 Matrices d'infusion&r à la demande !"
+		"Vérifie que ta boucle Salle blanche + Botania + Ars Nouveau + Chambre de convergence sait autocrafter &532 Processeurs T5&r et &b8 Matrices d'infusion&r — et fabrique le &dPhotomasque arcanique T5&r pour booster tes Substrats arcaniques en Photolithographie !"
 	]
 
 	quest.200000000000051C.title: "Gate T5 : Architecte d'ARCANA"
@@ -1457,7 +1450,7 @@
 		""
 		"1. Monte un &aRéacteur à fission Mekanism + Turbine industrielle&r (prévisualisables en 3D dans EMI et auto-constructibles au Constructeur !)."
 		"2. Retraite les déchets nucléaires en &dPolonium, Plutonium et Antimatière SPS&r."
-		"3. Assemble le 5ᵉ multiblock Entropic Research : le &bSynthétiseur à plasma haute énergie 11x13x11&r -> allume la &cFusion&r -> forge les &bConduits de singularité T6&r pour débloquer &dOmniSequence: Transfinite en T7&r !"
+		"3. Assemble le multiblock haute énergie T6 d'Entropic Research : le &bSynthétiseur à plasma haute énergie 11x13x11&r -> allume la &cFusion&r -> forge les &bConduits de singularité T6&r pour débloquer &dOmniSequence: Transfinite en T7&r !"
 	]
 	task.3000000000060101.title: "Entrer en Palier 6 — Criticality !"
 
@@ -1470,7 +1463,7 @@
 	quest.2000000000000603.title: "Ligne chimique de Fissile Fuel"
 	quest.2000000000000603.quest_subtitle: "Uranium + Fluorite + Soufre -> Combustible fissile"
 	quest.2000000000000603.quest_desc: [
-		"Monte la chaîne de &aFissile Fuel&r Mekanism (tous les minerais sortent de ton Tamis à gravier ou de tes abeilles !) :"
+		"Monte la chaîne de &aFissile Fuel&r Mekanism (synthétise l'Uranium et la Fluorite au Réacteur chimique T3 ou via Productive Bees ; le Soufre en Chemical Injection Chamber) :"
 		"- Uranium -> Yellow Cake -> Oxyde d'uranium"
 		"- Soufre + Eau + Fluorite -> Acide fluorhydrique"
 		"- Hexafluorure d'uranium -> &eCentrifugeuse isotopique&r -> &aFissile Fuel&r !"
@@ -1512,35 +1505,35 @@
 	quest.2000000000000608.quest_desc: [
 		"Fabrique les &bRevêtements blindés&r (Plomb + HDPE + Atomic Alloy + Acier industriel), les &bVitres borosilicate blindées&r et le &bNoyau de confinement plasma&r !"
 		""
-		"Bon à savoir : nos &cPorts d'énergie&r universels acceptent désormais jusqu'à &e32 768 FE/t (buffer 1 000 000 FE)&r chacun !"
+		"Bon à savoir : nos &cPorts d'énergie&r universels acceptent jusqu'à &e8 000 000 FE/t (buffer 100 MFE)&r chacun !"
 	]
 
 	quest.2000000000000609.title: "Le Synthétiseur à plasma haute énergie 11x13x11"
-	quest.2000000000000609.quest_subtitle: "5ᵉ multiblock Entropic Research (Palier 6)"
+	quest.2000000000000609.quest_subtitle: "Multiblock haute énergie T6 d'Entropic Research"
 	quest.2000000000000609.quest_desc: [
 		"Assemble le &bSynthétiseur à plasma 11x13x11&r (touche &eR&r sur le Contrôleur dans EMI pour la 3D, ou clic droit au &bConstructeur de multiblocks&r !) :"
-		"- &bStructure 11x13x11 :&r Revêtements blindés, Vitres borosilicate et Ports."
-		"- &bCentre (Y=3) :&r &bNoyau de confinement plasma&r flottant dans la cavité 3x3x3 !"
+		"- &bStructure 11x13x11 :&r Revêtements blindés, Vitres borosilicate, bobines solénoïdes en cuivre et Ports."
+		"- &bCœur :&r &bNoyau de confinement plasma&r au centre de la chambre électromagnétique verticale !"
 	]
 
 	quest.200000000000060A.title: "Étape 1 : Pastilles d'actinide enrichi"
 	quest.200000000000060A.quest_subtitle: "Fusionner Polonium, Plutonium et Processeurs T5"
 	quest.200000000000060A.quest_desc: [
-		"Dans ton Synthétiseur à plasma (2 048 FE/t), fusionne &a2 Plutonium + 2 Polonium + 1 Processeur T5 + 500 mB Solvant&r pour obtenir &a2 Pastilles d'actinide enrichi&r !"
+		"Dans ton Synthétiseur à plasma (16 384 FE/t), fusionne &a2 Plutonium + 2 Polonium + 1 Processeur T5 + 500 mB Solvant&r pour obtenir &a2 Pastilles d'actinide enrichi&r !"
 	]
 
 	quest.200000000000060B.title: "Étape 2 : Cellules de plasma stabilisé"
-	quest.200000000000060B.quest_subtitle: "Capsules plasma à confinement magnétique (4 096 FE/t)"
+	quest.200000000000060B.quest_subtitle: "Capsules plasma à confinement magnétique (24 576 FE/t)"
 	quest.200000000000060B.quest_desc: [
-		"Comprime &a2 Actinides enrichis + 2 Substrats arcaniques + 2 Ultimate Control Circuits + 500 mB d'Huile lubrifiante&r (4 096 FE/t) pour forger &b2 Cellules de plasma stabilisé&r !"
+		"Comprime &a2 Actinides enrichis + 2 Substrats arcaniques + 2 Ultimate Control Circuits + 500 mB d'Huile lubrifiante&r (24 576 FE/t) pour forger &b2 Cellules de plasma stabilisé&r !"
 		""
 		"Elles débloquent le &cRéacteur à fusion Mekanism&r et la &dCatalyse d'antimatière&r !"
 	]
 
 	quest.200000000000060C.title: "Réacteur à fusion Mekanism (5x5x5)"
-	quest.200000000000060C.quest_subtitle: "Centrale à fusion débloquée par les Cellules plasma T6"
+	quest.200000000000060C.quest_subtitle: "Centrale à fusion débloquée par Antimatière et Plasma T6"
 	quest.200000000000060C.quest_desc: [
-		"Fabrique le &cContrôleur de réacteur à fusion&r (utilise &bCellules de plasma&r + &dCœur T5&r !) et assemble le cube chanfreiné &c5x5x5&r (preview 3D EMI + Constructeur !)."
+		"Fabrique le &cContrôleur de réacteur à fusion&r (utilise &dCatalyseur d'antimatière&r + &bCellule de plasma&r + &dCœur T5&r !) et assemble le cube chanfreiné &c5x5x5&r (preview 3D EMI + Constructeur !)."
 	]
 
 	quest.200000000000060D.title: "Allumage de la Fusion : D-T Fuel et Lasers"
@@ -1548,7 +1541,7 @@
 	quest.200000000000060D.quest_desc: [
 		"Remplis un &eHohlraum&r de D-T Fuel, charge un &cLaser Amplifier&r à 400+ MFE pointé sur la &cLaser Focus Matrix&r et déclenche l'allumage !"
 		""
-		"Une injection continue de D-T fournit des &cmillions de FE/t&r pour alimenter ton SPS sans effort !"
+		"Une injection continue de D-T fournit des &cmillions de FE/t&r — de quoi suralimenter ton SPS à grande échelle et tes multiblocks T7–T10 sans effort !"
 	]
 
 	quest.200000000000060E.title: "Réseau sans fil Flux Networks"
@@ -1574,21 +1567,21 @@
 	]
 
 	quest.2000000000000611.title: "Étape 3 : Catalyseurs d'antimatière"
-	quest.2000000000000611.quest_subtitle: "Confinement magnétique d'antimatière (6 144 FE/t)"
+	quest.2000000000000611.quest_subtitle: "Confinement magnétique d'antimatière (40 960 FE/t)"
 	quest.2000000000000611.quest_desc: [
-		"Synthétise &d2 Catalyseurs d'antimatière&r en Synthétiseur à plasma : &d1 Antimatière + 2 Cellules plasma + 1 Matrice d'infusion + 500 mB Résine&r (6 144 FE/t) !"
+		"Synthétise &d2 Catalyseurs d'antimatière&r en Synthétiseur à plasma : &d1 Antimatière + 2 Cellules plasma + 1 Matrice d'infusion + 500 mB Résine&r (40 960 FE/t) !"
 	]
 
 	quest.2000000000000612.title: "Amplification d'Antimatière haute énergie"
 	quest.2000000000000612.quest_subtitle: "Optionnel : 1 Antimatière -> 2 Antimatière en Synthétiseur"
 	quest.2000000000000612.quest_desc: [
-		"Profite de la synergie T6 : &d1 Antimatière + 2 Cellules plasma + 4 Polonium + 500 mB Résine&r (8 192 FE/t) produit &d2 Pastilles d'antimatière&r — idéal pour alimenter le T7–T10 !"
+		"Profite de la synergie T6 : &d1 Antimatière + 2 Cellules plasma + 4 Polonium + 500 mB Résine&r (65 536 FE/t) produit &d2 Pastilles d'antimatière&r — idéal pour alimenter le T7–T10 !"
 	]
 
 	quest.2000000000000613.title: "Étape 4 : Conduits de singularité T6"
 	quest.2000000000000613.quest_subtitle: "La clé d'entrée vers OmniSequence en Palier 7"
 	quest.2000000000000613.quest_desc: [
-		"Canalise &d2 Catalyseurs d'antimatière + 2 Cellules plasma + 1 Cœur T5 + 1 000 mB Solvant&r (8 192 FE/t) dans ton Synthétiseur pour forger des &bConduits de singularité T6&r !"
+		"Canalise &d2 Catalyseurs d'antimatière + 2 Cellules plasma + 1 Cœur T5 + 1 000 mB Solvant&r (65 536 FE/t) dans ton Synthétiseur pour forger des &bConduits de singularité T6&r !"
 		""
 		"Ils débloquent directement le &cMatter Fabrication Controller d'OmniSequence: Transfinite&r !"
 	]
@@ -1598,7 +1591,7 @@
 	quest.2000000000000614.quest_desc: [
 		"Comme l'Overworld Skyblock n'a pas de Stronghold, les &eCadres de portail de l'End&r sont craftables dans Beyond Entropy !"
 		""
-		"Pose 12 cadres en anneau 3x3 tournés vers l'intérieur + 12 Yeux de l'End pour explorer le vrai End, Cataclysm et les ruines OmniSequence !"
+		"Pose 12 cadres en anneau 3x3 tournés vers l'intérieur + 12 Yeux de l'End pour explorer le vrai End, le Draconium et les ruines OmniSequence !"
 	]
 
 	quest.2000000000000615.title: "Buffers énergétiques géants"
@@ -1638,7 +1631,7 @@
 	quest.200000000000061A.title: "Matières nucléaires et HDPE"
 	quest.200000000000061A.quest_subtitle: "Uranium, Plomb, Fluorite et Feuilles HDPE (PRC)"
 	quest.200000000000061A.quest_desc: [
-		"Prépare tes stocks d'&aUranium&r, &7Plomb&r et &bFluorite&r (Tamis auto sur Gravier ou Productive Bees) et produis des &fFeuilles de HDPE&r via ta &bPRC Mekanism&r (Bio-Fuel -> Éthylène + Oxygène liquide -> HDPE Pellet -> HDPE Sheet), indispensables au blindage anti-radiation !"
+		"Prépare tes stocks de &7Plomb&r (Tamis sur Gravier), d'&aUranium&r et de &bFluorite&r (Réacteur chimique T3 ou Productive Bees) et produis des &fFeuilles de HDPE&r via ta &bPRC Mekanism&r (Bio-Fuel -> Éthylène + Oxygène liquide -> HDPE Pellet -> HDPE Sheet), indispensables au blindage anti-radiation !"
 	]
 
 	quest.200000000000061B.title: "Retraitement isotopique continu"
@@ -1676,21 +1669,21 @@
 	]
 
 	quest.2000000000000703.title: "Étape 1 : Treillis nanocarbone"
-	quest.2000000000000703.quest_subtitle: "HDPE + Obsidienne raffinée + Substrat arcanique"
+	quest.2000000000000703.quest_subtitle: "HDPE + Obsidienne raffinée + Substrat arcanique (65 536 FE/t)"
 	quest.2000000000000703.quest_desc: [
-		"Synthétise &a2 Treillis nanocarbone&r en Synthétiseur à plasma : &f4 HDPE + 4 Obsidienne raffinée + 2 Substrats arcaniques + 500 mB Solvant&r !"
+		"Synthétise &a2 Treillis nanocarbone&r en Synthétiseur à plasma (65 536 FE/t) : &f4 HDPE + 4 Obsidienne raffinée + 2 Substrats arcaniques + 500 mB Solvant&r !"
 	]
 
 	quest.2000000000000704.title: "Étape 2 : Wafers photoniques T7"
-	quest.2000000000000704.quest_subtitle: "Gravure photonique catalysée à l'antimatière"
+	quest.2000000000000704.quest_subtitle: "Gravure photonique catalysée à l'antimatière (98 304 FE/t)"
 	quest.2000000000000704.quest_desc: [
-		"Fusionne &b2 Wafers gravés + 2 Treillis nanocarbone + 1 Catalyseur d'antimatière + 500 mB Résine&r (6 144 FE/t) pour forger &b2 Wafers photoniques T7&r !"
+		"Fusionne &b2 Wafers gravés + 2 Treillis nanocarbone + 1 Catalyseur d'antimatière + 500 mB Résine&r (98 304 FE/t) en Synthétiseur à plasma pour forger &b2 Wafers photoniques T7&r !"
 	]
 
 	quest.2000000000000705.title: "Étape 3 : Nanoprocesseurs T7"
-	quest.2000000000000705.quest_subtitle: "Puces pivots pour l'Espace et l'échelle Transfinie"
+	quest.2000000000000705.quest_subtitle: "Puces pivots pour l'Espace et l'échelle Transfinie (131 072 FE/t)"
 	quest.2000000000000705.quest_desc: [
-		"Combine &b2 Wafers photoniques + 2 Processeurs T5 + 1 Conduit T6 + 500 mB Résine&r (8 192 FE/t) pour obtenir &a2 Nanoprocesseurs T7&r !"
+		"Combine &b2 Wafers photoniques + 2 Processeurs T5 + 1 Conduit T6 + 500 mB Résine&r (131 072 FE/t) en Synthétiseur à plasma pour obtenir &a2 Nanoprocesseurs T7&r !"
 		""
 		"Ils débloquent la &6NASA Workbench d'Ad Astra&r (Palier 8 Espace) !"
 	]
@@ -1722,13 +1715,13 @@
 	quest.200000000000070A.title: "Passerelle T8 : NASA Workbench"
 	quest.200000000000070A.quest_subtitle: "Ingénierie spatiale ancrée sur les Nanoprocesseurs T7"
 	quest.200000000000070A.quest_desc: [
-		"Fabrique la &6NASA Workbench&r d'Ad Astra (requiert des &aNanoprocesseurs T7&r !) — ta porte d'entrée vers la Lune, Mars, Vénus et Glacio !"
+		"Fabrique la &6NASA Workbench&r d'Ad Astra (requiert des &aNanoprocesseurs T7&r !) — ta porte d'entrée vers la Lune, Mars, Vénus, Mercure et Glacio !"
 	]
 
 	quest.200000000000070B.title: "Archivage numérique supermassif"
 	quest.200000000000070B.quest_subtitle: "Optionnel : stockage à l'échelle des milliards"
 	quest.200000000000070B.quest_desc: [
-		"Passe au &dQIO Drive Supermassive&r (ou stockage 256M AdvancedAE) pour encaisser les volumes T7–T12."
+		"Passe au &dQIO Drive Supermassive&r (ou aux &bCellules 256M / Bulk de MEGA Cells&r) pour encaisser les volumes T7–T12."
 	]
 
 	quest.200000000000070C.title: "Hall de Synthétiseurs en parallèle"
@@ -1818,29 +1811,29 @@
 	]
 
 	quest.2000000000000809.title: "Étape 1 : Alliages orbitaux T8"
-	quest.2000000000000809.quest_subtitle: "Desh + Ostrum + Calorite -> 4 Alliages orbitaux"
+	quest.2000000000000809.quest_subtitle: "Desh + Ostrum + Calorite -> 4 Alliages orbitaux (131 072 FE/t)"
 	quest.2000000000000809.quest_desc: [
-		"Allie &62 Desh + 2 Ostrum + 2 Calorite + 500 mB Lubrifiant&r en Synthétiseur à plasma pour obtenir &64 Alliages orbitaux T8&r !"
+		"Allie &62 Desh + 2 Ostrum + 2 Calorite + 500 mB Lubrifiant&r en Synthétiseur à plasma (131 072 FE/t) pour obtenir &64 Alliages orbitaux T8&r !"
 	]
 
 	quest.200000000000080A.title: "Étape 2 : Puces quantiques cryogéniques"
-	quest.200000000000080A.quest_subtitle: "Nanoprocesseurs + Ice Shards + Quantum Processors"
+	quest.200000000000080A.quest_subtitle: "Nanoprocesseurs + Ice Shards + Quantum Processors (163 840 FE/t)"
 	quest.200000000000080A.quest_desc: [
-		"Synthétise &b2 Puces quantiques cryogéniques&r : &a2 Nanoprocesseurs T7 + 4 Ice Shards + 2 Quantum Processors + 500 mB Solvant&r (10 240 FE/t) !"
+		"Synthétise &b2 Puces quantiques cryogéniques&r en Synthétiseur à plasma : &a2 Nanoprocesseurs T7 + 4 Ice Shards + 2 Quantum Processors + 500 mB Solvant&r (163 840 FE/t) !"
 	]
 
 	quest.200000000000080B.title: "Étape 3 : Cœurs de navigation stellaire T8"
-	quest.200000000000080B.quest_subtitle: "Clé débloquant la Fusion Draconique"
+	quest.200000000000080B.quest_subtitle: "Clé débloquant la Fusion Draconique (196 608 FE/t)"
 	quest.200000000000080B.quest_desc: [
-		"Fusionne &64 Alliages orbitaux T8 + 2 Puces cryogéniques + 1 Conduit T6 + 1 000 mB Résine&r (12 288 FE/t) pour forger un &6Cœur de navigation stellaire T8&r !"
+		"Fusionne &64 Alliages orbitaux T8 + 2 Puces cryogéniques + 1 Conduit T6 + 1 000 mB Résine&r (196 608 FE/t) en Synthétiseur à plasma pour forger un &6Cœur de navigation stellaire T8&r !"
 		""
 		"Il débloque le &cFusion Crafting Core de Draconic Evolution&r !"
 	]
 
-	quest.200000000000080C.title: "Passerelle T9 : Fusion Crafting Core"
-	quest.200000000000080C.quest_subtitle: "Entrée dans Draconic Evolution via le Cœur T8"
+	quest.200000000000080C.title: "Passerelle T9 : Creuset à gravitons"
+	quest.200000000000080C.quest_subtitle: "Catalyseur de Forge exotique T8 \\& composant du Fusion Crafting Core"
 	quest.200000000000080C.quest_desc: [
-		"Fabrique le &cFusion Crafting Core&r de Draconic Evolution (utilise ton &6Cœur de navigation stellaire T8&r !) pour entrer en Palier 9 !"
+		"Fabrique le &6Creuset à gravitons&r avec Alliage orbital T8, Émetteurs stellaires, Isotopes exotiques et Aimants supraconducteurs — requis pour le &cFusion Crafting Core Draconic&r et la &6Forge de matière exotique&r en Palier 9 !"
 	]
 
 	quest.200000000000080D.title: "Recherche : Logistique interplanétaire"
@@ -1858,7 +1851,7 @@
 	quest.200000000000080F.title: "Gate T8 : Maître des Étoiles"
 	quest.200000000000080F.quest_subtitle: "Prêt pour le Palier 9 — Draconic Singularity"
 	quest.200000000000080F.quest_desc: [
-		"Félicitations — tu as conquis le &6Palier 8 (Orbital Horizons)&r ! Desh, Ostrum, Calorite et Cœurs stellaires en main, prépare-toi pour le &cPalier 9 — Draconic Singularity&r !"
+		"Félicitations — tu as conquis le &6Palier 8 (Orbital Horizons)&r ! Cœurs de navigation stellaire et Creuset à gravitons en main, entre en &cPalier 9 — Draconic Singularity&r pour forger tes Draconium Cores et le Fusion Crafting Core !"
 	]
 
 	quest.20000000000E0801.title: "Émetteur stellaire (T8)"
@@ -1871,63 +1864,63 @@
 	quest.20000000000E0802.title: "Brin génomique draconique (T8)"
 	quest.20000000000E0802.quest_subtitle: "Génétique endgame débloquant les Draconium Cores dans l'Energizing Orb"
 	quest.20000000000E0802.quest_desc: [
-		"Séquencez des &cBrins génomiques draconiques&r dans le Séquenceur ADN avec Cultures mycéliennes et &5Draconic Chunks&r de Productive Bees (ou Souffle de dragon)."
-		"En Mode Expert, chaque &5Draconium Core&r exige un Brin génomique draconique dans l'Energizing Orb de Powah !"
+		"Séquencez des &cBrins génomiques draconiques&r dans le Séquenceur ADN avec 2 Cultures mycéliennes et 1 &5Draconic Chunk&r de Productive Bees (invoquez l'abeille Draconic sur un Obsidian Nest avec du Souffle de dragon)."
+		"En Mode Expert, ils sont requis pour le &cMoteur Calorite&r (Fusée T4) et chaque &5Draconium Core&r dans l'Energizing Orb de Powah !"
 	]
 
 	quest.2000000000000901.title: "Bienvenue en Palier 9 — Draconic Singularity"
-	quest.2000000000000901.quest_subtitle: "Draconic Evolution, Boss Cataclysm et Gardien du Chaos"
+	quest.2000000000000901.quest_subtitle: "Draconic Evolution, Métallurgie exotique et Gardien du Chaos"
 	quest.2000000000000901.quest_desc: [
-		"Bienvenue dans le &cPalier 9 — Draconic Singularity&r ! Maîtrise le &5Draconium&r, l'&6Awakened Draconium&r, l'&cIgnitium de Cataclysm&r et le redoutable &4Gardien du Chaos&r pour forger les &cCœurs de singularité draconique T9&r — clé d'&dAvaritia en T10&r !"
+		"Bienvenue dans le &cPalier 9 — Draconic Singularity&r ! Maîtrise le &5Draconium&r, l'&6Awakened Draconium&r, les &6Alliages exotiques de la Forge&r et le redoutable &4Gardien du Chaos&r pour forger les &cCœurs de singularité draconique T9&r — clé d'&dAvaritia en T10&r !"
 	]
 	task.3000000000090101.title: "Éveiller le Dragon !"
 
-	quest.2000000000000902.title: "Draconium et Wyvern Cores"
-	quest.2000000000000902.quest_subtitle: "Récolter le Draconium de l'End et passer en Wyvern"
+	quest.2000000000000902.title: "Draconium, Fusion Core et Wyvern Cores"
+	quest.2000000000000902.quest_subtitle: "Récolter le Draconium de l'End, monter le Fusion Crafting et passer en Wyvern"
 	quest.2000000000000902.quest_desc: [
-		"Mine du &5Draconium&r dans l'End (ou automatise via Productive Bees !) et fabrique tes premiers &5Draconium Cores&r et &dWyvern Cores&r."
+		"Mine du &5Draconium&r dans l'End (ou automatise via Productive Bees !), fabrique tes &5Draconium Cores&r dans l'Energizing Orb, assemble ton &cFusion Crafting Core&r (avec ton Cœur stellaire T8 et ton Creuset à gravitons) et fusionne tes &dWyvern Cores&r !"
 	]
 
 	quest.2000000000000903.title: "Réseau de Fusion Crafting et Dragon Heart"
 	quest.2000000000000903.quest_subtitle: "Alimenter tes Injectors aux Flux Points"
 	quest.2000000000000903.quest_desc: [
-		"Entoure ton &cFusion Crafting Core&r de 8+ &dWyvern Crafting Injectors&r alimentés en FE, et récupère un &6Dragon Heart&r !"
+		"Entoure ton &cFusion Crafting Core&r de &dWyvern Crafting Injectors&r alimentés en FE (prévois &e10 injecteurs Wyvern&r pour les Awakened Cores, puis &e12 injecteurs Awakened&r pour les Chaotic Cores), et terrasse l'Ender Dragon pour récupérer ton premier &6Dragon Heart&r (simulable plus tard via le modèle HNN Chaos Guardian) !"
 	]
 
 	quest.2000000000000904.title: "Awakened Draconium et Palier Draconique"
 	quest.2000000000000904.quest_subtitle: "Améliorer tes Injectors et préparer ton armure"
 	quest.2000000000000904.quest_desc: [
-		"Éveille tes blocs de Draconium en Fusion Crafting pour forger &6Awakened Draconium&r, &6Awakened Cores&r et &6Awakened Injectors&r — prépare ton armure draconique avant le Chaos !"
+		"Éveille tes blocs de Draconium en Fusion Crafting (avec tes &cMatrices chaotiques&r et 10 injecteurs Wyvern) pour forger &6Awakened Draconium&r, &6Awakened Cores&r et &6Awakened Injectors&r (12 nécessaires pour les Chaotic Cores) — prépare ton armure draconique avant le Chaos !"
 	]
 
-	quest.2000000000000905.title: "Pilier Cataclysm : Ignis et Ignitium"
-	quest.2000000000000905.quest_subtitle: "Vaincre Ignis dans l'Arène brûlante du Nether"
+	quest.2000000000000905.title: "Métallurgie exotique : Alliages exotiques"
+	quest.2000000000000905.quest_subtitle: "Alliages au Plasma de quarks dans la Forge exotique 19x23x19"
 	quest.2000000000000905.quest_desc: [
-		"Vaincs &cIgnis&r dans le Nether (voir chapitre &eExpéditions et Cataclysm&r !) pour obtenir des &cLingots d'Ignitium&r — indispensables aux Bobines de résonance draconique T9 !"
+		"Allume le &6Plasma de quarks&r dans ta &6Forge de matière exotique 19x23x19&r et trempe Alliage orbital T8 + Alliage supraconducteur pour forger des &6Lingots d'alliage exotique&r — indispensables à l'Awakened Draconium, aux Bobines de résonance et aux Revêtements draconiques !"
 	]
 
 	quest.2000000000000906.title: "Étape 1 : Bobines de résonance draconique"
-	quest.2000000000000906.quest_subtitle: "Awakened Draconium + Ignitium + Cœur stellaire T8"
+	quest.2000000000000906.quest_subtitle: "Awakened Draconium + Alliage exotique + Cœur stellaire T8"
 	quest.2000000000000906.quest_desc: [
-		"Synthétise &62 Bobines de résonance draconique&r (12 288 FE/t) : &64 Awakened Draconium + 1 Cœur stellaire T8 + 2 Ignitium + 1 000 mB Résine&r !"
+		"Synthétise &62 Bobines de résonance draconique&r (262 144 FE/t) : &64 Awakened Draconium + 1 Cœur stellaire T8 + 2 Alliages exotiques + 1 000 mB Résine&r !"
 	]
 
 	quest.2000000000000907.title: "Vaincre le Gardien du Chaos"
 	quest.2000000000000907.quest_subtitle: "Récolter des Éclats du Chaos dans l'End (îles tous les 10 000 blocs)"
 	quest.2000000000000907.quest_desc: [
-		"Équipe ton &6Plastron Draconique&r (modules Bouclier et Vol), voyage jusqu'à une Île du Chaos dans l'End, terrasse le &4Gardien du Chaos&r et mine les &4Chaos Shards&r pour forger des &4Chaotic Cores&r !"
+		"Équipe ton &6Plastron Draconique&r (modules Bouclier et Vol), voyage jusqu'à une Île du Chaos dans l'End, terrasse le &4Gardien du Chaos&r et mine tes premiers &4Chaos Shards&r — indispensables aux Stabilisateurs de flux chaotique et aux Chaotic Cores !"
 	]
 
-	quest.2000000000000908.title: "Étape 2 : Stabilisateurs de flux chaotique"
-	quest.2000000000000908.quest_subtitle: "Chaos Shards + Awakened Core + Puces cryogéniques"
+	quest.2000000000000908.title: "Étape 2 : Stabilisateurs chaotiques \\& Chaotic Cores"
+	quest.2000000000000908.quest_subtitle: "Stabilisateurs, Condensateurs quantiques, Star Marrow -> Chaotic Cores"
 	quest.2000000000000908.quest_desc: [
-		"Synthétise &42 Stabilisateurs de flux chaotique&r (16 384 FE/t) : &42 Chaos Shards + 1 Awakened Core + 2 Puces cryogéniques + 1 000 mB Solvant&r !"
+		"Dans ton &bSynthétiseur à plasma&r (327 680 FE/t), synthétise &42 Stabilisateurs de flux chaotique&r (&42 Chaos Shards + 1 Awakened Core + 2 Puces cryogéniques + 1 000 mB Solvant&r), assemble des &dCondensateurs quantiques&r (Alliage exotique + Stabilisateur chaotique + Puce cryogénique + Bobine supraconductrice) et récolte des &eStar Marrow Crystals&r, puis fusionne tes &4Chaotic Cores&r (12 injecteurs Awakened) !"
 	]
 
 	quest.2000000000000909.title: "Étape 3 : Cœurs de singularité draconique T9"
-	quest.2000000000000909.quest_subtitle: "Clé débloquant le Neutronium d'Avaritia"
+	quest.2000000000000909.quest_subtitle: "Clé débloquant le Neutronium d'Avaritia (393 216 FE/t)"
 	quest.2000000000000909.quest_desc: [
-		"Fusionne &41 Chaotic Core + 2 Bobines draconiques + 2 Stabilisateurs chaotiques + 1 000 mB Résine&r (16 384 FE/t) pour forger un &cCœur de singularité draconique T9&r !"
+		"Dans ton &bSynthétiseur à plasma&r (393 216 FE/t), synthétise &41 Chaotic Core + 2 Bobines draconiques + 2 Stabilisateurs chaotiques + 1 000 mB Résine&r pour forger un &cCœur de singularité draconique T9&r !"
 		""
 		"Il débloque directement les &dNeutron Collectors d'Avaritia&r en Palier 10 !"
 	]
@@ -1947,13 +1940,13 @@
 	quest.200000000000090C.title: "Le Réacteur Draconique"
 	quest.200000000000090C.quest_subtitle: "Optionnel : haut risque, génération FE astronomique"
 	quest.200000000000090C.quest_desc: [
-		"Tu oses monter le &4Réacteur Draconique&r ? Construis-le loin de ton île principale et surveille le champ de confinement !"
+		"Tu oses monter le &4Réacteur Draconique&r ? Construis-le loin de ton île principale et surveille le champ de confinement ! (À noter : même si faire tourner le réacteur est facultatif, &e2 Draconic Reactor Cores&r seront requis en Palier 12 pour le Contrôleur d'Inverseur d'Entropie !)"
 	]
 
 	quest.200000000000090D.title: "Passerelle T10 : Escalier des Tables Avaritia"
-	quest.200000000000090D.quest_subtitle: "Sculk -> Nether -> End -> Table Extrême 9x9"
+	quest.200000000000090D.quest_subtitle: "Sculk -> Nether -> End Crafting Table 7x7"
 	quest.200000000000090D.quest_desc: [
-		"Synthétise des &3Sculk Catalysts&r en &5Chambre de convergence&r (Bloc d'os + Soul Sand + Substrat arcanique + Solvant) puis gravis l'escalier des 4 tables Avaritia : &3Sculk Table&r -> &cNether Table&r -> &eEnd Table&r + &bCrystal Matrix Ingots&r -> &dExtreme Crafting Table 9x9&r !"
+		"Synthétise des &3Sculk Catalysts&r en &5Chambre de convergence&r (Bloc d'os + Soul Sand + Substrat arcanique + Solvant) puis gravis l'escalier T9 des tables Avaritia : &3Sculk Table&r -> &cNether Table&r -> &eEnd Crafting Table&r — clé des Crystal Matrix Ingots et de la Table Extrême 9x9 en Palier 10 !"
 	]
 
 	quest.200000000000090E.title: "Recherche : Maîtrise de l'énergie chaotique"
@@ -1965,14 +1958,14 @@
 	quest.200000000000090F.title: "Gate T9 : Souverain du Chaos"
 	quest.200000000000090F.quest_subtitle: "Prêt pour le Palier 10 — Transfinite Matter"
 	quest.200000000000090F.quest_desc: [
-		"Félicitations — tu as conquis le &cPalier 9 (Draconic Singularity)&r ! Le Chaos est dompté et tes Neutron Collectors tournent : entre dans le &dPalier 10 — Transfinite Matter&r !"
+		"Félicitations — tu as conquis le &cPalier 9 (Draconic Singularity)&r ! Le Chaos est dompté et ton End Crafting Table prête : entre dans le &dPalier 10 — Transfinite Matter&r pour forger la Table Extrême 9x9 et les Neutron Collectors !"
 	]
 
 	quest.20000000000E0901.title: "Traitement parallèle Mk.IV (x16)"
 	quest.20000000000E0901.quest_subtitle: "Débit ultime x64 pour les Singularités T10-T12 et l'Inverseur d'Entropie"
 	quest.20000000000E0901.quest_desc: [
-		"Fabriquez le &6Module parallèle Mk.IV (x16)&r avec Cœurs de singularité draconique, Émetteurs stellaires et Stabilisateurs chaotiques."
-		"Avec 4 Modules de vitesse (x4.0) et 4 Modules d'efficacité (-75% FE), vos multiblocks atteignent &ex64 de débit effectif&r — fini les attentes en T10-T12 !"
+		"Fabriquez le &6Module parallèle Mk.IV (x16)&r avec Modules parallèles Mk.III, Cœurs de singularité draconique, Émetteurs stellaires et Stabilisateurs chaotiques."
+		"Avec 4 Modules de vitesse (x4.0) et 4 Modules d'efficacité (-50% FE), vos multiblocks atteignent &ex64 de débit effectif&r — fini les attentes en T10-T12 !"
 	]
 
 	quest.2000000000000A01.title: "Bienvenue en Palier 10 — Transfinite Matter"
@@ -1984,10 +1977,10 @@
 	]
 	task.30000000000A0101.title: "Entrer en Palier 10 — Transfinite Matter !"
 
-	quest.2000000000000A02.title: "Neutron Collector, Neutronium et Crystal Matrix"
-	quest.2000000000000A02.quest_subtitle: "Synthèse active anti-AFK du Neutronium dès le 1er lingot"
+	quest.2000000000000A02.title: "Table Extrême, Neutron Collector \\& Crystal Matrix"
+	quest.2000000000000A02.quest_subtitle: "Craft Extrême 9x9 \\& synthèse active anti-AFK du Neutronium"
 	quest.2000000000000A02.quest_desc: [
-		"Assemble ton premier &dNeutron Collector&r dans ta Table Extrême 9x9 pour obtenir ton 1er &7Lingot de Neutronium&r, puis multiplie-le activement en 10 s au &bSynthétiseur à plasma&r (ou passe aux Collectors Dense/Denser/Densest) !"
+		"Forge des &bCrystal Matrix Ingots&r dans ta Table Nether/End pour assembler l'&dExtreme Crafting Table 9x9&r, puis fabrique ton premier &dNeutron Collector&r pour obtenir ton 1er &7Lingot de Neutronium&r et multiplie-le activement en 10 s au &bSynthétiseur à plasma&r !"
 	]
 
 	quest.2000000000000A03.title: "Compresseurs de neutrons et Singularité éternelle"
@@ -2009,27 +2002,27 @@
 	]
 
 	quest.2000000000000A06.title: "Étape 1 : Wafers de neutronium"
-	quest.2000000000000A06.quest_subtitle: "Neutronium + Crystal Matrix + Wafers photoniques"
+	quest.2000000000000A06.quest_subtitle: "Neutronium + Crystal Matrix + Wafers photoniques (393 216 FE/t)"
 	quest.2000000000000A06.quest_desc: [
-		"Synthétise &72 Wafers de neutronium&r (16 384 FE/t) : &72 Neutronium + 2 Crystal Matrix + 4 Wafers photoniques T7 + 1 000 mB Lubrifiant&r !"
+		"Dans ton &bSynthétiseur à plasma&r (393 216 FE/t), synthétise &72 Wafers de neutronium&r : &72 Neutronium + 2 Crystal Matrix + 4 Wafers photoniques T7 + 1 000 mB Lubrifiant&r !"
 	]
 
 	quest.2000000000000A07.title: "Étape 2 : Cubes logiques transfinis"
-	quest.2000000000000A07.quest_subtitle: "Wafers de neutronium + Cœur draconique T9 + Star Marrow"
+	quest.2000000000000A07.quest_subtitle: "Wafers de neutronium + Cœur draconique T9 + Star Marrow (458 752 FE/t)"
 	quest.2000000000000A07.quest_desc: [
-		"Fusionne &72 Wafers de neutronium + 1 Cœur draconique T9 + 4 Star Marrow Crystals + 1 000 mB Résine&r (20 480 FE/t) pour obtenir &b2 Cubes logiques transfinis&r !"
+		"Dans ton &bSynthétiseur à plasma&r (458 752 FE/t), synthétise &72 Wafers de neutronium + 1 Cœur draconique T9 + 4 Star Marrow Crystals + 1 000 mB Résine&r pour obtenir &b2 Cubes logiques transfinis&r !"
 	]
 
 	quest.2000000000000A08.title: "Étape 3 : Matrices de convergence éternelle T10"
-	quest.2000000000000A08.quest_subtitle: "Pivot vers l'Horizon des événements et l'Infini"
+	quest.2000000000000A08.quest_subtitle: "Pivot vers l'Horizon des événements et l'Infini (524 288 FE/t)"
 	quest.2000000000000A08.quest_desc: [
-		"Synthétise &d1 Matrice de convergence éternelle T10&r (24 576 FE/t) : &b2 Cubes logiques transfinis + 1 Singularité éternelle + 4 Matrices T5 + 2 000 mB Solvant&r !"
+		"Dans ton &bSynthétiseur à plasma&r (524 288 FE/t), synthétise &d1 Matrice de convergence éternelle T10&r : &b2 Cubes logiques transfinis + 1 Singularité éternelle + 4 Matrices T5 + 2 000 mB Solvant&r !"
 	]
 
 	quest.2000000000000A09.title: "Gastronomie Avaritia et Endest Pearls"
 	quest.2000000000000A09.quest_subtitle: "Préparer les ingrédients de l'Infinity Catalyst"
 	quest.2000000000000A09.quest_desc: [
-		"Automatise &6Cosmic Meatballs&r, &aUltimate Stew&r et &5Endest Pearls&r pour forger ton premier Infinity Catalyst en Palier 11 !"
+		"Automatise &6Cosmic Meatballs&r et &5Endest Pearls&r pour forger ton premier Infinity Catalyst en Palier 11 !"
 	]
 
 	quest.2000000000000A0A.title: "Transfinite Compute Nexus"
@@ -2060,49 +2053,49 @@
 	quest.20000000000E0A02.title: "Singularité II : Chimie"
 	quest.20000000000E0A02.quest_subtitle: "Requis pour l'Archive omniverselle 9x9 (T12)"
 	quest.20000000000E0A02.quest_desc: [
-		"Condensez Feuilles de polymère, Feuilles HDPE Mekanism et Solvant chimique en Singularité chimique."
+		"Condensez Feuilles de polymère, Feuilles HDPE Mekanism, Cube logique transfini et Solvant chimique au Synthétiseur à plasma en Singularité chimique."
 		"Les 8 Singularités de branche s'assemblent dans l'&6Archive omniverselle&r sur la Table Extrême 9x9 !"
 	]
 
 	quest.20000000000E0A03.title: "Singularité III : Microélectronique"
 	quest.20000000000E0A03.quest_subtitle: "Requis pour l'Archive omniverselle 9x9 (T12)"
 	quest.20000000000E0A03.quest_desc: [
-		"Unissez Microprocesseurs T4, Engineering Processors AE2 et Wafers photoniques T7 dans un cœur de calcul."
+		"Unissez Wafers photoniques T7, Engineering Processors AE2, Cube logique transfini et Résine photopolymère au Synthétiseur à plasma."
 		"Les 8 Singularités de branche s'assemblent dans l'&6Archive omniverselle&r sur la Table Extrême 9x9 !"
 	]
 
 	quest.20000000000E0A04.title: "Singularité IV : Arcana"
 	quest.20000000000E0A04.quest_subtitle: "Requis pour l'Archive omniverselle 9x9 (T12)"
 	quest.20000000000E0A04.quest_desc: [
-		"Fusionnez Processeurs arcaniques T5, Lingots de Gaïa Botania et Blocs de Source Gem Ars Nouveau."
+		"Fusionnez Lingots de Gaïa Botania, Blocs de Source Gem Ars Nouveau, Cube logique transfini et Résine photopolymère au Synthétiseur à plasma."
 		"Les 8 Singularités de branche s'assemblent dans l'&6Archive omniverselle&r sur la Table Extrême 9x9 !"
 	]
 
 	quest.20000000000E0A05.title: "Singularité V : Génétique (ADN)"
 	quest.20000000000E0A05.quest_subtitle: "Requis pour l'Archive omniverselle 9x9 (T12)"
 	quest.20000000000E0A05.quest_desc: [
-		"Effondrez Brins génomiques draconiques, Cultures mycéliennes et Draconic Chunks de Productive Bees."
+		"Effondrez Brins génomiques draconiques, Draconic Chunks de Productive Bees, Cube logique transfini et Solvant chimique au Synthétiseur à plasma."
 		"Les 8 Singularités de branche s'assemblent dans l'&6Archive omniverselle&r sur la Table Extrême 9x9 !"
 	]
 
 	quest.20000000000E0A06.title: "Singularité VI : Simulation neurale"
 	quest.20000000000E0A06.quest_subtitle: "Requis pour l'Archive omniverselle 9x9 (T12)"
 	quest.20000000000E0A06.quest_desc: [
-		"Compressez Cœurs neuraux, Prédictions de l'End HNN et Nanoprocesseurs T7."
+		"Compressez Cœurs neuraux, Prédictions de l'End HNN, Cube logique transfini et Huile lubrifiante au Synthétiseur à plasma."
 		"Les 8 Singularités de branche s'assemblent dans l'&6Archive omniverselle&r sur la Table Extrême 9x9 !"
 	]
 
 	quest.20000000000E0A07.title: "Singularité VII : Physique nucléaire"
 	quest.20000000000E0A07.quest_subtitle: "Requis pour l'Archive omniverselle 9x9 (T12)"
 	quest.20000000000E0A07.quest_desc: [
-		"Fusionnez Pastilles d'antimatière Mekanism, Cellules de plasma stabilisé et Cristaux Nitro Powah."
+		"Fusionnez Pastilles d'antimatière Mekanism, Cellules de plasma stabilisé, Cube logique transfini et Solvant chimique au Synthétiseur à plasma."
 		"Les 8 Singularités de branche s'assemblent dans l'&6Archive omniverselle&r sur la Table Extrême 9x9 !"
 	]
 
 	quest.20000000000E0A08.title: "Singularité VIII : Horizons orbitaux"
 	quest.20000000000E0A08.quest_subtitle: "Requis pour l'Archive omniverselle 9x9 (T12)"
 	quest.20000000000E0A08.quest_desc: [
-		"Combinez Alliage orbital T8, Plaques de Calorite Ad Astra et Émetteurs stellaires."
+		"Combinez Alliage orbital T8, Plaques de Calorite Ad Astra, Cube logique transfini et Huile lubrifiante au Synthétiseur à plasma."
 		"Les 8 Singularités de branche s'assemblent dans l'&6Archive omniverselle&r sur la Table Extrême 9x9 !"
 	]
 
@@ -2110,7 +2103,7 @@
 	quest.20000000000E0A09.quest_subtitle: "Zéro attente AFK : doublez le Neutronium en 10 secondes !"
 	quest.20000000000E0A09.quest_desc: [
 		"Dès que votre premier Neutron Collector sort &f1 Lingot de neutronium&r, plus besoin d'AFK pendant des heures !"
-		"Injectez &f1 Lingot de neutronium&r + &d2 Pastilles d'antimatière&r + &64 Draconium éveillé&r dans votre &bSynthétiseur à plasma&r pour obtenir &e2 Lingots&r en 10 s (ou 32 lingots en 2.5 s avec Parallèle Mk.IV + 4x Vitesse) !"
+		"Injectez &f1 Lingot de neutronium&r + &d2 Pastilles d'antimatière&r + &64 Draconium éveillé&r + &d1 000 mB de Résine photopolymère&r dans votre &bSynthétiseur à plasma&r (393 216 FE/t) pour obtenir &e2 Lingots&r en 10 s (ou 32 lingots en 2.5 s avec Parallèle Mk.IV + 4x Vitesse) !"
 	]
 
 	quest.2000000000000B01.title: "Bienvenue en Palier 11 — Event Horizon"
@@ -2121,7 +2114,7 @@
 	task.30000000000B0101.title: "Franchir l'Horizon des événements !"
 
 	quest.2000000000000B02.title: "L'Infinity Catalyst"
-	quest.2000000000000B02.quest_subtitle: "Combiner toutes les singularités et mets cosmiques"
+	quest.2000000000000B02.quest_subtitle: "Grande Convergence des 15 mods du pack"
 	quest.2000000000000B02.quest_desc: [
 		"Utilise ton Extreme Crafting Table 9x9 pour forger tes premiers &dInfinity Catalysts&r — clé des Lingots d'Infini et Éclats d'horizon !"
 	]
@@ -2133,21 +2126,21 @@
 	]
 
 	quest.2000000000000B04.title: "Étape 1 : Éclats d'horizon des événements"
-	quest.2000000000000B04.quest_subtitle: "Infinity Catalyst + Matrice T10 + Miniature Supernova"
+	quest.2000000000000B04.quest_subtitle: "Infinity Catalyst + Matrice T10 + Miniature Supernova (524 288 FE/t)"
 	quest.2000000000000B04.quest_desc: [
-		"Synthétise &52 Éclats d'horizon des événements&r (24 576 FE/t) : &d1 Infinity Catalyst + 1 Matrice T10 + 1 Miniature Supernova + 2 000 mB Résine&r !"
+		"Dans ton &bSynthétiseur à plasma&r (524 288 FE/t), synthétise &52 Éclats d'horizon des événements&r : &d1 Infinity Catalyst + 1 Matrice T10 + 1 Miniature Supernova + 2 000 mB Résine&r !"
 	]
 
 	quest.2000000000000B05.title: "Forger les Lingots d'Infini"
-	quest.2000000000000B05.quest_subtitle: "Le métal ultime d'Avaritia"
+	quest.2000000000000B05.quest_subtitle: "Le métal ultime d'Avaritia (Table Extrême 9x9)"
 	quest.2000000000000B05.quest_desc: [
-		"Fabrique des &eLingots d'Infini&r (Neutronium + Crystal Matrix + Infinity Catalysts) — indispensables aux Cellules d'inversion entropique et au Cœur final !"
+		"Dans ta &dTable Extrême 9x9&r, fabrique des &eLingots d'Infini&r (Neutronium + Crystal Matrix + Infinity Catalysts + &5Éclats d'horizon des événements&r + &4Chaotic Cores&r + &bGravity Crystals&r) — indispensables aux Cellules d'inversion entropique et au Cœur final !"
 	]
 
 	quest.2000000000000B06.title: "Étape 2 : Cellules d'inversion entropique"
-	quest.2000000000000B06.quest_subtitle: "Lingots d'Infini + Éclats d'horizon + Chaotic Cores"
+	quest.2000000000000B06.quest_subtitle: "Lingots d'Infini + Éclats d'horizon + Chaotic Cores (655 360 FE/t)"
 	quest.2000000000000B06.quest_desc: [
-		"Fusionne &e2 Lingots d'Infini + 2 Éclats d'horizon + 2 Chaotic Cores + 2 000 mB Solvant&r (28 672 FE/t) pour obtenir &d2 Cellules d'inversion entropique&r !"
+		"Dans ton &bSynthétiseur à plasma&r (655 360 FE/t), synthétise &e2 Lingots d'Infini + 2 Éclats d'horizon + 2 Chaotic Cores + 2 000 mB Solvant&r pour obtenir &d2 Cellules d'inversion entropique&r !"
 	]
 
 	quest.2000000000000B07.title: "Armure de l'Infini"
@@ -2163,9 +2156,9 @@
 	]
 
 	quest.2000000000000B09.title: "Étape 3 : Stabilisateurs de Chronos T11"
-	quest.2000000000000B09.quest_subtitle: "Verrouiller l'espace-temps contre l'entropie"
+	quest.2000000000000B09.quest_subtitle: "Verrouiller l'espace-temps contre l'entropie (786 432 FE/t)"
 	quest.2000000000000B09.quest_desc: [
-		"Canalise &d2 Cellules d'inversion + 2 Matrices T10 + 2 Éclats d'horizon + 2 000 mB Résine&r (32 768 FE/t) pour forger des &eStabilisateurs de Chronos T11&r !"
+		"Dans ton &bSynthétiseur à plasma&r (786 432 FE/t), canalise &d2 Cellules d'inversion + 2 Matrices T10 + 2 Éclats d'horizon + 2 000 mB Résine&r pour forger &e1 Stabilisateur de Chronos T11&r par cycle !"
 		""
 		"Ils débloquent la mégastructure finale du Palier 12 : l'&eInverseur d'Entropie 65x49x65&r !"
 	]
@@ -2192,23 +2185,23 @@
 	task.30000000000C0101.title: "Inverser l'Entropie pour toujours !"
 
 	quest.2000000000000C02.title: "Architecture d'entropie inversée"
-	quest.2000000000000C02.quest_subtitle: "Revêtements, Pylônes Draconiques et Vitres pour le monument 65x49x65"
+	quest.2000000000000C02.quest_subtitle: "Revêtements, Citadelles Draconiques et Vitres pour le monument 65x49x65"
 	quest.2000000000000C02.quest_desc: [
-		"Fabrique les &eRevêtements d'entropie inversée&r, les &dVitres d'horizon entropique&r et &624 Revêtements draconiques&r pour les 4 pylônes internes haut/bas !"
+		"Fabrique les &eRevêtements d'entropie inversée&r, les &dVitres d'horizon entropique&r et les &6Revêtements draconiques&r (pour les 4 citadelles satellites et arches, avec &8Obsidienne&r et &eBlocs d'or&r) !"
 		""
-		"Vérifie le plan 3D modulaire 65x49x65 dans EMI (&eR&r sur le Contrôleur) et garde ton &bConstructeur de multiblocks&r en main !"
+		"Vérifie la liste exacte des matériaux du monument 65x49x65 dans EMI (&eR&r sur le Contrôleur) et garde ton &bConstructeur de multiblocks&r en main !"
 	]
 
 	quest.2000000000000C03.title: "Le Noyau stabilisateur de singularité"
-	quest.2000000000000C03.quest_subtitle: "Le piédestal émetteur central du monument 65x49x65"
+	quest.2000000000000C03.quest_subtitle: "Le piédestal émetteur central du monument 65x49x65 (Table 9x9)"
 	quest.2000000000000C03.quest_desc: [
-		"Forge le &eNoyau stabilisateur de singularité&r (Chronos T11 + Matrices T10 + Cœurs draconiques T9), placé sur le piédestal central au sanctuaire central du 65x49x65 pour projeter le trou noir 3D colossal au cœur de la cavité !"
+		"Forge le &eNoyau stabilisateur de singularité&r dans la &dTable Extrême 9x9&r (Lingots d'Infini + Blocs de Neutronium + Revêtements d'entropie inversée + Éclats d'horizon + Cœurs draconiques T9 + Cellules d'inversion + Stabilisateurs Chronos T11 + 1 Chaotic Core), placé sur le piédestal central du 65x49x65 pour projeter le trou noir 3D colossal au cœur de la cavité !"
 	]
 
 	quest.2000000000000C04.title: "L'Inverseur d'Entropie 65x49x65"
 	quest.2000000000000C04.quest_subtitle: "La mégastructure ultime d'Entropic Research"
 	quest.2000000000000C04.quest_desc: [
-		"Assemble la cathédrale &eInverseur d'Entropie 65x49x65&r (clic droit au &bConstructeur de multiblocks&r pour assister à la séquence d'allumage de 5 s et voir les 4 pylônes internes et le trou noir 3D s'allumer sous le dôme vitré !)."
+		"Forge le Contrôleur en &dTable Extrême 9x9&r (incluant &42 Draconic Reactor Cores&r et &51 Event Horizon Singularity Hub&r), puis assemble la cathédrale &eInverseur d'Entropie 65x49x65&r (clic droit au &bConstructeur de multiblocks&r pour assister à la séquence d'allumage de 5 s et voir les 4 citadelles satellites, l'anneau équatorial et le trou noir 3D s'allumer !)."
 		""
 		"Alimente ses &cPorts d'énergie&r via Flux Points (1–2 MFE/t) et ses &bPorts Items/Fluides&r (ou un Pattern Provider AE2 directement sur le Contrôleur) !"
 	]
@@ -2224,7 +2217,7 @@
 	quest.2000000000000C06.title: "Étape 2 : L'Archive omniverselle"
 	quest.2000000000000C06.quest_subtitle: "Unir les 8 Singularités de branche en Table Extrême 9x9"
 	quest.2000000000000C06.quest_desc: [
-		"Dans la &dTable Extrême 9x9&r, réunis un &bCristal d'entropie nulle&r avec les &e8 Singularités de branche&r (Métallurgie, Chimie, Microélectronique, Arcana, Génétique, Simulation, Nucléaire et Orbitale), des Lingots d'Infini, du Neutronium, des Matrices T10 et des Stabilisateurs Chronos T11 pour forger &e2 Archives omniverselles&r !"
+		"Dans la &dTable Extrême 9x9&r, réunis un &bCristal d'entropie nulle&r avec les &e8 Singularités de branche&r (Métallurgie, Chimie, Microélectronique, Arcana, Génétique, Simulation, Nucléaire et Orbitale), &d2 Singularités éternelles&r, des Lingots d'Infini, du Neutronium, des Matrices T10 et des Stabilisateurs Chronos T11 pour forger &e1 Archive omniverselle&r par craft (fabrique-en &e2&r au total) !"
 	]
 
 	quest.2000000000000C07.title: "Le Cœur de Beyond Entropy"
@@ -2253,19 +2246,19 @@
 	quest.20000000000E0C01.title: "Post-Game : Artéfacts Créatifs"
 	quest.20000000000E0C01.quest_subtitle: "Énergie, mana et fluides illimités mérités après T12 !"
 	quest.20000000000E0C01.quest_desc: [
-		"Après avoir forgé le &6Cœur de Beyond Entropy&r et les &bCristaux d'Entropie Zéro&r, vous avez débloqué les recettes &dExtrêmes 9x9&r des Artéfacts Créatifs (AE2, Botania, Mekanism, Draconic Evolution) !"
+		"Après avoir forgé le &6Cœur de Beyond Entropy&r et les &bCristaux d'entropie nulle&r, vous avez débloqué les recettes &dExtrêmes 9x9&r des Artéfacts Créatifs (AE2, Botania, Mekanism, Draconic Evolution) !"
 		"Fabriquez-les pour pousser votre mégabase au-delà des lois de la physique."
 	]
 
 	quest.2000000000001001.title: "Bienvenue dans Applied Energistics 2"
 	quest.2000000000001001.quest_subtitle: "Le système nerveux numérique de Beyond Entropy"
 	quest.2000000000001001.quest_desc: [
-		"&bApplied Energistics 2 (AE2)&r gère ton stockage, ta logistique et ton autocrafting du Palier 2 jusqu'au Palier 10."
+		"&bApplied Energistics 2 (AE2)&r gère ton stockage, ta logistique et ton autocrafting du Palier 2 jusqu'au Palier 12."
 		""
 		"&aProgression dans le pack :&r"
-		"- &bPalier 2 :&r Stockage complet (1k–16k), branchement des Drawers et &aautocrafting de base&r (Pattern Providers, Molecular Assemblers, CPUs 1k/4k, Co-Processors)."
-		"- &aPaliers 3–4 :&r Cellules fluides, Tunnels P2P (Polymères), Câbles denses et Terminaux sans fil."
-		"- &dPalier 5+ :&r Addons industriels (&dExtendedAE&r, &dAdvancedAE&r, &bApplied Flux&r) verrouillés derrière Cœurs neuraux et Réacteur chimique !"
+		"- &bPalier 2 :&r Stockage complet (1k–4k), branchement des Drawers et &aautocrafting de base&r (Pattern Providers, Molecular Assemblers, CPUs 1k/4k, Co-Processors)."
+		"- &aPaliers 3–4 :&r Cellules 16k/64k, Cellules fluides, Tunnels P2P (Polymères), Câbles denses, Terminaux sans fil et &dAddons AE2 de base&r (&dExtendedAE&r, Reaction Chamber &dAdvancedAE&r, &bApplied Flux&r) verrouillés derrière Cœurs neuraux et Réacteur chimique !"
+		"- &dPalier 5+ :&r Scaling AE2 (Cellules 256k, &dAssembler Matrix&r, &dQuantum Computer&r), puis &bMEGA Cells&r (T6) et &cOmniSequence: Transfinite&r (T7+) !"
 		""
 		"&eAstuce Silicium :&r Convertis tes &bLingots de silicium T1&r en &bSilicium AE2&r 1:1 dans n'importe quelle grille !"
 	]
@@ -2303,7 +2296,7 @@
 	quest.2000000000001005.title: "Énergie, Controller et Canaux"
 	quest.2000000000001005.quest_subtitle: "8 canaux ad-hoc contre 32 canaux par face"
 	quest.2000000000001005.quest_desc: [
-		"Fabrique un &bEnergy Acceptor&r (Acier + Bobine) et un &bME Controller&r (Acier + Sky Stone + Circuits de base + Fluix + Engineering Processor)."
+		"Fabrique un &bEnergy Acceptor&r (Acier + Bobine) et un &bME Controller&r (Plaques d'acier + Smooth Sky Stone + Circuits de base + &eAcier énergisé Powah&r + &dBloc de gemmes de Source Ars Nouveau&r + Engineering Processor)."
 		""
 		"- Sans Controller : &e8 canaux max&r."
 		"- Avec &bME Controller&r : &a32 canaux par face&r ! Les Smart Cables portent 8 canaux et affichent visuellement la charge."
@@ -2441,9 +2434,9 @@
 	]
 
 	quest.2000000000001031.title: "Stockage Spatial IO"
-	quest.2000000000001031.quest_subtitle: "Déplacer un Flawless Budding Certus intact !"
+	quest.2000000000001031.quest_subtitle: "Déplacer une salle ou un setup complet intact !"
 	quest.2000000000001031.quest_desc: [
-		"Encadre une pièce (ou un bloc de &dFlawless Budding Certus Quartz&r !) avec des &bSpatial Pylons&r, active le &bSpatial IO Port&r à la redstone et capture tout l'espace 3D dans une cellule !"
+		"Encadre une pièce, une ferme à Certus ou une installation complète avec des &bSpatial Pylons&r, active le &bSpatial IO Port&r à la redstone et capture tout l'espace 3D dans une cellule !"
 	]
 
 	quest.2000000000001015.title: "ExtendedAE : Crystal Assembler et Ex-Inscriber"
@@ -2507,7 +2500,7 @@
 	quest.2000000000001039.quest_desc: [
 		"Bienvenue dans &cOmniSequence: Transfinite&r — le vrai endgame AE2 conçu pour gérer &edes milliards de crafts&r jusqu'aux Singularités Avaritia et à la mégastructure Beyond Entropy !"
 		""
-		"&eGate Beyond Entropy :&r Le &cMatter Fabrication Controller&r combine Quantum Cores, Antimatière Mekanism, Assembler Matrix Crafter et Cœurs neuraux. Survole n'importe quel bloc et appuie sur &eG&r pour ouvrir son guide GuideME !"
+		"&eGate Beyond Entropy :&r Le &cMatter Fabrication Controller&r combine Quantum Cores, Antimatière Mekanism, Assembler Matrix Crafter et &bConduits de singularité T6&r. Survole n'importe quel bloc et appuie sur &eG&r pour ouvrir son guide GuideME !"
 	]
 
 	quest.200000000000103A.title: "Hubs sans fil et Multiblocks pliables"
@@ -2564,7 +2557,7 @@
 	quest.2000000000002002.title: "Fondations diélectriques"
 	quest.2000000000002002.quest_subtitle: "Pâte et Châssis renforcés à l'acier"
 	quest.2000000000002002.quest_desc: [
-		"Fabrique &824 Dielectric Paste&r (Charbon + Argile + Seau de lave, ou Poudre de Blaze) et &e2 Dielectric Casings&r (Plaques d'acier dans Beyond Entropy !)."
+		"Fabrique &824 Dielectric Paste&r (Charbon + Argile + Seau de lave, ou Poudre de Blaze) et &e2 Dielectric Casings&r (Plaques d'acier + Bobine de cuivre dans Beyond Entropy !)."
 	]
 
 	quest.2000000000002003.title: "L'Energizing Orb"
@@ -2576,9 +2569,9 @@
 	]
 
 	quest.2000000000002004.title: "Palier Hardened : Energized Steel"
-	quest.2000000000002004.quest_subtitle: "Fer + Or à 10 000 FE"
+	quest.2000000000002004.quest_subtitle: "Acier + Or + Manasteel + Source Gem à 25 000 FE"
 	quest.2000000000002004.quest_desc: [
-		"Énergise &71 Lingot de fer + 1 Lingot d'or&r en &e2 Energized Steel&r et améliore un Energizing Rod en &6Hardened&r."
+		"Énergise &71 Lingot d'acier + 1 Lingot d'or + 1 Manasteel (Botania) + 1 Gemme de Source (Ars Nouveau)&r (25 000 FE) en &e2 Energized Steel&r et améliore un Energizing Rod en &6Hardened&r."
 	]
 
 	quest.2000000000002005.title: "Furnator : combustible solide propre"
@@ -2637,9 +2630,9 @@
 	]
 
 	quest.2000000000002025.title: "Recharge interdimensionnelle"
-	quest.2000000000002025.quest_subtitle: "Dimensional Binding Card (Nether, End et Espace)"
+	quest.2000000000002025.quest_subtitle: "Dimensional Binding Card (End et Espace)"
 	quest.2000000000002025.quest_desc: [
-		"Améliore ta carte en &dDimensional Binding Card&r pour rester rechargé jusque dans le Nether, l'End et sur les planètes Ad Astra !"
+		"Améliore ta carte en &dDimensional Binding Card&r pour rester rechargé jusque dans l'End et sur les planètes Ad Astra !"
 	]
 
 	quest.2000000000002009.title: "Réseau sans fil : Ender Cells et Gates"
@@ -2651,27 +2644,27 @@
 	]
 
 	quest.2000000000002010.title: "Palier Blazing"
-	quest.2000000000002010.quest_subtitle: "Bâtons / Poudre de Blaze à 90k–120k FE"
+	quest.2000000000002010.quest_subtitle: "Bâton de Blaze + Energized Steel + Fire Essence + Circuit T2 (150k FE)"
 	quest.2000000000002010.quest_desc: [
-		"Énergise des Bâtons de Blaze (120 000 FE) ou 4 Poudres de Blaze (90 000 FE) en &eBlazing Crystals&r et passe tes Rods en &eBlazing&r !"
+		"Énergise &e1 Bâton de Blaze + 1 Energized Steel + 1 Fire Essence (Ars Nouveau) + 1 Circuit logique de base&r (150 000 FE) pour forger &e4 Blazing Crystals&r et passe tes Rods en &eBlazing&r !"
 	]
 
 	quest.2000000000002026.title: "Palier Niotic"
-	quest.2000000000002026.quest_subtitle: "Diamants à 300 000 FE"
+	quest.2000000000002026.quest_subtitle: "Mana Diamond + Blazing + Reinforced Alloy + Polymère (450k FE)"
 	quest.2000000000002026.quest_desc: [
-		"Énergise des Diamants (300 000 FE) en &bNiotic Crystals&r et passe tes Rods en &bNiotic&r pour accélérer tous tes crafts !"
+		"Énergise &b1 Mana Diamond (Botania) + 1 Blazing Crystal + 1 Reinforced Alloy (Mekanism) + 1 Feuille de polymère&r (450 000 FE) en &b2 Niotic Crystals&r et passe tes Rods en &bNiotic&r pour accélérer tous tes crafts !"
 	]
 
 	quest.2000000000002027.title: "Palier Spirited"
-	quest.2000000000002027.quest_subtitle: "Émeraudes à 1 000 000 FE"
+	quest.2000000000002027.quest_subtitle: "Émeraude + Niotic + Terrasteel + Microprocesseur T4 + Manipulation (1,5 MFE)"
 	quest.2000000000002027.quest_desc: [
-		"Énergise des Émeraudes (1 000 000 FE) en &aSpirited Crystals&r et améliore tes Rods en &aSpirited&r avant d'attaquer les 20M FE du Nitro !"
+		"Énergise &a1 Émeraude + 1 Niotic Crystal + 1 Lingot de Terrasteel (Botania) + 1 Microprocesseur T4 + 1 Manipulation Essence (Ars Nouveau)&r (1 500 000 FE) en &a4 Spirited Crystals&r et améliore tes Rods en &aSpirited&r avant d'attaquer les 25 MFE du Nitro !"
 	]
 
 	quest.2000000000002011.title: "Uraninite et Glace sèche"
 	quest.2000000000002011.quest_subtitle: "Carburant et refroidissement du Réacteur Powah"
 	quest.2000000000002011.quest_desc: [
-		"Mine de l'&aUraninite&r et de la &bDry Ice&r (ou énergise de la Glace bleue !)."
+		"Synthétise de l'&aUraninite&r dans l'Energizing Orb à partir d'Uranium (ou via l'abeille Uraninite) et de la &bDry Ice&r en énergisant 2 Glaces bleues !"
 		""
 		"Les 4 entrées optimales du Réacteur : &aUraninite&r (combustible), &8Charbon&r (rendement), &cRedstone&r (production) et &bEau + Dry Ice&r (refroidissement !)."
 	]
@@ -2706,10 +2699,10 @@
 		"Un &aSpirited Reactor&r bien refroidi alimente toute une mégabase T5 avec une consommation minuscule d'Uraninite et de Dry Ice."
 	]
 
-	quest.2000000000002013.title: "Palier Nitro : synthèse à 20M FE"
+	quest.2000000000002013.title: "Palier Nitro : synthèse à 25 MFE"
 	quest.2000000000002013.quest_subtitle: "Le sommet des cristaux Powah"
 	quest.2000000000002013.quest_desc: [
-		"Combine &f1 Étoile du Nether + 2 Blocs de Redstone + 1 Bloc de Blazing Crystal&r dans l'Energizing Orb (20 000 000 FE) pour forger &c16 Nitro Crystals&r, puis fabrique un &cNitro Energizing Rod&r !"
+		"Combine &c1 Étoile du Nether + 1 Cristal Spirited + 1 Bloc de Cristal Blazing + 1 Processeur arcanique T5 + 1 Atomic Alloy (Mekanism) + 1 Lingot d'Elementium (Botania)&r dans l'Energizing Orb (&e25 000 000 FE&r) pour forger &c16 Nitro Crystals&r, puis fabrique un &cNitro Energizing Rod&r !"
 	]
 
 	quest.200000000000202C.title: "Réseau sans fil Nitro"
@@ -2819,7 +2812,7 @@
 	quest.2000000000003006.title: "L'Enchanting Apparatus"
 	quest.2000000000003006.quest_subtitle: "Artisanat arcanique multiblock"
 	quest.2000000000003006.quest_desc: [
-		"Pose l'&dEnchanting Apparatus&r (Plaques d'or dans Beyond Entropy) directement SUR l'&dArcane Core&r, entoure-le d'&eArcane Pedestals&r (rayon 3 blocs) avec une &dSource Jar&r proche."
+		"Pose l'&dEnchanting Apparatus&r (Plaques d'or, Sourcestone, Rune de Mana Botania et Circuit logique de base T2) directement SUR l'&dArcane Core&r (Sourcestone, Moteur électrique T2, Mana Diamond Botania et Bloc de Source), entoure-le d'&eArcane Pedestals&r (rayon 3 blocs) avec une &dSource Jar&r proche."
 		""
 		"Pose les réactifs sur les piédestaux, puis clic droit avec l'objet central sur l'Apparatus !"
 	]
@@ -2942,7 +2935,7 @@
 	quest.2000000000003034.title: "Défi de la Chimère Wilden"
 	quest.2000000000003034.quest_subtitle: "Boss arcanique pour le Grimoire d'archimage"
 	quest.2000000000003034.quest_desc: [
-		"Invoque la &cWilden Chimera&r via son rituel (Corne, Aile et Épine Wilden) pour obtenir le &eWilden Tribute&r requis pour l'Archmage Spell Book !"
+		"Invoque la &cWilden Chimera&r avec le &eRituel d'invocation Wilden (Tablet of Summon Wilden)&r augmenté d'une Corne, d'une Aile et d'une Épine Wilden pour obtenir le &eWilden Tribute&r requis pour l'Archmage Spell Book !"
 	]
 
 	quest.2000000000003011.title: "Maîtrise d'archimage et Horizon T5"
@@ -3029,7 +3022,7 @@
 	quest.200000000000400B.title: "Infusion de Mana"
 	quest.200000000000400B.quest_subtitle: "Manasteel, Mana Diamond et Mana Pearl"
 	quest.200000000000400B.quest_desc: [
-		"Jette Lingots de fer, Diamants et Perles de l'Ender dans un &bMana Pool&r rempli pour forger &bManasteel&r, &bMana Diamonds&r et &bMana Pearls&r !"
+		"Jette &fLingots d'acier&r (4 000 Mana), Diamants et Perles de l'Ender dans un &bMana Pool&r rempli pour forger &bManasteel&r, &bMana Diamonds&r et &bMana Pearls&r !"
 	]
 
 	quest.200000000000400C.title: "Mana portable"
@@ -3051,7 +3044,7 @@
 	quest.200000000000400E.title: "Runes élémentaires et de Mana"
 	quest.200000000000400E.quest_subtitle: "Eau, Feu, Terre, Air et Mana"
 	quest.200000000000400E.quest_desc: [
-		"Forge les 5 Runes de base sur l'Autel runique — Eau, Terre et Mana servent aussitôt pour la Terrestrial Agglomeration Plate !"
+		"Forge les 5 Runes de base sur l'Autel runique — les 5 runes (Eau, Feu, Terre, Air et Mana) sont toutes requises pour forger la Terrestrial Agglomeration Plate dans l'Enchanting Apparatus !"
 	]
 
 	quest.200000000000400F.title: "Runes saisonnières"
@@ -3085,7 +3078,7 @@
 	quest.2000000000004013.title: "Agglomération terrestre et Terrasteel"
 	quest.2000000000004013.quest_subtitle: "Un demi-bassin de Mana par lingot !"
 	quest.2000000000004013.quest_desc: [
-		"Monte le damier 3x3 de &b4 Blocs de Lapis + 5 Livingrock&r sous la &aTerrestrial Agglomeration Plate&r, pose un &eSpark&r dessus, et dépose &b1 Manasteel + 1 Mana Diamond + 1 Mana Pearl&r !"
+		"Forge la &aTerrestrial Agglomeration Plate&r dans l'&dEnchanting Apparatus d'Ars Nouveau&r (Dielectric Casing + les 5 runes + Polymère + Infused Alloy + Bloc de Lapis), monte le damier 3x3 de &b4 Blocs de Lapis + 5 Livingrock&r dessous, pose un &eSpark&r dessus, et dépose &b1 Manasteel + 1 Mana Pearl + 1 Mana Diamond + 1 Energized Steel (Powah) + 1 Gemme de Source (Ars Nouveau) + 1 Granulé de polymère&r !"
 		""
 		"Chaque &aLingot de Terrasteel&r consomme 500 000 Mana (un demi-bassin) : vérifie ton stock avant de lancer !"
 	]
@@ -3129,7 +3122,7 @@
 	quest.200000000000401A.title: "Maîtrise Botania : Gardien de Gaia II"
 	quest.200000000000401A.quest_subtitle: "Gaia Spirit Ingot et Reliques"
 	quest.200000000000401A.quest_desc: [
-		"Forge un &dGaia Spirit Ingot&r (Terrasteel + 4 Gaia Spirits) et affronte le &cGardien de Gaia II&r pour les Reliques légendaires et tes stocks de Gaia Spirits pour la Technomagie T5–T10 !"
+		"Forge un &dGaia Spirit Ingot&r dans l'&dEnchanting Apparatus d'Ars Nouveau&r (1 Terrasteel + 4 Gaia Spirits + 2 Substrats arcaniques + 2 Cristaux Spirited, 5 000 Source) et affronte le &cGardien de Gaia II&r pour les Reliques légendaires et tes stocks de Gaia Spirits pour la Technomagie T5–T10 !"
 	]
 
 	quest.200000000000401B.title: "Apothicaire en Livingrock"
@@ -3138,10 +3131,10 @@
 		"Passe à l'&fApothicaire en Livingrock&r — rappelle-toi qu'un tuyau de fluides ou un Distributeur remplit l'apothicaire automatiquement !"
 	]
 
-	quest.200000000000401C.title: "Automatisation en Livingwood"
-	quest.200000000000401C.quest_subtitle: "Open Crates et logistique botanique"
+	quest.200000000000401C.title: "Automatisation par Open Crate"
+	quest.200000000000401C.quest_subtitle: "Logistique Livingwood à largage par gravité"
 	quest.200000000000401C.quest_desc: [
-		"Combine les blocs Livingwood, Open Crates et Hopperhocks pour automatiser Endoflames, Mana Pools et Runic Altars sans lag !"
+		"Utilise l'&6Open Crate&r de Botania avec des Hopperhocks et de la Redstone (ex. une Plaque de pression en bois !) pour larguer combustible et ingrédients à la verticale sur tes Endoflames, Mana Pools et Autels runiques sans lag !"
 	]
 
 	quest.200000000000401D.title: "Batterie industrielle de Mana"
@@ -3181,7 +3174,7 @@
 	quest.2000000000005002.title: "Metallurgic Infuser et Alliages infusés"
 	quest.2000000000005002.quest_subtitle: "Métallurgie par infusion"
 	quest.2000000000005002.quest_desc: [
-		"Fabrique le &aMetallurgic Infuser&r (Plaques d'acier) et infuse de la Redstone dans le Fer -> &cInfused Alloy&r et dans l'Osmium -> &aBasic Control Circuit&r."
+		"Fabrique le &aMetallurgic Infuser&r (Plaques d'acier, Energized Steel, Osmium, Circuit de base T2) et infuse de la Redstone dans l'&eEnergized Steel (Powah)&r -> &cInfused Alloy&r, et dans tes &aCircuits logiques de base (Entropic Research)&r -> &aBasic Control Circuit&r !"
 		""
 		"&eAstuce :&r Construis vite une Enrichment Chamber pour enrichir Redstone, Charbon et Diamants (&a8x plus de rendement&r !)."
 	]
@@ -3189,7 +3182,7 @@
 	quest.2000000000005003.title: "Steel Casings polymères et Enrichissement"
 	quest.2000000000005003.quest_subtitle: "Rendement x8 en infusion"
 	quest.2000000000005003.quest_desc: [
-		"Fabrique des &fSteel Casings&r (&fFeuilles de polymère&r dans Beyond Entropy !) et une &aEnrichment Chamber&r."
+		"Fabrique des &fSteel Casings&r (Plaques d'acier, &fFeuille de polymère&r, Manasteel Botania, Dielectric Casing Powah et Osmium dans Beyond Entropy !) et une &aEnrichment Chamber&r."
 		""
 		"Passe Redstone, Charbon, Diamant et Obsidienne dedans avant l'Infuser pour multiplier leur valeur par 8 !"
 	]
@@ -3234,15 +3227,15 @@
 	]
 
 	quest.200000000000500A.title: "Palier Advanced : Reinforced Alloys"
-	quest.200000000000500A.quest_subtitle: "Alliages et circuits au diamant"
+	quest.200000000000500A.quest_subtitle: "Alliages au diamant et Circuits Advanced T3"
 	quest.200000000000500A.quest_desc: [
-		"Infuse du Diamant enrichi dans des Infused Alloys pour forger &bReinforced Alloys&r et &cAdvanced Control Circuits&r."
+		"Infuse du Diamant enrichi dans des Infused Alloys pour forger des &bReinforced Alloys&r, et assemble les &cAdvanced Control Circuits&r en table de craft (&fFeuilles de polymère + Infused Alloys + Hardened Capacitors Powah + Basic Control Circuit&r)."
 	]
 
 	quest.200000000000500B.title: "Circuits Elite et Ultimate"
 	quest.200000000000500B.quest_subtitle: "Obsidienne raffinée et Atomic Alloys"
 	quest.200000000000500B.quest_desc: [
-		"Infuse de l'Obsidienne raffinée enrichie dans des Reinforced Alloys pour forger &dAtomic Alloys&r, &bElite&r et &dUltimate Control Circuits&r !"
+		"Infuse de l'Obsidienne raffinée enrichie dans des Reinforced Alloys pour forger des &dAtomic Alloys&r ; assemble les &bElite Control Circuits&r (T4 : Microprocesseurs T4 + Reinforced Alloys + Cristaux Niotic) et les &dUltimate Control Circuits&r (T5 : Processeur arcanique T5 + Atomic Alloys + Cristal Spirited + Terrasteel, ou en Chambre de convergence) !"
 	]
 
 	quest.200000000000500C.title: "Séparateur électrolytique"
@@ -3300,7 +3293,7 @@
 	quest.2000000000005014.title: "Le Digital Miner"
 	quest.2000000000005014.quest_subtitle: "Minage filtré par tags sans ravager le paysage"
 	quest.2000000000005014.quest_desc: [
-		"Configure le &eDigital Miner&r avec un filtre &ac:ores&r (et Silk Touch !) pour extraire UNIQUEMENT les minerais dans un rayon de 32 blocs sans faire de cratère !"
+		"Débloqué en Palier 5 et idéal sur l'End et les planètes Ad Astra : configure le &eDigital Miner&r avec un filtre &ac:ores&r (et Silk Touch !) pour extraire UNIQUEMENT les minerais dans un rayon de 32 blocs sans faire de cratère !"
 	]
 
 	quest.2000000000005015.title: "Téléporteurs Mekanism"
@@ -3351,7 +3344,7 @@
 	quest.200000000000501C.title: "Sommet T6 : Le Réacteur à Fusion"
 	quest.200000000000501C.quest_subtitle: "Énergie stellaire propre et sans déchets"
 	quest.200000000000501C.quest_desc: [
-		"Monte le &dRéacteur à Fusion&r 5x5x5, tire une impulsion Laser (400 MFE) dans la &eLaser Focus Matrix&r avec un Hohlraum chargé, et produis des dizaines de millions de FE/t propres !"
+		"Fabrique le Contrôleur (&dCatalyseur d'antimatière SPS&r + &bCellule de plasma&r + &dCœur T5&r), monte le &dRéacteur à Fusion&r 5x5x5, tire une impulsion Laser (400 MFE) dans la &eLaser Focus Matrix&r avec un Hohlraum chargé, et produis des dizaines de millions de FE/t propres !"
 	]
 
 	quest.200000000000501D.title: "Maîtrise Mekanism : La MekaSuit"
@@ -3489,17 +3482,17 @@
 	quest.200000000000600E.title: "Séquençage ADN Entropic Research"
 	quest.200000000000600E.quest_subtitle: "Relier le rucher à la recherche industrielle"
 	quest.200000000000600E.quest_desc: [
-		"Passe &f1 Fiole d'ADN vide + 1 Rayon de miel&r (ou Cire d'abeille / Honey Treat) dans ton &aSéquenceur ADN&r pour produire des &aÉchantillons d'ADN séquencé&r !"
+		"Passe &f1 Fiole d'ADN vide + 2 Rayons de miel&r (ou 4 Cires d'abeille) dans ton &aSéquenceur ADN&r pour produire &a2 Échantillons d'ADN séquencé&r ! (Les Honey Treats s'utilisent ensuite avec un Échantillon séquencé pour produire des Enzymes mutagènes.)"
 	]
 
-	quest.200000000000600F.title: "Nids du Nether"
+	quest.200000000000600F.title: "Nids du Nether (en Overworld)"
 	quest.200000000000600F.quest_subtitle: "Abeilles Crystalline, Glowing et Ghostly"
 	quest.200000000000600F.quest_desc: [
-		"Pose ces Nids &adirectement sur ton île (Overworld)&r ou dans le Nether, puis fais clic droit avec le &ebon appât&r (pas des Honey Treats !) :"
+		"Le Nether étant scellé en Skyblock, pose ces Nids &adirectement sur ton île (Overworld)&r, puis fais clic droit avec le &ebon appât&r (pas des Honey Treats !) :"
 		"- &fNether Quartz Nest&r + &fQuartz du Nether&r → Crystalline Bee"
 		"- &eGlowstone Nest&r + &ePoudre de Glowstone&r → Glowing Bee"
 		"- &7Soul Sand Nest&r + &fLarme de Ghast&r → Ghostly Bee"
-		"(Bonus : Nether Brick Nest + Crème de magma → Magmatic Bee !)"
+		"(Bonus : Nether Brick Nest + Crème de magma → Magmatic Bee, Nether Gold Nest + Lingot d'or → Gold Bee !)"
 	]
 
 	quest.2000000000006010.title: "Nids de l'End"
@@ -3544,7 +3537,7 @@
 	quest.2000000000006016.title: "Nids de Sable, Gravier et Biomes"
 	quest.2000000000006016.quest_subtitle: "Débloqués sur ton île Skyblock (0 biome requis)"
 	quest.2000000000006016.quest_desc: [
-		"En Skyblock, les Nids de &eSable&r, &7Gravier&r, &aSlime&r, &fNeige&r et &6Bourdon&r fonctionnent tous directement sur ton île avec un &6Honey Treat&r — pratique pour obtenir rapidement tes abeilles mineuses, Slimy et Sweat !"
+		"En Skyblock, les Nids de &eSable&r, &7Gravier&r, &aSlime&r, &fNeige&r et &6Bourdon&r fonctionnent tous directement sur ton île avec un &6Honey Treat&r — pratique pour obtenir rapidement tes abeilles mineuses, Slimy et Sweat ! (Bonus : croise une abeille Crystalline + Slimy — ou convertis une Crystalline avec un Éclat de prismarine — pour obtenir la &bPrismarine Bee&r sans pêcher !)"
 	]
 
 	quest.2000000000006017.title: "Guider les abeilles et Ruche en bambou"
@@ -3556,7 +3549,7 @@
 	quest.2000000000006018.title: "Capturer les traits ultimes"
 	quest.2000000000006018.quest_subtitle: "Obtenir Productivité Très Haute et Metaturnal"
 	quest.2000000000006018.quest_desc: [
-		"Astuce pro : attache une abeille à un poteau en laisse dehors la nuit sous la pluie pour lui faire acquérir les traits &eMetaturnal&r et &bTout Temps&r avant de prélever ses gènes !"
+		"Astuce pro : attache une abeille à un poteau en laisse dehors la nuit sous la pluie pour lui faire acquérir les traits &eMetaturnal&r et &bTout Temps&r, et obtiens &aProductivité Très Haute&r (ex. via KamikazBee, rarement invoquée en encaissant des dégâts avec un Bee Nest Helmet — non reproductible !) avant de prélever ses gènes !"
 	]
 
 	quest.2000000000006019.title: "Miel liquide en vrac"
@@ -3615,9 +3608,10 @@
 	]
 
 	quest.2000000000007007.title: "Prédictions du Nether"
-	quest.2000000000007007.quest_subtitle: "Quartz, Glowstone et Soul Sand bonus"
+	quest.2000000000007007.quest_subtitle: "Data Models Nether craftables (le Nether est scellé !)"
 	quest.2000000000007007.quest_desc: [
-		"Simuler Blazes, Ghasts ou Wither Skeletons produit des &cGeneralized Nether Predictions&r convertibles en Quartz, Glowstone et Soul Sand !"
+		"Le Nether étant scellé dans Beyond Entropy Skyblock, tu peux crafter directement les &aData Models Basic&r pour &cBlaze, Wither Skeleton, Ghast, Magma Cube, Piglin zombifié et Hoglin&r (et &5Wither&r après ton 1er Wither invoqué en Overworld) !"
+		"Les simuler produit des &cGeneralized Nether Predictions&r, Blaze Rods, Larmes de Ghast et Crânes Wither !"
 	]
 
 	quest.2000000000007008.title: "Prédictions de l'End"
@@ -3641,10 +3635,10 @@
 		"- &fSquelette :&r Os à volonté pour tes cultures."
 	]
 
-	quest.200000000000700B.title: "Modèles mid-game : Ghast et Gardien"
-	quest.200000000000700B.quest_subtitle: "Larmes de Ghast et Prismarine"
+	quest.200000000000700B.title: "Modèles mid-game : Ghast et Magma Cube"
+	quest.200000000000700B.quest_subtitle: "Larmes de Ghast et Crème de magma (craft pré-accordé Skyblock)"
 	quest.200000000000700B.quest_desc: [
-		"Entraîne un modèle &fGhast&r (Larmes de Ghast) et &bGardien&r (Prismarine) pour ne plus jamais chasser au-dessus de la lave !"
+		"Le Nether étant scellé, fabrique directement en table de craft les Data Models &aBasic&r &fGhast&r (Larmes de Ghast) et &6Magma Cube&r (Crème de magma) avec des Cœurs neuraux pour automatiser ces loots sans jamais quitter ton île !"
 	]
 
 	quest.200000000000700C.title: "Modèles logistiques : Shulker et Slime"
@@ -3656,13 +3650,13 @@
 	quest.200000000000700D.title: "Modèles de Boss : Wither Skeleton et Wither"
 	quest.200000000000700D.quest_subtitle: "Étoiles du Nether infinies pour Powah Nitro !"
 	quest.200000000000700D.quest_desc: [
-		"Entraîne un modèle &8Wither Skeleton&r pour les crânes, puis un modèle &fWither&r pour imprimer des &fÉtoiles du Nether&r en continu pour &cPowah Nitro&r !"
+		"Le Nether étant scellé, fabrique directement le Data Model &aBasic&r &8Wither Skeleton&r (ou fonds des crânes au Haut-fourneau à 1200 °C) pour obtenir tes crânes, invoque le Wither en Overworld puis entraîne ou crafte directement le Data Model &aBasic&r &fWither&r pour imprimer des &fÉtoiles du Nether&r en continu pour &cPowah Nitro&r !"
 	]
 
 	quest.200000000000700E.title: "Modèle Boss Endgame : Ender Dragon"
 	quest.200000000000700E.quest_subtitle: "Souffle et Œufs de Dragon automatisés"
 	quest.200000000000700E.quest_desc: [
-		"Entraîne un modèle &dEnder Dragon&r pour produire Souffle et Œufs de Dragon automatiquement (indispensable en Palier 9 Draconic !) !"
+		"Entraîne un modèle &dEnder Dragon&r pour automatiser le Souffle de Dragon (pour les abeilles Draconic de Productive Bees et les génomes T8–T9) et les Œufs de Dragon (note : les Dragon Hearts proviennent du boss ou plus tard du modèle HNN Chaos Guardian) !"
 	]
 
 	quest.200000000000700F.title: "Directives de fabrication"
@@ -3692,7 +3686,7 @@
 	quest.2000000000007013.title: "Passage au Data Center"
 	quest.2000000000007013.quest_subtitle: "Simulation haute densité compacte"
 	quest.2000000000007013.quest_desc: [
-		"Passe au &dData Center&r + &bIO Ports&r quand tu fais tourner des dizaines de modèles en parallèle en T5–T10 !"
+		"Passe au &dData Center&r + &bIO Ports&r dès le Palier 4 quand tu fais tourner des dizaines de modèles en parallèle en T4–T12 !"
 	]
 
 	quest.2000000000007014.title: "Maîtrise HNN : Datacenter autonome"
@@ -3701,97 +3695,61 @@
 		"Ton datacenter HNN Self-Aware produit Étoiles du Nether, Souffle de Dragon, Bâtons de Blaze et Perles 24h/24 — prêt pour Powah Nitro, Draconic et les Singularités Avaritia !"
 	]
 
-	quest.2000000000008001.title: "Exploration et Défis industriels"
-	quest.2000000000008001.quest_subtitle: "Boss de Cataclysm et Jalons de Mégabase"
+	quest.2000000000008001.title: "Expéditions et Défis industriels"
+	quest.2000000000008001.quest_subtitle: "Boss, Exploration spatiale et Jalons de Mégabase"
 	quest.2000000000008001.quest_desc: [
-		"Beyond Entropy mêle les boss légendaires de &cL'Ender's Cataclysm&r (lignes haute et centrale) et des &eDéfis industriels&r optionnels (ligne du bas) !"
+		"Beyond Entropy allie ingénierie Skyblock pure, grands défis de boss \\& conquête spatiale (ligne haute : Wither, Gardien de Gaia, Ender Dragon, Fusées Ad Astra, Gardien du Chaos) et &eDéfis industriels&r optionnels (ligne du bas) !"
 		""
-		"Astuce : équipe-toi sérieusement (Armure d'arcaniste, MekaSuit, Jetpack, Épée d'enchanteur) avant d'affronter les boss de Cataclysm !"
+		"Note : le &cNether est scellé&r — toutes les ressources du Nether se synthétisent via l'industrie Skyblock, Productive Bees et Hostile Neural Networks."
 	]
-	task.3000000000800101.title: "Prépare ton équipement !"
+	task.3000000000800101.title: "Paré au décollage !"
 
-	quest.2000000000008002.title: "Vers le Nether"
-	quest.2000000000008002.quest_subtitle: "Quartz, Glowstone, Blaze et Débris antiques"
+	quest.2000000000008002.title: "Maîtriser la synthèse du Nether scellé"
+	quest.2000000000008002.quest_subtitle: "Débris antiques (Haut-fourneau Grade T3) et Étoiles du Nether"
 	quest.2000000000008002.quest_desc: [
-		"Ouvre ton portail du Nether pour le Quartz (AE2), les Blazes (Powah), les Nids du Nether et les arènes Cataclysm !"
+		"Fonds des &6Débris antiques&r dans ton Haut-fourneau Grade T3 (2000 °C, Obsidienne + Titane) et obtiens ta première &eÉtoile du Nether&r en invoquant le Wither en Overworld (crânes via Haut-fourneau à 1200 °C ou modèle HNN Wither Skeleton, puis crafte le modèle HNN Wither pour automatiser les Étoiles) !"
 	]
 
 	quest.2000000000008003.title: "Vers l'End"
-	quest.2000000000008003.quest_subtitle: "Shulkers, End Stone et Abeilles draconiques"
+	quest.2000000000008003.quest_subtitle: "Cadres d'End Portal craftables -> Shulkers, Draconium et Chaos"
 	quest.2000000000008003.quest_desc: [
-		"Trouve le Stronghold, bats l'Ender Dragon et ouvre l'accès aux Nids de l'End, Shulkers et à la Citadelle en ruine de Cataclysm !"
+		"Fabrique 12 &dCadres de portail de l'End&r + 12 Yeux de l'End directement sur ton île Skyblock pour ouvrir l'End — repaire de l'Ender Dragon, des Cités de l'End, du Draconium et des ruines OmniSequence !"
 	]
 
-	quest.2000000000008004.title: "Eye of Monstrous : Forge d'âmes"
-	quest.2000000000008004.quest_subtitle: "Traquer la Netherite Monstrosity"
+	quest.2000000000008004.title: "Vaincre l'Ender Dragon"
+	quest.2000000000008004.quest_subtitle: "Récolter Souffle de dragon et Dragon Heart"
 	quest.2000000000008004.quest_desc: [
-		"Fabrique l'&cEye of Monstrous&r et lance-le dans le Nether pour trouver la Soul Blacksmith, repaire de la &cNetherite Monstrosity&r !"
+		"Terrasse l'&5Ender Dragon&r pour obtenir un &6Dragon Heart&r (et du Souffle de dragon pour invoquer les abeilles Draconic et produire tes Brins génomiques draconiques) !"
 	]
 
-	quest.2000000000008005.title: "Vaincre la Netherite Monstrosity"
-	quest.2000000000008005.quest_subtitle: "Terrasser le titan de Netherite"
+	quest.2000000000008005.title: "Épreuve du Gardien de Gaia"
+	quest.2000000000008005.quest_subtitle: "Boss rituel Botania (simulable en HNN !)"
 	quest.2000000000008005.quest_desc: [
-		"Esquive ses frappes de lave et sa phase de soin : obtiens ses cornes, la Forge infernale et la &6Belt of Monstrosity&r !"
+		"Invoque et vaincs le &dGardien de Gaia&r de Botania pour récolter des &dEsprits de Gaia&r — puis crafte son &dData Model HNN&r pré-accordé pour automatiser tes Esprits et Lingots de Gaia !"
 	]
 
-	quest.2000000000008006.title: "Eye of Flame : L'Arène brûlante"
-	quest.2000000000008006.quest_subtitle: "Invoquer Ignis, Seigneur des flammes"
+	quest.2000000000008006.title: "Premier décollage : La Lune Ad Astra"
+	quest.2000000000008006.quest_subtitle: "Fusée Tier 1 et minage planétaire du Desh"
 	quest.2000000000008006.quest_desc: [
-		"Suis l'&6Eye of Flame&r jusqu'à la Burning Arena, récupère des &cBurning Ashes&r et offre-les à l'Autel de feu pour invoquer &cIgnis&r !"
+		"Assemble ta &fFusée Tier 1&r dans la NASA Workbench, enfile ta combinaison spatiale pressurisée et décolle vers la Lune pour le &6Desh&r et les Ice Shards !"
 	]
 
-	quest.2000000000008007.title: "Métallurgie d'Ignitium"
-	quest.2000000000008007.quest_subtitle: "Alliage légendaire ignifuge d'Ignis"
+	quest.2000000000008007.title: "Espace profond : Glacio et Calorite"
+	quest.2000000000008007.quest_subtitle: "Fusée Tier 4 à travers Mars, Vénus, Mercure et Glacio"
 	quest.2000000000008007.quest_desc: [
-		"Bats &cIgnis&r pour obtenir des &6Ignitium Ingots&r — forge l'&6Armure d'Ignitium&r (dont le plastron Élytres !) et le Pavois de la flamme !"
+		"Gravis les 4 paliers de fusées Ad Astra pour atteindre la &cCalorite&r et &bGlacio&r — et boucler ta chaîne d'Alliages orbitaux T8 !"
 	]
 
-	quest.2000000000008008.title: "Armure Élytres d'Ignitium"
-	quest.2000000000008008.quest_subtitle: "Vol ignifuge taillé pour le combat"
-	quest.2000000000008008.quest_desc: [
-		"Combine ton plastron d'Ignitium avec des Élytres pour un vol blindé ultra résistant !"
-	]
-
-	quest.2000000000008009.title: "Eye of Void : Le Gardien du Vide"
-	quest.2000000000008009.quest_subtitle: "Conquérir la Citadelle en ruine"
+	quest.2000000000008009.title: "Boss ultime : Le Gardien du Chaos"
+	quest.2000000000008009.quest_subtitle: "Îles externes de l'End (10 000 blocs) -> Chaos Shards \\& HNN"
 	quest.2000000000008009.quest_desc: [
-		"Suis l'&dEye of Void&r dans l'End jusqu'à la Citadelle en ruine, bats l'&dEnder Guardian&r et récupère le &dVoid Core&r !"
+		"Équipe ton &6Plastron Draconique&r complet, affronte le &4Gardien du Chaos&r dans l'End externe pour récolter des &4Chaos Shards&r, puis crafte son Data Model HNN pour une simulation infinie !"
 	]
 
-	quest.200000000000800A.title: "Eye of Mech : The Harbinger"
-	quest.200000000000800A.quest_subtitle: "Boss Wither cybernétique souterrain"
-	quest.200000000000800A.quest_desc: [
-		"Suis l'&cEye of Mech&r jusqu'à l'Ancient Factory, réveille &cThe Harbinger&r avec une Étoile du Nether et récupère des &cWitherite Ingots&r !"
-	]
-
-	quest.200000000000800B.title: "Eye of Abyss : Le Léviathan"
-	quest.200000000000800B.quest_subtitle: "Combat abyssal dans la Cité engloutie"
-	quest.200000000000800B.quest_desc: [
-		"Localise la Sunken City avec l'&bEye of Abyss&r, fabrique un &bAbyssal Sacrifice&r et invoque le &bLéviathan&r au fond des océans !"
-	]
-
-	quest.200000000000800C.title: "Eye of Desert : L'Ancien Vestige"
-	quest.200000000000800C.quest_subtitle: "Expédition dans la Pyramide maudite"
-	quest.200000000000800C.quest_desc: [
-		"Trouve la Pyramide maudite avec l'&eEye of Desert&r, réveille l'&eAncient Remnant&r et récupère ses reliques !"
-	]
-
-	quest.200000000000800D.title: "Eye of Curse : Maledictus"
-	quest.200000000000800D.quest_subtitle: "Prison glacée et Lingots de Cursium"
-	quest.200000000000800D.quest_desc: [
-		"Suis l'&aEye of Curse&r jusqu'à la Frosted Prison, bats &aMaledictus&r et forge des &aCursium Ingots&r pour son armure !"
-	]
-
-	quest.200000000000800E.title: "Eye of Storm : Scylla"
-	quest.200000000000800E.quest_subtitle: "L'Acropole des tempêtes"
-	quest.200000000000800E.quest_desc: [
-		"Fabrique l'&bEye of Storm&r pour trouver l'Acropole océanique et défier &bScylla&r !"
-	]
-
-	quest.200000000000800F.title: "Champion de Cataclysm"
-	quest.200000000000800F.quest_subtitle: "Conquérant de toutes les arènes légendaires"
+	quest.200000000000800F.title: "Maître de la Matière Extrême"
+	quest.200000000000800F.quest_subtitle: "Alliages exotiques, Matrices chaotiques et Matière dégénérée"
 	quest.200000000000800F.quest_desc: [
-		"Tu as vaincu les plus grands boss de L'Ender's Cataclysm et amassé des blocs d'&6Ignitium&r, &cWitherite&r et &aCursium&r !"
+		"Tu as conquis chaque boss, chaque frontière spatiale et chaque multiblock de matière extrême de Beyond Entropy — produisant &6Alliages exotiques&r, &cMatrices chaotiques&r et &5Matière dégénérée&r à grande échelle !"
 	]
 
 	quest.2000000000008010.title: "Défi : Baron de l'acier"
@@ -3833,15 +3791,15 @@
 	quest.2000000000008016.title: "Défi : Véritable Technomage"
 	quest.2000000000008016.quest_subtitle: "Maîtriser Science et Arcanes de concert"
 	quest.2000000000008016.quest_desc: [
-		"Réunis &d4 Gaia Spirit Ingots&r, l'&dArchmage Spell Book&r et l'Antimatière : la preuve ultime que science et magie ne font qu'un !"
+		"L'Antimatière maîtrisée, réunis &d4 Gaia Spirit Ingots&r et l'&dArchmage Spell Book&r : la preuve ultime que science et magie ne font qu'un !"
 	]
 
 	quest.20000000000F0101.title: "Guide d'automatisation AE2 \\& Multiblocks"
-	quest.20000000000F0101.quest_subtitle: "Ports universels vs Pattern Provider direct"
+	quest.20000000000F0101.quest_subtitle: "Ports universels et Pattern Provider direct"
 	quest.20000000000F0101.quest_desc: [
-		"Chaque multiblock d'&eEntropic Research&r s'automatise avec les &bPorts Objets/Fluides/Énergie&r posés n'importe où sur la coque."
+		"Tous les multiblocks électriques de traitement d'&eEntropic Research (T3–T12)&r s'automatisent soit via les &bPorts Objets/Fluides/Énergie&r sur la coque, soit en collant un &bPattern Provider AE2&r &adirectement sur le Contrôleur&r (avec retour automatique des sorties ! Seul le Haut-fourneau T0/T1 exige des Ports)."
 		""
-		"En &cPalier 9&r et &dPalier 10&r, les deux multiblocks d'automatisation AE2 (&cChambre de Fusion Draconique&r et &dAssembleur Transfini&r) vont encore plus loin : collez un &bPattern Provider AE2&r &adirectement sur le Contrôleur&r ! Ils exposent 18 ou 36 entrées en ordre libre, acceptent des Processing Patterns complets et renvoient automatiquement le produit fini dans votre réseau ME."
+		"En &cPalier 9&r et &dPalier 10&r, la &cChambre de Fusion Draconique&r et l'&dAssembleur Transfini&r étendent encore ce principe aux recettes externes Draconic Fusion et Re:Avaritia 9x9 avec 18 ou 36 entrées en ordre libre !"
 	]
 
 	quest.20000000000F0102.title: "Économie FE, Upgrades \\& Parallélisme"
@@ -3856,7 +3814,7 @@
 	quest.20000000000F0103.title: "Cascade de Broyage Automatisée"
 	quest.20000000000F0103.quest_subtitle: "Cobble -> Gravier -> Sable -> Poussière minérale"
 	quest.20000000000F0103.quest_desc: [
-		"Votre &6Cobblegen Galore&r alimentant en Cobblestone (et plus tard en Pierre de l'End), enchaîner &e3 Broyeurs&r en série forme la colonne vertébrale de votre boucle Skyblock :"
+		"Votre &6Cobblegen Galore&r alimentant en Cobblestone (et pouvant aussi générer directement Gravier, Sable, Poussière minérale, Terre, Sable des âmes, Argile ou Pierre de l'End via un bloc modificateur dessous !), enchaîner &e3 Broyeurs&r en série reste la voie idéale pour obtenir le bonus de &b50 % Poussière de silicium&r depuis le Sable :"
 		"1. &7Cobblestone&r -> &7Gravier&r (Fer, Cuivre, Étain, Charbon, Osmium, Plomb, Diamant)"
 		"2. &7Gravier&r -> &eSable&r (Or, Quartz, Certus Quartz, Sky Dust, Sel)"
 		"3. &eSable&r -> &fPoussière minérale&r + &b50 % Poussière de silicium&r (Redstone, Argile, Glowstone, Blaze, Source Gem) !"
@@ -3876,11 +3834,13 @@
 		"Maintenez les Chaudières alimentées en continu : chaque Chaudière fournit 40 mB/t de Vapeur -> 1 &eTurbine à vapeur&r = &a160 FE/t&r (4x le rendement d'un Générateur solide par charbon). Attention : sans combustible actif, la chaleur résiduelle chute rapidement !"
 	]
 
-	quest.20000000000F0106.title: "Cap sur le Nether (Netherite \\& Boss)"
-	quest.20000000000F0106.quest_subtitle: "Le Nether génère un terrain complet !"
+	quest.20000000000F0106.title: "Synthèse du Nether (Blaze, Soul Sand \\& Netherite)"
+	quest.20000000000F0106.quest_subtitle: "Le Nether est scellé — tout se synthétise sur ton île !"
 	quest.20000000000F0106.quest_desc: [
-		"Contrairement à l'Overworld vide, le &cNether&r génère un terrain normal avec Forteresses, Bastions, &eDébris antiques&r et les boss &cCataclysm&r (Ignis \\& Netherite Monstrosity)."
-		"Note : les Débris antiques ne tombent plus du tamisage de Soul Sand en T0 — ouvrez votre portail du Nether dès que vous êtes prêt à miner la Netherite et récolter des Blaze Rods !"
+		"Dans Beyond Entropy Skyblock, le &cNether est totalement scellé&r : chaque ressource du Nether se produit proprement dans ton usine !"
+		"- &6Bâtons de Blaze :&r compresse 4 Poudres de Blaze à la Presse mécanique (ou via le Data Model HNN Blaze en T3)."
+		"- &eVerrues, Champignons \\& Larmes de Ghast :&r tamise du &8Sable des âmes&r au Tamis entropique (et Réacteur chimique en T3)."
+		"- &5Débris antiques :&r fonds Obsidienne + Titane dans ton &bHaut-fourneau Grade T3 à 2000 °C&r !"
 	]
 
 	quest.20000000000F0107.title: "Overclocking Équilibré (Combo 4+4)"
@@ -3893,7 +3853,7 @@
 	quest.20000000000F0108.title: "Transition Énergétique Mekanism"
 	quest.20000000000F0108.quest_subtitle: "De la Vapeur vers Powah et Mekanism"
 	quest.20000000000F0108.quest_desc: [
-		"Les générateurs early de &bMekanism&r (Heat, Solar, Wind, Gas-Burning) demandent désormais &ePlaques d'acier, Moteurs électriques, Infused Alloys et Circuits&r afin de compléter la Vapeur ER et Powah sans les court-circuiter."
+		"Les générateurs early de &bMekanism&r (Heat, Solar, Wind, Gas-Burning) demandent désormais &ePlaques d'acier, Moteurs électriques, Infused Alloys et Circuits&r (fabrique d'abord ton Metallurgic Infuser Mekanism !) afin de compléter la Vapeur ER et Powah sans les court-circuiter."
 		"Combinez &ePowah! Thermo/Magmator&r et &bMekanism Wind/Gas-Burning&r pour alimenter confortablement vos usines T3–T5 !"
 	]
 
@@ -3909,7 +3869,7 @@
 	quest.20000000000F010A.quest_subtitle: "Précurseur indispensable de l'Acide fluorhydrique"
 	quest.20000000000F010A.quest_desc: [
 		"Tout comme l'Uranium, la &bFluorite&r se synthétise désormais proprement au &eRéacteur chimique&r :"
-		"- &f4x Quartz du Nether&r + &92x Lapis-lazuli&r + &b250 mB Solvant chimique&r -> &b4x Fluorite&r."
+		"- &f4x Quartz du Nether&r + &f4x Poudre d'os&r + &b250 mB Solvant chimique&r -> &b4x Fluorite&r."
 		"Vous aurez besoin de grandes quantités de Fluorite en &bPalier 6&r pour l'Acide fluorhydrique et le Fissile Fuel !"
 	]
 
@@ -3938,14 +3898,14 @@
 	quest.20000000000F010E.quest_subtitle: "Forgé en Fusion Crafting Wyvern (250 MFE)"
 	quest.20000000000F010E.quest_desc: [
 		"Fusionnez un &6Fusion Crafting Core&r avec &e4 Basic Crafting Injectors&r, &62 Awakened Cores&r et &c2 Bobines de résonance draconique&r en Fusion Crafting pour forger le &cNoyau matriciel de fusion draconique&r."
-		"Ce noyau flotte au centre exact &e(Y=5)&r de la Cathédrale de Fusion 21x27x33, au croisement de ses 4 arches d'injection."
+		"Ce noyau flotte au centre exact &e(Y=12)&r de la Cathédrale de Fusion 21x27x33, au cœur de ses 5 travées gothiques et 8 injecteurs de fusion."
 	]
 
 	quest.20000000000F010F.title: "Étape 2 : Bâtir la Chambre de Fusion (21x27x33)"
 	quest.20000000000F010F.quest_subtitle: "Preview 3D dans EMI + Constructeur de multiblocks !"
 	quest.20000000000F010F.quest_desc: [
 		"Fabriquez le &cContrôleur de chambre de fusion draconique&r en Fusion Crafting (Noyau matriciel, Awakened Cores, Cœurs de singularité T9 et Assembleur/Pattern Provider AE2)."
-		"Montez la cathédrale &e21x27x33&r : &8Revêtements blindés/draconiques&r, 4 arches d'injection en &5Revêtement arcanique&r, grandes verrières &bVitres blindées&r, &cNoyau matriciel&r au centre et &c4 Ports d'Énergie&r. Astuce : clic droit avec le &6Constructeur de multiblocks&r sur le Contrôleur !"
+		"Montez la cathédrale &e21x27x33&r : &8Revêtements blindés/draconiques&r, 5 travées gothiques en &5Revêtement arcanique&r, 8 injecteurs de fusion, grandes verrières &bVitres blindées&r, &cNoyau matriciel&r au centre et &c4 Ports d'Énergie&r. Astuce : clic droit avec le &6Constructeur de multiblocks&r sur le Contrôleur !"
 	]
 
 	quest.20000000000F0110.title: "Étape 3 : Branchement AE2 Direct"
@@ -3973,7 +3933,7 @@
 	quest.20000000000F0113.quest_subtitle: "Verrouillé derrière votre première Extreme Crafting Table"
 	quest.20000000000F0113.quest_desc: [
 		"Fabriquez le &bNoyau d'assemblage transfini&r dans votre &eExtreme Crafting Table&r (exige une Extreme Table, Neutronium, Crystal Matrix, Cubes logiques transfinis, Quantum Cores et Pattern Providers / Assembler Matrix Crafters AE2)."
-		"Ce noyau prend place au centre &e(Y=3)&r de l'Assembleur Transfini 31x19x31."
+		"Ce noyau prend place au centre &e(Y=9)&r de l'Assembleur Transfini 31x19x31."
 	]
 
 	quest.20000000000F0114.title: "Étape 2 : Bâtir l'Assembleur Transfini (31x19x31)"
@@ -4001,7 +3961,7 @@
 	quest.20000000000F0117.quest_subtitle: "Ce qui est autorisé (ou interdit) en T11"
 	quest.20000000000F0117.quest_desc: [
 		"Votre &5Event Horizon Singularity Hub&r collecte en continu &a256 unités par seconde de chaque minerai brut et bûche&r pour alimenter votre base en matières primaires infinies."
-		"En revanche, les &ccomposants signatures T9–T12 sont bannis de la duplication&r (Infini, Neutronium, Crystal Matrix, Cores Chaotic/Awakened, Chaos Shards, Antimatière, Gaïa, trophées Cataclysm, Supernovas et pièces T10–T12). Utilisez vos multiblocks &cFusion&r et &bAssembleur Transfini&r pour les produire à grande échelle !"
+		"En revanche, les &ccomposants signatures T9–T12 sont bannis de la duplication&r (Infini, Neutronium, Crystal Matrix, Cores Chaotic/Awakened, Chaos Shards, Antimatière, Gaïa, Matrices chaotiques, Supernovas et pièces T10–T12). Utilisez vos multiblocks &cFusion&r et &bAssembleur Transfini&r pour les produire à grande échelle !"
 	]
 
 	quest.20000000000F0118.title: "Pipeline AE2 Complet des Lingots d'Infini"
@@ -4017,15 +3977,21 @@
 	quest.20000000000F0119.title: "Alimenter l'Inverseur d'Entropie (1–2 MFE/t)"
 	quest.20000000000F0119.quest_subtitle: "Mobilisez Mekanism Fusion et le Draconic Reactor !"
 	quest.20000000000F0119.quest_desc: [
-		"Forger les &bCristaux d'Entropie Zéro&r consomme &e1 048 576 FE/t&r et le &6Cœur de Beyond Entropy&r monte à &e2 097 152 FE/t&r (hors upgrades Vitesse/Parallèle !)."
-		"Placez &c2 à 4 Ports d'Énergie&r (8 MFE/t chacun) sur la plateforme frontale du 65x49x65 alimentés par &dFlux Points&r depuis votre Fusion Mekanism ou Réacteur Draconique. Note : les &eVitres entropiques&r produisent désormais 8 blocs par Éclat d'Horizon !"
+		"Forger les &bCristaux d'entropie nulle&r consomme &e1 048 576 FE/t&r et le &6Cœur de Beyond Entropy&r monte à &e2 097 152 FE/t&r (hors upgrades Vitesse/Parallèle !)."
+		"Placez &c2 à 4 Ports d'Énergie&r (8 MFE/t chacun) sur la plateforme frontale du 65x49x65 alimentés par &dFlux Points&r depuis votre Fusion Mekanism ou Réacteur Draconique. Note : les &eVitres d'horizon entropique&r produisent désormais 8 blocs par Éclat d'Horizon !"
 	]
 
 	quest.20000000000F011A.title: "Automatiser les Archives \\& Artefacts Créatifs"
 	quest.20000000000F011A.quest_subtitle: "Votre Assembleur Transfini brille jusqu'au post-game !"
 	quest.20000000000F011A.quest_desc: [
 		"L'&6Archive Omniverselle&r (réunissant les 8 Singularités de branche) comme chaque &dObjet Créatif post-game&r sont des recettes 9x9 : votre &bAssembleur Transfini&r peut tous les autocrafter directement depuis AE2 !"
-		"Chaque artefact créatif demande désormais &e2 Cœurs de Beyond Entropy, 4 Cristaux d'Entropie Zéro, 16 Lingots d'Infini et 9 objets de base&r : ambitieux, automatisable et réellement atteignable."
+		"Chaque artefact créatif demande désormais &e2 Cœurs de Beyond Entropy, 4 Cristaux d'entropie nulle, 16 Lingots d'Infini et 9 objets de base&r : ambitieux, automatisable et réellement atteignable."
+	]
+
+	quest.20000000000B0300.title: "Catalyseurs pétrochimiques \\& Ports multiblocks (T3)"
+	quest.20000000000B0300.quest_subtitle: "Lits catalytiques, Membranes et Ports Fluide/Énergie universels"
+	quest.20000000000B0300.quest_desc: [
+		"Fabriquez des &eLits de catalyseur&r et des &aMembranes catalytiques&r (requis autant pour assembler les Colonnes de craquage que comme catalyseurs non consommés dans le complexe !), ainsi que vos premiers &bPorts Fluide Entrée/Sortie&r et &cPort Énergie Entrée&r."
 	]
 
 	quest.20000000000B0301.title: "Complexe pétrochimique (11x7x7)"
@@ -4035,17 +4001,17 @@
 		"Contrairement à la Tour de distillation, il combine &b2 fluides + items + 1 slot Catalyseur dédié réutilisable&r pour hydrocraquer le lubrifiant, produire l'acide de gravure, lixivier le Titane en Skyblock et recycler le solvant !"
 	]
 
-	quest.20000000000B0302.title: "Catalyseurs, Acide de gravure \\& Polymère technique"
+	quest.20000000000B0302.title: "Hydrocarbures, Acide de gravure \\& Polymère technique"
 	quest.20000000000B0302.quest_subtitle: "Débloquez toute la chaîne pétrochimique avancée"
 	quest.20000000000B0302.quest_desc: [
 		"Placez un &eLit de catalyseur&r ou une &aMembrane catalytique&r dans le slot catalyseur central : il n'est &ajamais consommé&r, rendant l'automatisation AE2 et le Parallèle x16 totalement fluides !"
-		"Produisez &6Hydrocarbure craqué&r, &ePolymère technique&r, &aAcide de gravure&r et &bCaloporteur purifié&r — avec en bonus des voies directes pour le &dHDPE Mekanism&r et le &bCarburant Ad Astra&r !"
+		"Produisez &6Hydrocarbure craqué&r, &ePolymère technique&r, &aAcide de gravure&r et &bCaloporteur purifié&r (l'Huile lubrifiante de départ provient de la &bTour de distillation&r, déjà fabricable avec vos pièces T3 et détaillée en T4 !) — avec en bonus une voie directe pour le &dHDPE Mekanism&r !"
 	]
 
 	quest.20000000000B0303.title: "Grades structurels : Faire évoluer le Haut-Fourneau"
 	quest.20000000000B0303.quest_subtitle: "Amélioration sur place en Alliage renforcé T3 \\& Titane"
 	quest.20000000000B0303.quest_desc: [
-		"Fabriquez des &bRevêtements en alliage renforcé (Grade T3)&r, tenez-les en &emain secondaire&r et faites clic droit sur le Contrôleur de votre Haut-Fourneau avec le &bConstructeur de multiblocks&r !"
+		"Fabriquez &e22 à 24 Revêtements en alliage renforcé (Grade T3)&r (toutes les Briques réfractaires des parois doivent être remplacées pour monter en Grade T3 !), tenez-les en &emain secondaire&r et faites clic droit sur le Contrôleur de votre Haut-Fourneau avec le &bConstructeur de multiblocks&r !"
 		"Il remplace vos briques &asur place sans rien démonter&r, porte la température max à &c2200 °C&r et débloque les &bLingots de titane&r, le &3Silicium haute pureté&r et l'acier direct T3 (et le &fComposite céramique&r monte en T5 / 2800 °C !)."
 	]
 
@@ -4064,9 +4030,9 @@
 	]
 
 	quest.20000000000B0403.title: "Photomasques évolutifs (T4 → T10)"
-	quest.20000000000B0403.quest_subtitle: "Changez de masque pour graver Logique, Arcanique, Photonique \\& Neutronium"
+	quest.20000000000B0403.quest_subtitle: "Démarrez au Masque logique T4, puis débloquez Arcanique (T5), Photonique (T7) \\& Neutronium (T10)"
 	quest.20000000000B0403.quest_desc: [
-		"Votre &eMasque de photolithographie&r T4 fonctionne directement dans l'unité (4x Wafers gravés + solvant recyclé). Fabriquez ensuite les photomasques &dArcanique (T5)&r, &bPhotonique (T7)&r et &6Neutronium (T10)&r au fil de votre progression !"
+		"Insérez votre &eMasque de photolithographie T4&r dans le slot catalyseur dédié (4x Wafers gravés + solvant recyclé). Aux paliers suivants, fabriquez les photomasques &dArcanique (T5)&r, &bPhotonique (T7)&r et &6Neutronium (T10)&r !"
 		"Toute structure améliorée au-dessus du grade requis profite en plus d'un bonus passif de &a-15 % durée et -10 % FE/t par palier supplémentaire&r."
 	]
 
@@ -4092,52 +4058,57 @@
 	]
 
 	quest.20000000000C0602.title: "Enzymes stabilisées \\& Composites bioactifs"
-	quest.20000000000C0602.quest_subtitle: "Génomes draconiques renouvelables \\& Nanocarbone haut rendement"
+	quest.20000000000C0602.quest_subtitle: "Matières biotechnologiques pour les Aimants supraconducteurs T7 \\& l'Accélérateur"
 	quest.20000000000C0602.quest_desc: [
-		"Cultivez des &aEnzymes stabilisées&r (boostées avec la cire et les friandises Productive Bees !) et des &2Composites bioactifs&r (boostés avec Manasteel \\& Gemmes de Source)."
-		"Passez la coque du Bioréacteur en &bGrade T7 Supraconducteur&r pour débloquer l'&dAmplification génomique draconique&r sans Dragon et les &bTreillis nanocarbone&r haut rendement !"
+		"Cultivez des &aEnzymes stabilisées&r (boostées avec la cire et les friandises Productive Bees !) et des &2Composites bioactifs&r (boostés avec Manasteel \\& Gemmes de Source) — essentiels aux Aimants supraconducteurs T7, Catalyseurs de transmutation et Isotopes exotiques !"
+		"Passer la coque du Bioréacteur en &bGrade T7 Supraconducteur&r confère un bonus passif de &a-15 % temps de cycle et -10 % FE/t&r par palier supplémentaire !"
 	]
 
 	quest.20000000000C0701.title: "Accélérateur Synchrotron (31x7x31)"
-	quest.20000000000C0701.quest_subtitle: "Mégastructure anneau supraconducteur creux avec cour 5x5 libre"
+	quest.20000000000C0701.quest_subtitle: "Mégastructure anneau supraconducteur creux avec cour ~20x20 libre"
 	quest.20000000000C0701.quest_desc: [
 		"Construisez l'anneau synchrotron de l'&9Accélérateur de particules 31x7x31&r avec des &bRevêtements supraconducteurs (T7)&r, son tunnel vitré panoramique, 4 &9Noyaux magnétiques&r aux virages et un &eCatalyseur de transmutation&r réutilisable."
-		"La cour centrale 5x5 reste totalement libre ! Alimentez-le en &9Hélium liquide&r + &bAzote liquide&r et renvoyez l'&fAzote gazeux&r vers votre Centrale cryogénique."
+		"La cour centrale ~20x20 reste totalement libre ! Alimentez-le en &9Hélium liquide&r + &bAzote liquide&r et renvoyez l'&fAzote gazeux&r vers votre Centrale cryogénique."
 	]
 
 	quest.20000000000C0702.title: "Isotopes exotiques \\& Faisceau d'antimatière"
 	quest.20000000000C0702.quest_subtitle: "Bombardez des Cibles isotopiques pour la transmutation haute énergie"
 	quest.20000000000C0702.quest_desc: [
-		"Accélérez des &6Cibles isotopiques&r avec des &2Composites bioactifs&r pour synthétiser des &dIsotopes exotiques&r — puis multipliez vos &5Catalyseurs d'antimatière&r (sans Nether Star !), vos &bPastilles d'antimatière Mekanism&r depuis le Polonium et vos &6Émetteurs stellaires&r !"
-		"En T11, améliorer l'anneau en &6Revêtements entropiques&r débloque même la synthèse accélérée d'&dÉclats d'horizon&r."
+		"Accélérez des &6Cibles isotopiques&r avec des &2Composites bioactifs&r pour synthétiser des &dIsotopes exotiques&r — puis transmutez le Polonium en &bPastilles d'antimatière Mekanism&r, forgez vos &6Creusets à gravitons&r et multipliez vos &eAlliages orbitaux T8&r avec la Calorite !"
 	]
 
 	quest.20000000000C0801.title: "Cryogénie quantique \\& Collisionneur orbital"
 	quest.20000000000C0801.quest_subtitle: "Multipliez vos Alliages orbitaux T8 \\& Puces quantiques cryogéniques"
 	quest.20000000000C0801.quest_desc: [
-		"Installez une &bBobine supraconductrice&r dans une Centrale cryogénique T7 pour doubler/tripler les &bPuces quantiques cryogéniques&r (6x avec les Quantum Processors d'AdvancedAE !)."
-		"En parallèle, votre &9Accélérateur de particules&r transforme Isotopes exotiques + Supraconducteur/Calorite en &e8 à 12x Alliages orbitaux T8&r par cycle !"
+		"Installez une &bBobine supraconductrice&r dans une Centrale cryogénique T7 pour booster les &bPuces quantiques cryogéniques&r (6x avec les Quantum Processors d'AdvancedAE !)."
+		"En parallèle, votre &9Accélérateur de particules&r transforme Isotopes exotiques + Calorite en &e12x Alliages orbitaux T8&r par cycle !"
 	]
 
-	quest.20000000000C0802.title: "Rétrofit Grade T7 Supraconducteur"
-	quest.20000000000C0802.quest_subtitle: "Améliorez vos multiblocks sur place pour des bonus passifs vitesse \\& FE"
+	quest.20000000000C0802.title: "Matériel Supraconducteur Grade T7 \\& Rétrofits"
+	quest.20000000000C0802.quest_subtitle: "Bobines, Revêtements \\& Aimants supraconducteurs pour le Synchrotron"
 	quest.20000000000C0802.quest_desc: [
-		"Tenez des &bRevêtements supraconducteurs (Grade T7)&r en main secondaire et faites clic droit sur votre &bUnité de photolithographie&r, &bCentrale cryogénique&r ou &2Bioréacteur technomagique&r avec le &eConstructeur de multiblocks&r."
-		"En plus de débloquer les recettes T7, chaque palier au-dessus du grade requis confère un bonus passif de &a-15 % temps de cycle et -10 % FE/t&r !"
+		"Fabriquez des &bBobines supraconductrices&r, des &bRevêtements supraconducteurs (Grade T7)&r et des &9Aimants supraconducteurs&r — indispensables pour bâtir l'&9Accélérateur Synchrotron 31x7x31&r et améliorer vos multiblocks existants sur place avec le &eConstructeur de multiblocks&r !"
+		"Chaque palier structurel au-dessus du grade requis confère un bonus passif de &a-15 % temps de cycle et -10 % FE/t&r !"
 	]
 
 	quest.20000000000D0901.title: "Forge de matière exotique (19x23x19)"
 	quest.20000000000D0901.quest_subtitle: "Allumage du Plasma de quarks \\& métallurgie exotique draconique"
 	quest.20000000000D0901.quest_desc: [
 		"Assemblez la &6Forge de matière exotique 19x23x19&r avec ses 3 &cNoyaux de forge exotique&r centraux, des Revêtements supraconducteurs (T7) et un &eCreuset à gravitons&r réutilisable dans le slot catalyseur."
-		"Injectez &dIsotopes exotiques&r + &9Hélium liquide&r pour allumer le &6Plasma de quarks&r, puis forgez des &6Lingots d'alliage exotique&r en recyclant l'Azote gazeux !"
+		"Injectez &dIsotopes exotiques&r + &6Alliage orbital T8&r + &9Hélium liquide&r pour allumer le &6Plasma de quarks&r, puis forgez des &6Lingots d'alliage exotique&r en recyclant l'Azote gazeux !"
 	]
 
 	quest.20000000000D0902.title: "Grade T9 Draconique \\& Matrices chaotiques"
 	quest.20000000000D0902.quest_subtitle: "Faites évoluer votre Forge sur place pour débloquer la synthèse chaotique"
 	quest.20000000000D0902.quest_desc: [
 		"Fabriquez des &6Revêtements en matière draconique (Grade T9)&r avec l'Alliage exotique et améliorez votre Forge &asur place&r avec le Constructeur de multiblocks !"
-		"En Grade T9, débloquez les &cMatrices chaotiques raffinées&r (4x avec l'Awakened Draconium !), les &6Bobines de résonance&r haut rendement, les &cStabilisateurs de flux&r et l'amplification de &4Chaotic Cores&r !"
+		"En Grade T9, débloquez les &cMatrices chaotiques raffinées&r (4x avec l'Awakened Draconium !) — essentielles aux Awakened Cores, Chambres de confinement quantique, Ancrages spatio-temporels et à la Table Extrême T10 !"
+	]
+
+	quest.20000000000D0A00.title: "Matériel de confinement quantique"
+	quest.20000000000D0A00.quest_subtitle: "Chambres de confinement \\& Condensateurs quantiques pour le Stabilisateur"
+	quest.20000000000D0A00.quest_desc: [
+		"Assemblez des &dChambres de confinement quantique&r et des &bCondensateurs quantiques&r — les prérequis indispensables pour forger vos &dNoyaux de confinement quantique&r et votre &eAncrage spatio-temporel&r !"
 	]
 
 	quest.20000000000D0A01.title: "Observatoire / Stabilisateur quantique (31x37x31)"
@@ -4151,21 +4122,21 @@
 	quest.20000000000D0A02.quest_subtitle: "Matière extrême non duplicable boostant Neutronium \\& Star Marrow"
 	quest.20000000000D0A02.quest_desc: [
 		"Condensez le &dFluide temporel&r à partir de Plasma de quarks + Hélium liquide, puis compressez la &5Matière dégénérée&r — protégée de la duplication OmniSequence pour préserver son rôle clé !"
-		"Utilisez la Matière dégénérée pour multiplier vos &bCubes logiques transfinis (4x)&r, &fLingots de Neutronium Avaritia (8x)&r et &eStar Marrow Crystals OmniSequence (4x)&r."
+		"Utilisez la Matière dégénérée pour multiplier vos &fLingots de Neutronium Avaritia (8x)&r et &eStar Marrow Crystals OmniSequence (4x)&r."
 	]
 
 	quest.20000000000D0B01.title: "Défauts spatio-temporels stabilisés (Grade T11)"
-	quest.20000000000D0B01.quest_subtitle: "Passez le Stabilisateur quantique en Grade T11 Transfini"
+	quest.20000000000D0B01.quest_subtitle: "Optionnel : passer le Stabilisateur quantique en Grade T11 Transfini"
 	quest.20000000000D0B01.quest_desc: [
 		"Tenez des &6Revêtements d'entropie inversée (Grade T11)&r en main secondaire et améliorez votre Stabilisateur quantique &asur place&r en Grade T11 !"
-		"Vous débloquez alors les &5Défauts spatio-temporels stabilisés&r (également non duplicables) ainsi que le doublement d'&dInfinity Catalysts Avaritia&r au Fluide temporel."
+		"Cette amélioration optionnelle confère les bonus passifs de vitesse \\& d'efficacité du palier T11 (-15 % durée / -10 % FE/t par palier) et débloque les &5Défauts spatio-temporels stabilisés&r (trophée de maîtrise T11)."
 	]
 
-	quest.20000000000D0B02.title: "Préparation T12 : Chronos \\& Entropie Zéro"
-	quest.20000000000D0B02.quest_subtitle: "Alimentez votre Inverseur d'Entropie 65x49x65 à pleine cadence"
+	quest.20000000000D0B02.title: "Préparation T12 : Vitres d'horizon entropique \\& Chronos"
+	quest.20000000000D0B02.quest_subtitle: "Préparez la coque \\& les Stabilisateurs de Chronos de votre Inverseur 65x49x65"
 	quest.20000000000D0B02.quest_desc: [
-		"Grâce aux Défauts spatio-temporels stabilisés, Condensateurs quantiques et Fluide temporel, votre Stabilisateur quantique T11 accélère les &bStabilisateurs de Chronos (2x)&r et prépare les &6Cristaux d'entropie nulle (2x)&r à 1 MFE/t !"
-		"Envoyez-les directement vers votre &6Inverseur d'Entropie 65x49x65&r pour forger le &eCœur de Beyond Entropy&r et les artefacts créatifs."
+		"Accumulez vos &bStabilisateurs de Chronos T11&r et fabriquez des &dVitres d'horizon entropique&r à partir de Verre blindé + Éclats d'horizon des événements !"
+		"Avec vos Revêtements d'entropie inversée et vos Lingots d'Infini, tout est prêt pour bâtir l'&6Inverseur d'Entropie 65x49x65&r en Palier 12 et synthétiser les &bCristaux d'entropie nulle&r !"
 	]
 
 	quest.2000000000006501.title: "Nid d'abeilles (Vanilla)"
@@ -4295,4 +4266,163 @@
 	quest.200000000000655B.quest_subtitle: "Energizing Orb"
 	quest.200000000000655C.title: "Nitro Crystal Bee (Powah)"
 	quest.200000000000655C.quest_subtitle: "Energizing Orb"
+
+	quest.2000000000004021.title: "Mana numérique (AE2 × Botania)"
+	quest.2000000000004021.quest_subtitle: "Stocker et distribuer le Mana dans ton réseau ME"
+	quest.2000000000004021.quest_desc: [
+		"Bienvenue dans &bApplied Botanical Machinery&r ! Fabrique une &dFluix Mana Pool&r et une &b1k ME Mana Storage Cell&r pour stocker le Mana Botania numériquement dans tes disques AE2."
+		""
+		"Relie la Fluix Mana Pool à ton câble ME pour que tes Mana Spreaders ou Sparks remplissent et puisent le Mana directement dans AE2 !"
+	]
+
+	quest.2000000000004022.title: "Mechanical Daisy et Apothecary"
+	quest.2000000000004022.quest_subtitle: "Livingrock, Livingwood et fleurs en 1 bloc"
+	quest.2000000000004022.quest_desc: [
+		"Remplace les Pure Daisies et Petal Apothecaries posés au sol par des machines 1-bloc :"
+		"- &aMechanical Daisy&r : transforme Pierre/Bûches en Livingrock/Livingwood via tuyaux ou Pattern Provider AE2."
+		"- &dMechanical Apothecary&r : crafte tes fleurs Botania automatiquement avec eau + pétales + graines !"
+	]
+
+	quest.2000000000004023.title: "Mechanical Mana Pool et Runic Altar"
+	quest.2000000000004023.quest_subtitle: "Zéro drop au sol : 100 % autocraft AE2"
+	quest.2000000000004023.quest_desc: [
+		"Colle directement un &bPattern Provider AE2&r sur :"
+		"- &bMechanical Mana Pool&r : autocraft Manasteel, Mana Diamond, Mana Pearl, Mana Glass et Mana Powder."
+		"- &dMechanical Runic Altar&r : autocraft toutes les Runes Botania (Élémentaires, Saisons, Péchés) sans jamais jeter d'item au sol !"
+	]
+
+	quest.2000000000004024.title: "Agglomeration Factory et Alfheim Market"
+	quest.2000000000004024.quest_subtitle: "Terrasteel et Commerce Elfique en 1 bloc"
+	quest.2000000000004024.quest_desc: [
+		"Passe à l'automatisation Botania endgame :"
+		"- &aIndustrial Agglomeration Factory&r : fabrique le &aTerrasteel&r automatiquement dans un seul bloc (alimente en Mana + lingots via Pattern Provider)."
+		"- &dAlfheim Market&r : remplace le Portail d'Alfheim pour autocrafter Elementium, Pixie Dust, Dragonstone et Dreamwood sans lag !"
+	]
+
+	quest.2000000000004025.title: "Mana Battery et Botanical Greenhouse"
+	quest.2000000000004025.quest_subtitle: "Production de Mana compacte directement dans AE2"
+	quest.2000000000004025.quest_desc: [
+		"Fabrique une &bMana Battery&r (énorme tampon de Mana) et la &aGreenhouse&r !"
+		""
+		"La Greenhouse fait tourner les fleurs génératrices (Endoflame, Gourmaryllis, Kekimurus, Entropinnyum, Rosa Arcana, Munchdew) dans un seul bloc avec upgrades de vitesse/stacks — et envoie le Mana directement dans AE2 !"
+	]
+
+	quest.2000000000004026.title: "Mana P2P et Paliers Supérieurs"
+	quest.2000000000004026.quest_subtitle: "Base -> Upgraded -> Advanced -> Ultimate"
+	quest.2000000000004026.quest_desc: [
+		"Utilise les &bMana P2P Tunnels&r pour acheminer d'énormes débits de Mana dans ta base, et améliore tes machines en paliers &6Base -> Upgraded -> Advanced -> Ultimate&r avec les Infinity Catalysts pour une vitesse endgame !"
+	]
+
+	quest.2000000000003035.title: "Source numérique (Ars Énergistique)"
+	quest.2000000000003035.quest_subtitle: "Stocker et distribuer la Source dans AE2"
+	quest.2000000000003035.quest_desc: [
+		"Fabrique une &dME Source Jar&r et une &b1k ME Source Storage Cell&r d'&dArs Énergistique&r !"
+		""
+		"Tous tes Sourcelinks peuvent alimenter une ME Source Jar pour stocker la Source dans tes disques AE2 — et n'importe quelle ME Source Jar posée sur ton réseau met toute ta réserve à disposition des Imbuement Chambers, Apparatuses et Wixies proches !"
+	]
+
+	quest.2000000000003036.title: "Source Acceptor et Source P2P"
+	quest.2000000000003036.quest_subtitle: "Relier Source/AE2 et router sans encombrement"
+	quest.2000000000003036.quest_desc: [
+		"Utilise le &dME Source Acceptor&r pour convertir la Source en énergie réseau AE2, et les &bME Source P2P Tunnels&r pour transporter la Source partout dans ta base sans multiplier les Relays."
+	]
+
+	quest.2000000000003037.title: "Autocraft Wixie × AE2"
+	quest.2000000000003037.quest_subtitle: "Intégration native Pattern Provider AE2"
+	quest.2000000000003037.quest_desc: [
+		"Grâce à &dArs Énergistique&r, les &dWixies&r interagissent directement avec les &bPattern Providers AE2&r et puisent la Source dans les &dME Source Jars&r adjacentes."
+		""
+		"Astuce : tu peux aussi brancher un Pattern Provider en mode Bloquant + Import Bus directement sur une &bImbuement Chamber&r, ou utiliser &bLaserIO&r sur les Arcane Pedestals pour automatiser l'Enchanting Apparatus !"
+	]
+
+	quest.2000000000003038.title: "Source Gems et Essences industrielles"
+	quest.2000000000003038.quest_subtitle: "Voies rapides Tech × Ars Nouveau (Beyond Entropy)"
+	quest.2000000000003038.quest_desc: [
+		"Beyond Entropy ajoute des recettes &bEntropic Research&r 100 % automatisables en masse pour Ars Nouveau :"
+		"- &bRéacteur chimique (T3)&r : 2 Améthystes ou 2 Lapis + 250 mB Solvant chimique -> &d2 Source Gems&r."
+		"- &bBroyeur&r : 1 Magebloom -> &d4 Magebloom Fibers&r."
+		"- &dChambre de convergence (T5)&r : fabrique par lots de 4 &eles 7 Essences Ars Nouveau&r directement via Pattern Provider AE2 !"
+	]
+
+	quest.2000000000001040.title: "Chimie numérique (Applied Mekanistics)"
+	quest.2000000000001040.quest_subtitle: "Stocker et autocrafter les produits chimiques Mekanism dans AE2"
+	quest.2000000000001040.quest_desc: [
+		"Grâce à &bApplied Mekanistics&r, ton réseau ME gère nativement tous les produits chimiques Mekanism (gaz, slurries, pigments, types infusés) :"
+		"- &aME Chemical Storage Cells (1k -> 256k)&r pour stocker tes produits chimiques dans tes ME Drives."
+		"- &bInterfaces, Import/Export/Storage Buses et Pattern Providers&r compatibles directement avec les machines Mekanism."
+		"- &dChemical P2P Tunnels&r pour transporter de gros débits de gaz proprement dans ta base !"
+	]
+
+	quest.2000000000007015.title: "Simulation du Gardien de Gaïa"
+	quest.2000000000007015.quest_subtitle: "Simuler Gaia Spirits, Black Lotus et Overgrowth Seeds"
+	quest.2000000000007015.quest_desc: [
+		"Beyond Entropy ajoute un Data Model HNN dédié au &dGuardian of Gaia&r (&e8 192 FE/t&r) :"
+		"- Accorde un Model Framework directement sur le boss (1 kill = Basic), OU crafte le modèle &dBasic&r directement avec des &dGaia Spirits&r de ta première victoire !"
+		"- Loots du Loot Fabricator : &d4x Gaia Spirit&r, &5Black/Blacker Lotus&r, &aOvergrowth Seed&r, Pixie Dust, Rune of Mana et The Pinkinator."
+	]
+
+	quest.2000000000007016.title: "Simulation du Chaos Guardian"
+	quest.2000000000007016.quest_subtitle: "Chaos Shards et Dragon Hearts en masse via HNN"
+	quest.2000000000007016.quest_desc: [
+		"Beyond Entropy ajoute un Data Model HNN dédié au &cChaos Guardian&r (&c32 768 FE/t&r) :"
+		"- Accorde un Model Framework sur le Chaos Guardian (1 kill = Basic), OU crafte le modèle &cBasic&r directement avec un &cChaos Shard&r et un &6Dragon Heart&r de ton premier kill !"
+		"- Loots du Loot Fabricator : &cChaos Shard&r, &42x Large Chaos Fragment&r, &6Dragon Heart&r, &e4x Awakened Draconium Dust&r et 16x Draconium Dust."
+	]
+
+	quest.2000000000001041.title: "MEGA Cells (Stockage T6)"
+	quest.2000000000001041.quest_subtitle: "Cellules 1M à 256M, Bulk Cell et Cellules Radioactives"
+	quest.2000000000001041.quest_desc: [
+		"Débloqué au &bPalier 6&r via les &eQuantum Coils&r et &dStabilized Plasma Cells&r :"
+		"- &bCellules 1M -> 256M&r pour Items, Fluides, Produits chimiques Mekanism, Mana et Source Ars Nouveau."
+		"- &aMEGA Bulk Item Cell&r + Decompression Module pour stocker une ressource à l'infini avec compression auto."
+		"- &eRadioactive Chemical Cell&r pour Polonium/Plutonium/Nuclear Waste Mekanism, plus les &dMEGA Crafting CPUs&r !"
+	]
+
+	quest.2000000000001042.title: "ME Requester (Maintien de stock T3)"
+	quest.2000000000001042.quest_subtitle: "Maintien automatique d'items et fluides dans AE2"
+	quest.2000000000001042.quest_desc: [
+		"Crafte un &bME Requester&r (T3 : Polymer Sheets + Neural Data Cores + Crafting Co-Processing Units + ME Interface + Engineering Processor + Source Gem) et un &eME Requester Terminal&r."
+		"- Définis un seuil cible et une taille de lot pour n'importe quel item ou fluide : AE2 lance automatiquement l'autocrafting dès que le stock passe sous le seuil."
+		"- Copie la configuration avec une Memory Card et pilote tous les Requesters du réseau depuis un seul Terminal !"
+	]
+
+	quest.2000000000001043.title: "Cellule ME infinie de Matter Balls (T6)"
+	quest.2000000000001043.quest_subtitle: "Matter Balls infinies sans lag dans ton ME Drive"
+	quest.2000000000001043.quest_desc: [
+		"Fini le spam de Matter Condensers en mid/endgame :"
+		"- En &bPalier 5&r, la &dChambre de convergence&r produit &a64x Matter Balls&r d'un coup depuis 32x Crushed Dust + 16x Obsidienne + 4x Fluix Dust + 500 mB Chemical Solvent (2 048 FE/t)."
+		"- En &bPalier 6&r, combine un &eMatter Condenser&r, une &bInfinity Cobblestone Cell&r, &d2x Singularités AE2&r, un &aComposant 64k&r, une &6Stabilized Plasma Cell&r et &f4x Matter Balls&r pour créer la &bCellule ME infinie de Matter Balls&r !"
+	]
+
+	quest.2000000000005023.title: "Mekanism Extras T7 : Radiance \\& Absolute"
+	quest.2000000000005023.quest_subtitle: "Alliages post-Ultimate et Circuits Absolute"
+	quest.2000000000005023.quest_desc: [
+		"&bMekanism Extras&r prolonge Mekanism du &eT7 au T10&r avec 4 paliers post-Ultimate (&eAbsolute -> Supreme -> Cosmic -> Infinite&r) :"
+		"- Compresse de la Poudre de Glowstone avec de l'Oxyde d'Uranium en &eRadiance Dust&r, enrichis-la, puis infuse un &bNanocarbon Lattice&r (T7) avec 40 mB de Radiance pour forger des &eRadiance Alloys&r."
+		"- Combine Radiance Alloys, &aCircuits de contrôle ultimes&r, &bNanoprocesseur T7&r, &dCatalyseurs d'antimatière&r et feuilles HDPE pour les &eAbsolute Control Circuits&r."
+	]
+
+	quest.2000000000005024.title: "Mekanism Extras T8 : Naquadah \\& Supreme"
+	quest.2000000000005024.quest_subtitle: "Synthèse Skyblock du Naquadah et palier Thermonuclear"
+	quest.2000000000005024.quest_desc: [
+		"En Skyblock, synthétise du &aRaw Naquadah&r dans l'&bAccélérateur de particules&r (T8, 163 840 FE/t) : &a4x Raw Uranium&r + &e2x Alliage orbital T8&r + Hélium liquide \\& Azote liquide -> &a4x Raw Naquadah&r (traitable jusqu'en 5x via la chaîne Mekanism !)."
+		"- Forge les &cThermonuclear Alloys&r dans le &dSynthétiseur à plasma&r (163 840 FE/t) : 4x Radiance Alloy + 4x Enriched Thermonuclear + 2x Alliage orbital T8 + 500 mB Résine photosensible."
+		"- Assemble les &cSupreme Control Circuits&r avec Thermonuclear Alloys, Absolute Circuits, &bCœur de navigation stellaire T8&r, Puces quantiques cryogéniques et &aLingots de Naquadah&r."
+	]
+
+	quest.2000000000005025.title: "Mekanism Extras T9 : Shining, Cosmic \\& Réacteur Naquadah"
+	quest.2000000000005025.quest_subtitle: "Forge de matière exotique et énergie Naquadah"
+	quest.2000000000005025.quest_desc: [
+		"- Forge les &dShining Alloys&r dans la &5Forge de matière exotique&r (T9, 327 680 FE/t, catalyseur Graviton Crucible) : 4x Thermonuclear Alloy + 4x Enriched Shining (Nucleosynthesizer) + 1 000 mB Plasma de quarks."
+		"- Crafte les &dCosmic Control Circuits&r avec Shining Alloys, Supreme Circuits, &cCœur de singularité draconique T9&r, Bobines de résonance draconique et Awakened Cores."
+		"- Assemble le &aNaquadah Reactor Controller&r (T9 : Cosmic Circuits + Casings Naquadah + Cœur draconique T9 + Chaotic Flux Stabilizer + Absolute Chemical Tank) pour une énergie massive et du Polonium-208 !"
+	]
+
+	quest.2000000000005026.title: "Mekanism Extras T10 : Spectrum \\& Infinite"
+	quest.2000000000005026.quest_subtitle: "Alliages du Stabilisateur quantique requis pour l'Infinity Catalyst"
+	quest.2000000000005026.quest_desc: [
+		"- Stabilise les &bSpectrum Alloys&r dans le &5Stabilisateur quantique&r (T10, 458 752 FE/t, catalyseur Spacetime Anchor) : 4x Shining Alloy + 4x Enriched Spectrum + 1 000 mB Fluide temporel + 500 mB Plasma de quarks."
+		"- Crafte les &bInfinite Control Circuits&r avec Spectrum Alloys, Cosmic Circuits, &dMatrice de convergence éternelle T10&r, Crystal Matrix Ingots et Quantum Capacitors."
+		"- &62x Infinite Control Circuits&r sont désormais intégrés directement dans la &eGrande Convergence 9x9 de l'Infinity Catalyst&r !"
+	]
 }

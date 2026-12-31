@@ -19,6 +19,7 @@ import com.beyondentropy.entropicresearch.recipe.ProcessingRecipeBuilder;
 import com.beyondentropy.entropicresearch.recipe.SieveRecipeBuilder;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERItems;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -38,6 +39,15 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 
 public final class ERRecipeProvider extends RecipeProvider implements IConditionBuilder {
+    // Alliages/métaux haute température verrouillés derrière le Haut-Fourneau ou machines avancées :
+    // interdire la fonte vanilla poussière -> lingot évite tout bypass de progression (M1).
+    private static final Set<String> BLAST_FURNACE_ONLY_DUST_SMELTING = Set.of(
+            "cast_iron",
+            "steel",
+            "titanium",
+            "superconductor_alloy"
+    );
+
     public ERRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
@@ -2524,8 +2534,10 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
             material.item(MaterialForm.RAW).ifPresent(raw ->
                     smeltAndBlast(output, raw.get(), ingotForSmelting, 0.7F, id + "_ingot_from_raw"));
 
-            material.item(MaterialForm.DUST).ifPresent(dust ->
-                    smeltAndBlast(output, dust.get(), ingotForSmelting, 0.35F, id + "_ingot_from_dust"));
+            if (!BLAST_FURNACE_ONLY_DUST_SMELTING.contains(id)) {
+                material.item(MaterialForm.DUST).ifPresent(dust ->
+                        smeltAndBlast(output, dust.get(), ingotForSmelting, 0.35F, id + "_ingot_from_dust"));
+            }
 
             material.block(MaterialForm.ORE).ifPresent(ore ->
                     smeltAndBlast(output, ore.get(), ingotForSmelting, 0.7F, id + "_ingot_from_ore"));

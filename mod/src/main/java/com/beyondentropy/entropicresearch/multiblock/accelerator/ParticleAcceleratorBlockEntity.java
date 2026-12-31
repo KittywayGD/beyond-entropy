@@ -35,7 +35,8 @@ public final class ParticleAcceleratorBlockEntity
     public static final int OUTPUT_SLOT_0 = 2;
     public static final int OUTPUT_SLOT_1 = 3;
     public static final int CATALYST_SLOT = 4;
-    public static final int SLOT_COUNT = 5;
+    public static final int CATALYST_SLOT_COUNT = DEFAULT_CATALYST_SLOTS;
+    public static final int SLOT_COUNT = 4 + CATALYST_SLOT_COUNT;
     public static final int FLUID_CAPACITY = 32_000;
 
     public static final int DATA_PROGRESS = 0;
@@ -213,7 +214,7 @@ public final class ParticleAcceleratorBlockEntity
     }
 
     public static boolean isValidCoilAccent(BlockState state) {
-        return state.is(Blocks.COPPER_BLOCK)
+        return MultiblockPattern.isAnyCopperBlock(state)
                 || state.is(Blocks.SEA_LANTERN)
                 || isValidSolidWall(state);
     }

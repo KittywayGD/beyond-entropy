@@ -419,9 +419,6 @@
 					count: 4L
 					id: "3000000000600D01"
 					item: {
-						components: {
-							"productivebees:bee_name": "Bee"
-						}
 						count: 1
 						id: "productivebees:gene_bottle"
 					}
@@ -797,9 +794,6 @@
 				{
 					id: "3000000000601801"
 					item: {
-						components: {
-							"productivebees:bee_name": "Bee"
-						}
 						count: 1
 						id: "productivebees:gene_bottle"
 					}

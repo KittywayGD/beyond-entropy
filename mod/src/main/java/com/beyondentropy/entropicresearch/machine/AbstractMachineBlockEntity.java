@@ -336,9 +336,36 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
         }
         recipeDirty = false;
         cachedRecipeEpoch = currentEpoch;
-        Optional<RecipeHolder<R>> found = level.getRecipeManager().getRecipeFor(getRecipeType(), input, level);
+        RecipeHolder<R> previous = cachedRecipe;
+        Optional<RecipeHolder<R>> found = level.getRecipeManager()
+                .getRecipesFor(getRecipeType(), input, level)
+                .stream()
+                .min(AbstractMachineBlockEntity::compareRecipeSpecificity);
         cachedRecipe = found.orElse(null);
+        if (previous != null && (cachedRecipe == null || !previous.id().equals(cachedRecipe.id()))) {
+            progress = 0;
+            activeBatch = 1;
+        }
         return cachedRecipe != null ? cachedRecipe.value() : null;
+    }
+
+    /**
+     * Priorise la recette la plus spécifique (plus grand nombre de slots d'entrée requis,
+     * puis somme totale des quantités d'entrée, puis départage déterministe par ID).
+     */
+    public static <R extends AbstractProcessingRecipe> int compareRecipeSpecificity(
+            RecipeHolder<R> a,
+            RecipeHolder<R> b
+    ) {
+        R ra = a.value();
+        R rb = b.value();
+        int cmp = Integer.compare(rb.inputs().size(), ra.inputs().size());
+        if (cmp != 0) return cmp;
+        int itemsA = ra.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        int itemsB = rb.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        cmp = Integer.compare(itemsB, itemsA);
+        if (cmp != 0) return cmp;
+        return a.id().compareTo(b.id());
     }
 
     private MachineRecipeInput buildRecipeInput() {
@@ -398,14 +425,22 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
     }
 
     private void completeRecipe(Level level, R recipe) {
-        // 1. Consommer exactement les entrées requises
-        boolean[] consumedSlots = new boolean[inputSlotCount];
-        for (IngredientWithCount required : recipe.inputs()) {
-            for (int slot = 0; slot < inputSlotCount; slot++) {
-                if (!consumedSlots[slot] && required.test(inventory.getStackInSlot(slot))) {
-                    inventory.extractItem(slot, required.count(), false);
-                    consumedSlots[slot] = true;
-                    break;
+        // 1. Consommer exactement les entrées requises (appariement exact indépendant de l'ordre)
+        int[] matchedSlots = recipe.matchSlots(buildRecipeInput());
+        if (matchedSlots != null) {
+            List<IngredientWithCount> inputs = recipe.inputs();
+            for (int i = 0; i < inputs.size(); i++) {
+                inventory.extractItem(matchedSlots[i], inputs.get(i).count(), false);
+            }
+        } else {
+            boolean[] consumedSlots = new boolean[inputSlotCount];
+            for (IngredientWithCount required : recipe.inputs()) {
+                for (int slot = 0; slot < inputSlotCount; slot++) {
+                    if (!consumedSlots[slot] && required.test(inventory.getStackInSlot(slot))) {
+                        inventory.extractItem(slot, required.count(), false);
+                        consumedSlots[slot] = true;
+                        break;
+                    }
                 }
             }
         }

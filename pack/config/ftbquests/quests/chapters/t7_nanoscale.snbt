@@ -513,6 +513,61 @@
 		{
 			dependencies: ["200000000000070D"]
 			icon: {
+				id: "entropic_research:superconducting_casing"
+			}
+			id: "20000000000C0802"
+			rewards: [
+				{
+					count: 1
+					id: "400000000C080201"
+					item: {
+						count: 1
+						id: "entropic_research:parallel_upgrade_t3"
+					}
+					type: "item"
+				}
+				{
+					id: "400000000C080202"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 16L
+					id: "300000000C080201"
+					item: {
+						count: 1
+						id: "entropic_research:superconducting_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000C080202"
+					item: {
+						count: 1
+						id: "entropic_research:superconducting_coil"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "300000000C080203"
+					item: {
+						count: 1
+						id: "entropic_research:superconducting_magnet"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 6.75d
+		}
+		{
+			dependencies: ["20000000000C0802"]
+			icon: {
 				id: "entropic_research:accelerator_controller"
 			}
 			id: "20000000000C0701"
@@ -598,15 +653,6 @@
 					item: {
 						count: 1
 						id: "entropic_research:exotic_isotope"
-					}
-					type: "item"
-				}
-				{
-					count: 4L
-					id: "300000000C070202"
-					item: {
-						count: 1
-						id: "entropic_research:superconducting_magnet"
 					}
 					type: "item"
 				}

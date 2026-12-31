@@ -37,14 +37,25 @@ public final class ERConfig {
         return CLIENT_SPEC.isLoaded() ? CLIENT.multiblockRenderDistance.get() : 160;
     }
 
+    public static boolean isNetherDisabled() {
+        return !SERVER_SPEC.isLoaded() || SERVER.disableNether.get();
+    }
+
     public static final class Server {
         public final ModConfigSpec.BooleanValue enableDebugLogging;
+        public final ModConfigSpec.BooleanValue disableNether;
 
         private Server(ModConfigSpec.Builder builder) {
             builder.push("diagnostics");
             enableDebugLogging = builder
                     .comment("Enable verbose diagnostic logging for machines, multiblocks, and research systems.")
                     .define("enableDebugLogging", false);
+            builder.pop();
+
+            builder.push("skyblock");
+            disableNether = builder
+                    .comment("Seal the Nether dimension in Beyond Entropy Skyblock (blocks Nether portals and travel to minecraft:the_nether).")
+                    .define("disableNether", true);
             builder.pop();
         }
     }

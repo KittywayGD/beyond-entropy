@@ -3,6 +3,7 @@ package com.beyondentropy.entropicresearch.gametest;
 import com.beyondentropy.entropicresearch.EntropicResearch;
 import com.beyondentropy.entropicresearch.fluid.ERFluids;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
+import com.beyondentropy.entropicresearch.machine.AbstractMachineBlockEntity;
 import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
 import com.beyondentropy.entropicresearch.machine.RelativeSide;
 import com.beyondentropy.entropicresearch.machine.crusher.CrusherBlockEntity;
@@ -11,15 +12,33 @@ import com.beyondentropy.entropicresearch.machine.press.MechanicalPressBlockEnti
 import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineBlockEntity;
+import com.beyondentropy.entropicresearch.machine.washer.FluidWasherBlockEntity;
+import com.beyondentropy.entropicresearch.material.ERMaterials;
+import com.beyondentropy.entropicresearch.material.MaterialForm;
+import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
+import com.beyondentropy.entropicresearch.recipe.ChemicalReactorRecipe;
+import com.beyondentropy.entropicresearch.recipe.CircuitAssemblerRecipe;
+import com.beyondentropy.entropicresearch.recipe.DistillationRecipe;
+import com.beyondentropy.entropicresearch.recipe.FluidWashingRecipe;
+import com.beyondentropy.entropicresearch.recipe.IngredientWithCount;
+import com.beyondentropy.entropicresearch.recipe.SieveRecipe;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
+import com.beyondentropy.entropicresearch.registry.ERRecipes;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -241,6 +260,206 @@ public final class SingleBlockAutoOutputGameTests {
         helper.assertTrue(reloaded.getAutoOutputConfig().isSideEnabled(RelativeSide.BOTTOM), "BOTTOM should remain enabled");
         helper.assertFalse(reloaded.getAutoOutputConfig().isAutoOutputEnabled(), "Auto-Output OFF state should persist");
         helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void crusherCraftsDustsFromRawOresIngotsAndSand(GameTestHelper helper) {
+        int crushingCount = helper.getLevel().getRecipeManager()
+                .getAllRecipesFor(ERRecipes.CRUSHER_TYPE.get()).size();
+        helper.assertTrue(crushingCount >= 18,
+                "Expected at least 18 Crusher recipes loaded, found " + crushingCount);
+
+        BlockPos pos = new BlockPos(4, 2, 4);
+        helper.setBlock(pos, ERBlocks.CRUSHER.get().defaultBlockState()
+                .setValue(AbstractMachineBlock.FACING, Direction.NORTH));
+        CrusherBlockEntity crusher = helper.getBlockEntity(pos);
+        crusher.getEnergyStorage(null).receiveEnergy(CrusherBlockEntity.ENERGY_CAPACITY, false);
+
+        Item ironDust = ERMaterials.IRON.requireItem(MaterialForm.DUST).get();
+        Item tinDust = ERMaterials.TIN.requireItem(MaterialForm.DUST).get();
+        Item tinIngot = ERMaterials.TIN.requireItem(MaterialForm.INGOT).get();
+
+        // 1. Raw Iron -> 2x Iron Dust
+        crusher.getEnergyStorage(null).receiveEnergy(CrusherBlockEntity.ENERGY_CAPACITY, false);
+        crusher.getInventory().setStackInSlot(CrusherBlockEntity.INPUT_SLOT, new ItemStack(Items.RAW_IRON, 1));
+        tickCrusher(helper, pos, crusher, 130);
+        ItemStack out1 = crusher.getInventory().getStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY);
+        helper.assertTrue(out1.is(ironDust) && out1.getCount() == 2,
+                "Crusher should crush raw_iron into 2x iron_dust, got " + out1);
+        clearCrusherSlots(crusher);
+
+        // 2. Iron Ingot (#c:ingots/iron) -> 1x Iron Dust
+        crusher.getEnergyStorage(null).receiveEnergy(CrusherBlockEntity.ENERGY_CAPACITY, false);
+        crusher.getInventory().setStackInSlot(CrusherBlockEntity.INPUT_SLOT, new ItemStack(Items.IRON_INGOT, 1));
+        tickCrusher(helper, pos, crusher, 90);
+        ItemStack out2 = crusher.getInventory().getStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY);
+        helper.assertTrue(out2.is(ironDust) && out2.getCount() == 1,
+                "Crusher should crush iron_ingot into 1x iron_dust, got " + out2);
+        clearCrusherSlots(crusher);
+
+        // 3. Tin Ingot (#c:ingots/tin) -> 1x Tin Dust
+        crusher.getEnergyStorage(null).receiveEnergy(CrusherBlockEntity.ENERGY_CAPACITY, false);
+        crusher.getInventory().setStackInSlot(CrusherBlockEntity.INPUT_SLOT, new ItemStack(tinIngot, 1));
+        tickCrusher(helper, pos, crusher, 90);
+        ItemStack out3 = crusher.getInventory().getStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY);
+        helper.assertTrue(out3.is(tinDust) && out3.getCount() == 1,
+                "Crusher should crush tin_ingot into 1x tin_dust, got " + out3);
+        clearCrusherSlots(crusher);
+
+        // 4. Sand -> 1x Crushed Dust
+        crusher.getEnergyStorage(null).receiveEnergy(CrusherBlockEntity.ENERGY_CAPACITY, false);
+        crusher.getInventory().setStackInSlot(CrusherBlockEntity.INPUT_SLOT, new ItemStack(Items.SAND, 1));
+        tickCrusher(helper, pos, crusher, 50);
+        ItemStack out4 = crusher.getInventory().getStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY);
+        helper.assertTrue(out4.is(ERBlocks.CRUSHED_DUST.asItem()) && out4.getCount() == 1,
+                "Crusher should crush sand into 1x crushed_dust, got " + out4);
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void singleBlockMachinesPreferMoreSpecificRecipe(GameTestHelper helper) {
+        FluidStack solvent = new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250);
+        RecipeHolder<ChemicalReactorRecipe> subset = new RecipeHolder<>(
+                ResourceLocation.fromNamespaceAndPath("test", "a_subset_lapis"),
+                new ChemicalReactorRecipe(
+                        List.of(new IngredientWithCount(Ingredient.of(Items.LAPIS_LAZULI), 2)),
+                        solvent,
+                        List.of(ChanceOutput.guaranteed(new ItemStack(Items.AMETHYST_SHARD))),
+                        FluidStack.EMPTY,
+                        100,
+                        40
+                )
+        );
+        RecipeHolder<ChemicalReactorRecipe> superset = new RecipeHolder<>(
+                ResourceLocation.fromNamespaceAndPath("test", "z_superset_fluorite"),
+                new ChemicalReactorRecipe(
+                        List.of(
+                                new IngredientWithCount(Ingredient.of(Items.QUARTZ), 4),
+                                new IngredientWithCount(Ingredient.of(Items.LAPIS_LAZULI), 2)
+                        ),
+                        solvent,
+                        List.of(ChanceOutput.guaranteed(new ItemStack(Items.DIAMOND))),
+                        FluidStack.EMPTY,
+                        100,
+                        40
+                )
+        );
+        helper.assertTrue(ChemicalReactorBlockEntity.compareRecipeSpecificity(superset, subset) < 0,
+                "ChemicalReactor must prioritize superset recipe over subset recipe regardless of ID order");
+
+        RecipeHolder<CircuitAssemblerRecipe> procSubset = new RecipeHolder<>(
+                ResourceLocation.fromNamespaceAndPath("test", "a_one_input"),
+                new CircuitAssemblerRecipe(
+                        List.of(new IngredientWithCount(Ingredient.of(Items.REDSTONE), 1)),
+                        List.of(ChanceOutput.guaranteed(new ItemStack(Items.IRON_NUGGET))),
+                        60,
+                        20
+                )
+        );
+        RecipeHolder<CircuitAssemblerRecipe> procSuperset = new RecipeHolder<>(
+                ResourceLocation.fromNamespaceAndPath("test", "z_two_inputs"),
+                new CircuitAssemblerRecipe(
+                        List.of(
+                                new IngredientWithCount(Ingredient.of(Items.REDSTONE), 1),
+                                new IngredientWithCount(Ingredient.of(Items.GOLD_INGOT), 2)
+                        ),
+                        List.of(ChanceOutput.guaranteed(new ItemStack(Items.GOLD_NUGGET))),
+                        60,
+                        20
+                )
+        );
+        helper.assertTrue(AbstractMachineBlockEntity.compareRecipeSpecificity(procSuperset, procSubset) < 0,
+                "AbstractMachine must prioritize recipe with more required input slots");
+
+        RecipeHolder<FluidWashingRecipe> washSmall = new RecipeHolder<>(
+                ResourceLocation.fromNamespaceAndPath("test", "a_small_wash"),
+                new FluidWashingRecipe(
+                        List.of(new IngredientWithCount(Ingredient.of(Items.SAND), 1)),
+                        new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 100),
+                        List.of(ChanceOutput.guaranteed(new ItemStack(Items.CLAY_BALL))),
+                        60,
+                        20
+                )
+        );
+        RecipeHolder<FluidWashingRecipe> washLarge = new RecipeHolder<>(
+                ResourceLocation.fromNamespaceAndPath("test", "z_large_wash"),
+                new FluidWashingRecipe(
+                        List.of(new IngredientWithCount(Ingredient.of(Items.SAND), 2)),
+                        new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250),
+                        List.of(ChanceOutput.guaranteed(new ItemStack(Items.CLAY))),
+                        60,
+                        20
+                )
+        );
+        helper.assertTrue(FluidWasherBlockEntity.compareRecipeSpecificity(washLarge, washSmall) < 0,
+                "FluidWasher must prioritize more specific recipe with higher input requirements");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void highTierDustsCannotBypassBlastFurnaceInVanillaFurnace(GameTestHelper helper) {
+        var recipes = helper.getLevel().getRecipeManager();
+        var level = helper.getLevel();
+
+        List<Item> gatedDusts = List.of(
+                ERMaterials.CAST_IRON.requireItem(MaterialForm.DUST).get(),
+                ERMaterials.STEEL.requireItem(MaterialForm.DUST).get(),
+                ERMaterials.TITANIUM.requireItem(MaterialForm.DUST).get(),
+                ERMaterials.SUPERCONDUCTOR_ALLOY.requireItem(MaterialForm.DUST).get()
+        );
+        for (Item dust : gatedDusts) {
+            SingleRecipeInput input = new SingleRecipeInput(new ItemStack(dust));
+            helper.assertTrue(recipes.getRecipeFor(RecipeType.SMELTING, input, level).isEmpty(),
+                    "Gated dust must not smelt in vanilla furnace: " + dust);
+            helper.assertTrue(recipes.getRecipeFor(RecipeType.BLASTING, input, level).isEmpty(),
+                    "Gated dust must not blast in vanilla blast furnace: " + dust);
+        }
+
+        List<Item> earlyDusts = List.of(
+                ERMaterials.IRON.requireItem(MaterialForm.DUST).get(),
+                ERMaterials.COPPER.requireItem(MaterialForm.DUST).get(),
+                ERMaterials.GOLD.requireItem(MaterialForm.DUST).get(),
+                ERMaterials.TIN.requireItem(MaterialForm.DUST).get(),
+                ERMaterials.BRONZE.requireItem(MaterialForm.DUST).get(),
+                ERMaterials.SILICON.requireItem(MaterialForm.DUST).get()
+        );
+        for (Item dust : earlyDusts) {
+            SingleRecipeInput input = new SingleRecipeInput(new ItemStack(dust));
+            helper.assertTrue(recipes.getRecipeFor(RecipeType.SMELTING, input, level).isPresent(),
+                    "Early dust must keep vanilla smelting recipe: " + dust);
+            helper.assertTrue(recipes.getRecipeFor(RecipeType.BLASTING, input, level).isPresent(),
+                    "Early dust must keep vanilla blasting recipe: " + dust);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void distillationAndSieveRejectInvalidBounds(GameTestHelper helper) {
+        FluidStack water = new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 100);
+        assertThrowsIllegalArgument(helper, "DistillationRecipe duration <= 0",
+                () -> new DistillationRecipe(water, List.of(water), List.of(), 0, 10));
+        assertThrowsIllegalArgument(helper, "DistillationRecipe energy < 0",
+                () -> new DistillationRecipe(water, List.of(water), List.of(), 20, -1));
+        assertThrowsIllegalArgument(helper, "SieveRecipe duration <= 0",
+                () -> new SieveRecipe(Ingredient.of(Items.DIRT), List.of(), 0, 10));
+        assertThrowsIllegalArgument(helper, "SieveRecipe energy < 0",
+                () -> new SieveRecipe(Ingredient.of(Items.DIRT), List.of(), 20, -1));
+        helper.succeed();
+    }
+
+    private static void assertThrowsIllegalArgument(GameTestHelper helper, String label, Runnable action) {
+        try {
+            action.run();
+        } catch (IllegalArgumentException expected) {
+            return;
+        }
+        helper.fail("Expected IllegalArgumentException for " + label);
+    }
+
+    private static void clearCrusherSlots(CrusherBlockEntity crusher) {
+        crusher.getInventory().setStackInSlot(CrusherBlockEntity.INPUT_SLOT, ItemStack.EMPTY);
+        crusher.getInventory().setStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY, ItemStack.EMPTY);
+        crusher.getInventory().setStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_SECONDARY, ItemStack.EMPTY);
     }
 
     private static void tickCrusher(GameTestHelper helper, BlockPos relPos, CrusherBlockEntity crusher, int ticks) {

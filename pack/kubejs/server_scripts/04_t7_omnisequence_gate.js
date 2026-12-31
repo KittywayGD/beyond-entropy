@@ -1,6 +1,6 @@
 // Beyond Entropy — Gate Endgame AE2 (T7–T10) : OmniSequence: Transfinite (modid: molecularmanipulator)
 // Verrouille l'entrée d'OmniSequence: Transfinite derrière l'Antimatière (Mekanism T6),
-// le Quantum Computer (AdvancedAE T5+), l'Assembler Matrix (ExtendedAE) et les Cœurs neuraux
+// le Quantum Computer (AdvancedAE T5+), l'Assembler Matrix (ExtendedAE) et le Singularity Conduit T6
 // afin d'éviter un accès prématuré dès le Palier 2 tout en libérant l'échelle des milliards de crafts en T8–T10.
 
 ServerEvents.recipes(event => {
@@ -22,7 +22,7 @@ ServerEvents.recipes(event => {
             C: matrixCore
         }).id('beyond_entropy:compat/omnisequence_matter_fabrication_controller')
 
-        // Sequence Wireless Hub : ancré sur AdvancedAE + Cœurs neuraux
+        // Sequence Wireless Hub : ancré sur AdvancedAE (Quantum Core)
         if (Platform.isLoaded('advanced_ae')) {
             event.replaceInput(
                 { id: 'molecularmanipulator:sequence_wireless_hub' },
@@ -32,11 +32,5 @@ ServerEvents.recipes(event => {
         }
 
         console.info('[Beyond Entropy] OmniSequence: Transfinite T7-T8 endgame gate applied.')
-    }
-
-    if (Platform.isLoaded('appliedenhancements')) {
-        // Aligne les bus haute performance d'Applied Enhancements sur les Feuilles de polymère T3+
-        event.replaceInput({ mod: 'appliedenhancements' }, '#c:ingots/iron', 'entropic_research:polymer_sheet')
-        console.info('[Beyond Entropy] Applied Enhancements T3+ integration applied.')
     }
 })

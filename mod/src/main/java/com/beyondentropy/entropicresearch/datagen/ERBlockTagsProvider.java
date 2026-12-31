@@ -5,6 +5,8 @@ import com.beyondentropy.entropicresearch.material.ERMaterials;
 import com.beyondentropy.entropicresearch.material.MaterialEntry;
 import com.beyondentropy.entropicresearch.material.MaterialForm;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -173,6 +175,7 @@ public final class ERBlockTagsProvider extends BlockTagsProvider {
                 .add(ERBlocks.EXTREME_ASSEMBLER_CONTROLLER.get());
 
         for (MaterialEntry material : ERMaterials.all()) {
+            Set<TagKey<Block>> linkedOreTags = new HashSet<>();
             material.blocks().forEach((form, blockHolder) -> {
                 Block block = blockHolder.get();
                 tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block);
@@ -184,7 +187,9 @@ public final class ERBlockTagsProvider extends BlockTagsProvider {
                 if (form == MaterialForm.STORAGE_BLOCK) {
                     tag(C_STORAGE_BLOCKS).addTag(specificTag);
                 } else if (form == MaterialForm.ORE || form == MaterialForm.DEEPSLATE_ORE) {
-                    tag(C_ORES).addTag(specificTag);
+                    if (linkedOreTags.add(specificTag)) {
+                        tag(C_ORES).addTag(specificTag);
+                    }
                 }
             });
         }

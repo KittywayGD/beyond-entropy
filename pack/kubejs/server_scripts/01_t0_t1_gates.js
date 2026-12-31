@@ -36,7 +36,21 @@ ServerEvents.recipes(event => {
             F: 'entropic_research:solid_generator',
             R: 'minecraft:redstone'
         }).id('beyond_entropy:t1/ad_astra_coal_generator_gate')
-        console.info('[Beyond Entropy] Ad Astra early steel & coal generator gates applied.')
+
+        // Empêche le Compressor Ad Astra de contourner la Presse mécanique ER en T0/T1
+        // (ad_astra:water_pump exige déjà du Desh T8 par défaut et reste donc verrouillé)
+        event.remove({ output: 'ad_astra:compressor' })
+        event.shaped('ad_astra:compressor', [
+            'SSS',
+            'CPC',
+            'SMS'
+        ], {
+            S: '#c:plates/steel',
+            C: 'entropic_research:copper_coil',
+            P: 'minecraft:piston',
+            M: 'entropic_research:mechanical_press'
+        }).id('beyond_entropy:t1/ad_astra_compressor_gate')
+        console.info('[Beyond Entropy] Ad Astra early steel, compressor & coal generator gates applied.')
     }
 
     // --- Iron Furnaces (T0 -> T2) : aligne les fours rapides sur les plaques métalliques ER ---

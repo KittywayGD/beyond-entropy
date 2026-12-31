@@ -740,7 +740,10 @@
 			y: -2.5d
 		}
 		{
-			dependencies: ["2000000000000508"]
+			dependencies: [
+				"2000000000000509"
+				"200000000000050A"
+			]
 			id: "2000000000000517"
 			optional: true
 			rewards: [
@@ -898,6 +901,14 @@
 					}
 					type: "item"
 				}
+				{
+					id: "3000000000051B03"
+					item: {
+						count: 1
+						id: "entropic_research:photomask_arcane"
+					}
+					type: "item"
+				}
 			]
 			x: 10.5d
 			y: -2.0d
@@ -905,6 +916,7 @@
 		{
 			dependencies: [
 				"2000000000000510"
+				"2000000000000512"
 				"200000000000051A"
 			]
 			icon: {

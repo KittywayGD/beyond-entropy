@@ -32,7 +32,8 @@ public final class CryogenicPlantBlockEntity extends AbstractMultiblockProcessin
     public static final int OUTPUT_SLOT_0 = 2;
     public static final int OUTPUT_SLOT_1 = 3;
     public static final int CATALYST_SLOT = 4;
-    public static final int SLOT_COUNT = 5;
+    public static final int CATALYST_SLOT_COUNT = DEFAULT_CATALYST_SLOTS;
+    public static final int SLOT_COUNT = 4 + CATALYST_SLOT_COUNT;
     public static final int FLUID_CAPACITY = 32_000;
 
     public static final int DATA_PROGRESS = 0;

@@ -14,6 +14,13 @@ public final class ForgeHammerItem extends Item {
     }
 
     @Override
+    public boolean isRepairable(ItemStack stack) {
+        // Empêche la recette vanilla RepairItemRecipe (2 marteaux -> 1 réparé) de dupliquer l'outil
+        // à cause de getCraftingRemainingItem().
+        return false;
+    }
+
+    @Override
     public boolean hasCraftingRemainingItem(ItemStack stack) {
         return true;
     }

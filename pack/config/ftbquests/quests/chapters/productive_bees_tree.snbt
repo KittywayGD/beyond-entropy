@@ -1748,7 +1748,7 @@
 				components: {
 					"minecraft:entity_data": {
 						id: "productivebees:configurable_bee"
-						type: "productivebees:netherite"
+						type: "productivebees:ancient"
 					}
 				}
 				count: 1

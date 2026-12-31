@@ -1,9 +1,9 @@
 // Beyond Entropy — T5 ARCANA & Convergence technomagique (Tech T4 x Botania x Ars Nouveau)
-// Relie la Chambre de convergence arcanique (5x5x5) aux paliers T5–T6 d'AdvancedAE, ExtendedAE, Mekanism et Powah.
+// Relie la Chambre de convergence arcanique (11x9x11) aux paliers T5–T6 d'AdvancedAE, ExtendedAE, Mekanism et Powah.
 
 ServerEvents.recipes(event => {
-    const hasBotania = Platform.isLoaded('botania')
-    const hasArs = Platform.isLoaded('ars_nouveau')
+    var hasBotania = Platform.isLoaded('botania')
+    var hasArs = Platform.isLoaded('ars_nouveau')
 
     // 1. Enrichir la coque & le noyau de la Chambre de convergence avec Botania + Ars Nouveau
     if (hasBotania && hasArs) {
@@ -103,7 +103,6 @@ ServerEvents.recipes(event => {
     // (Les recettes uniques d'AdvancedAE Reaction Chamber & Quantum Core sont dans 10_expert_t1_t5_crossmod.js ;
     //  ces synergies de Chambre de convergence respectent les mêmes ingrédients paliers avec un meilleur rendement.)
     if (Platform.isLoaded('mekanism')) {
-        const hasPowah = Platform.isLoaded('powah')
         event.replaceInput(
             { output: 'mekanism:qio_drive_array' },
             'mekanism:teleportation_core',
@@ -117,8 +116,8 @@ ServerEvents.recipes(event => {
             fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
             inputs: [
                 { ingredient: { item: 'mekanism:elite_control_circuit' }, count: 2 },
-                { ingredient: { item: 'entropic_research:arcane_processor_t5' }, count: 1 },
-                { ingredient: { item: hasPowah ? 'powah:crystal_spirited' : 'mekanism:alloy_atomic' }, count: 2 }
+                { ingredient: { item: 'mekanism:alloy_atomic' }, count: 4 },
+                { ingredient: { item: hasBotania ? 'botania:terrasteel_ingot' : 'entropic_research:arcane_processor_t5' }, count: 2 }
             ],
             outputs: [
                 { item: { id: 'mekanism:ultimate_control_circuit', count: 2 } }
@@ -170,5 +169,94 @@ ServerEvents.recipes(event => {
                 { item: { id: 'entropic_research:cryogenic_quantum_chip', count: 6 } }
             ]
         }).id('beyond_entropy:phase_c/cryo_quantum_chip_advanced_ae')
+    }
+
+    // 5. Automatisation industrielle d'Ars Nouveau (Source Gem en Réacteur chimique T3 + 7 Essences en Chambre de convergence T5)
+    // Complète Ars Énergistique (ME Source Jar + Pattern Provider <-> Wixie) pour une automatisation 100 % AE2 sans micro-gestion.
+    if (hasArs) {
+        // Source Gem automatisable en Réacteur chimique dès T3 (Améthyste ou Lapis + Solvant chimique)
+        event.custom({
+            type: 'entropic_research:chemical_reaction',
+            duration: 80,
+            energy_per_tick: 120,
+            fluid_input: { id: 'entropic_research:chemical_solvent', amount: 250 },
+            inputs: [
+                { ingredient: { item: 'minecraft:amethyst_shard' }, count: 2 }
+            ],
+            outputs: [
+                { item: { id: 'ars_nouveau:source_gem', count: 2 }, chance: 1.0 }
+            ]
+        }).id('beyond_entropy:ars_auto/source_gem_from_amethyst')
+
+        event.custom({
+            type: 'entropic_research:chemical_reaction',
+            duration: 100,
+            energy_per_tick: 120,
+            fluid_input: { id: 'entropic_research:chemical_solvent', amount: 250 },
+            inputs: [
+                { ingredient: { tag: 'c:gems/lapis' }, count: 2 }
+            ],
+            outputs: [
+                { item: { id: 'ars_nouveau:source_gem', count: 2 }, chance: 1.0 }
+            ]
+        }).id('beyond_entropy:ars_auto/source_gem_from_lapis')
+
+        // 7 Essences d'Ars Nouveau automatisables en lot (x4) dans la Chambre de convergence (100 % Pattern Provider AE2)
+        var arsEssences = [
+            ['abjuration', 'ars_nouveau:abjuration_essence', { item: 'minecraft:fermented_spider_eye' }, { item: 'minecraft:sugar' }],
+            ['air', 'ars_nouveau:air_essence', { item: 'minecraft:feather' }, { item: 'minecraft:arrow' }],
+            ['conjuration', 'ars_nouveau:conjuration_essence', { item: 'minecraft:book' }, { item: 'minecraft:ender_pearl' }],
+            ['earth', 'ars_nouveau:earth_essence', { tag: 'c:ingots/iron' }, { item: 'minecraft:dirt' }],
+            ['fire', 'ars_nouveau:fire_essence', { item: 'minecraft:blaze_powder' }, { item: 'minecraft:gunpowder' }],
+            ['manipulation', 'ars_nouveau:manipulation_essence', { tag: 'c:dusts/redstone' }, { item: 'minecraft:clock' }],
+            ['water', 'ars_nouveau:water_essence', { item: 'minecraft:kelp' }, { item: 'minecraft:ice' }]
+        ];
+        arsEssences.forEach(function (entry) {
+            event.custom({
+                type: 'entropic_research:arcane_convergence',
+                duration: 120,
+                energy_per_tick: 512,
+                fluid_input: { id: 'entropic_research:chemical_solvent', amount: 250 },
+                inputs: [
+                    { ingredient: { item: 'ars_nouveau:source_gem' }, count: 4 },
+                    { ingredient: entry[2], count: 2 },
+                    { ingredient: entry[3], count: 1 }
+                ],
+                outputs: [
+                    { item: { id: entry[1], count: 4 }, chance: 1.0 }
+                ]
+            }).id('beyond_entropy:ars_auto/essence_' + entry[0])
+        })
+
+        // Magebloom Fiber automatisable au Broyeur (1 Magebloom -> 4 Fibres)
+        event.custom({
+            type: 'entropic_research:crushing',
+            duration: 60,
+            energy_per_tick: 40,
+            inputs: [
+                { ingredient: { item: 'ars_nouveau:magebloom' }, count: 1 }
+            ],
+            outputs: [
+                { item: { id: 'ars_nouveau:magebloom_fiber', count: 4 }, chance: 1.0 }
+            ]
+        }).id('beyond_entropy:ars_auto/magebloom_fiber_crushing')
+    }
+
+    // Synthèse bulk T5 de Matter Balls (alternative industrielle au spam de Matter Condensers)
+    if (Platform.isLoaded('ae2')) {
+        event.custom({
+            type: 'entropic_research:arcane_convergence',
+            duration: 100,
+            energy_per_tick: 2048,
+            fluid_input: { id: 'entropic_research:chemical_solvent', amount: 500 },
+            inputs: [
+                { ingredient: { item: 'entropic_research:crushed_dust' }, count: 32 },
+                { ingredient: { item: 'minecraft:obsidian' }, count: 16 },
+                { ingredient: { item: 'ae2:fluix_dust' }, count: 4 }
+            ],
+            outputs: [
+                { item: { id: 'ae2:matter_ball', count: 64 }, chance: 1.0 }
+            ]
+        }).id('beyond_entropy:t5/convergence_matter_balls_bulk')
     }
 })

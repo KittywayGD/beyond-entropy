@@ -3,7 +3,8 @@
 //         Crafting Storage 1k/4k, Co-Processor) ouverts dès T2 sans boucle bloquante sur le silicium.
 // - Powah! : énergie spécialisée T2+ (Energizing, Thermo, Ender Gates, Reactors) reliée à l'acier
 //            et aux circuits de base d'Entropic Research.
-// - Addons AE2 (ExtendedAE, AdvancedAE, Applied Flux) : réservés au saut d'échelle T5.
+// - Addons AE2 (ExtendedAE, AdvancedAE, Applied Flux) : machines de base en T3,
+//   Assembler Matrix et Quantum Alloy/Core verrouillés en T5 (voir 10_expert_t1_t5_crossmod.js).
 
 ServerEvents.recipes(event => {
     // =========================================================================
@@ -21,9 +22,19 @@ ServerEvents.recipes(event => {
         event.replaceInput({ id: 'ae2:network/blocks/inscribers' }, '#c:ingots/iron', '#c:plates/steel')
         event.replaceInput({ id: 'ae2:network/blocks/inscribers' }, '#c:ingots/copper', 'entropic_research:electric_motor')
 
-        // Energy Acceptor : plaques d'acier + bobine de cuivre T2
-        event.replaceInput({ id: 'ae2:network/blocks/energy_energy_acceptor' }, '#c:ingots/iron', '#c:plates/steel')
-        event.replaceInput({ id: 'ae2:network/blocks/energy_energy_acceptor' }, '#c:ingots/copper', 'entropic_research:copper_coil')
+        // Energy Acceptor : plaques d'acier + bobine de cuivre T2 (recette explicite pour injecter copper_coil
+        // tout en préservant la conversion energy_energy_acceptor_alt depuis le câble)
+        event.remove({ id: 'ae2:network/blocks/energy_energy_acceptor' })
+        event.shaped('ae2:energy_acceptor', [
+            'SGS',
+            'CFC',
+            'SGS'
+        ], {
+            S: '#c:plates/steel',
+            G: 'ae2:quartz_glass',
+            C: 'entropic_research:copper_coil',
+            F: 'ae2:fluix_crystal'
+        }).id('beyond_entropy:compat/ae2_energy_acceptor')
 
         // ME Drive : plaques d'acier (la recette expert unique du ME Controller est définie dans 10_expert_t1_t5_crossmod.js)
         event.replaceInput({ id: 'ae2:network/blocks/storage_drive' }, '#c:ingots/iron', '#c:plates/steel')
@@ -53,9 +64,9 @@ ServerEvents.recipes(event => {
     }
 
     // =========================================================================
-    // Addons AE2 (T5) — détection prête pour le gating microprocesseurs technomagiques T5
+    // Addons AE2 (T3 base / T5 scaling) — détection prête pour le gating dans 10_expert
     // =========================================================================
     if (Platform.isLoaded('extendedae') || Platform.isLoaded('advanced_ae') || Platform.isLoaded('appflux')) {
-        console.info('[Beyond Entropy] AE2 T5 addons detected (ExtendedAE / AdvancedAE / Applied Flux).')
+        console.info('[Beyond Entropy] AE2 addons detected (ExtendedAE / AdvancedAE / Applied Flux).')
     }
 })

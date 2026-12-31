@@ -75,6 +75,14 @@
 					}
 					type: "item"
 				}
+				{
+					id: "3000000000090204"
+					item: {
+						count: 1
+						id: "draconicevolution:crafting_core"
+					}
+					type: "item"
+				}
 			]
 			x: -7.5d
 			y: 0.0d
@@ -116,6 +124,7 @@
 			dependencies: [
 				"2000000000000903"
 				"2000000000000906"
+				"20000000000D0902"
 			]
 			id: "2000000000000904"
 			rewards: [
@@ -168,7 +177,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["2000000000000901"]
+			dependencies: ["20000000000D0901"]
 			id: "2000000000000905"
 			rewards: [
 				{
@@ -184,7 +193,7 @@
 					id: "3000000000090501"
 					item: {
 						count: 1
-						id: "cataclysm:ignitium_ingot"
+						id: "entropic_research:exotic_alloy_ingot"
 					}
 					type: "item"
 				}
@@ -220,10 +229,7 @@
 			y: -2.5d
 		}
 		{
-			dependencies: [
-				"2000000000000906"
-				"2000000000000908"
-			]
+			dependencies: ["2000000000000904"]
 			id: "2000000000000907"
 			rewards: [
 				{
@@ -244,21 +250,15 @@
 					}
 					type: "item"
 				}
-				{
-					count: 2L
-					id: "3000000000090702"
-					item: {
-						count: 1
-						id: "draconicevolution:chaotic_core"
-					}
-					type: "item"
-				}
 			]
-			x: 2.5d
+			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["2000000000000904"]
+			dependencies: [
+				"2000000000000906"
+				"2000000000000907"
+			]
 			id: "2000000000000908"
 			rewards: [
 				{
@@ -277,12 +277,39 @@
 					}
 					type: "item"
 				}
+				{
+					count: 2L
+					id: "3000000000090802"
+					item: {
+						count: 1
+						id: "entropic_research:quantum_capacitor"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000090803"
+					item: {
+						count: 1
+						id: "molecularmanipulator:star_marrow_crystal"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000090702"
+					item: {
+						count: 1
+						id: "draconicevolution:chaotic_core"
+					}
+					type: "item"
+				}
 			]
-			x: 0.0d
+			x: 2.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["2000000000000907"]
+			dependencies: ["2000000000000908"]
 			id: "2000000000000909"
 			rewards: [
 				{
@@ -360,7 +387,7 @@
 			y: 2.5d
 		}
 		{
-			dependencies: ["2000000000000907"]
+			dependencies: ["2000000000000908"]
 			id: "200000000000090B"
 			optional: true
 			rewards: [
@@ -393,7 +420,7 @@
 			y: 2.5d
 		}
 		{
-			dependencies: ["2000000000000907"]
+			dependencies: ["2000000000000909"]
 			id: "200000000000090C"
 			optional: true
 			rewards: [
@@ -450,7 +477,7 @@
 					id: "3000000000090D01"
 					item: {
 						count: 1
-						id: "avaritia:extreme_crafting_table"
+						id: "avaritia:end_crafting_table"
 					}
 					type: "item"
 				}
@@ -533,7 +560,7 @@
 					id: "3000000000090F02"
 					item: {
 						count: 1
-						id: "avaritia:extreme_crafting_table"
+						id: "avaritia:end_crafting_table"
 					}
 					type: "item"
 				}
@@ -788,7 +815,7 @@
 			y: -5.0d
 		}
 		{
-			dependencies: ["2000000000000909"]
+			dependencies: ["2000000000000901"]
 			icon: {
 				id: "entropic_research:exotic_forge_controller"
 			}
@@ -847,7 +874,10 @@
 			y: 6.75d
 		}
 		{
-			dependencies: ["20000000000D0901"]
+			dependencies: [
+				"20000000000D0901"
+				"2000000000000906"
+			]
 			icon: {
 				id: "entropic_research:draconic_casing"
 			}

@@ -1,9 +1,8 @@
 // Beyond Entropy — T6 Criticality : Nucléaire (Fission, Antimatière SPS, Fusion) & Synthèse haute énergie
-// Relie Mekanism Nuclear + T5 ARCANA au Synthétiseur à plasma (5x5x5) et prépare l'entrée en T7 OmniSequence.
+// Relie Mekanism Nuclear + T5 ARCANA au Synthétiseur à plasma (11x13x11) et prépare l'entrée en T7 OmniSequence.
 
 ServerEvents.recipes(event => {
     const hasMek = Platform.isLoaded('mekanism')
-    const hasMekGen = Platform.isLoaded('mekanismgenerators')
 
     if (hasMek) {
         // 1. Revêtement blindé anti-radiation enrichi Plomb + HDPE + Atomic Alloy
@@ -53,6 +52,8 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t6/plasma_stabilized_cell')
 
         event.remove({ id: 'entropic_research:high_energy_synthesis/antimatter_catalyst' })
+        // Ferme le bypass Accélérateur de particules (saute pellet_antimatter / pellet_polonium)
+        event.remove({ id: 'entropic_research:accelerator/antimatter_catalyst_beam' })
         event.custom({
             type: 'entropic_research:high_energy_synthesis',
             duration: 280,
@@ -101,6 +102,22 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:t6/plasma_antimatter_amplification')
 
         console.info('[Beyond Entropy] T6 High-Energy Plasma & Nuclear Criticality recipes applied.')
+    }
+
+    // 4. Cellule ME infinie de Matter Balls (T6 — QoL TPS après le bulk T5)
+    if (Platform.isLoaded('extendedae') && Platform.isLoaded('ae2')) {
+        event.shaped('beyond_entropy:infinity_matter_ball_cell', [
+            'SMS',
+            'CKI',
+            'MPM'
+        ], {
+            S: 'ae2:singularity',
+            M: 'ae2:matter_ball',
+            C: 'ae2:condenser',
+            K: 'ae2:cell_component_64k',
+            I: 'extendedae:infinity_cobblestone_cell',
+            P: 'entropic_research:stabilized_plasma_cell'
+        }).id('beyond_entropy:t6/infinity_matter_ball_cell')
     }
 
     // 4. Phase C — Synergies Bioréacteur technomagique (Botania x Ars Nouveau x Productive Bees)

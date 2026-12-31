@@ -33,7 +33,8 @@ public final class ExoticForgeBlockEntity extends AbstractMultiblockProcessingBl
     public static final int OUTPUT_SLOT_0 = 2;
     public static final int OUTPUT_SLOT_1 = 3;
     public static final int CATALYST_SLOT = 4;
-    public static final int SLOT_COUNT = 5;
+    public static final int CATALYST_SLOT_COUNT = DEFAULT_CATALYST_SLOTS;
+    public static final int SLOT_COUNT = 4 + CATALYST_SLOT_COUNT;
     public static final int FLUID_CAPACITY = 64_000;
 
     public static final int DATA_PROGRESS = 0;
@@ -104,7 +105,9 @@ public final class ExoticForgeBlockEntity extends AbstractMultiblockProcessingBl
             // Contreforts vers la bague inférieure (y=8) et la bague supérieure (y=14) du creuset
             b.steppedLine(cx, 6, cz, 9 - sx * 3, 8, 9 - sz * 3, 'G');
             b.steppedLine(cx - sx, 12, cz - sz, 9 - sx * 3, 14, 9 - sz * 3, 'W');
+            b.anchor("foot", cx, 1.8, cz);
             b.anchor("arm", cx - sx, 12.5, cz - sz);
+            b.anchor("crown_corner", 9.0 - sx * 3.0, 21.5, 9.0 - sz * 3.0);
         }
 
         // 3. Creuset central structuré (y=7..14) relié radialement à la colonne axiale et aux 4 bras
@@ -124,6 +127,7 @@ public final class ExoticForgeBlockEntity extends AbstractMultiblockProcessingBl
         }
         b.anchor("center", 9.0, 11.0, 9.0);
         b.anchor("crucible_bottom", 9.0, 6.5, 9.0);
+        b.anchor("basin", 9.0, 1.8, 9.0);
 
         // 4. Tête d'injection sommitale (y=19..22) entièrement connectée aux 4 bras et à la colonne axiale
         b.octagonOutline6XZ(9, 21, 9, 4, 2, 'W');
@@ -227,7 +231,7 @@ public final class ExoticForgeBlockEntity extends AbstractMultiblockProcessingBl
 
     public static boolean isValidThermalAccent(BlockState state) {
         return state.is(Blocks.GOLD_BLOCK)
-                || state.is(Blocks.COPPER_BLOCK)
+                || MultiblockPattern.isAnyCopperBlock(state)
                 || state.is(ERBlocks.DRACONIC_CASING.get())
                 || isValidSolidWall(state);
     }

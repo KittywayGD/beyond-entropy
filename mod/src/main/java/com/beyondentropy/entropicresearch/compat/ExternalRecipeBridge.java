@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
@@ -78,6 +79,30 @@ public final class ExternalRecipeBridge {
         ensureCache(level);
         return extremeCache;
     }
+
+    /**
+     * Collecte directement toutes les recettes Draconic Fusion depuis un {@link RecipeManager}
+     * (utilisé côté client par le plugin EMI sans dépendre d'un Level serveur).
+     */
+    public static List<FusionEntry> collectFusionRecipes(
+            RecipeManager manager,
+            @Nullable HolderLookup.Provider registries
+    ) {
+        return collectAll(manager, registries).fusions();
+    }
+
+    /**
+     * Collecte directement toutes les recettes Re:Avaritia Table depuis un {@link RecipeManager}
+     * (utilisé côté client par le plugin EMI sans dépendre d'un Level serveur).
+     */
+    public static List<ExtremeTableEntry> collectExtremeTableRecipes(
+            RecipeManager manager,
+            @Nullable HolderLookup.Provider registries
+    ) {
+        return collectAll(manager, registries).extremes();
+    }
+
+    private record CollectedRecipes(List<FusionEntry> fusions, List<ExtremeTableEntry> extremes) {}
 
     @Nullable
     public static FusionEntry findMatchingFusion(Level level, IItemHandler inv, int inputSlotCount, ItemStack filter) {
@@ -176,14 +201,28 @@ public final class ExternalRecipeBridge {
             return;
         }
         cachedEpoch = epoch;
+        CollectedRecipes collected = collectAll(level.getRecipeManager(), level.registryAccess());
+        fusionCache = collected.fusions();
+        extremeCache = collected.extremes();
+        EntropicResearch.LOGGER.info(
+                "ExternalRecipeBridge indexed {} Draconic Fusion recipes and {} Avaritia Table recipes.",
+                fusionCache.size(),
+                extremeCache.size()
+        );
+    }
 
-        HolderLookup.Provider registries = level.registryAccess();
-        RegistryOps<JsonElement> ops = registries.createSerializationContext(JsonOps.INSTANCE);
+    private static CollectedRecipes collectAll(
+            RecipeManager manager,
+            @Nullable HolderLookup.Provider registries
+    ) {
+        RegistryOps<JsonElement> ops = registries != null
+                ? registries.createSerializationContext(JsonOps.INSTANCE)
+                : null;
 
         List<FusionEntry> fusions = new ArrayList<>();
         List<ExtremeTableEntry> extremes = new ArrayList<>();
 
-        for (RecipeHolder<?> holder : level.getRecipeManager().getRecipes()) {
+        for (RecipeHolder<?> holder : manager.getRecipes()) {
             Recipe<?> recipe = holder.value();
             ResourceLocation serId = BuiltInRegistries.RECIPE_SERIALIZER.getKey(recipe.getSerializer());
             if (serId == null) {
@@ -215,43 +254,44 @@ public final class ExternalRecipeBridge {
                 .thenComparing(Comparator.comparingInt(ExtremeTableEntry::totalIngredientCount).reversed())
                 .thenComparing(ExtremeTableEntry::id));
 
-        fusionCache = List.copyOf(fusions);
-        extremeCache = List.copyOf(extremes);
-        EntropicResearch.LOGGER.info(
-                "ExternalRecipeBridge indexed {} Draconic Fusion recipes and {} Avaritia Table recipes.",
-                fusionCache.size(),
-                extremeCache.size()
-        );
+        return new CollectedRecipes(List.copyOf(fusions), List.copyOf(extremes));
     }
 
     @Nullable
     private static FusionEntry parseFusion(
             ResourceLocation id,
             Recipe<?> recipe,
-            HolderLookup.Provider registries,
-            RegistryOps<JsonElement> ops
+            @Nullable HolderLookup.Provider registries,
+            @Nullable RegistryOps<JsonElement> ops
     ) {
         ItemStack result = safeResult(recipe, registries);
         List<IngredientReq> reqs = new ArrayList<>();
         long totalEnergy = 10_000_000L;
         int tier = 1;
+        boolean hasEnergy = false;
+        boolean hasTier = false;
 
-        JsonObject json = encodeToJson(recipe, ops);
+        JsonObject json = ops != null ? encodeToJson(recipe, ops) : null;
         if (json != null) {
             if (result.isEmpty() && json.has("result")) {
                 result = parseItemStack(json.get("result"), ops);
             }
             if (json.has("totalEnergy")) {
                 totalEnergy = Math.max(100_000L, json.get("totalEnergy").getAsLong());
+                hasEnergy = true;
             } else if (json.has("total_energy")) {
                 totalEnergy = Math.max(100_000L, json.get("total_energy").getAsLong());
+                hasEnergy = true;
             } else if (json.has("energy")) {
                 totalEnergy = Math.max(100_000L, json.get("energy").getAsLong());
+                hasEnergy = true;
             }
             if (json.has("techLevel")) {
                 tier = parseFusionTier(json.get("techLevel").getAsString());
+                hasTier = true;
             } else if (json.has("tier")) {
                 tier = parseFusionTier(json.get("tier").getAsString());
+                hasTier = true;
             }
 
             if (json.has("catalyst")) {
@@ -280,16 +320,41 @@ public final class ExternalRecipeBridge {
             }
         }
 
-        // Repli si l'encodage codec a échoué
+        // Complément / repli via l'API live IFusionRecipe (getCatalyst, fusionIngredients, getEnergyCost, getRecipeTier)
+        if (!hasEnergy) {
+            Long reflectedEnergy = reflectLong(recipe, "getEnergyCost", "totalEnergy", "getTotalEnergy");
+            if (reflectedEnergy != null && reflectedEnergy > 0L) {
+                totalEnergy = reflectedEnergy;
+            }
+        }
+        if (!hasTier) {
+            Object reflectedTier = reflectObject(recipe, "getRecipeTier", "getTier");
+            if (reflectedTier != null) {
+                tier = parseFusionTier(reflectedTier.toString());
+            }
+        }
+        if (reqs.isEmpty()) {
+            Object catObj = reflectObject(recipe, "getCatalyst");
+            if (catObj instanceof Ingredient catIng && !catIng.isEmpty()) {
+                reqs.add(new IngredientReq(catIng, 1, true));
+            }
+            Object listObj = reflectObject(recipe, "fusionIngredients");
+            if (listObj instanceof List<?> list) {
+                for (Object fi : list) {
+                    Object ingObj = reflectObject(fi, "get");
+                    Object consumeObj = reflectObject(fi, "consume");
+                    boolean consume = !(consumeObj instanceof Boolean b) || b;
+                    if (ingObj instanceof Ingredient ing && !ing.isEmpty()) {
+                        reqs.add(new IngredientReq(ing, 1, consume));
+                    }
+                }
+            }
+        }
         if (reqs.isEmpty()) {
             for (Ingredient ing : recipe.getIngredients()) {
                 if (!ing.isEmpty()) {
                     reqs.add(new IngredientReq(ing, 1, true));
                 }
-            }
-            Long reflectedEnergy = reflectLong(recipe, "totalEnergy", "getTotalEnergy", "getEnergyCost");
-            if (reflectedEnergy != null && reflectedEnergy > 0L) {
-                totalEnergy = reflectedEnergy;
             }
         }
 
@@ -312,14 +377,14 @@ public final class ExternalRecipeBridge {
     private static ExtremeTableEntry parseExtremeTable(
             ResourceLocation id,
             Recipe<?> recipe,
-            HolderLookup.Provider registries,
-            RegistryOps<JsonElement> ops
+            @Nullable HolderLookup.Provider registries,
+            @Nullable RegistryOps<JsonElement> ops
     ) {
         ItemStack result = safeResult(recipe, registries);
         List<IngredientReq> reqs = new ArrayList<>();
         int tier = 0;
 
-        JsonObject json = encodeToJson(recipe, ops);
+        JsonObject json = ops != null ? encodeToJson(recipe, ops) : null;
         if (json != null) {
             if (result.isEmpty() && json.has("result")) {
                 result = parseItemStack(json.get("result"), ops);
@@ -558,7 +623,10 @@ public final class ExternalRecipeBridge {
         return null;
     }
 
-    private static ItemStack safeResult(Recipe<?> recipe, HolderLookup.Provider registries) {
+    private static ItemStack safeResult(Recipe<?> recipe, @Nullable HolderLookup.Provider registries) {
+        if (registries == null) {
+            return ItemStack.EMPTY;
+        }
         try {
             ItemStack st = recipe.getResultItem(registries);
             return st == null ? ItemStack.EMPTY : st.copy();
@@ -573,6 +641,18 @@ public final class ExternalRecipeBridge {
         if (s.contains("draconic")) return 3;
         if (s.contains("wyvern")) return 2;
         return 1;
+    }
+
+    @Nullable
+    private static Object reflectObject(Object target, String... methodNames) {
+        for (String name : methodNames) {
+            try {
+                Method m = target.getClass().getMethod(name);
+                return m.invoke(target);
+            } catch (Throwable ignored) {
+            }
+        }
+        return null;
     }
 
     @Nullable

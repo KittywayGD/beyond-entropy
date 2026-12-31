@@ -270,7 +270,7 @@
                       "projectID":  324717,
                       "fileID":  8591319,
                       "slug":  "jade",
-                      "title":  "Jade 🔍",
+                      "title":  "Jade ðŸ”",
                       "filename":  "Jade-1.21.1-NeoForge-15.10.6.jar",
                       "url":  "https://www.curseforge.com/minecraft/mc-mods/jade",
                       "required":  true,
@@ -437,6 +437,16 @@
                       "client_only":  false
                   },
                   {
+                      "projectID":  412525,
+                      "fileID":  8813062,
+                      "slug":  "libx",
+                      "title":  "LibX",
+                      "filename":  "LibX-1.21.1-6.0.15.jar",
+                      "url":  "https://www.curseforge.com/minecraft/mc-mods/libx",
+                      "required":  true,
+                      "client_only":  false
+                  },
+                  {
                       "projectID":  416294,
                       "fileID":  8218748,
                       "slug":  "rhino",
@@ -537,16 +547,6 @@
                       "client_only":  false
                   },
                   {
-                      "projectID":  551586,
-                      "fileID":  8931182,
-                      "slug":  "lendercataclysm",
-                      "title":  "L_Ender \u0027s Cataclysm",
-                      "filename":  "L_Ender\u0027s Cataclysm 1.21.1-3.33.jar",
-                      "url":  "https://www.curseforge.com/minecraft/mc-mods/lendercataclysm",
-                      "required":  true,
-                      "client_only":  false
-                  },
-                  {
                       "projectID":  552574,
                       "fileID":  9712530,
                       "slug":  "hostile-neural-networks",
@@ -587,6 +587,16 @@
                       "client_only":  false
                   },
                   {
+                      "projectID":  574300,
+                      "fileID":  7096962,
+                      "slug":  "applied-mekanistics",
+                      "title":  "Applied Mekanistics",
+                      "filename":  "Applied-Mekanistics-1.6.3.jar",
+                      "url":  "https://www.curseforge.com/minecraft/mc-mods/applied-mekanistics",
+                      "required":  true,
+                      "client_only":  false
+                  },
+                  {
                       "projectID":  580555,
                       "fileID":  8081408,
                       "slug":  "emi",
@@ -613,6 +623,16 @@
                       "title":  "Sophisticated Storage",
                       "filename":  "sophisticatedstorage-1.21.1-1.6.32.2295.jar",
                       "url":  "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage",
+                      "required":  true,
+                      "client_only":  false
+                  },
+                  {
+                      "projectID":  622112,
+                      "fileID":  7952621,
+                      "slug":  "mega-cells",
+                      "title":  "MEGA Cells",
+                      "filename":  "megacells-4.11.0.jar",
+                      "url":  "https://www.curseforge.com/minecraft/mc-mods/mega-cells",
                       "required":  true,
                       "client_only":  false
                   },
@@ -687,6 +707,16 @@
                       "client_only":  true
                   },
                   {
+                      "projectID":  688367,
+                      "fileID":  9714170,
+                      "slug":  "me-requester",
+                      "title":  "ME Requester",
+                      "filename":  "merequester-neoforge-1.21.1-1.5.1.jar",
+                      "url":  "https://www.curseforge.com/minecraft/mc-mods/me-requester",
+                      "required":  true,
+                      "client_only":  false
+                  },
+                  {
                       "projectID":  714059,
                       "fileID":  6467772,
                       "slug":  "resourceful-config",
@@ -747,6 +777,16 @@
                       "client_only":  false
                   },
                   {
+                      "projectID":  905641,
+                      "fileID":  6203425,
+                      "slug":  "ars-energistique",
+                      "title":  "Ars Énergistique",
+                      "filename":  "arseng-2.1.1-beta.jar",
+                      "url":  "https://www.curseforge.com/minecraft/mc-mods/ars-energistique",
+                      "required":  true,
+                      "client_only":  false
+                  },
+                  {
                       "projectID":  957920,
                       "fileID":  5821676,
                       "slug":  "glodium",
@@ -777,16 +817,6 @@
                       "client_only":  false
                   },
                   {
-                      "projectID":  1001614,
-                      "fileID":  8345326,
-                      "slug":  "lionfish-api",
-                      "title":  "Lionfish API",
-                      "filename":  "lionfishapi-3.1.jar",
-                      "url":  "https://www.curseforge.com/minecraft/mc-mods/lionfish-api",
-                      "required":  true,
-                      "client_only":  false
-                  },
-                  {
                       "projectID":  1005914,
                       "fileID":  9326327,
                       "slug":  "fzzy-config",
@@ -803,6 +833,16 @@
                       "title":  "Prickle",
                       "filename":  "prickle-neoforge-1.21.1-21.1.11.jar",
                       "url":  "https://www.curseforge.com/minecraft/mc-mods/prickle",
+                      "required":  true,
+                      "client_only":  false
+                  },
+                  {
+                      "projectID":  1026040,
+                      "fileID":  10699313,
+                      "slug":  "mekanism-extras",
+                      "title":  "Mekanism Extras",
+                      "filename":  "mekanism_extras-1.21.1-1.4.3.jar",
+                      "url":  "https://www.curseforge.com/minecraft/mc-mods/mekanism-extras",
                       "required":  true,
                       "client_only":  false
                   },
@@ -913,6 +953,16 @@
                       "title":  "Botania Revived",
                       "filename":  "Botania-Revived-1.21.1-3.0.10-NeoForge.jar",
                       "url":  "https://www.curseforge.com/minecraft/mc-mods/botania-revived",
+                      "required":  true,
+                      "client_only":  false
+                  },
+                  {
+                      "projectID":  1766519,
+                      "fileID":  10039478,
+                      "slug":  "applied-botanical-machinery",
+                      "title":  "Applied Botanical Machinery",
+                      "filename":  "appliedbotanicalmachinery-1.21.1-1.1.2.jar",
+                      "url":  "https://www.curseforge.com/minecraft/mc-mods/applied-botanical-machinery",
                       "required":  true,
                       "client_only":  false
                   }

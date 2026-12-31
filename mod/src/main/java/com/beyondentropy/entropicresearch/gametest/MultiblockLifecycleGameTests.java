@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.gametest;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.compat.MagicFluidBridge;
 import com.beyondentropy.entropicresearch.fluid.ERFluids;
 import com.beyondentropy.entropicresearch.item.MultiblockBuilderItem;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
@@ -29,6 +30,7 @@ import com.beyondentropy.entropicresearch.multiblock.plasma.PlasmaSynthesizerBlo
 import com.beyondentropy.entropicresearch.multiblock.quantumstabilizer.QuantumStabilizerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlock;
 import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlockEntity;
+import com.beyondentropy.entropicresearch.multiblock.port.EnergyPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.FluidPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.port.RedstonePortBlockEntity;
@@ -527,6 +529,271 @@ public final class MultiblockLifecycleGameTests {
         }
         helper.assertTrue(!produced.isEmpty() && produced.is(steelItem) && produced.getCount() == 2,
                 "T3 Blast Furnace with 2x Iron + 2x Coal must run direct_steel_t3 (2x Steel), got: " + produced);
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_15)
+    public static void petrochemicalOrderIndependentFluidsItemsAndMultiCatalyst(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.PETROCHEMICAL_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        PetrochemicalComplexBlockEntity complex = helper.getBlockEntity(anchor);
+        helper.assertTrue(complex.isFormed(), "Petrochemical Complex should form");
+
+        // Upgrade walls to T3 Reinforced so min_tier=2 recipes (engineering_polymer & etching_acid) run
+        replaceWalls(helper, anchor, controllerBlock,
+                ERBlocks.INDUSTRIAL_STEEL_CASING.get(), ERBlocks.REINFORCED_ALLOY_CASING.get());
+        complex.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(complex.isFormed() && complex.getStructuralTier().meets(StructuralTier.T3_REINFORCED),
+                "Petrochemical Complex should reach T3_REINFORCED, got " + complex.getStructuralTier());
+
+        // Charge all Energy Input Ports
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        for (MultiblockBlueprint.Slot s : bp.slots()) {
+            if (s.primaryState() != null && s.primaryState().is(ERBlocks.ENERGY_INPUT_PORT.get())) {
+                BlockPos epPos = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                if (helper.getBlockEntity(epPos) instanceof EnergyPortBlockEntity ep) {
+                    for (int k = 0; k < 20; k++) {
+                        ep.getEnergyStorage(null).receiveEnergy(EnergyPortBlockEntity.MAX_RECEIVE, false);
+                    }
+                }
+            }
+        }
+
+        // 1) Multi-catalyseurs simultanés : catalytic_membrane en slot 4, catalytic_bed en slot 6
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT,
+                new ItemStack(ERItems.CATALYTIC_MEMBRANE.get(), 1));
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT + 2,
+                new ItemStack(ERItems.CATALYTIC_BED.get(), 1));
+
+        // Vérifie que l'automatisation (AE2/pipes) ne peut PAS extraire les catalyseurs (slots 4..7)
+        var autoItems = complex.getAutomationItemHandler(Direction.NORTH);
+        helper.assertTrue(autoItems != null, "Formed controller must expose automation item handler");
+        for (int slot = PetrochemicalComplexBlockEntity.CATALYST_SLOT;
+             slot < PetrochemicalComplexBlockEntity.SLOT_COUNT; slot++) {
+            helper.assertTrue(autoItems.extractItem(slot, 1, true).isEmpty(),
+                    "Automation must never extract catalyst from slot " + slot);
+        }
+
+        // 2) Un SEUL Fluid Input Port reçoit les 2 fluides en ordre INVERSÉ (solvent AVANT cracked_hydrocarbon)
+        MultiblockBlueprint.Slot fluidPortSlot = bp.slots().stream()
+                .filter(s -> s.primaryState() != null && s.primaryState().is(ERBlocks.FLUID_INPUT_PORT.get()))
+                .findFirst()
+                .orElseThrow();
+        BlockPos fpPos = bp.toWorldPos(anchor, Direction.NORTH, fluidPortSlot.x(), fluidPortSlot.y(), fluidPortSlot.z());
+        FluidPortBlockEntity fp = helper.getBlockEntity(fpPos);
+        IFluidHandler portHandler = fp.getExternalFluidHandler(Direction.NORTH);
+        int f1 = portHandler.fill(new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250), IFluidHandler.FluidAction.EXECUTE);
+        int f2 = portHandler.fill(new FluidStack(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(f1 == 250 && f2 == 500,
+                "Single FluidInputPort must accept 2 distinct fluids without jamming: f1=" + f1 + ", f2=" + f2);
+
+        // Items en ordre INVERSÉ pour engineering_polymer (coal en slot 0, polymer_pellet en slot 1)
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.INPUT_SLOT_0,
+                new ItemStack(Items.COAL, 2));
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.INPUT_SLOT_1,
+                new ItemStack(ERItems.POLYMER_PELLET.get(), 4));
+
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        ItemStack producedItem = ItemStack.EMPTY;
+        for (int i = 0; i < 400 && producedItem.isEmpty(); i++) {
+            complex.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            for (int outSlot = PetrochemicalComplexBlockEntity.OUTPUT_SLOT_0;
+                 outSlot <= PetrochemicalComplexBlockEntity.OUTPUT_SLOT_1; outSlot++) {
+                ItemStack st = complex.getInventory().getStackInSlot(outSlot);
+                if (!st.isEmpty()) {
+                    producedItem = st.copy();
+                    break;
+                }
+            }
+            if (producedItem.isEmpty()) {
+                for (MultiblockBlueprint.Slot s : bp.slots()) {
+                    if (s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_OUTPUT_PORT.get())) {
+                        BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                        if (helper.getBlockEntity(p) instanceof MultiblockPortBlockEntity port) {
+                            for (int k = 0; k < port.getInternalInventory().getSlots(); k++) {
+                                ItemStack st = port.getInternalInventory().getStackInSlot(k);
+                                if (!st.isEmpty()) {
+                                    producedItem = st.copy();
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        helper.assertTrue(producedItem.is(ERItems.ENGINEERING_POLYMER.get()) && producedItem.getCount() == 4,
+                "Expected 4x engineering_polymer with swapped fluids/items and catalyst in slot 6, got: " + producedItem);
+
+        // 3) Enchaîne directement etching_acid (catalytic_membrane en slot 4) via IFluidHandler DIRECT du contrôleur
+        // (simulation Pattern Provider AE2 collé au contrôleur), fluides encore en ordre INVERSÉ !
+        complex.purgeAllFluids();
+        IFluidHandler ctrlFluids = complex.getAutomationFluidHandler(Direction.NORTH);
+        helper.assertTrue(ctrlFluids != null, "Formed controller must expose automation fluid handler");
+        int cf1 = ctrlFluids.fill(new FluidStack(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE);
+        int cf2 = ctrlFluids.fill(new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(cf1 == 500 && cf2 == 500,
+                "Controller automation fluid handler must accept both fluids regardless of order: cf1=" + cf1 + ", cf2=" + cf2);
+
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.INPUT_SLOT_0, new ItemStack(Items.QUARTZ, 2));
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.INPUT_SLOT_1, new ItemStack(Items.REDSTONE, 4));
+
+        boolean etchingProduced = false;
+        for (int i = 0; i < 400 && !etchingProduced; i++) {
+            complex.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            for (var tank : complex.getOutputTanks()) {
+                if (tank.getFluid().is(ERFluids.ETCHING_ACID_SOURCE.get()) && tank.getFluidAmount() >= 1_000) {
+                    etchingProduced = true;
+                    break;
+                }
+            }
+            if (!etchingProduced) {
+                for (MultiblockBlueprint.Slot s : bp.slots()) {
+                    if (s.primaryState() != null && s.primaryState().is(ERBlocks.FLUID_OUTPUT_PORT.get())) {
+                        BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                        if (helper.getBlockEntity(p) instanceof FluidPortBlockEntity outFp) {
+                            for (var t : outFp.getInternalTanks()) {
+                                if (t.getFluid().is(ERFluids.ETCHING_ACID_SOURCE.get()) && t.getFluidAmount() >= 1_000) {
+                                    etchingProduced = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        helper.assertTrue(etchingProduced,
+                "Expected etching_acid produced using catalytic_membrane in slot 4 without swapping catalysts");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void legacyFiveSlotInventoryUpgradesCleanlyToMultiCatalyst(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 2, 4);
+        BlockState state = ERBlocks.PETROCHEMICAL_CONTROLLER.get().defaultBlockState()
+                .setValue(AbstractMachineBlock.FACING, Direction.NORTH);
+        HolderLookup.Provider registries = helper.getLevel().registryAccess();
+
+        // Simule une sauvegarde legacy à 5 slots (Size=5) avec un catalyseur dans l'ancien slot 4
+        net.neoforged.neoforge.items.ItemStackHandler legacyInv = new net.neoforged.neoforge.items.ItemStackHandler(5);
+        legacyInv.setStackInSlot(0, new ItemStack(ERItems.POLYMER_PELLET.get(), 6));
+        legacyInv.setStackInSlot(4, new ItemStack(ERItems.CATALYTIC_BED.get(), 1));
+
+        CompoundTag saved = new CompoundTag();
+        saved.put("Inventory", legacyInv.serializeNBT(registries));
+
+        PetrochemicalComplexBlockEntity reloaded = new PetrochemicalComplexBlockEntity(
+                helper.absolutePos(pos), state);
+        reloaded.loadWithComponents(saved, registries);
+
+        helper.assertTrue(reloaded.getInventory().getSlots() == PetrochemicalComplexBlockEntity.SLOT_COUNT,
+                "Reloaded inventory must preserve 8 slots, got " + reloaded.getInventory().getSlots());
+        helper.assertTrue(reloaded.getInventory().getStackInSlot(0).getCount() == 6,
+                "Legacy slot 0 item must be preserved");
+        helper.assertTrue(reloaded.getInventory().getStackInSlot(4).is(ERItems.CATALYTIC_BED.get()),
+                "Legacy slot 4 catalyst must be preserved");
+        reloaded.getInventory().setStackInSlot(7, new ItemStack(ERItems.CATALYTIC_MEMBRANE.get(), 1));
+        helper.assertTrue(reloaded.getInventory().getStackInSlot(7).is(ERItems.CATALYTIC_MEMBRANE.get()),
+                "New catalyst slot 7 must be writable after legacy reload");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void magicFluidBridgeAdaptsManaAndSourceLosslessly(GameTestHelper helper) {
+        // 1) Mana Pool (1 mB = 1 Mana, lecture/insertion/extraction + rejet fluide étranger)
+        final int[] poolMana = { 250_000 };
+        final int poolCap = 1_000_000;
+        IFluidHandler manaPool = MagicFluidBridge.wrapManaStorage(new MagicFluidBridge.ManaBacking() {
+            @Override public int getCurrentMana() { return poolMana[0]; }
+            @Override public int getCapacity() { return poolCap; }
+            @Override public int getAvailableSpace() { return poolCap - poolMana[0]; }
+            @Override public boolean isFull() { return poolMana[0] >= poolCap; }
+            @Override public boolean canExtract() { return true; }
+            @Override public void receiveMana(int delta) { poolMana[0] = Math.max(0, Math.min(poolCap, poolMana[0] + delta)); }
+        });
+
+        helper.assertTrue(manaPool.getFluidInTank(0).is(ERFluids.LIQUID_MANA_SOURCE.get())
+                        && manaPool.getFluidInTank(0).getAmount() == 250_000,
+                "Mana pool fluid view must report 250000 mB Liquid Mana");
+        helper.assertTrue(manaPool.fill(new FluidStack(ERFluids.LIQUID_SOURCE_SOURCE.get(), 1_000),
+                        IFluidHandler.FluidAction.EXECUTE) == 0,
+                "Mana pool must reject Liquid Source");
+
+        int simFill = manaPool.fill(new FluidStack(ERFluids.LIQUID_MANA_SOURCE.get(), 50_000),
+                IFluidHandler.FluidAction.SIMULATE);
+        helper.assertTrue(simFill == 50_000 && poolMana[0] == 250_000,
+                "SIMULATE fill must not mutate mana pool");
+        int realFill = manaPool.fill(new FluidStack(ERFluids.LIQUID_MANA_SOURCE.get(), 50_000),
+                IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(realFill == 50_000 && poolMana[0] == 300_000,
+                "EXECUTE fill must increase mana to 300000, got " + poolMana[0]);
+
+        FluidStack drained = manaPool.drain(120_000, IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(drained.is(ERFluids.LIQUID_MANA_SOURCE.get())
+                        && drained.getAmount() == 120_000 && poolMana[0] == 180_000,
+                "Drain must extract 120000 mB Liquid Mana leaving 180000");
+
+        // 2) Machine consommatrice (Runic Altar / Terra Plate) : insertion OK, extraction bloquée
+        final int[] altarMana = { 5_000 };
+        IFluidHandler altar = MagicFluidBridge.wrapManaStorage(new MagicFluidBridge.ManaBacking() {
+            @Override public int getCurrentMana() { return altarMana[0]; }
+            @Override public int getCapacity() { return 10_000; }
+            @Override public int getAvailableSpace() { return 10_000 - altarMana[0]; }
+            @Override public boolean isFull() { return altarMana[0] >= 10_000; }
+            @Override public boolean canExtract() { return false; }
+            @Override public void receiveMana(int delta) { altarMana[0] = Math.max(0, Math.min(10_000, altarMana[0] + delta)); }
+        });
+        helper.assertTrue(altar.drain(1_000, IFluidHandler.FluidAction.EXECUTE).isEmpty(),
+                "Crafting Mana consumer must never allow pipes to drain mana out");
+        helper.assertTrue(altar.fill(new FluidStack(ERFluids.LIQUID_MANA_SOURCE.get(), 8_000),
+                        IFluidHandler.FluidAction.EXECUTE) == 5_000 && altarMana[0] == 10_000,
+                "Altar must accept remaining 5000 mB up to target capacity");
+
+        // 3) Source Jar (1 mB = 1 Source, round-trip lossless via FluidPort)
+        final int[] jarSource = { 4_000 };
+        final int jarCap = 10_000;
+        IFluidHandler sourceJar = MagicFluidBridge.wrapSourceStorage(new MagicFluidBridge.SourceBacking() {
+            @Override public int getSource() { return jarSource[0]; }
+            @Override public int getCapacity() { return jarCap; }
+            @Override public boolean canReceive() { return true; }
+            @Override public boolean canExtract() { return true; }
+            @Override public int receiveSource(int amount, boolean simulate) {
+                int accepted = Math.min(amount, jarCap - jarSource[0]);
+                if (!simulate) jarSource[0] += accepted;
+                return accepted;
+            }
+            @Override public int extractSource(int amount, boolean simulate) {
+                int extracted = Math.min(amount, jarSource[0]);
+                if (!simulate) jarSource[0] -= extracted;
+                return extracted;
+            }
+        });
+        helper.assertTrue(sourceJar.fill(new FluidStack(ERFluids.LIQUID_MANA_SOURCE.get(), 500),
+                        IFluidHandler.FluidAction.EXECUTE) == 0,
+                "Source Jar must reject Liquid Mana");
+        FluidStack pulledSource = sourceJar.drain(2_500, IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(pulledSource.is(ERFluids.LIQUID_SOURCE_SOURCE.get())
+                        && pulledSource.getAmount() == 2_500 && jarSource[0] == 1_500,
+                "Source Jar drain must extract 2500 mB Liquid Source");
+        int refilled = sourceJar.fill(pulledSource, IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(refilled == 2_500 && jarSource[0] == 4_000,
+                "Source Jar round-trip must be 100% lossless");
+
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void forgeHammerCannotBeDuplicatedByVanillaRepair(GameTestHelper helper) {
+        ItemStack h1 = new ItemStack(ERItems.FORGE_HAMMER.get());
+        ItemStack h2 = new ItemStack(ERItems.FORGE_HAMMER.get());
+        h1.setDamageValue(10);
+        h2.setDamageValue(12);
+        helper.assertFalse(h1.isRepairable(), "ForgeHammer must not be repairable in crafting grid (would duplicate via remaining item)");
+        var craftInput = net.minecraft.world.item.crafting.CraftingInput.of(2, 1, List.of(h1, h2));
+        var match = helper.getLevel().getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, craftInput, helper.getLevel());
+        helper.assertTrue(match.isEmpty(), "Combining two damaged Forge Hammers in crafting grid must not match RepairItemRecipe");
         helper.succeed();
     }
 

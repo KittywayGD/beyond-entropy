@@ -16,6 +16,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -399,6 +401,43 @@ public final class MultiblockPattern {
                 false,
                 0
         );
+    }
+
+    /** Toutes les variantes pleines de cuivre (brut, taillé, sculpté × 4 stades d'oxydation × ciré/non ciré). */
+    public static final List<Block> COPPER_BLOCK_VARIANTS = List.of(
+            Blocks.COPPER_BLOCK,
+            Blocks.EXPOSED_COPPER,
+            Blocks.WEATHERED_COPPER,
+            Blocks.OXIDIZED_COPPER,
+            Blocks.WAXED_COPPER_BLOCK,
+            Blocks.WAXED_EXPOSED_COPPER,
+            Blocks.WAXED_WEATHERED_COPPER,
+            Blocks.WAXED_OXIDIZED_COPPER,
+            Blocks.CUT_COPPER,
+            Blocks.EXPOSED_CUT_COPPER,
+            Blocks.WEATHERED_CUT_COPPER,
+            Blocks.OXIDIZED_CUT_COPPER,
+            Blocks.WAXED_CUT_COPPER,
+            Blocks.WAXED_EXPOSED_CUT_COPPER,
+            Blocks.WAXED_WEATHERED_CUT_COPPER,
+            Blocks.WAXED_OXIDIZED_CUT_COPPER,
+            Blocks.CHISELED_COPPER,
+            Blocks.EXPOSED_CHISELED_COPPER,
+            Blocks.WEATHERED_CHISELED_COPPER,
+            Blocks.OXIDIZED_CHISELED_COPPER,
+            Blocks.WAXED_CHISELED_COPPER,
+            Blocks.WAXED_EXPOSED_CHISELED_COPPER,
+            Blocks.WAXED_WEATHERED_CHISELED_COPPER,
+            Blocks.WAXED_OXIDIZED_CHISELED_COPPER
+    );
+
+    public static boolean isAnyCopperBlock(BlockState state) {
+        for (Block copper : COPPER_BLOCK_VARIANTS) {
+            if (state.is(copper)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static void spawnGuideParticles(ServerLevel level, List<Mismatch> mismatches) {

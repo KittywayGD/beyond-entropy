@@ -502,6 +502,8 @@ function makeChain(rec) {
     replaceIngredient() { return obj; },
     damageIngredient() { return obj; },
     keepIngredient() { return obj; },
+    xp() { return obj; },
+    cookingTime() { return obj; },
   };
   return obj;
 }
@@ -815,7 +817,14 @@ def validate_recipe_reachability() -> None:
             return False
         if "mod" in flt and not rec["id"].startswith(flt["mod"] + ":"):
             return False
-        return any(k in flt for k in ("id", "output", "type", "mod"))
+        if "not" in flt:
+            nf = flt["not"]
+            if isinstance(nf, list):
+                if any(matches_filter(rec, sub) for sub in nf):
+                    return False
+            elif matches_filter(rec, nf):
+                return False
+        return any(k in flt for k in ("id", "output", "type", "mod", "not"))
 
     removed_filters = kjs["removed"]
     recipes = [r for r in recipes if not any(matches_filter(r, f) for f in removed_filters)]

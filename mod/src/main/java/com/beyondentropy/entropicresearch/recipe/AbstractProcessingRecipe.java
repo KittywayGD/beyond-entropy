@@ -58,24 +58,38 @@ public abstract class AbstractProcessingRecipe implements Recipe<MachineRecipeIn
 
     @Override
     public boolean matches(MachineRecipeInput input, Level level) {
+        return matchSlots(input) != null;
+    }
+
+    /**
+     * Appariement biparti exact (sans ordre imposé) associant chaque ingrédient requis à un slot distinct.
+     * Garantit qu'aucun tag/ingrédient chevauchant ne peut échouer selon l'ordre des slots.
+     */
+    public int[] matchSlots(MachineRecipeInput input) {
         if (input.size() < inputs.size()) {
-            return false;
+            return null;
         }
+        int[] assigned = new int[inputs.size()];
         boolean[] usedSlots = new boolean[input.size()];
-        for (IngredientWithCount required : inputs) {
-            boolean matched = false;
-            for (int slot = 0; slot < input.size(); slot++) {
-                if (!usedSlots[slot] && required.test(input.getItem(slot))) {
-                    usedSlots[slot] = true;
-                    matched = true;
-                    break;
+        return backtrackMatch(input, 0, usedSlots, assigned) ? assigned : null;
+    }
+
+    private boolean backtrackMatch(MachineRecipeInput input, int reqIdx, boolean[] usedSlots, int[] assigned) {
+        if (reqIdx >= inputs.size()) {
+            return true;
+        }
+        IngredientWithCount required = inputs.get(reqIdx);
+        for (int slot = 0; slot < input.size(); slot++) {
+            if (!usedSlots[slot] && required.test(input.getItem(slot))) {
+                usedSlots[slot] = true;
+                assigned[reqIdx] = slot;
+                if (backtrackMatch(input, reqIdx + 1, usedSlots, assigned)) {
+                    return true;
                 }
-            }
-            if (!matched) {
-                return false;
+                usedSlots[slot] = false;
             }
         }
-        return true;
+        return false;
     }
 
     @Override

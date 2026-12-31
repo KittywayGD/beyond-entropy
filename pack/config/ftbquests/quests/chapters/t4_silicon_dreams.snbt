@@ -46,7 +46,7 @@
 			]
 			tasks: [
 				{
-					count: 32L
+					count: 58L
 					id: "3000000000040201"
 					item: {
 						count: 1
@@ -220,7 +220,7 @@
 			]
 			tasks: [
 				{
-					count: 48L
+					count: 96L
 					id: "3000000000040701"
 					item: {
 						count: 1
@@ -229,7 +229,7 @@
 					type: "item"
 				}
 				{
-					count: 24L
+					count: 48L
 					id: "3000000000040702"
 					item: {
 						count: 1
@@ -527,7 +527,10 @@
 			y: 2.5d
 		}
 		{
-			dependencies: ["2000000000000410"]
+			dependencies: [
+				"2000000000000410"
+				"200000000000040F"
+			]
 			id: "2000000000000411"
 			optional: true
 			rewards: [
@@ -561,10 +564,7 @@
 			y: 2.5d
 		}
 		{
-			dependencies: [
-				"200000000000040F"
-				"2000000000000508"
-			]
+			dependencies: ["200000000000040F"]
 			id: "2000000000000412"
 			optional: true
 			rewards: [
@@ -618,10 +618,11 @@
 					type: "item"
 				}
 				{
+					count: 4L
 					id: "3000000000041302"
 					item: {
 						count: 1
-						id: "advanced_ae:quantum_core"
+						id: "ae2:singularity"
 					}
 					type: "item"
 				}
@@ -1026,7 +1027,7 @@
 					id: "300000000B040301"
 					item: {
 						count: 1
-						id: "entropic_research:photomask_arcane"
+						id: "entropic_research:lithography_mask"
 					}
 					type: "item"
 				}

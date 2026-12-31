@@ -77,11 +77,14 @@ CURSEFORGE_PROJECT_IDS: dict[str, int] = {
     "ae2": 223794,
     "appflux": 965012,
     "appleskin": 248787,
+    "applied-botanical-machinery": 1766519,
     "applied-energistics-2": 223794,
     "applied-enhancements": 1665696,
     "applied-flux": 965012,
+    "applied-mekanistics": 574300,
     "architectury": 419699,
     "architectury-api": 419699,
+    "ars-energistique": 905641,
     "ars-nouveau": 401955,
     "balm": 531761,
     "better-advanced-tooltips": 1637623,
@@ -139,9 +142,10 @@ CURSEFORGE_PROJECT_IDS: dict[str, int] = {
     "laserio": 626839,
     "ldlib": 626676,
     "ldlib2": 626676,
-    "lendercataclysm": 551586,
-    "lionfish-api": 1001614,
+    "libx": 412525,
     "lithium": 360438,
+    "mega-cells": 622112,
+    "megacells": 622112,
     "mekanism": 268560,
     "mekanism-generators": 268566,
     "mezzconfig": 1689768,
@@ -189,7 +193,7 @@ PINNED_CURSEFORGE_FILES: dict[int, int] = {
     438332: 5546996,
 }
 
-# Dépendances requises des 16 mods CurseForge-only (FTB, Cataclysm, Botania Revived, Powah).
+# Dépendances requises des mods CurseForge-only (FTB, Botania Revived, Powah).
 # Garantit un pack CurseForge autonome même sans CURSEFORGE_API_KEY (mode CFWidget).
 CURSEFORGE_REQUIRED_EXTRA_DEPS: list[tuple[str, int]] = [
     ("architectury-api", 419699),
@@ -197,7 +201,7 @@ CURSEFORGE_REQUIRED_EXTRA_DEPS: list[tuple[str, int]] = [
     ("ftb-teams-forge", 404468),
     ("curios", 309927),
     ("patchouli", 306770),
-    ("lionfish-api", 1001614),
+    ("libx", 412525),
 ]
 
 # Sécurité supplémentaire en plus des métadonnées Modrinth (client_side / server_side)

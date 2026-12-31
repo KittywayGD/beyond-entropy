@@ -77,6 +77,8 @@ public final class ExtremeAssemblerBlockEntity
         b.set(15, 9, 15, 'X');
         b.pillar(15, 10, 17, 15, 'G');
         b.set(15, 18, 15, 'A');
+        b.anchor("floor_center", 15.0, 1.6, 15.0);
+        b.anchor("zenith", 15.0, 18.5, 15.0);
         b.anchor("center", 15.0, 9.0, 15.0);
 
         // 3. Quatre tours portiques d'angle (y=0..18) reliées au sol par des chaussées diagonales + ponts supérieurs
@@ -103,6 +105,8 @@ public final class ExtremeAssemblerBlockEntity
                 b.steppedLine(cx, 4, cz, cx + ix * 6, 4, cz + iz * 6, 'S');
                 b.set(cx + ix * 6, 4, cz + iz * 6, 'G');
                 b.steppedLine(cx, 18, cz, 15, 18, 15, 'W');
+                b.anchor("corner_base", cx, 1.2, cz);
+                b.anchor("corner_top", cx, 18.5, cz);
                 b.anchor("injector", cx + ix * 6.0, 15.0, cz + iz * 6.0);
                 b.anchor("injector", cx + ix * 6.0, 4.0, cz + iz * 6.0);
             }
@@ -130,6 +134,8 @@ public final class ExtremeAssemblerBlockEntity
             b.set(cx, 9, cz, 'A');
             b.set(cx + dx, 9, cz + dz, 'G');
             b.set(cx + dx * 2, 9, cz + dz * 2, 'G');
+            b.anchor("cardinal_base", cx, 1.5, cz);
+            b.anchor("cardinal_top", cx, 18.5, cz);
             b.anchor("injector", cx + dx * 2.0, 9.0, cz + dz * 2.0);
         }
 

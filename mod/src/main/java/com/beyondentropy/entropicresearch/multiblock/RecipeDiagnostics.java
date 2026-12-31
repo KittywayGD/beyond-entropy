@@ -27,6 +27,18 @@ public final class RecipeDiagnostics {
             StructuralTier structureTier,
             Level level
     ) {
+        return diagnose(recipes, input, inputTanks, List.of(catalyst), structureTier, level);
+    }
+
+    @Nullable
+    public static <R extends IMultiblockRecipe> MachineDiagnosis diagnose(
+            Iterable<R> recipes,
+            MachineRecipeInput input,
+            List<FluidTank> inputTanks,
+            List<ItemStack> catalysts,
+            StructuralTier structureTier,
+            Level level
+    ) {
         boolean hasItems = false;
         for (int slot = 0; slot < input.size(); slot++) {
             hasItems |= !input.getItem(slot).isEmpty();
@@ -49,7 +61,7 @@ public final class RecipeDiagnostics {
             if (!recipe.matchesTier(structureTier)) {
                 problems.add(MachineDiagnosis.tier(recipe.minTier()));
             }
-            if (!recipe.matchesCatalyst(catalyst)) {
+            if (!recipe.matchesCatalyst(catalysts)) {
                 recipe.catalyst().ifPresent(req -> problems.add(MachineDiagnosis.catalyst(req)));
             }
             FluidStack missing = recipe.firstMissingFluid(inputTanks);

@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.multiblock.entropy;
 
 import com.beyondentropy.entropicresearch.ERConfig;
+import com.beyondentropy.entropicresearch.client.MultiblockRenderHelper;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -138,11 +139,19 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
                 renderAccretionBand(poseStack, glow, coreRadius * 2.75f, coreRadius * 3.65f, bandSegs, time * 0.7f, 0.08f,
                         0.28f, 0.80f, 0.98f, (0.12f + 0.16f * intensity) * coreDeploy,
                         0.28f, 0.80f, 0.98f, 0.0f);
+                // Anneau de lentille gravitationnelle (effet Einstein / Gargantua orthogonal au disque)
+                poseStack.pushPose();
+                poseStack.mulPose(Axis.XP.rotationDegrees(90.0f));
+                poseStack.mulPose(Axis.ZP.rotationDegrees(-spin * 0.45f));
+                renderAccretionBand(poseStack, glow, coreRadius * 1.18f, coreRadius * 1.92f, bandSegs, -time * 0.9f, 0.05f,
+                        1.00f, 0.92f, 0.58f, (0.34f + 0.28f * intensity) * coreDeploy,
+                        0.82f, 0.34f, 1.00f, 0.0f);
+                poseStack.popPose();
             }
             poseStack.popPose();
         }
 
-        // 2c. 3 Anneaux gyroscopiques 3D colossaux (rayons 7.2 -> 12.2)
+        // 2c. 4 Anneaux gyroscopiques 3D colossaux (rayons 7.2 -> 15.2) + 6 éclats célestes à traînée cométaire
         if (ringDeploy > 0.02f) {
             renderGyroRing(poseStack, glow, 7.2f * ringDeploy, 0.18f, lightweight ? 24 : 48,
                     34.0f, 0.0f, 22.0f, spin * 1.25f,
@@ -157,12 +166,26 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
                         Mth.lerp(intensity, 0.84f, 0.86f),
                         Mth.lerp(intensity, 0.98f, 0.38f),
                         (0.42f + 0.30f * intensity) * ringDeploy);
+                renderGyroRing(poseStack, glow, 15.2f * ringDeploy, 0.24f, 60,
+                        -12.0f, 14.0f, 16.0f, -spin * 0.34f,
+                        1.00f, 0.88f, 0.46f, (0.30f + 0.30f * intensity) * ringDeploy);
+
+                MultiblockRenderHelper.renderOrbitingNodes(poseStack, glow,
+                        3, 8.6f * ringDeploy, 24.0f, 0.0f, -20.0f, spin * 1.95f,
+                        0.36f + 0.14f * intensity, 7, 0.10f,
+                        1.00f, 0.86f, 0.32f, (0.52f + 0.40f * intensity) * ringDeploy);
+                MultiblockRenderHelper.renderOrbitingNodes(poseStack, glow,
+                        3, 11.4f * ringDeploy, -32.0f, 24.0f, 26.0f, -spin * 1.35f,
+                        0.32f + 0.14f * intensity, 7, 0.09f,
+                        0.78f, 0.42f, 1.00f, (0.46f + 0.42f * intensity) * ringDeploy);
             }
         }
 
-        // 2d. 8 faisceaux de confinement depuis les bras des 4 satellites (ancres "satellite" orientées !)
+        // 2d. 8 faisceaux de confinement + impulsions + arcs cosmiques depuis les 4 satellites
         float beamThick = 0.14f + 0.22f * intensity + 0.025f * pulse;
         float beamAlpha = 0.26f + 0.58f * intensity;
+        float satPulseFlow = time * (working ? 0.058f : 0.018f);
+        int arcTick = (int) (time * 0.5f);
         List<Vec3> satAnchors = be.getPattern().resolveAnchorOffsets("satellite", facing);
         for (int i = 0; i < satAnchors.size(); i++) {
             float beamActivation = booting ? Mth.clamp((boot - (0.06f + i * 0.07f)) / 0.18f, 0.0f, 1.0f) : 1.0f;
@@ -172,14 +195,28 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
             float br = upper ? 0.78f : 1.00f;
             float bg = upper ? 0.40f : 0.76f;
             float bb = upper ? 1.00f : 0.24f;
-            float tx = Mth.lerp(beamActivation, (float) rel.x, 0.0f);
-            float ty = Mth.lerp(beamActivation, (float) rel.y, 0.0f);
-            float tz = Mth.lerp(beamActivation, (float) rel.z, 0.0f);
-            renderEnergyBeam(poseStack, glow, (float) rel.x, (float) rel.y, (float) rel.z, tx, ty, tz, beamThick, br, bg, bb, beamAlpha * beamActivation);
-            renderEnergyBeam(poseStack, glow, (float) rel.x, (float) rel.y, (float) rel.z, tx, ty, tz, beamThick * 0.42f, 1.0f, 0.97f, 0.85f, beamAlpha * beamActivation);
+            float rx = (float) rel.x, ry = (float) rel.y, rz = (float) rel.z;
+            float tx = Mth.lerp(beamActivation, rx, 0.0f);
+            float ty = Mth.lerp(beamActivation, ry, 0.0f);
+            float tz = Mth.lerp(beamActivation, rz, 0.0f);
+            renderEnergyBeam(poseStack, glow, rx, ry, rz, tx, ty, tz, beamThick, br, bg, bb, beamAlpha * beamActivation);
+            renderEnergyBeam(poseStack, glow, rx, ry, rz, tx, ty, tz, beamThick * 0.42f, 1.0f, 0.97f, 0.85f, beamAlpha * beamActivation);
+            if (!booting) {
+                MultiblockRenderHelper.renderBeamPulses(poseStack, glow,
+                        rx, ry, rz, 0.0f, 0.0f, 0.0f,
+                        lightweight ? 1 : 2, satPulseFlow, i * 0.14f, 0.34f + 0.16f * intensity,
+                        br, bg, bb, 0.56f + 0.40f * intensity);
+                if (!lightweight && (working || intensity > 0.25f) && ((i + arcTick) % 2 == 0)) {
+                    MultiblockRenderHelper.renderLightningArc(poseStack, glow,
+                            rx, ry, rz, 0.0f, 0.0f, 0.0f,
+                            9, 0.95f + 0.55f * intensity, 0.075f + 0.045f * intensity,
+                            arcTick * 29 + i * 67,
+                            br, bg, bb, 0.36f + 0.54f * intensity);
+                }
+            }
         }
 
-        // 2e. Rayon vertical du piédestal central (Singularity Stabilizer Core -> centre)
+        // 2e. Rayon vertical du piédestal central (Singularity Stabilizer Core -> centre) + double hélice relativiste
         float pedestalAct = booting ? Mth.clamp(boot / 0.35f, 0.0f, 1.0f) : 1.0f;
         List<Vec3> pedestals = be.getPattern().resolveAnchorOffsets("pedestal", facing);
         float pedY = pedestals.isEmpty() ? -20.0f : (float) (pedestals.getFirst().y - center.y);
@@ -190,27 +227,206 @@ public final class EntropyReverserRenderer implements BlockEntityRenderer<Entrop
             renderEnergyBeam(poseStack, glow, 0.0f, pedY, 0.0f, 0.0f, topY, 0.0f, coreBeamThick * 0.45f, 1.00f, 0.98f, 0.92f, (0.48f + 0.50f * intensity) * pedestalAct);
         }
 
-        // 2f. Jet polaire céleste traversant la couronne zénithale vers le ciel !
-        if (!booting && intensity > 0.45f) {
-            float jetStrength = Mth.clamp((intensity - 0.45f) / 0.55f, 0.0f, 1.0f);
-            float jetHeight = 24.0f + jetStrength * 32.0f;
-            float jetRadius = 0.45f + 0.65f * jetStrength;
-            renderEnergyBeam(poseStack, glow, 0.0f, 0.0f, 0.0f, 0.0f, jetHeight, 0.0f, jetRadius, 0.82f, 0.48f, 1.00f, 0.44f * jetStrength);
-            renderEnergyBeam(poseStack, glow, 0.0f, 0.0f, 0.0f, 0.0f, jetHeight, 0.0f, jetRadius * 0.45f, 1.00f, 0.96f, 0.78f, 0.72f * jetStrength);
-        }
+        // 2e-bis. Animation MONUMENTALE sur l'ensemble de la structure 65x49x65 :
+        // Tours citadelles (4), arches cathédrales (4), couronne zénithale, portails d'horizon (4), anneau r=16 & chaussées !
+        if (!booting) {
+            float structPulse = time * (working ? 0.052f : 0.020f);
+            float towerFlow = time * (working ? 0.036f : 0.014f);
+            float extAlpha = 0.32f + 0.52f * intensity;
 
-        // 2g. Onde de choc cosmique au verrouillage final & à chaque inversion d'entropie
-        if (be.isBurstActive()) {
-            float burst = be.getInterpolatedBurstProgress(partialTick);
-            float fade = (1.0f - burst) * (1.0f - burst);
-            float shockR = 3.2f + burst * 18.0f;
-            renderGlowSphere(poseStack, glow, shockR, 14, 24, 1.00f, 0.92f, 0.58f, 0.58f * fade);
+            List<Vec3> outerBases = be.getPattern().resolveAnchorOffsets("outer_base", facing);
+            List<Vec3> outerTops = be.getPattern().resolveAnchorOffsets("outer_satellite", facing);
+            List<Vec3> zeniths = be.getPattern().resolveAnchorOffsets("zenith", facing);
+            Vec3 zenithRel = zeniths.isEmpty() ? new Vec3(0.0, 23.5, 0.0) : zeniths.getFirst().subtract(center);
+            float zx = (float) zenithRel.x, zy = (float) zenithRel.y, zz = (float) zenithRel.z;
+
+            // A) 4 Tours citadelles diagonales (y=2..44.5) : colliers montants, conduits verticaux, phares sommitaux, arches cathédrales & chaussées sol
+            int towers = Math.min(outerBases.size(), outerTops.size());
+            for (int i = 0; i < towers; i++) {
+                Vec3 bRel = outerBases.get(i).subtract(center);
+                Vec3 tRel = outerTops.get(i).subtract(center);
+                float bx = (float) bRel.x, by = (float) bRel.y, bz = (float) bRel.z;
+                float tx = (float) tRel.x, ty = (float) tRel.y, tz = (float) tRel.z;
+
+                // Conduit énergétique vertical montant tout le long de la tour (42 blocs !)
+                renderEnergyBeam(poseStack, glow, bx, by, bz, tx, ty, tz,
+                        0.12f + 0.14f * intensity, 0.82f, 0.42f, 1.00f, extAlpha * 0.72f);
+                MultiblockRenderHelper.renderBeamPulses(poseStack, glow,
+                        bx, by, bz, tx, ty, tz,
+                        lightweight ? 1 : 3, towerFlow, i * 0.25f, 0.48f + 0.18f * intensity,
+                        1.00f, 0.86f, 0.34f, 0.58f + 0.38f * intensity);
+
+                // Anneaux lumineux gravissant les 4 tours citadelles de la base au sommet
+                int collarCount = lightweight ? 1 : 3;
+                for (int c = 0; c < collarCount; c++) {
+                    float t = (towerFlow + i * 0.18f + c / (float) collarCount) % 1.0f;
+                    float cyRing = Mth.lerp(t, by + 2.0f, ty - 1.5f);
+                    float env = Mth.sin(t * (float) Math.PI);
+                    poseStack.pushPose();
+                    poseStack.translate(bx, cyRing, bz);
+                    renderAccretionBand(poseStack, glow, 2.05f, 2.95f, lightweight ? 16 : 24, time, 0.04f,
+                            1.00f, 0.86f, 0.30f, (0.42f + 0.44f * intensity) * env,
+                            0.78f, 0.36f, 1.00f, 0.05f * env);
+                    poseStack.popPose();
+                }
+
+                // Phare sommital doré + halo rotatif en haut de chaque citadelle (y=44.5)
+                poseStack.pushPose();
+                poseStack.translate(tx, ty + 0.6f, tz);
+                renderGlowSphere(poseStack, glow, 0.95f + 0.45f * intensity + 0.08f * pulse, 7, 12,
+                        1.00f, 0.88f, 0.36f, 0.48f + 0.44f * intensity);
+                poseStack.mulPose(Axis.YP.rotationDegrees(spin * (i % 2 == 0 ? 1.5f : -1.5f)));
+                renderAccretionBand(poseStack, glow, 1.25f, 2.75f + 0.5f * intensity, 20, time, 0.05f,
+                        1.00f, 0.90f, 0.45f, 0.42f + 0.38f * intensity,
+                        0.80f, 0.38f, 1.00f, 0.0f);
+                poseStack.popPose();
+
+                // Flux énergétique & éclairs grimpant le long des 4 grandes arches cathédrales (sommet tour -> couronne zénithale)
+                renderEnergyBeam(poseStack, glow, tx, ty, tz, zx, zy, zz,
+                        0.16f + 0.16f * intensity, 1.00f, 0.48f, 0.24f, extAlpha * 0.78f);
+                MultiblockRenderHelper.renderBeamPulses(poseStack, glow,
+                        tx, ty, tz, zx, zy, zz,
+                        lightweight ? 1 : 2, structPulse, i * 0.25f, 0.46f + 0.20f * intensity,
+                        1.00f, 0.90f, 0.42f, 0.62f + 0.36f * intensity);
+                if (!lightweight && (working || intensity > 0.15f) && ((i + arcTick) % 2 == 0)) {
+                    MultiblockRenderHelper.renderLightningArc(poseStack, glow,
+                            tx, ty, tz, zx, zy, zz,
+                            8, 1.15f + 0.55f * intensity, 0.075f + 0.045f * intensity,
+                            arcTick * 37 + i * 101,
+                            1.00f, 0.78f, 0.26f, 0.34f + 0.52f * intensity);
+                }
+
+                // Conduit lumineux au sol le long des 4 chaussées diagonales (base tour -> piédestal central)
+                renderEnergyBeam(poseStack, glow, bx, by, bz, 0.0f, pedY - 2.6f, 0.0f,
+                        0.14f + 0.12f * intensity, 0.76f, 0.38f, 1.00f, extAlpha * 0.62f);
+                MultiblockRenderHelper.renderBeamPulses(poseStack, glow,
+                        bx, by, bz, 0.0f, pedY - 2.6f, 0.0f,
+                        lightweight ? 1 : 3, structPulse, i * 0.22f, 0.42f + 0.16f * intensity,
+                        0.86f, 0.56f, 1.00f, 0.56f + 0.38f * intensity);
+            }
+
+            // B) Cadre céleste reliant les 4 sommets des tours citadelles dans le ciel (48x48 !)
+            if (!lightweight && outerTops.size() == 4) {
+                // Ordre du périmètre : (8,8)=0 -> (56,8)=2 -> (56,56)=3 -> (8,56)=1
+                int[][] perimEdges = {{0, 2}, {2, 3}, {3, 1}, {1, 0}};
+                for (int e = 0; e < perimEdges.length; e++) {
+                    Vec3 a = outerTops.get(perimEdges[e][0]).subtract(center);
+                    Vec3 b = outerTops.get(perimEdges[e][1]).subtract(center);
+                    renderEnergyBeam(poseStack, glow,
+                            (float) a.x, (float) a.y, (float) a.z,
+                            (float) b.x, (float) b.y, (float) b.z,
+                            0.10f + 0.12f * intensity, 0.78f, 0.42f, 1.00f, 0.24f + 0.42f * intensity);
+                    MultiblockRenderHelper.renderBeamPulses(poseStack, glow,
+                            (float) a.x, (float) a.y, (float) a.z,
+                            (float) b.x, (float) b.y, (float) b.z,
+                            2, structPulse * 0.85f, e * 0.25f, 0.44f + 0.18f * intensity,
+                            1.00f, 0.88f, 0.36f, 0.50f + 0.44f * intensity);
+                }
+            }
+
+            // C) Couronne zénithale (y=48) : phare cosmique + anneau rotatif + liaison descendante vers la singularité
             poseStack.pushPose();
-            poseStack.mulPose(Axis.XP.rotationDegrees(15.0f));
-            renderAccretionBand(poseStack, glow, shockR * 0.82f, shockR * 1.18f, 48, time, 0.0f,
-                    1.00f, 0.96f, 0.78f, 0.75f * fade,
+            poseStack.translate(zx, zy, zz);
+            renderGlowSphere(poseStack, glow, 1.45f + 0.55f * intensity + 0.10f * pulse, 8, 14,
+                    1.00f, 0.90f, 0.42f, 0.50f + 0.44f * intensity);
+            poseStack.mulPose(Axis.YP.rotationDegrees(-spin * 1.1f));
+            renderAccretionBand(poseStack, glow, 2.2f, 4.8f + 1.0f * intensity, 28, time, 0.08f,
+                    1.00f, 0.86f, 0.32f, 0.42f + 0.40f * intensity,
                     0.78f, 0.36f, 1.00f, 0.0f);
             poseStack.popPose();
+            renderEnergyBeam(poseStack, glow, zx, zy, zz, 0.0f, 0.0f, 0.0f,
+                    0.20f + 0.22f * intensity, 1.00f, 0.86f, 0.34f, 0.28f + 0.46f * intensity);
+
+            // D) 4 Portails d'Horizon cardinaux + Ponts radiaux + Grand Anneau Équatorial physique (rayon 16, y=24.5) !
+            List<Vec3> horizons = be.getPattern().resolveAnchorOffsets("horizon", facing);
+            for (int i = 0; i < horizons.size(); i++) {
+                Vec3 h = horizons.get(i).subtract(center);
+                float hx = (float) h.x, hy = (float) h.y, hz = (float) h.z;
+                // Phare au portail cardinal
+                poseStack.pushPose();
+                poseStack.translate(hx, hy + 0.8f, hz);
+                renderGlowSphere(poseStack, glow, 0.78f + 0.35f * intensity + 0.06f * pulse, 6, 10,
+                        0.40f, 0.90f, 1.00f, 0.48f + 0.42f * intensity);
+                poseStack.popPose();
+                // Flux radial le long du pont vers l'anneau équatorial (r=16)
+                float len = Mth.sqrt(hx * hx + hz * hz);
+                if (len > 16.5f) {
+                    float rx = hx * (16.0f / len);
+                    float rz = hz * (16.0f / len);
+                    renderEnergyBeam(poseStack, glow, hx, hy + 0.5f, hz, rx, hy + 0.5f, rz,
+                            0.14f + 0.14f * intensity, 0.36f, 0.88f, 1.00f, extAlpha * 0.75f);
+                    MultiblockRenderHelper.renderBeamPulses(poseStack, glow,
+                            hx, hy + 0.5f, hz, rx, hy + 0.5f, rz,
+                            lightweight ? 1 : 2, structPulse, i * 0.25f, 0.40f + 0.16f * intensity,
+                            0.72f, 0.96f, 1.00f, 0.58f + 0.38f * intensity);
+                }
+            }
+            // Halo énergétique + 8 comètes de plasma circulant sur tout le périmètre de l'anneau équatorial r=16 !
+            poseStack.pushPose();
+            poseStack.translate(0.0f, 0.65f, 0.0f);
+            renderAccretionBand(poseStack, glow, 15.2f, 16.8f, lightweight ? 32 : 64, time, 0.07f,
+                    0.36f, 0.88f, 1.00f, 0.26f + 0.38f * intensity,
+                    1.00f, 0.86f, 0.34f, 0.16f + 0.26f * intensity);
+            poseStack.popPose();
+            MultiblockRenderHelper.renderOrbitingNodes(poseStack, glow,
+                    lightweight ? 4 : 8, 16.0f, 0.0f, 0.0f, 0.0f, spin * 1.9f,
+                    0.42f + 0.18f * intensity, lightweight ? 3 : 6, 0.065f,
+                    0.42f, 0.92f, 1.00f, 0.56f + 0.40f * intensity);
+
+            // E) Avenue frontale de commandement (du contrôleur jusqu'au piédestal central)
+            List<Vec3> frontAv = be.getPattern().resolveAnchorOffsets("front_avenue", facing);
+            if (!frontAv.isEmpty()) {
+                Vec3 fa = frontAv.getFirst().subtract(center);
+                renderEnergyBeam(poseStack, glow,
+                        (float) fa.x, (float) fa.y, (float) fa.z,
+                        0.0f, pedY - 2.6f, 0.0f,
+                        0.16f + 0.14f * intensity, 1.00f, 0.84f, 0.30f, extAlpha * 0.72f);
+                MultiblockRenderHelper.renderBeamPulses(poseStack, glow,
+                        (float) fa.x, (float) fa.y, (float) fa.z,
+                        0.0f, pedY - 2.6f, 0.0f,
+                        lightweight ? 2 : 4, structPulse * 1.15f, 0.0f, 0.42f + 0.16f * intensity,
+                        1.00f, 0.94f, 0.56f, 0.62f + 0.36f * intensity);
+            }
+        }
+
+        // 2f. Double jet polaire relativiste (zénith + nadir) enroulé d'une double hélice cosmique et d'ondes de choc !
+        if (!booting && intensity > 0.25f) {
+            float jetStrength = Mth.clamp((intensity - 0.25f) / 0.75f, 0.0f, 1.0f);
+            float jetHeight = 22.0f + jetStrength * 34.0f;
+            float jetRadius = 0.42f + 0.68f * jetStrength;
+            renderEnergyBeam(poseStack, glow, 0.0f, 0.0f, 0.0f, 0.0f, jetHeight, 0.0f, jetRadius, 0.82f, 0.48f, 1.00f, 0.44f * jetStrength);
+            renderEnergyBeam(poseStack, glow, 0.0f, 0.0f, 0.0f, 0.0f, jetHeight, 0.0f, jetRadius * 0.45f, 1.00f, 0.96f, 0.78f, 0.72f * jetStrength);
+            // Contre-jet polaire inférieur jusqu'au piédestal
+            renderEnergyBeam(poseStack, glow, 0.0f, 0.0f, 0.0f, 0.0f, pedY, 0.0f, jetRadius * 0.78f, 0.80f, 0.44f, 1.00f, 0.34f * jetStrength);
+            if (!lightweight) {
+                poseStack.pushPose();
+                poseStack.translate(0.0f, jetHeight * 0.45f, 0.0f);
+                MultiblockRenderHelper.renderDoubleHelix(poseStack, glow,
+                        1.85f + 0.75f * jetStrength, jetHeight * 0.82f, 4.0f, 44, (float) Math.toRadians(spin * 2.6f),
+                        0.11f + 0.07f * jetStrength, false,
+                        1.00f, 0.84f, 0.28f,
+                        0.82f, 0.42f, 1.00f,
+                        0.48f * jetStrength);
+                poseStack.popPose();
+                for (int w = 0; w < 3; w++) {
+                    float t = (time * 0.045f + w / 3.0f) % 1.0f;
+                    float wy = Mth.lerp(t, 4.0f, jetHeight * 0.85f);
+                    float env = Mth.sin(t * (float) Math.PI) * jetStrength;
+                    poseStack.pushPose();
+                    poseStack.translate(0.0f, wy, 0.0f);
+                    renderAccretionBand(poseStack, glow, 1.4f, 3.2f + 1.2f * t, 28, time, 0.05f,
+                            1.00f, 0.92f, 0.56f, 0.52f * env,
+                            0.78f, 0.38f, 1.00f, 0.0f);
+                    poseStack.popPose();
+                }
+            }
+        }
+
+        // 2g. Onde de choc cosmique bi-axiale au verrouillage final & à chaque inversion d'entropie
+        if (be.isBurstActive()) {
+            float burst = be.getInterpolatedBurstProgress(partialTick);
+            MultiblockRenderHelper.renderDualAxisShockwave(poseStack, glow, burst, 22.0f,
+                    1.00f, 0.88f, 0.38f, 0.82f, 0.38f, 1.00f);
         }
 
         // 3. Les 4 objets d'entrée flottant et spiralant en orbite 3D autour du trou noir !

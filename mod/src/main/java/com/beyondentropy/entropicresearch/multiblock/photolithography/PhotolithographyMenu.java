@@ -64,16 +64,18 @@ public final class PhotolithographyMenu extends AbstractContainerMenu implements
             @Override
             public boolean mayPlace(ItemStack stack) { return false; }
         });
-        // Slot Photomasque dédié (non consommé)
-        addSlot(new SlotItemHandler(blockEntity.getInventory(), PhotolithographyUnitBlockEntity.MASK_SLOT, 82, 17));
+        // Rack Photomasques dédié (4 slots non consommés)
+        for (int i = 0; i < PhotolithographyUnitBlockEntity.MASK_SLOT_COUNT; i++) {
+            addSlot(new SlotItemHandler(blockEntity.getInventory(), PhotolithographyUnitBlockEntity.MASK_SLOT + i, 52 + i * 18, 74));
+        }
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 104 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
+            addSlot(new Slot(playerInventory, col, 8 + col * 18, 162));
         }
 
         addDataSlots(data);

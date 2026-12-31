@@ -667,11 +667,9 @@ public final class MultiblockBlueprints {
             if (validPred == null && cell.rule() != null) {
                 validPred = cell.rule().predicate();
             }
-            boolean fallbackAllowed = primary != null
-                    && !primary.is(fallbackCasing.getBlock())
-                    && (validPred != null && validPred.test(fallbackCasing));
-            BlockState fallback = fallbackAllowed ? fallbackCasing : null;
-            slots.add(new MultiblockBlueprint.Slot(cell.x(), cell.y(), cell.z(), primary, fallback, false, validPred));
+            // Zéro substitution silencieuse par un simple casing : le Constructeur pose fidèlement
+            // le bloc exact affiché dans EMI (vitres, cuivre, ports, accents) et laisse AE2 autocrafter ce qui manque.
+            slots.add(new MultiblockBlueprint.Slot(cell.x(), cell.y(), cell.z(), primary, null, false, validPred));
         }
         return new MultiblockBlueprint(
                 EntropicResearch.id(idPath),
@@ -737,9 +735,8 @@ public final class MultiblockBlueprints {
                     if (primary == null) {
                         continue;
                     }
-                    // Le verre peut se replier sur le casing si le joueur n'a pas de verre
-                    BlockState fallback = (ch == 'G') ? fallbackCasing : null;
-                    slots.add(new MultiblockBlueprint.Slot(x, y, z, primary, fallback, false, null));
+                    // Pose fidèlement les vitres et blocs affichés dans EMI sans substitution silencieuse
+                    slots.add(new MultiblockBlueprint.Slot(x, y, z, primary, null, false, null));
                 }
             }
         }

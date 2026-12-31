@@ -315,7 +315,7 @@
 					id: "3000000000700B02"
 					item: {
 						count: 1
-						id: "minecraft:prismarine_shard"
+						id: "minecraft:magma_cream"
 					}
 					type: "item"
 				}
@@ -359,7 +359,7 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["200000000000700B"]
+			dependencies: ["2000000000007009"]
 			id: "200000000000700D"
 			rewards: [
 				{
@@ -605,6 +605,62 @@
 				}
 			]
 			x: 12.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["2000000000007014"]
+			id: "2000000000007015"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000701501"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000701501"
+					item: {
+						components: {
+							"hostilenetworks:data_model": "hostilenetworks:botania/gaia_guardian"
+						}
+						count: 1
+						id: "hostilenetworks:data_model"
+					}
+					type: "item"
+				}
+			]
+			x: 14.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2000000000007014"]
+			id: "2000000000007016"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000701601"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000701601"
+					item: {
+						components: {
+							"hostilenetworks:data_model": "hostilenetworks:draconicevolution/chaos_guardian"
+						}
+						count: 1
+						id: "hostilenetworks:data_model"
+					}
+					type: "item"
+				}
+			]
+			x: 14.5d
 			y: 0.5d
 		}
 	]

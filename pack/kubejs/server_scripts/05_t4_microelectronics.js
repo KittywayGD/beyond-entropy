@@ -20,8 +20,23 @@ ServerEvents.recipes(event => {
         console.info('[Beyond Entropy] T4 Wafer -> AE2 Printed Circuit shortcuts applied.')
     }
 
-    // Phase B — Photolithographie arcanique (T5) enrichie avec Ars Nouveau & Botania
+    // Phase B — Photolithographie arcanique (T5) verrouillée derrière la Chambre de convergence T5 & Botania/Ars
+    // Le Photomasque arcanique exige des Substrats arcaniques (1er craft obligatoire en Chambre de convergence T5)
+    // ainsi que du Terrasteel & Source Gem Block ; chaque cycle consomme ensuite du Manasteel Botania.
     if (Platform.isLoaded('botania') && Platform.isLoaded('ars_nouveau')) {
+        event.remove({ id: 'entropic_research:crafting/photomask_arcane' })
+        event.shaped('entropic_research:photomask_arcane', [
+            'ATA',
+            'LML',
+            'ASA'
+        ], {
+            A: 'entropic_research:arcane_substrate',
+            T: 'botania:terrasteel_ingot',
+            L: 'entropic_research:lithography_lens',
+            M: 'entropic_research:lithography_mask',
+            S: 'ars_nouveau:source_gem_block'
+        }).id('beyond_entropy:phase_b/photomask_arcane_t5')
+
         event.remove({ id: 'entropic_research:photolithography/arcane_substrate_litho' })
         event.custom({
             type: 'entropic_research:photolithography',
@@ -31,7 +46,7 @@ ServerEvents.recipes(event => {
             catalyst: { ingredient: { item: 'entropic_research:photomask_arcane' } },
             inputs: [
                 { ingredient: { item: 'entropic_research:polished_wafer' }, count: 4 },
-                { ingredient: { item: 'ars_nouveau:source_gem' }, count: 2 }
+                { ingredient: { item: 'botania:manasteel_ingot' }, count: 4 }
             ],
             fluid_inputs: [
                 { id: 'entropic_research:photoresist_resin', amount: 500 },
@@ -71,6 +86,6 @@ ServerEvents.recipes(event => {
             ]
         }).id('beyond_entropy:phase_b/photolithography_neutronium_wafer_t10')
     }
-    // Note : la recette complète d'extendedae:crystal_assembler (Machine Frame T5 + Microprocesseur T4 + Lentille de lithographie)
+    // Note : la recette complète d'extendedae:crystal_assembler (Machine Frame T3 + Neural Data Core + Plaques d'acier)
     // est définie en une seule source de vérité dans 10_expert_t1_t5_crossmod.js.
 })

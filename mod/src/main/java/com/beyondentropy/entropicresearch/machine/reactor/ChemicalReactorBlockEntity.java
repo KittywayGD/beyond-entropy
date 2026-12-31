@@ -416,13 +416,46 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
 
         recipeDirty = false;
         cachedEpoch = epoch;
+        RecipeHolder<ChemicalReactorRecipe> previous = cachedRecipe;
         Optional<RecipeHolder<ChemicalReactorRecipe>> found = level.getRecipeManager()
                 .getRecipesFor(ERRecipes.CHEMICAL_REACTOR_TYPE.get(), input, level)
                 .stream()
                 .filter(holder -> holder.value().matchesFluid(inputTank.getFluid()))
-                .findFirst();
+                .min(ChemicalReactorBlockEntity::compareRecipeSpecificity);
         cachedRecipe = found.orElse(null);
+        if (previous != null && (cachedRecipe == null || !previous.id().equals(cachedRecipe.id()))) {
+            progress = 0;
+            activeBatch = 1;
+        }
         return cachedRecipe != null ? cachedRecipe.value() : null;
+    }
+
+    /**
+     * Priorise la recette la plus spécifique (plus grand nombre de slots requis items + fluide,
+     * puis nombre d'entrées items, quantités totales items, volume de fluide), afin qu'une
+     * recette sous-ensemble ne puisse jamais masquer une recette sur-ensemble.
+     */
+    public static int compareRecipeSpecificity(
+            RecipeHolder<ChemicalReactorRecipe> a,
+            RecipeHolder<ChemicalReactorRecipe> b
+    ) {
+        ChemicalReactorRecipe ra = a.value();
+        ChemicalReactorRecipe rb = b.value();
+        int slotsA = ra.inputs().size() + (ra.fluidInput().isEmpty() ? 0 : 1);
+        int slotsB = rb.inputs().size() + (rb.fluidInput().isEmpty() ? 0 : 1);
+        int cmp = Integer.compare(slotsB, slotsA);
+        if (cmp != 0) return cmp;
+        cmp = Integer.compare(rb.inputs().size(), ra.inputs().size());
+        if (cmp != 0) return cmp;
+        int itemsA = ra.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        int itemsB = rb.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        cmp = Integer.compare(itemsB, itemsA);
+        if (cmp != 0) return cmp;
+        int fluidA = ra.fluidInput().isEmpty() ? 0 : ra.fluidInput().getAmount();
+        int fluidB = rb.fluidInput().isEmpty() ? 0 : rb.fluidInput().getAmount();
+        cmp = Integer.compare(fluidB, fluidA);
+        if (cmp != 0) return cmp;
+        return a.id().compareTo(b.id());
     }
 
     private boolean canAcceptOutputs(ChemicalReactorRecipe recipe) {
@@ -453,14 +486,26 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
     }
 
     private void completeRecipe(Level level, ChemicalReactorRecipe recipe) {
-        for (IngredientWithCount req : recipe.inputs()) {
-            int remaining = req.count();
-            for (int slot = INPUT_SLOT_0; slot <= INPUT_SLOT_1 && remaining > 0; slot++) {
-                ItemStack stack = inventory.getStackInSlot(slot);
-                if (!stack.isEmpty() && req.ingredient().test(stack)) {
-                    int take = Math.min(remaining, stack.getCount());
-                    inventory.extractItem(slot, take, false);
-                    remaining -= take;
+        MachineRecipeInput input = new MachineRecipeInput(List.of(
+                inventory.getStackInSlot(INPUT_SLOT_0),
+                inventory.getStackInSlot(INPUT_SLOT_1)
+        ));
+        int[] matchedSlots = recipe.matchSlots(input);
+        if (matchedSlots != null) {
+            List<IngredientWithCount> inputs = recipe.inputs();
+            for (int i = 0; i < inputs.size(); i++) {
+                inventory.extractItem(matchedSlots[i], inputs.get(i).count(), false);
+            }
+        } else {
+            for (IngredientWithCount req : recipe.inputs()) {
+                int remaining = req.count();
+                for (int slot = INPUT_SLOT_0; slot <= INPUT_SLOT_1 && remaining > 0; slot++) {
+                    ItemStack stack = inventory.getStackInSlot(slot);
+                    if (!stack.isEmpty() && req.ingredient().test(stack)) {
+                        int take = Math.min(remaining, stack.getCount());
+                        inventory.extractItem(slot, take, false);
+                        remaining -= take;
+                    }
                 }
             }
         }

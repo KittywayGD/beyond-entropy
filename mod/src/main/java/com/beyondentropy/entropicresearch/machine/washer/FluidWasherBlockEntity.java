@@ -351,13 +351,45 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
 
         recipeDirty = false;
         cachedEpoch = epoch;
+        RecipeHolder<FluidWashingRecipe> previous = cachedRecipe;
         Optional<RecipeHolder<FluidWashingRecipe>> found = level.getRecipeManager()
                 .getRecipesFor(ERRecipes.FLUID_WASHING_TYPE.get(), input, level)
                 .stream()
                 .filter(holder -> holder.value().matchesFluid(fluidTank.getFluid()))
-                .findFirst();
+                .min(FluidWasherBlockEntity::compareRecipeSpecificity);
         cachedRecipe = found.orElse(null);
+        if (previous != null && (cachedRecipe == null || !previous.id().equals(cachedRecipe.id()))) {
+            progress = 0;
+            activeBatch = 1;
+        }
         return cachedRecipe != null ? cachedRecipe.value() : null;
+    }
+
+    /**
+     * Priorise la recette la plus spécifique (slots requis items + fluide, entrées items,
+     * quantités totales items, volume de fluide, puis ID déterministe).
+     */
+    public static int compareRecipeSpecificity(
+            RecipeHolder<FluidWashingRecipe> a,
+            RecipeHolder<FluidWashingRecipe> b
+    ) {
+        FluidWashingRecipe ra = a.value();
+        FluidWashingRecipe rb = b.value();
+        int slotsA = ra.inputs().size() + (ra.fluidInput().isEmpty() ? 0 : 1);
+        int slotsB = rb.inputs().size() + (rb.fluidInput().isEmpty() ? 0 : 1);
+        int cmp = Integer.compare(slotsB, slotsA);
+        if (cmp != 0) return cmp;
+        cmp = Integer.compare(rb.inputs().size(), ra.inputs().size());
+        if (cmp != 0) return cmp;
+        int itemsA = ra.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        int itemsB = rb.inputs().stream().mapToInt(IngredientWithCount::count).sum();
+        cmp = Integer.compare(itemsB, itemsA);
+        if (cmp != 0) return cmp;
+        int fluidA = ra.fluidInput().isEmpty() ? 0 : ra.fluidInput().getAmount();
+        int fluidB = rb.fluidInput().isEmpty() ? 0 : rb.fluidInput().getAmount();
+        cmp = Integer.compare(fluidB, fluidA);
+        if (cmp != 0) return cmp;
+        return a.id().compareTo(b.id());
     }
 
     private boolean canAcceptAllOutputs(List<ChanceOutput> outputs) {
