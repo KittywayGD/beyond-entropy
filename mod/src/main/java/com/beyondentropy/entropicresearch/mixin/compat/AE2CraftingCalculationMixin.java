@@ -1,19 +1,34 @@
 package com.beyondentropy.entropicresearch.mixin.compat;
 
 import com.beyondentropy.entropicresearch.compat.ae2.AE2CyclicCraftingHelper;
+import com.beyondentropy.entropicresearch.compat.ae2.AE2FastCraftingHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Coerce;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Empêche {@code CraftingCalculation#runCraftAttempt} de masquer le stock ME de l'item cible via
- * {@code inv.ignore(output)} lorsque le nœud racine dispose d'un craft cyclique productif :
- * la graine déjà présente dans le ME reste ainsi empruntable (puis restituée en fin de cycle),
- * tandis que le nœud racine est forcé de crafter la quantité neuve demandée.
+ * Optimisations et compatibilité du calculateur d'autocrafting AE2 ({@code CraftingCalculation}) :
+ * 1. Voie rapide mathématique $O(|V| + |E|)$ par tri topologique sur DAG ({@link AE2FastCraftingHelper}),
+ *    indépendante de la quantité demandée et du nombre de bytes, avec repli transparent sur AE2 vanilla.
+ * 2. Préservation du stock racine pour les crafts cycliques productifs ({@link AE2CyclicCraftingHelper}).
  */
 @Mixin(targets = "appeng.crafting.CraftingCalculation")
 public abstract class AE2CraftingCalculationMixin {
+    @Inject(
+            method = "computePlan()Lappeng/api/networking/crafting/ICraftingPlan;",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void entropic_research$tryFastDagPlan(CallbackInfoReturnable<Object> cir) {
+        Object fastPlan = AE2FastCraftingHelper.tryComputeFastPlan(this);
+        if (fastPlan != null) {
+            cir.setReturnValue(fastPlan);
+        }
+    }
+
     @Redirect(
             method = "runCraftAttempt(ZJ)Lappeng/crafting/CraftingPlan;",
             at = @At(

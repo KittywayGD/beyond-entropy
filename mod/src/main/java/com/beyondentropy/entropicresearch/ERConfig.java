@@ -41,9 +41,19 @@ public final class ERConfig {
         return !SERVER_SPEC.isLoaded() || SERVER.disableNether.get();
     }
 
+    public static boolean enableFastAe2Crafting() {
+        return !SERVER_SPEC.isLoaded() || SERVER.enableFastAe2Crafting.get();
+    }
+
+    public static boolean logFastAe2Crafting() {
+        return !SERVER_SPEC.isLoaded() || SERVER.logFastAe2Crafting.get();
+    }
+
     public static final class Server {
         public final ModConfigSpec.BooleanValue enableDebugLogging;
         public final ModConfigSpec.BooleanValue disableNether;
+        public final ModConfigSpec.BooleanValue enableFastAe2Crafting;
+        public final ModConfigSpec.BooleanValue logFastAe2Crafting;
 
         private Server(ModConfigSpec.Builder builder) {
             builder.push("diagnostics");
@@ -56,6 +66,15 @@ public final class ERConfig {
             disableNether = builder
                     .comment("Seal the Nether dimension in Beyond Entropy Skyblock (blocks Nether portals and travel to minecraft:the_nether).")
                     .define("disableNether", true);
+            builder.pop();
+
+            builder.push("ae2_optimization");
+            enableFastAe2Crafting = builder
+                    .comment("Enable O(|V|+|E|) topological DAG fast-path solver for AE2 autocrafting calculations (auto-falls back to vanilla AE2 for cyclic or ambiguous graphs).")
+                    .define("enableFastAe2Crafting", true);
+            logFastAe2Crafting = builder
+                    .comment("Log solve time (in ms) for large AE2 autocrafting plans (>= 10,000 bytes or >= 1 ms) solved by the DAG fast-path.")
+                    .define("logFastAe2Crafting", true);
             builder.pop();
         }
     }
