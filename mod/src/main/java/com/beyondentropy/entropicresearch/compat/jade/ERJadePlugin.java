@@ -1,6 +1,8 @@
 package com.beyondentropy.entropicresearch.compat.jade;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.compat.ae2.MECraftingTreeAnalyzerBlock;
+import com.beyondentropy.entropicresearch.compat.ae2.MECraftingTreeAnalyzerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlockEntity;
 import com.beyondentropy.entropicresearch.machine.AutoOutputConfig;
@@ -68,6 +70,7 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, EntropicSieveBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, RedstonePortBlockEntity.class);
         registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, ElectricHeaterPortBlockEntity.class);
+        registration.registerBlockDataProvider(MachineDataProvider.INSTANCE, MECraftingTreeAnalyzerBlockEntity.class);
         if (ModList.get().isLoaded("hostilenetworks")) {
             try {
                 @SuppressWarnings("unchecked")
@@ -87,6 +90,7 @@ public final class ERJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, EntropicSieveBlock.class);
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, RedstonePortBlock.class);
         registration.registerBlockComponent(MachineComponentProvider.INSTANCE, ElectricHeaterPortBlock.class);
+        registration.registerBlockComponent(MachineComponentProvider.INSTANCE, MECraftingTreeAnalyzerBlock.class);
         if (ModList.get().isLoaded("hostilenetworks")) {
             try {
                 @SuppressWarnings("unchecked")
@@ -157,6 +161,8 @@ public final class ERJadePlugin implements IWailaPlugin {
                 tag.putInt("er_heater_target", heater.getTargetTemperature());
                 tag.putInt("er_heater_fe_t", heater.getLastFePerTick());
                 tag.putInt("er_heater_energy", heater.getEnergyStored());
+            } else if (be instanceof MECraftingTreeAnalyzerBlockEntity analyzer) {
+                tag.putBoolean("er_analyzer_connected", analyzer.isConnectedToGrid());
             }
             if (be instanceof IUpgradeableMachine upgradeable) {
                 upgradeable.getUpgrades().appendJadeData(tag);
@@ -281,6 +287,15 @@ public final class ERJadePlugin implements IWailaPlugin {
                         data.getInt("er_heater_energy"),
                         ElectricHeaterPortBlockEntity.CAPACITY
                 ).withStyle(ChatFormatting.RED));
+            }
+
+            if (data.contains("er_analyzer_connected")) {
+                boolean connected = data.getBoolean("er_analyzer_connected");
+                tooltip.add(Component.translatable(
+                        connected
+                                ? "jade.entropic_research.me_crafting_tree_analyzer.connected"
+                                : "jade.entropic_research.me_crafting_tree_analyzer.disconnected"
+                ).withStyle(connected ? ChatFormatting.AQUA : ChatFormatting.GRAY));
             }
 
             if (data.contains("er_diagnosis")) {

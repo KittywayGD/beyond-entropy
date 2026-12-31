@@ -1,5 +1,6 @@
 package com.beyondentropy.entropicresearch.multiblock.port;
 
+import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControllerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.IMultiblockController;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -28,15 +29,20 @@ public final class MultiblockPortBlockEntity extends BlockEntity {
         ITEM_OUTPUT
     }
 
-    public static final int SLOT_COUNT = 4;
+    public static final int SLOT_COUNT = 27;
 
     private final PortMode mode;
+    @Nullable
+    private BlockPos linkedControllerPos;
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
         @Override
         protected void onContentsChanged(int slot) {
             pushBackoffTicks = 0;
             currentBackoffInterval = 8;
             setChanged();
+            if (mode == PortMode.ITEM_INPUT) {
+                notifyLinkedController();
+            }
         }
     };
 
@@ -60,6 +66,24 @@ public final class MultiblockPortBlockEntity extends BlockEntity {
 
     public IItemHandler getExternalItemHandler(@Nullable Direction side) {
         return externalHandler;
+    }
+
+    public void setLinkedController(@Nullable BlockPos controllerPos) {
+        this.linkedControllerPos = controllerPos;
+    }
+
+    public void clearLinkedControllerIfMatches(BlockPos controllerPos) {
+        if (controllerPos.equals(this.linkedControllerPos)) {
+            this.linkedControllerPos = null;
+        }
+    }
+
+    private void notifyLinkedController() {
+        if (level != null && !level.isClientSide && linkedControllerPos != null && level.isLoaded(linkedControllerPos)) {
+            if (level.getBlockEntity(linkedControllerPos) instanceof AbstractMultiblockControllerBlockEntity controller) {
+                controller.markRecipeDirty();
+            }
+        }
     }
 
     private int pushBackoffTicks = 0;
@@ -136,7 +160,13 @@ public final class MultiblockPortBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains("Inventory")) {
-            inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+            // Rétrocompatibilité NBT : migre proprement les anciens ports à 4 slots vers 27 slots
+            ItemStackHandler tmp = new ItemStackHandler(SLOT_COUNT);
+            tmp.deserializeNBT(registries, tag.getCompound("Inventory"));
+            int copySlots = Math.min(SLOT_COUNT, tmp.getSlots());
+            for (int i = 0; i < SLOT_COUNT; i++) {
+                inventory.setStackInSlot(i, i < copySlots ? tmp.getStackInSlot(i) : ItemStack.EMPTY);
+            }
         }
     }
 

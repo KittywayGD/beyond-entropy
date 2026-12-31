@@ -2817,12 +2817,14 @@
 		"Place the &dEnchanting Apparatus&r (Gold Plates + Sourcestone + Botania Rune of Mana + Basic Logic Circuit) directly ON TOP of the &dArcane Core&r (Sourcestone + Electric Motor + Source Gem Block + Botania Mana Diamond), surround with &eArcane Pedestals&r within 3 blocks, and keep a filled &dSource Jar&r nearby."
 		""
 		"Place outer ingredients on the Pedestals, then right-click the center item into the Apparatus!"
+		""
+		"&aAE2 Automation:&r Place a single &bME Pattern Provider&r (with &eBlocking Mode ON&r) directly against the Apparatus — it automatically distributes ingredients onto nearby Pedestals, puts the reagent in the center, starts the ritual, and pushes the output straight back into the Pattern Provider!"
 	]
 
 	quest.2000000000003007.title: "Magebloom Cultivation"
 	quest.2000000000003007.quest_subtitle: "Arcane fiber for armor and upgrades"
 	quest.2000000000003007.quest_desc: [
-		"Craft Magebloom Seeds on your Enchanting Apparatus, farm them, and weave &dMagebloom Fiber&r for Arcanist Armor, Threads, and Rituals."
+		"Craft Magebloom Seeds on your Enchanting Apparatus (or in bulk inside the T5 Convergence Chamber with Liquid Source), grow them in &aBotany Pots&r or farmland, and weave &dMagebloom Fiber&r (1 Magebloom -> 4 Fibers in the ER Crusher) for Arcanist Armor, Threads, and Rituals."
 	]
 
 	quest.2000000000003026.title: "Arcanist Armor"
@@ -4394,6 +4396,14 @@
 		"Skip Condenser spam in mid-to-late game:"
 		"- In &bTier 5&r, the &dConvergence Chamber&r synthesizes &a64x Matter Balls&r in bulk from 32x Crushed Dust + 16x Obsidian + 4x Fluix Dust + 500 mB Chemical Solvent (2,048 FE/t)."
 		"- In &bTier 6&r, combine a &eMatter Condenser&r, &bInfinity Cobblestone Cell&r, &d2x AE2 Singularities&r, &a64k Cell Component&r, &6Stabilized Plasma Cell&r and &f4x Matter Balls&r into an &bME Infinity Matter Ball Cell&r!"
+	]
+
+	quest.2000000000001044.title: "ME Crafting Tree Analyzer (T3)"
+	quest.2000000000001044.quest_subtitle: "Interactive AE2 autocrafting dependency tree viewer"
+	quest.2000000000001044.quest_desc: [
+		"Craft the T3 &bME Crafting Tree Analyzer&r (Polymer Sheets + Neural Data Core + Crafting Monitor + Calculation/Engineering Processors + Fluix Smart Cable)."
+		"- Place it &eadjacent to any cable or block of your active AE2 network&r — its display lights up once linked."
+		"- Whenever you open an AE2 autocraft confirmation screen (&eCraftConfirmScreen&r), a &bCrafting Tree&r button appears: pan and zoom the full interactive dependency tree at a glance (&aStored in green&r, &bTo Craft in cyan&r, &cMissing in red&r)!"
 	]
 
 	quest.2000000000005023.title: "Mekanism Extras T7: Radiance \\& Absolute"

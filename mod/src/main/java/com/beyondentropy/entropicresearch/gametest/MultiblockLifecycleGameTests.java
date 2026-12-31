@@ -797,6 +797,598 @@ public final class MultiblockLifecycleGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE_9)
+    public static void multiblockSimultaneousMultiRecipeDumpCraftsBothWithoutDeadlock(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.BLAST_FURNACE_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        BlastFurnaceControllerBlockEntity bf = helper.getBlockEntity(anchor);
+        helper.assertTrue(bf.isFormed(), "Blast furnace should form");
+
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        MultiblockBlueprint.Slot wallSlot = bp.slots().stream()
+                .filter(s -> !s.requireAir() && s.primaryState() != null
+                        && s.primaryState().is(ERBlocks.FIREBRICK_CASING.get())
+                        && s.y() == 1)
+                .findFirst()
+                .orElseThrow();
+        BlockPos heaterPos = bp.toWorldPos(anchor, Direction.NORTH, wallSlot.x(), wallSlot.y(), wallSlot.z());
+        helper.setBlock(heaterPos, ERBlocks.ELECTRIC_HEATER_PORT.get().defaultBlockState());
+
+        bf.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(bf.isFormed() && bf.hasElectricHeater(), "Blast furnace must form with Electric Heater Port");
+
+        var autoCtrl = bf.getAutomationItemHandler(Direction.NORTH);
+        helper.assertTrue(autoCtrl != null && autoCtrl.getSlots() == 2 + BlastFurnaceControllerBlockEntity.AUTO_INPUT_BUFFER_SLOTS + 1,
+                "Blast furnace controller must expose 2 GUI + 27 buffer + 1 output automation slots");
+
+        ElectricHeaterPortBlockEntity heater = helper.getBlockEntity(heaterPos);
+        for (int k = 0; k < 16; k++) {
+            heater.getEnergyStorage(null).receiveEnergy(ElectricHeaterPortBlockEntity.MAX_RECEIVE, false);
+        }
+
+        MultiblockBlueprint.Slot inPortSlot = bp.slots().stream()
+                .filter(s -> s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_INPUT_PORT.get()))
+                .findFirst()
+                .orElseThrow();
+        BlockPos inPortPos = bp.toWorldPos(anchor, Direction.NORTH, inPortSlot.x(), inPortSlot.y(), inPortSlot.z());
+        MultiblockPortBlockEntity inPort = helper.getBlockEntity(inPortPos);
+        var extIn = inPort.getExternalItemHandler(Direction.NORTH);
+        helper.assertTrue(extIn.getSlots() == MultiblockPortBlockEntity.SLOT_COUNT && extIn.getSlots() == 27,
+                "ITEM_INPUT port must expose 27 slots, got " + extIn.getSlots());
+
+        // Simule un Pattern Provider AE2 qui balance 2 recettes différentes + 1 item étranger en même temps !
+        var tinIngot = ERMaterials.TIN.requireItem(MaterialForm.INGOT).get();
+        var bronzeIngot = ERMaterials.BRONZE.requireItem(MaterialForm.INGOT).get();
+        var castIronIngot = ERMaterials.CAST_IRON.requireItem(MaterialForm.INGOT).get();
+
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.DIAMOND, 1), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.COPPER_INGOT, 3), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.IRON_INGOT, 1), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(tinIngot, 1), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.COAL, 1), false);
+
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        int bronzeProduced = 0;
+        int castIronProduced = 0;
+        for (int tick = 0; tick < 900 && (bronzeProduced < 4 || castIronProduced < 1); tick++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            // Compte les sorties accumulées dans le contrôleur et les ITEM_OUTPUT ports
+            int b = 0;
+            int c = 0;
+            ItemStack ctrlOut = bf.getInventory().getStackInSlot(BlastFurnaceControllerBlockEntity.OUTPUT_SLOT);
+            if (ctrlOut.is(bronzeIngot)) b += ctrlOut.getCount();
+            if (ctrlOut.is(castIronIngot)) c += ctrlOut.getCount();
+            for (MultiblockBlueprint.Slot s : bp.slots()) {
+                if (s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_OUTPUT_PORT.get())) {
+                    BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                    if (helper.getBlockEntity(p) instanceof MultiblockPortBlockEntity outPort) {
+                        for (int slot = 0; slot < outPort.getInternalInventory().getSlots(); slot++) {
+                            ItemStack st = outPort.getInternalInventory().getStackInSlot(slot);
+                            if (st.is(bronzeIngot)) b += st.getCount();
+                            if (st.is(castIronIngot)) c += st.getCount();
+                        }
+                    }
+                }
+            }
+            bronzeProduced = b;
+            castIronProduced = c;
+        }
+
+        helper.assertTrue(bronzeProduced == 4 && castIronProduced == 1,
+                "Both dumped recipes must craft cleanly without deadlock (expected 4 Bronze + 1 Cast Iron, got bronze="
+                        + bronzeProduced + ", castIron=" + castIronProduced + ")");
+
+        // L'item étranger (1x Diamond) doit rester 100 % intact, et tous les ingrédients de recettes doivent être consommés
+        int remainingDiamonds = 0;
+        int remainingOther = 0;
+        for (int s = 0; s < inPort.getInternalInventory().getSlots(); s++) {
+            ItemStack st = inPort.getInternalInventory().getStackInSlot(s);
+            if (st.is(Items.DIAMOND)) remainingDiamonds += st.getCount();
+            else if (!st.isEmpty()) remainingOther += st.getCount();
+        }
+        helper.assertTrue(remainingDiamonds == 1 && remainingOther == 0,
+                "Unrelated item must remain untouched and recipe inputs fully consumed: diamonds="
+                        + remainingDiamonds + ", other=" + remainingOther);
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void ae2BlockingModePortStaysNonEmptyWhileCraftingAndEmptiesOnCompletion(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.BLAST_FURNACE_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        BlastFurnaceControllerBlockEntity bf = helper.getBlockEntity(anchor);
+        helper.assertTrue(bf.isFormed(), "Blast furnace should form");
+
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        MultiblockBlueprint.Slot wallSlot = bp.slots().stream()
+                .filter(s -> !s.requireAir() && s.primaryState() != null
+                        && s.primaryState().is(ERBlocks.FIREBRICK_CASING.get())
+                        && s.y() == 1)
+                .findFirst()
+                .orElseThrow();
+        BlockPos heaterPos = bp.toWorldPos(anchor, Direction.NORTH, wallSlot.x(), wallSlot.y(), wallSlot.z());
+        helper.setBlock(heaterPos, ERBlocks.ELECTRIC_HEATER_PORT.get().defaultBlockState());
+        bf.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+
+        ElectricHeaterPortBlockEntity heater = helper.getBlockEntity(heaterPos);
+        for (int k = 0; k < 8; k++) {
+            heater.getEnergyStorage(null).receiveEnergy(ElectricHeaterPortBlockEntity.MAX_RECEIVE, false);
+        }
+
+        // Termine d'abord la séquence de démarrage (boot)
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        for (int i = 0; i < 80; i++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+        }
+        helper.assertTrue(bf.isBootComplete(), "Blast furnace should have completed boot");
+
+        MultiblockBlueprint.Slot inPortSlot = bp.slots().stream()
+                .filter(s -> s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_INPUT_PORT.get()))
+                .findFirst()
+                .orElseThrow();
+        BlockPos inPortPos = bp.toWorldPos(anchor, Direction.NORTH, inPortSlot.x(), inPortSlot.y(), inPortSlot.z());
+        MultiblockPortBlockEntity inPort = helper.getBlockEntity(inPortPos);
+        var extIn = inPort.getExternalItemHandler(Direction.NORTH);
+
+        // Insère la recette Bronze (3x Copper + 1x Tin) dans le port d'entrée
+        var tinIngot = ERMaterials.TIN.requireItem(MaterialForm.INGOT).get();
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.COPPER_INGOT, 3), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(tinIngot, 1), false);
+
+        // Avance jusqu'à ce que la machine soit en cours de craft (WORKING avec progress > 0)
+        boolean sawMidCraftNonEmptyPort = false;
+        for (int tick = 0; tick < 160; tick++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            if (bf.getMachineState() == MachineState.WORKING && bf.getProgress() > 5) {
+                int itemsInPort = 0;
+                for (int s = 0; s < extIn.getSlots(); s++) {
+                    itemsInPort += extIn.getStackInSlot(s).getCount();
+                }
+                helper.assertTrue(itemsInPort == 4,
+                        "AE2 Blocking Mode contract: ITEM_INPUT port must stay non-empty (4 items) while crafting, got " + itemsInPort);
+                sawMidCraftNonEmptyPort = true;
+                break;
+            }
+        }
+        helper.assertTrue(sawMidCraftNonEmptyPort, "Blast furnace should enter WORKING state with items remaining in port");
+
+        // Termine le craft et vérifie que le port se vide proprement dès la fin de la recette
+        for (int tick = 0; tick < 200; tick++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            int itemsInPort = 0;
+            for (int s = 0; s < extIn.getSlots(); s++) {
+                itemsInPort += extIn.getStackInSlot(s).getCount();
+            }
+            if (itemsInPort == 0) {
+                helper.succeed();
+                return;
+            }
+        }
+        helper.fail("ITEM_INPUT port did not empty upon recipe completion");
+    }
+
+    @GameTest(template = TEMPLATE_15)
+    public static void multiFluidAndMultiRecipeBufferCraftsSimultaneousPetrochemicalRecipes(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.PETROCHEMICAL_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        PetrochemicalComplexBlockEntity complex = helper.getBlockEntity(anchor);
+        helper.assertTrue(complex.isFormed(), "Petrochemical Complex should form");
+
+        replaceWalls(helper, anchor, controllerBlock,
+                ERBlocks.INDUSTRIAL_STEEL_CASING.get(), ERBlocks.REINFORCED_ALLOY_CASING.get());
+        complex.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(complex.isFormed() && complex.getStructuralTier().meets(StructuralTier.T3_REINFORCED),
+                "Petrochemical Complex should reach T3_REINFORCED");
+
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        for (MultiblockBlueprint.Slot s : bp.slots()) {
+            if (s.primaryState() != null && s.primaryState().is(ERBlocks.ENERGY_INPUT_PORT.get())) {
+                BlockPos epPos = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                if (helper.getBlockEntity(epPos) instanceof EnergyPortBlockEntity ep) {
+                    for (int k = 0; k < 25; k++) {
+                        ep.getEnergyStorage(null).receiveEnergy(EnergyPortBlockEntity.MAX_RECEIVE, false);
+                    }
+                }
+            }
+        }
+
+        // Installe les 2 catalyseurs simultanément
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT,
+                new ItemStack(ERItems.CATALYTIC_BED.get(), 1));
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT + 1,
+                new ItemStack(ERItems.CATALYTIC_MEMBRANE.get(), 1));
+
+        // 4 fluides distincts pour 2 recettes différentes dans un SEUL Fluid Input Port (6 cuves) !
+        MultiblockBlueprint.Slot fluidPortSlot = bp.slots().stream()
+                .filter(s -> s.primaryState() != null && s.primaryState().is(ERBlocks.FLUID_INPUT_PORT.get()))
+                .findFirst()
+                .orElseThrow();
+        BlockPos fpPos = bp.toWorldPos(anchor, Direction.NORTH, fluidPortSlot.x(), fluidPortSlot.y(), fluidPortSlot.z());
+        FluidPortBlockEntity fp = helper.getBlockEntity(fpPos);
+        IFluidHandler portFluids = fp.getExternalFluidHandler(Direction.NORTH);
+        helper.assertTrue(portFluids.getTanks() == FluidPortBlockEntity.TANK_COUNT && portFluids.getTanks() == 6,
+                "FluidPort must expose 6 tanks, got " + portFluids.getTanks());
+
+        int r1f1 = portFluids.fill(new FluidStack(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE);
+        int r1f2 = portFluids.fill(new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 250), IFluidHandler.FluidAction.EXECUTE);
+        int r2f1 = portFluids.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1_000), IFluidHandler.FluidAction.EXECUTE);
+        int r2f2 = portFluids.fill(new FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(r1f1 == 500 && r1f2 == 250 && r2f1 == 1_000 && r2f2 == 500,
+                "Single 6-tank Fluid Input Port must accept 4 distinct fluids simultaneously");
+
+        // Tous les items des 2 recettes balancés simultanément via l'IItemHandler du contrôleur (GUI + tampon 27 slots)
+        var ctrlItems = complex.getAutomationItemHandler(Direction.NORTH);
+        helper.assertTrue(ctrlItems != null, "Controller must expose automation item handler");
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(ctrlItems, new ItemStack(ERItems.POLYMER_PELLET.get(), 6), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(ctrlItems, new ItemStack(Items.COAL, 2), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(ctrlItems, new ItemStack(Items.LAPIS_LAZULI, 2), false);
+
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        boolean engPolymerDone = false;
+        boolean coolantDone = false;
+        for (int tick = 0; tick < 800 && (!engPolymerDone || !coolantDone); tick++) {
+            complex.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            if (!engPolymerDone) {
+                for (int outSlot = PetrochemicalComplexBlockEntity.OUTPUT_SLOT_0;
+                     outSlot <= PetrochemicalComplexBlockEntity.OUTPUT_SLOT_1; outSlot++) {
+                    ItemStack st = complex.getInventory().getStackInSlot(outSlot);
+                    if (st.is(ERItems.ENGINEERING_POLYMER.get()) && st.getCount() >= 4) {
+                        engPolymerDone = true;
+                        break;
+                    }
+                }
+                if (!engPolymerDone) {
+                    for (MultiblockBlueprint.Slot s : bp.slots()) {
+                        if (s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_OUTPUT_PORT.get())) {
+                            BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                            if (helper.getBlockEntity(p) instanceof MultiblockPortBlockEntity outPort) {
+                                for (int k = 0; k < outPort.getInternalInventory().getSlots(); k++) {
+                                    ItemStack st = outPort.getInternalInventory().getStackInSlot(k);
+                                    if (st.is(ERItems.ENGINEERING_POLYMER.get()) && st.getCount() >= 4) {
+                                        engPolymerDone = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (!coolantDone) {
+                for (var t : complex.getOutputTanks()) {
+                    if (t.getFluid().is(ERFluids.PURIFIED_COOLANT_SOURCE.get()) && t.getFluidAmount() >= 1_000) {
+                        coolantDone = true;
+                        break;
+                    }
+                }
+                if (!coolantDone) {
+                    for (MultiblockBlueprint.Slot s : bp.slots()) {
+                        if (s.primaryState() != null && s.primaryState().is(ERBlocks.FLUID_OUTPUT_PORT.get())) {
+                            BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                            if (helper.getBlockEntity(p) instanceof FluidPortBlockEntity outFp) {
+                                for (var t : outFp.getInternalTanks()) {
+                                    if (t.getFluid().is(ERFluids.PURIFIED_COOLANT_SOURCE.get()) && t.getFluidAmount() >= 1_000) {
+                                        coolantDone = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        helper.assertTrue(engPolymerDone && coolantDone,
+                "Both simultaneous multi-fluid recipes must complete cleanly: engPolymer="
+                        + engPolymerDone + ", coolant=" + coolantDone);
+
+        // Vérifie aussi que le tampon fluide interne du contrôleur accepte 4+ fluides distincts et est purgé par purgeAllFluids
+        IFluidHandler ctrlFluids = complex.getAutomationFluidHandler(Direction.NORTH);
+        helper.assertTrue(ctrlFluids != null, "Controller must expose automation fluid handler");
+        helper.assertTrue(ctrlFluids.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 500), IFluidHandler.FluidAction.EXECUTE) == 500, "Water fill");
+        helper.assertTrue(ctrlFluids.fill(new FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE) == 500, "Lubricant fill");
+        helper.assertTrue(ctrlFluids.fill(new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE) == 500, "Solvent fill");
+        helper.assertTrue(ctrlFluids.fill(new FluidStack(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE) == 500, "Hydrocarbon fill");
+        complex.purgeAllFluids();
+        for (var t : complex.getAutomationInputTanks()) {
+            helper.assertTrue(t.isEmpty(), "Automation input tank must be empty after purgeAllFluids");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void legacyFourSlotPortAndTwoTankFluidPortMigrateCleanly(GameTestHelper helper) {
+        HolderLookup.Provider registries = helper.getLevel().registryAccess();
+        BlockPos absPos = helper.absolutePos(new BlockPos(4, 2, 4));
+
+        // 1) Migration NBT d'un ancien MultiblockPortBlockEntity à 4 slots (Size=4) -> 27 slots sans perte
+        net.neoforged.neoforge.items.ItemStackHandler legacyPortInv = new net.neoforged.neoforge.items.ItemStackHandler(4);
+        legacyPortInv.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 16));
+        legacyPortInv.setStackInSlot(3, new ItemStack(Items.COAL, 8));
+        CompoundTag legacyItemPortTag = new CompoundTag();
+        legacyItemPortTag.put("Inventory", legacyPortInv.serializeNBT(registries));
+
+        MultiblockPortBlockEntity migratedItemPort = new MultiblockPortBlockEntity(
+                absPos, ERBlocks.ITEM_INPUT_PORT.get().defaultBlockState());
+        migratedItemPort.loadWithComponents(legacyItemPortTag, registries);
+
+        helper.assertTrue(migratedItemPort.getInternalInventory().getSlots() == MultiblockPortBlockEntity.SLOT_COUNT
+                        && migratedItemPort.getInternalInventory().getSlots() == 27,
+                "Migrated item port must have 27 slots, got " + migratedItemPort.getInternalInventory().getSlots());
+        helper.assertTrue(migratedItemPort.getInternalInventory().getStackInSlot(0).is(Items.IRON_INGOT)
+                        && migratedItemPort.getInternalInventory().getStackInSlot(0).getCount() == 16,
+                "Legacy slot 0 item must be preserved");
+        helper.assertTrue(migratedItemPort.getInternalInventory().getStackInSlot(3).is(Items.COAL)
+                        && migratedItemPort.getInternalInventory().getStackInSlot(3).getCount() == 8,
+                "Legacy slot 3 item must be preserved");
+        migratedItemPort.getInternalInventory().setStackInSlot(26, new ItemStack(Items.DIAMOND, 3));
+        helper.assertTrue(migratedItemPort.getInternalInventory().getStackInSlot(26).getCount() == 3,
+                "New slot 26 must be writable after migration");
+
+        // 2) Migration NBT d'un ancien FluidPortBlockEntity à 2 cuves (Tank & Tank1) -> 6 cuves sans perte
+        CompoundTag legacyFluidPortTag = new CompoundTag();
+        var t0 = new net.neoforged.neoforge.fluids.capability.templates.FluidTank(FluidPortBlockEntity.CAPACITY);
+        t0.setFluid(new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 4_000));
+        var t1 = new net.neoforged.neoforge.fluids.capability.templates.FluidTank(FluidPortBlockEntity.CAPACITY);
+        t1.setFluid(new FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 2_500));
+        legacyFluidPortTag.put("Tank", t0.writeToNBT(registries, new CompoundTag()));
+        legacyFluidPortTag.put("Tank1", t1.writeToNBT(registries, new CompoundTag()));
+
+        FluidPortBlockEntity migratedFluidPort = new FluidPortBlockEntity(
+                absPos, ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState());
+        migratedFluidPort.loadWithComponents(legacyFluidPortTag, registries);
+
+        helper.assertTrue(migratedFluidPort.getInternalTanks().size() == 6,
+                "Migrated fluid port must have 6 tanks, got " + migratedFluidPort.getInternalTanks().size());
+        helper.assertTrue(migratedFluidPort.getInternalTanks().get(0).getFluidAmount() == 4_000
+                        && migratedFluidPort.getInternalTanks().get(1).getFluidAmount() == 2_500,
+                "Legacy Tank and Tank1 fluids must be preserved");
+        for (int i = 2; i < 6; i++) {
+            helper.assertTrue(migratedFluidPort.getInternalTanks().get(i).isEmpty(),
+                    "New fluid port tank " + i + " must start empty after 2-tank migration");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_15)
+    public static void parallelUpgradeExecutesMultipleDistinctRecipesInSingleCycle(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.PETROCHEMICAL_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        PetrochemicalComplexBlockEntity complex = helper.getBlockEntity(anchor);
+        helper.assertTrue(complex.isFormed(), "Petrochemical Complex should form");
+
+        replaceWalls(helper, anchor, controllerBlock,
+                ERBlocks.INDUSTRIAL_STEEL_CASING.get(), ERBlocks.REINFORCED_ALLOY_CASING.get());
+        complex.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+        helper.assertTrue(complex.isFormed() && complex.getStructuralTier().meets(StructuralTier.T3_REINFORCED),
+                "Petrochemical Complex should reach T3_REINFORCED");
+
+        // Installe Parallel Mk.II (x4) : doit exécuter 2x Engineering Polymer + 2x Purified Coolant EN UN SEUL CYCLE !
+        complex.getUpgrades().tryInstall(UpgradeType.PARALLEL_T2);
+        helper.assertTrue(complex.getUpgrades().maxParallel() == 4, "Parallel Mk.II must give x4");
+
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        for (MultiblockBlueprint.Slot s : bp.slots()) {
+            if (s.primaryState() != null && s.primaryState().is(ERBlocks.ENERGY_INPUT_PORT.get())) {
+                BlockPos epPos = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                if (helper.getBlockEntity(epPos) instanceof EnergyPortBlockEntity ep) {
+                    for (int k = 0; k < 25; k++) {
+                        ep.getEnergyStorage(null).receiveEnergy(EnergyPortBlockEntity.MAX_RECEIVE, false);
+                    }
+                }
+            }
+        }
+
+        // Termine d'abord le boot pour mesurer exactement 1 seul cycle de craft
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        for (int i = 0; i < 80; i++) {
+            complex.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+        }
+        helper.assertTrue(complex.isBootComplete(), "Complex should have completed boot");
+
+        // Installe les 2 catalyseurs simultanément
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT,
+                new ItemStack(ERItems.CATALYTIC_BED.get(), 1));
+        complex.getInventory().setStackInSlot(PetrochemicalComplexBlockEntity.CATALYST_SLOT + 1,
+                new ItemStack(ERItems.CATALYTIC_MEMBRANE.get(), 1));
+
+        // 2x recette 1 + 2x recette 2 (= 4 crafts au total) balancés en même temps
+        MultiblockBlueprint.Slot fluidPortSlot = bp.slots().stream()
+                .filter(s -> s.primaryState() != null && s.primaryState().is(ERBlocks.FLUID_INPUT_PORT.get()))
+                .findFirst()
+                .orElseThrow();
+        BlockPos fpPos = bp.toWorldPos(anchor, Direction.NORTH, fluidPortSlot.x(), fluidPortSlot.y(), fluidPortSlot.z());
+        FluidPortBlockEntity fp = helper.getBlockEntity(fpPos);
+        IFluidHandler portFluids = fp.getExternalFluidHandler(Direction.NORTH);
+        portFluids.fill(new FluidStack(ERFluids.CRACKED_HYDROCARBON_SOURCE.get(), 1_000), IFluidHandler.FluidAction.EXECUTE);
+        portFluids.fill(new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 500), IFluidHandler.FluidAction.EXECUTE);
+        portFluids.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 2_000), IFluidHandler.FluidAction.EXECUTE);
+        portFluids.fill(new FluidStack(ERFluids.LUBRICANT_SOURCE.get(), 1_000), IFluidHandler.FluidAction.EXECUTE);
+
+        var ctrlItems = complex.getAutomationItemHandler(Direction.NORTH);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(ctrlItems, new ItemStack(ERItems.POLYMER_PELLET.get(), 12), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(ctrlItems, new ItemStack(Items.COAL, 4), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(ctrlItems, new ItemStack(Items.LAPIS_LAZULI, 4), false);
+
+        // Avance jusqu'à la TOUTE PREMIÈRE complétion de cycle (progress passe > 0 puis revient à 0)
+        boolean sawWorking = false;
+        boolean finishedFirstCycle = false;
+        for (int tick = 0; tick < 400; tick++) {
+            complex.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            if (complex.getProgress() > 0) {
+                sawWorking = true;
+            } else if (sawWorking) {
+                finishedFirstCycle = true;
+                break;
+            }
+        }
+        helper.assertTrue(finishedFirstCycle, "Complex must finish its first parallel cycle");
+
+        int engPolymer = 0;
+        for (int outSlot = PetrochemicalComplexBlockEntity.OUTPUT_SLOT_0;
+             outSlot <= PetrochemicalComplexBlockEntity.OUTPUT_SLOT_1; outSlot++) {
+            ItemStack st = complex.getInventory().getStackInSlot(outSlot);
+            if (st.is(ERItems.ENGINEERING_POLYMER.get())) engPolymer += st.getCount();
+        }
+        for (MultiblockBlueprint.Slot s : bp.slots()) {
+            if (s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_OUTPUT_PORT.get())) {
+                BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                if (helper.getBlockEntity(p) instanceof MultiblockPortBlockEntity outPort) {
+                    for (int k = 0; k < outPort.getInternalInventory().getSlots(); k++) {
+                        ItemStack st = outPort.getInternalInventory().getStackInSlot(k);
+                        if (st.is(ERItems.ENGINEERING_POLYMER.get())) engPolymer += st.getCount();
+                    }
+                }
+            }
+        }
+        int coolantMb = 0;
+        for (var t : complex.getOutputTanks()) {
+            if (t.getFluid().is(ERFluids.PURIFIED_COOLANT_SOURCE.get())) coolantMb += t.getFluidAmount();
+        }
+        for (MultiblockBlueprint.Slot s : bp.slots()) {
+            if (s.primaryState() != null && s.primaryState().is(ERBlocks.FLUID_OUTPUT_PORT.get())) {
+                BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                if (helper.getBlockEntity(p) instanceof FluidPortBlockEntity outFp) {
+                    for (var t : outFp.getInternalTanks()) {
+                        if (t.getFluid().is(ERFluids.PURIFIED_COOLANT_SOURCE.get())) coolantMb += t.getFluidAmount();
+                    }
+                }
+            }
+        }
+        helper.assertTrue(engPolymer == 8 && coolantMb == 2_000,
+                "All 4 parallel crafts across 2 distinct recipes must finish in ONE single cycle! Got engPolymer="
+                        + engPolymer + " (expected 8), coolantMb=" + coolantMb + " (expected 2000)");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void parallelUpgradeExpandsStaggeredArrivalsAndFlushesSingleOutputSlot(GameTestHelper helper) {
+        Block controllerBlock = ERBlocks.BLAST_FURNACE_CONTROLLER.get();
+        BlockPos anchor = buildFromBlueprint(helper, controllerBlock, Direction.NORTH);
+        BlastFurnaceControllerBlockEntity bf = helper.getBlockEntity(anchor);
+        helper.assertTrue(bf.isFormed(), "Blast furnace should form");
+
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(controllerBlock).orElseThrow();
+        MultiblockBlueprint.Slot wallSlot = bp.slots().stream()
+                .filter(s -> !s.requireAir() && s.primaryState() != null
+                        && s.primaryState().is(ERBlocks.FIREBRICK_CASING.get())
+                        && s.y() == 1)
+                .findFirst()
+                .orElseThrow();
+        BlockPos heaterPos = bp.toWorldPos(anchor, Direction.NORTH, wallSlot.x(), wallSlot.y(), wallSlot.z());
+        helper.setBlock(heaterPos, ERBlocks.ELECTRIC_HEATER_PORT.get().defaultBlockState());
+        bf.validateStructure(helper.getLevel(), helper.getBlockState(anchor));
+
+        // Installe Parallel Mk.IV (x16) sur le Haut-Fourneau (qui n'a qu'UN SEUL slot de sortie interne !)
+        bf.getUpgrades().tryInstall(UpgradeType.PARALLEL_T4);
+        helper.assertTrue(bf.getUpgrades().maxParallel() == 16, "Parallel Mk.IV must give x16");
+
+        ElectricHeaterPortBlockEntity heater = helper.getBlockEntity(heaterPos);
+        for (int k = 0; k < 25; k++) {
+            heater.getEnergyStorage(null).receiveEnergy(ElectricHeaterPortBlockEntity.MAX_RECEIVE, false);
+        }
+
+        BlockPos absAnchor = helper.absolutePos(anchor);
+        for (int i = 0; i < 80; i++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+        }
+        helper.assertTrue(bf.isBootComplete(), "Blast furnace must complete boot");
+
+        MultiblockBlueprint.Slot inPortSlot = bp.slots().stream()
+                .filter(s -> s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_INPUT_PORT.get()))
+                .findFirst()
+                .orElseThrow();
+        BlockPos inPortPos = bp.toWorldPos(anchor, Direction.NORTH, inPortSlot.x(), inPortSlot.y(), inPortSlot.z());
+        MultiblockPortBlockEntity inPort = helper.getBlockEntity(inPortPos);
+        var extIn = inPort.getExternalItemHandler(Direction.NORTH);
+
+        var tinIngot = ERMaterials.TIN.requireItem(MaterialForm.INGOT).get();
+        var bronzeIngot = ERMaterials.BRONZE.requireItem(MaterialForm.INGOT).get();
+        var castIronIngot = ERMaterials.CAST_IRON.requireItem(MaterialForm.INGOT).get();
+
+        // Phase 1 : insère 1x Bronze pour faire monter la température et démarrer le cycle (progress > 0, activeBatch = 1)
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.COPPER_INGOT, 3), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(tinIngot, 1), false);
+
+        boolean started = false;
+        for (int tick = 0; tick < 200; tick++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            if (bf.getProgress() >= 2) {
+                started = true;
+                break;
+            }
+        }
+        helper.assertTrue(started, "Blast furnace should start crafting the first Bronze batch");
+
+        // Phase 2 (en plein début de cycle, simule AE2 Pattern Provider qui pousse sur plusieurs ticks !) :
+        // Ajoute 7x Bronze supplémentaires + 8x Cast Iron (= 16 crafts au total, 2 sorties différentes !)
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.COPPER_INGOT, 21), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(tinIngot, 7), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.IRON_INGOT, 8), false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(extIn, new ItemStack(Items.COAL, 8), false);
+
+        // Avance jusqu'à la fin de CE MÊME cycle (progress revient à 0)
+        boolean completed = false;
+        for (int tick = 0; tick < 400; tick++) {
+            bf.serverTick(helper.getLevel(), absAnchor, helper.getBlockState(anchor));
+            if (bf.getProgress() == 0) {
+                completed = true;
+                break;
+            }
+        }
+        helper.assertTrue(completed, "Blast furnace must complete the expanded parallel cycle");
+
+        int bronzeTotal = 0;
+        int castIronTotal = 0;
+        ItemStack ctrlOut = bf.getInventory().getStackInSlot(BlastFurnaceControllerBlockEntity.OUTPUT_SLOT);
+        if (ctrlOut.is(bronzeIngot)) bronzeTotal += ctrlOut.getCount();
+        if (ctrlOut.is(castIronIngot)) castIronTotal += ctrlOut.getCount();
+        for (MultiblockBlueprint.Slot s : bp.slots()) {
+            if (s.primaryState() != null && s.primaryState().is(ERBlocks.ITEM_OUTPUT_PORT.get())) {
+                BlockPos p = bp.toWorldPos(anchor, Direction.NORTH, s.x(), s.y(), s.z());
+                if (helper.getBlockEntity(p) instanceof MultiblockPortBlockEntity outPort) {
+                    for (int slot = 0; slot < outPort.getInternalInventory().getSlots(); slot++) {
+                        ItemStack st = outPort.getInternalInventory().getStackInSlot(slot);
+                        if (st.is(bronzeIngot)) bronzeTotal += st.getCount();
+                        if (st.is(castIronIngot)) castIronTotal += st.getCount();
+                    }
+                }
+            }
+        }
+
+        helper.assertTrue(bronzeTotal == 32 && castIronTotal == 8,
+                "Expanded x16 parallel cycle must flush mid-loop and produce ALL 32 Bronze + 8 Cast Iron in 1 cycle! Got bronze="
+                        + bronzeTotal + ", castIron=" + castIronTotal);
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void fluidInputPortOverflowsLargeParallelBatchAcrossMultipleTanks(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 2, 4);
+        helper.setBlock(pos, ERBlocks.FLUID_INPUT_PORT.get().defaultBlockState());
+        FluidPortBlockEntity port = helper.getBlockEntity(pos);
+        IFluidHandler ext = port.getExternalFluidHandler(Direction.NORTH);
+
+        // Un lot parallèle x16 peut pousser 48 000 mB d'un même fluide (> 32 000 mB par cuve)
+        int simAccepted = ext.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 48_000),
+                IFluidHandler.FluidAction.SIMULATE);
+        helper.assertTrue(simAccepted == 48_000, "SIMULATE fill should accept 48000 mB across 2 tanks, got " + simAccepted);
+
+        int accepted = ext.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 48_000),
+                IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(accepted == 48_000, "EXECUTE fill should accept 48000 mB across 2 tanks, got " + accepted);
+        helper.assertTrue(port.getInternalTanks().get(0).getFluidAmount() == 32_000
+                        && port.getInternalTanks().get(1).getFluidAmount() == 16_000,
+                "Expected 32000 mB in tank 0 and 16000 mB in tank 1");
+
+        int solventAccepted = ext.fill(new FluidStack(ERFluids.CHEMICAL_SOLVENT_SOURCE.get(), 10_000),
+                IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(solventAccepted == 10_000
+                        && port.getInternalTanks().get(2).getFluidAmount() == 10_000,
+                "Second distinct fluid must fill tank 2 cleanly, got " + solventAccepted);
+        helper.succeed();
+    }
+
     private static void assertLargeMonumentForms(GameTestHelper helper, Block controllerBlock, StructuralTier minTier) {
         assertLargeMonumentFormsNoSucceed(helper, controllerBlock, minTier);
         helper.succeed();

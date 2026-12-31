@@ -103,7 +103,8 @@ ItemEvents.modifyTooltips(event => {
         'entropic_research:parallel_upgrade_t1',
         'entropic_research:solvent_bucket',
         'entropic_research:cracked_hydrocarbon_bucket',
-        'entropic_research:etching_acid_bucket'
+        'entropic_research:etching_acid_bucket',
+        'entropic_research:me_crafting_tree_analyzer'
     ], Text.translate('tooltip.beyond_entropy.tier.t3').green())
 
     event.add('entropic_research:chemical_reactor', [

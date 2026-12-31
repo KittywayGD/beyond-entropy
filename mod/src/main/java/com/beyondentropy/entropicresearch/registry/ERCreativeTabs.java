@@ -150,6 +150,7 @@ public final class ERCreativeTabs {
                         output.accept(ERBlocks.CIRCUIT_ASSEMBLER.get());
                         output.accept(ERBlocks.CHEMICAL_REACTOR.get());
                         output.accept(ERBlocks.DNA_SEQUENCER.get());
+                        output.accept(ERBlocks.ME_CRAFTING_TREE_ANALYZER.get());
                         output.accept(ERBlocks.BLAST_FURNACE_CONTROLLER.get());
                         output.accept(ERBlocks.FIREBRICK_CASING.get());
                         output.accept(ERBlocks.DISTILLATION_TOWER_CONTROLLER.get());

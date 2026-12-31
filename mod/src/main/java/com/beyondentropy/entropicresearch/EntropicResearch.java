@@ -3,6 +3,7 @@ package com.beyondentropy.entropicresearch;
 import com.beyondentropy.entropicresearch.advancement.ERTriggers;
 import com.beyondentropy.entropicresearch.fluid.ERFluids;
 import com.beyondentropy.entropicresearch.material.ERMaterials;
+import com.beyondentropy.entropicresearch.network.ERNetwork;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERCreativeTabs;
@@ -37,6 +38,7 @@ public final class EntropicResearch {
         ERTriggers.register(modEventBus);
         ERWorldGen.register(modEventBus);
         ERCreativeTabs.register(modEventBus);
+        modEventBus.addListener(ERNetwork::registerPayloads);
 
         modContainer.registerConfig(ModConfig.Type.SERVER, ERConfig.SERVER_SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, ERConfig.CLIENT_SPEC);

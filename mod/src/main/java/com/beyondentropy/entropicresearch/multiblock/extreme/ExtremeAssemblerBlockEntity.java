@@ -8,6 +8,7 @@ import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -206,10 +208,20 @@ public final class ExtremeAssemblerBlockEntity
         return LEGACY_PATTERN;
     }
 
+    @Override
+    protected List<ExternalRecipeBridge.ExtremeTableEntry> getAllRecipes(Level level) {
+        return ExternalRecipeBridge.getExtremeTableRecipes(level);
+    }
+
+    @Override
+    protected ResourceLocation idOf(ExternalRecipeBridge.ExtremeTableEntry entry) {
+        return entry.id();
+    }
+
     @Nullable
     @Override
-    protected ExternalRecipeBridge.ExtremeTableEntry findMatchingRecipe(Level level, ItemStack filter) {
-        return ExternalRecipeBridge.findMatchingExtreme(level, inventory, INPUT_SLOT_COUNT, filter);
+    protected ExternalRecipeBridge.ExtremeTableEntry findMatchingRecipe(Level level, IItemHandler combinedInputs, ItemStack filter) {
+        return ExternalRecipeBridge.findMatchingExtreme(level, combinedInputs, combinedInputs.getSlots(), filter);
     }
 
     @Override

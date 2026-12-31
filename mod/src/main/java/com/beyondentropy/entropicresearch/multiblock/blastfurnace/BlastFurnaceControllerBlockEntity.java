@@ -3,6 +3,7 @@ package com.beyondentropy.entropicresearch.multiblock.blastfurnace;
 import com.beyondentropy.entropicresearch.machine.MachineState;
 import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControllerBlockEntity;
 import com.beyondentropy.entropicresearch.multiblock.MachineDiagnosis;
+import com.beyondentropy.entropicresearch.multiblock.MultiblockInputPool;
 import com.beyondentropy.entropicresearch.multiblock.MultiblockPattern;
 import com.beyondentropy.entropicresearch.multiblock.StructuralTier;
 import com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlockEntity;
@@ -10,19 +11,21 @@ import com.beyondentropy.entropicresearch.multiblock.port.MultiblockPortBlockEnt
 import com.beyondentropy.entropicresearch.recipe.BlastFurnaceRecipe;
 import com.beyondentropy.entropicresearch.recipe.ChanceOutput;
 import com.beyondentropy.entropicresearch.recipe.IngredientWithCount;
-import com.beyondentropy.entropicresearch.recipe.MachineRecipeInput;
 import com.beyondentropy.entropicresearch.recipe.RecipeCacheInvalidator;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERRecipes;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -32,6 +35,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -48,6 +52,7 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
     public static final int FUEL_SLOT = 2;
     public static final int OUTPUT_SLOT = 3;
     public static final int SLOT_COUNT = 4;
+    public static final int AUTO_INPUT_BUFFER_SLOTS = 27;
 
     public static final int AMBIENT_TEMP = 20;
     public static final int MAX_TEMP = 1600;
@@ -97,14 +102,65 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         }
     };
 
+    private final ItemStackHandler automationInputBuffer = new ItemStackHandler(AUTO_INPUT_BUFFER_SLOTS) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            recipeDirty = true;
+            setChanged();
+        }
+    };
+
+    private final IItemHandler automationHandler = new MultiblockInputPool.BufferedAutomationItemHandler(
+            inventory,
+            INPUT_SLOT_0,
+            2,
+            automationInputBuffer,
+            OUTPUT_SLOT,
+            1
+    );
+
     private int temperature = AMBIENT_TEMP;
     private int burnTime = 0;
     private int maxBurnTime = 0;
     private boolean preheatRequested = false;
     private boolean hasElectricHeater = false;
 
+    private record BlastPlanEntry(
+            RecipeHolder<BlastFurnaceRecipe> holder,
+            int count,
+            int effectiveDuration
+    ) {
+        BlastFurnaceRecipe recipe() {
+            return holder.value();
+        }
+    }
+
+    private record BlastParallelPlan(
+            List<BlastPlanEntry> entries,
+            int totalBatch,
+            int maxDuration,
+            int maxMinTemp
+    ) {
+        BlastPlanEntry primary() {
+            return entries.getFirst();
+        }
+
+        boolean containsRecipeId(ResourceLocation id) {
+            for (BlastPlanEntry e : entries) {
+                if (e.holder().id().equals(id)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
     @Nullable
     private RecipeHolder<BlastFurnaceRecipe> cachedRecipe;
+    @Nullable
+    private BlastParallelPlan activePlan;
+    private long sortedRecipesEpoch = -1L;
+    private List<RecipeHolder<BlastFurnaceRecipe>> sortedRecipesCache = List.of();
 
     private final ContainerData containerData = new ContainerData() {
         @Override
@@ -180,6 +236,15 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         return inventory;
     }
 
+    public ItemStackHandler getAutomationInputBuffer() {
+        return automationInputBuffer;
+    }
+
+    @Nullable
+    public IItemHandler getAutomationItemHandler(@Nullable Direction side) {
+        return formed ? automationHandler : null;
+    }
+
     public int getTemperature() {
         return temperature;
     }
@@ -240,12 +305,18 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
 
         if ((level.getGameTime() % 10L) == 0L) {
             pullFromInputPorts(level);
-            pushItemsToPorts(level, inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1);
+            flushOutputs(level, pos);
         }
 
-        BlastFurnaceRecipe pending = resolveActiveRecipe(level);
-        boolean hasWork = pending != null && canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, pending.outputs());
+        MultiblockInputPool.ItemPool itemPool = buildItemPool(level);
+        int maxPar = upgrades.maxParallel();
         int maxTemp = getEffectiveMaxTemperature();
+        BlastParallelPlan pendingPlan = buildBlastPlan(level, itemPool, maxPar, null, false, maxTemp);
+        BlastFurnaceRecipe pending = pendingPlan != null ? pendingPlan.primary().recipe() : null;
+        if (pending != null && !canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, pending.outputs())) {
+            flushOutputs(level, pos);
+        }
+        boolean hasWork = pending != null && canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, pending.outputs());
         boolean heatedElectrically = false;
 
         if (burnTime > 0) {
@@ -260,8 +331,8 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
             }
             setChanged();
         } else if (hasWork && !heaters.isEmpty()) {
-            // Chauffage électrique à la demande : chauffe exactement à la température requise par la recette active
-            int targetTemp = Math.min(pending.minTemperature(), maxTemp);
+            // Chauffage électrique à la demande : chauffe jusqu'à la température requise par le plan parallèle
+            int targetTemp = Math.min(pendingPlan.maxMinTemp(), maxTemp);
             float tierEnergyMult = structuralTier.energyMultiplierFor(pending.minTier());
             if (temperature < targetTemp) {
                 int baseRampFe = Math.max(80, targetTemp / 4);
@@ -280,9 +351,10 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                     }
                 }
             } else {
-                int availableBatch = computeParallelBatch(pending);
-                int batch = (progress == 0) ? availableBatch : Math.min(activeBatch, availableBatch);
-                int baseHoldFe = Math.max(40, targetTemp / 10) * batch;
+                int plannedBatch = (progress == 0 || progress <= Math.max(5, maxProgress / 2))
+                        ? pendingPlan.totalBatch()
+                        : Math.min(activeBatch, pendingPlan.totalBatch());
+                int baseHoldFe = Math.max(40, targetTemp / 10) * Math.max(1, plannedBatch);
                 int feNeeded = Math.max(1, upgrades.effectiveEnergy(Math.round(baseHoldFe * tierEnergyMult)));
                 if (totalHeaterEnergy(heaters) >= feNeeded) {
                     consumeFromHeaters(heaters, feNeeded);
@@ -316,36 +388,117 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         }
 
         boolean lit = burnTime > 0 || heatedElectrically;
-        BlastFurnaceRecipe recipe = resolveActiveRecipe(level);
-        if (recipe == null) {
+        long epoch = RecipeCacheInvalidator.currentEpoch();
+        boolean diagnosisStale = recipeDirty || cachedEpoch != epoch || (level.getGameTime() % 20L) == 0L;
+
+        if (pendingPlan == null) {
+            cachedRecipe = null;
+            activePlan = null;
+            recipeDirty = false;
+            cachedEpoch = epoch;
+            if (diagnosisStale) {
+                diagnosis = itemPool.isEmpty() ? null : diagnoseMissingTier(level, itemPool);
+            }
             resetProgress();
             updateState(level, pos, state, MachineState.IDLE, lit);
             tickClientSync(level);
             return;
         }
+        diagnosis = null;
 
-        int baseDuration = Math.max(1, Math.round(
-                recipe.durationTicks() * structuralTier.durationMultiplierFor(recipe.minTier())
-        ));
-        this.maxProgress = upgrades.effectiveDuration(baseDuration);
-
-        if (!canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, recipe.outputs())) {
-            updateState(level, pos, state, MachineState.BLOCKED_OUTPUT, lit);
-            tickClientSync(level);
-            return;
+        // Plan d'exécution dérivé du plan autoritaire prioritaire (ne laisse jamais une recette
+        // inférieure voler les ingrédients d'une recette de plus haut grade encore en montée en chauffe).
+        BlastParallelPlan readyFromPending = filterPlanByTemperature(pendingPlan, temperature);
+        BlastParallelPlan plan;
+        if (progress == 0 || activePlan == null) {
+            int cap = (progress > 0 && progress > Math.max(5, maxProgress / 2))
+                    ? Math.min(maxPar, Math.max(1, activeBatch))
+                    : maxPar;
+            plan = readyFromPending != null ? capBlastPlan(readyFromPending, cap) : null;
+            recipeDirty = false;
+            cachedEpoch = epoch;
+            if (plan == null) {
+                this.maxProgress = pendingPlan.maxDuration();
+                cachedRecipe = pendingPlan.primary().holder();
+                updateState(level, pos, state, heatedElectrically ? MachineState.WORKING : MachineState.NO_ENERGY, lit);
+                tickClientSync(level);
+                return;
+            }
+            if (progress > 0 && plan.totalBatch() > activeBatch) {
+                progress = scaleProgressForExpandedBatch(progress, activeBatch, plan.totalBatch(), plan.maxDuration(), 0);
+            }
+            activePlan = plan;
+            activeBatch = plan.totalBatch();
+            maxProgress = plan.maxDuration();
+            cachedRecipe = plan.primary().holder();
+        } else {
+            BlastParallelPlan validated = revalidateBlastPlan(activePlan, itemPool, maxPar, temperature);
+            if (validated == null) {
+                activePlan = null;
+                progress = 0;
+                activeBatch = 1;
+                plan = readyFromPending;
+                recipeDirty = false;
+                cachedEpoch = epoch;
+                if (plan == null) {
+                    this.maxProgress = pendingPlan.maxDuration();
+                    cachedRecipe = pendingPlan.primary().holder();
+                    updateState(level, pos, state, heatedElectrically ? MachineState.WORKING : MachineState.NO_ENERGY, lit);
+                    tickClientSync(level);
+                    return;
+                }
+                activePlan = plan;
+                activeBatch = plan.totalBatch();
+                maxProgress = plan.maxDuration();
+                cachedRecipe = plan.primary().holder();
+            } else {
+                plan = validated;
+                boolean moreReadyNow = readyFromPending != null && readyFromPending.totalBatch() > plan.totalBatch();
+                boolean canExpand = (moreReadyNow || recipeDirty || cachedEpoch != epoch || (level.getGameTime() % 5L) == 0L)
+                        && plan.totalBatch() < maxPar
+                        && progress <= Math.max(5, maxProgress / 2);
+                if (canExpand) {
+                    BlastParallelPlan expandedAuth = buildBlastPlan(level, itemPool, maxPar, plan, false, maxTemp);
+                    BlastParallelPlan expanded = expandedAuth != null
+                            ? filterPlanByTemperature(expandedAuth, temperature)
+                            : null;
+                    recipeDirty = false;
+                    cachedEpoch = epoch;
+                    if (expanded != null && expanded.totalBatch() > plan.totalBatch()) {
+                        int slowestNewDur = 0;
+                        for (BlastPlanEntry e : expanded.entries()) {
+                            if (!plan.containsRecipeId(e.holder().id())) {
+                                slowestNewDur = Math.max(slowestNewDur, e.effectiveDuration());
+                            }
+                        }
+                        progress = scaleProgressForExpandedBatch(
+                                progress, plan.totalBatch(), expanded.totalBatch(),
+                                expanded.maxDuration(), slowestNewDur);
+                        plan = expanded;
+                    }
+                } else {
+                    recipeDirty = false;
+                    cachedEpoch = epoch;
+                }
+                activePlan = plan;
+                activeBatch = plan.totalBatch();
+                maxProgress = plan.maxDuration();
+                cachedRecipe = plan.primary().holder();
+            }
         }
 
-        if (temperature < recipe.minTemperature()) {
-            updateState(level, pos, state, heatedElectrically ? MachineState.WORKING : MachineState.NO_ENERGY, lit);
-            tickClientSync(level);
-            return;
+        BlastFurnaceRecipe primaryRecipe = plan.primary().recipe();
+        if (!canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, primaryRecipe.outputs())) {
+            flushOutputs(level, pos);
+            if (!canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, primaryRecipe.outputs())) {
+                updateState(level, pos, state, MachineState.BLOCKED_OUTPUT, lit);
+                tickClientSync(level);
+                return;
+            }
         }
 
-        int availableBatch = computeParallelBatch(recipe);
-        int batch = (progress == 0) ? availableBatch : Math.min(activeBatch, availableBatch);
-        activeBatch = batch;
-        if (burnTime > 0 && batch > 1) {
-            burnTime = Math.max(0, burnTime - (batch - 1));
+        if (burnTime > 0 && activeBatch > 1) {
+            burnTime = Math.max(0, burnTime - (activeBatch - 1));
         }
 
         progress++;
@@ -353,24 +506,29 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         updateRedstonePorts(level);
 
         if (progress >= maxProgress) {
-            int maxExec = Math.max(1, activeBatch);
             int executed = 0;
-            for (int i = 0; i < maxExec; i++) {
-                MachineRecipeInput in = new MachineRecipeInput(List.of(
-                        inventory.getStackInSlot(INPUT_SLOT_0),
-                        inventory.getStackInSlot(INPUT_SLOT_1)
-                ));
-                if (!recipe.matches(in, level)
-                        || !canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, recipe.outputs())) {
-                    break;
+            for (BlastPlanEntry entry : plan.entries()) {
+                BlastFurnaceRecipe r = entry.recipe();
+                for (int i = 0; i < entry.count(); i++) {
+                    MultiblockInputPool.ItemPool liveItems = buildItemPool(level);
+                    if (!liveItems.matchesInputs(r.inputs())) {
+                        break;
+                    }
+                    if (!canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, r.outputs())) {
+                        flushOutputs(level, pos);
+                        if (!canAcceptAllOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, r.outputs())) {
+                            break;
+                        }
+                    }
+                    completeRecipe(level, r);
+                    executed++;
                 }
-                completeRecipe(level, recipe);
-                executed++;
             }
             progress = 0;
             activeBatch = 1;
+            activePlan = null;
             recipeDirty = true;
-            pushItemsToPorts(level, inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1);
+            flushOutputs(level, pos);
             if (executed > 0) {
                 triggerCompletionBurst(level);
             }
@@ -380,20 +538,175 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
         setChanged();
     }
 
-    private int computeParallelBatch(BlastFurnaceRecipe recipe) {
-        int available = upgrades.maxParallel();
-        if (available <= 1) return 1;
-        for (IngredientWithCount req : recipe.inputs()) {
-            int total = 0;
-            for (int slot = INPUT_SLOT_0; slot <= INPUT_SLOT_1; slot++) {
-                ItemStack st = inventory.getStackInSlot(slot);
-                if (!st.isEmpty() && req.ingredient().test(st)) {
-                    total += st.getCount();
+    @Override
+    protected void resetProgress() {
+        activePlan = null;
+        super.resetProgress();
+    }
+
+    private void flushOutputs(Level level, BlockPos pos) {
+        pushItemsToPorts(level, inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1);
+        pushItemsToAdjacentInventories(level, pos, inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1);
+    }
+
+    private MultiblockInputPool.ItemPool buildItemPool(Level level) {
+        return MultiblockInputPool.ItemPool.collect(
+                level,
+                inventory, INPUT_SLOT_0, INPUT_SLOT_1 + 1,
+                automationInputBuffer,
+                portPositions
+        );
+    }
+
+    private List<RecipeHolder<BlastFurnaceRecipe>> getSortedBlastRecipes(Level level) {
+        long epoch = RecipeCacheInvalidator.currentEpoch();
+        if (sortedRecipesEpoch != epoch) {
+            sortedRecipesEpoch = epoch;
+            sortedRecipesCache = level.getRecipeManager()
+                    .getAllRecipesFor(ERRecipes.BLAST_FURNACE_TYPE.get())
+                    .stream()
+                    .sorted(BlastFurnaceControllerBlockEntity::compareBlastRecipePriority)
+                    .toList();
+        }
+        return sortedRecipesCache;
+    }
+
+    private BlastPlanEntry createBlastPlanEntry(RecipeHolder<BlastFurnaceRecipe> holder, int count) {
+        BlastFurnaceRecipe r = holder.value();
+        int baseDuration = Math.max(1, Math.round(
+                r.durationTicks() * structuralTier.durationMultiplierFor(r.minTier())
+        ));
+        return new BlastPlanEntry(holder, count, upgrades.effectiveDuration(baseDuration));
+    }
+
+    @Nullable
+    private BlastParallelPlan buildBlastPlanFromEntries(List<BlastPlanEntry> entries) {
+        if (entries.isEmpty()) {
+            return null;
+        }
+        int totalBatch = 0;
+        int maxDuration = 1;
+        int maxMinTemp = 0;
+        for (BlastPlanEntry e : entries) {
+            totalBatch += e.count();
+            maxDuration = Math.max(maxDuration, e.effectiveDuration());
+            maxMinTemp = Math.max(maxMinTemp, e.recipe().minTemperature());
+        }
+        return new BlastParallelPlan(List.copyOf(entries), totalBatch, maxDuration, maxMinTemp);
+    }
+
+    @Nullable
+    private BlastParallelPlan filterPlanByTemperature(BlastParallelPlan authoritative, int currentTemp) {
+        if (currentTemp < authoritative.primary().recipe().minTemperature()) {
+            return null;
+        }
+        List<BlastPlanEntry> ready = new ArrayList<>(authoritative.entries().size());
+        for (BlastPlanEntry entry : authoritative.entries()) {
+            if (currentTemp >= entry.recipe().minTemperature()) {
+                ready.add(entry);
+            }
+        }
+        return buildBlastPlanFromEntries(ready);
+    }
+
+    @Nullable
+    private BlastParallelPlan capBlastPlan(BlastParallelPlan plan, int maxSlots) {
+        if (plan.totalBatch() <= maxSlots) {
+            return plan;
+        }
+        List<BlastPlanEntry> capped = new ArrayList<>(plan.entries().size());
+        int rem = maxSlots;
+        for (BlastPlanEntry entry : plan.entries()) {
+            if (rem <= 0) break;
+            int take = Math.min(rem, entry.count());
+            capped.add(new BlastPlanEntry(entry.holder(), take, entry.effectiveDuration()));
+            rem -= take;
+        }
+        return buildBlastPlanFromEntries(capped);
+    }
+
+    @Nullable
+    private BlastParallelPlan buildBlastPlan(
+            Level level,
+            MultiblockInputPool.ItemPool itemPool,
+            int maxSlots,
+            @Nullable BlastParallelPlan seedPlan,
+            boolean requireTemp,
+            int tempLimit
+    ) {
+        if (maxSlots <= 0 || itemPool.isEmpty()) {
+            return null;
+        }
+        MultiblockInputPool.ItemPool.VirtualReservation itemRes = itemPool.createVirtualReservation();
+        List<BlastPlanEntry> entries = new ArrayList<>();
+        Set<ResourceLocation> included = new HashSet<>();
+        int remainingSlots = maxSlots;
+
+        if (seedPlan != null) {
+            for (BlastPlanEntry seed : seedPlan.entries()) {
+                if (remainingSlots <= 0) break;
+                BlastFurnaceRecipe r = seed.recipe();
+                if (!structuralTier.meets(r.minTier())) continue;
+                if (requireTemp && tempLimit < r.minTemperature()) continue;
+                int taken = itemRes.reserveMax(r.inputs(), remainingSlots);
+                if (taken > 0) {
+                    entries.add(createBlastPlanEntry(seed.holder(), taken));
+                    included.add(seed.holder().id());
+                    remainingSlots -= taken;
                 }
             }
-            available = Math.min(available, total / Math.max(1, req.count()));
         }
-        return Math.max(1, available);
+
+        if (remainingSlots > 0) {
+            for (RecipeHolder<BlastFurnaceRecipe> holder : getSortedBlastRecipes(level)) {
+                if (remainingSlots <= 0) break;
+                if (included.contains(holder.id())) continue;
+                BlastFurnaceRecipe r = holder.value();
+                if (!structuralTier.meets(r.minTier())) continue;
+                if (requireTemp && tempLimit < r.minTemperature()) continue;
+                int taken = itemRes.reserveMax(r.inputs(), remainingSlots);
+                if (taken > 0) {
+                    entries.add(createBlastPlanEntry(holder, taken));
+                    included.add(holder.id());
+                    remainingSlots -= taken;
+                }
+            }
+        }
+        return buildBlastPlanFromEntries(entries);
+    }
+
+    @Nullable
+    private BlastParallelPlan revalidateBlastPlan(
+            BlastParallelPlan current,
+            MultiblockInputPool.ItemPool itemPool,
+            int maxSlots,
+            int currentTemp
+    ) {
+        MultiblockInputPool.ItemPool.VirtualReservation itemRes = itemPool.createVirtualReservation();
+        List<BlastPlanEntry> kept = new ArrayList<>(current.entries().size());
+        int remainingSlots = maxSlots;
+        for (BlastPlanEntry entry : current.entries()) {
+            if (remainingSlots <= 0) break;
+            BlastFurnaceRecipe r = entry.recipe();
+            if (!structuralTier.meets(r.minTier()) || currentTemp < r.minTemperature()) continue;
+            int taken = itemRes.reserveMax(r.inputs(), Math.min(entry.count(), remainingSlots));
+            if (taken > 0) {
+                kept.add(createBlastPlanEntry(entry.holder(), taken));
+                remainingSlots -= taken;
+            }
+        }
+        return buildBlastPlanFromEntries(kept);
+    }
+
+    @Nullable
+    private MachineDiagnosis diagnoseMissingTier(Level level, MultiblockInputPool.ItemPool itemPool) {
+        return getSortedBlastRecipes(level).stream()
+                .filter(h -> itemPool.matchesInputs(h.value().inputs()))
+                .map(h -> h.value().minTier())
+                .filter(required -> !structuralTier.meets(required))
+                .min(Comparator.comparingInt(StructuralTier::level))
+                .map(required -> new MachineDiagnosis(List.of(MachineDiagnosis.tier(required))))
+                .orElse(null);
     }
 
     private boolean tryConsumeFuel() {
@@ -460,8 +773,12 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
     }
 
     private void pullFromInputPorts(Level level) {
-        for (BlockPos structurePos : structurePositions) {
-            if (!(level.getBlockEntity(structurePos) instanceof MultiblockPortBlockEntity port)
+        if (hasElectricHeater) {
+            return;
+        }
+        for (BlockPos portPos : portPositions) {
+            if (!level.isLoaded(portPos)
+                    || !(level.getBlockEntity(portPos) instanceof MultiblockPortBlockEntity port)
                     || port.getMode() != MultiblockPortBlockEntity.PortMode.ITEM_INPUT) {
                 continue;
             }
@@ -470,10 +787,12 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                 ItemStack stack = portInv.getStackInSlot(slot);
                 if (stack.isEmpty()) continue;
 
-                int burn = hasElectricHeater ? 0 : stack.getBurnTime(RecipeType.SMELTING);
+                int burn = stack.getBurnTime(RecipeType.SMELTING);
+                if (burn <= 0) continue;
+
                 ItemStack currentFuel = inventory.getStackInSlot(FUEL_SLOT);
-                if (burn > 0 && (currentFuel.isEmpty()
-                        || (ItemStack.isSameItemSameComponents(currentFuel, stack) && currentFuel.getCount() < 16))) {
+                if (currentFuel.isEmpty()
+                        || (ItemStack.isSameItemSameComponents(currentFuel, stack) && currentFuel.getCount() < 16)) {
                     int space = Math.min(stack.getCount(), 16 - currentFuel.getCount());
                     ItemStack toFuel = stack.copyWithCount(space);
                     ItemStack remFuel = inventory.insertItem(FUEL_SLOT, toFuel, false);
@@ -482,13 +801,7 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
                         ItemStack left = stack.copy();
                         left.shrink(inserted);
                         portInv.setStackInSlot(slot, left);
-                        continue;
                     }
-                }
-                ItemStack rem = tryInsertIntoRange(inventory, INPUT_SLOT_0, INPUT_SLOT_1 + 1, stack.copy());
-                if (rem.getCount() != stack.getCount()) {
-                    portInv.setStackInSlot(slot, rem);
-                    recipeDirty = true;
                 }
             }
         }
@@ -496,45 +809,9 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
 
     @Nullable
     private BlastFurnaceRecipe resolveActiveRecipe(Level level) {
-        long epoch = RecipeCacheInvalidator.currentEpoch();
-        MachineRecipeInput input = new MachineRecipeInput(List.of(
-                inventory.getStackInSlot(INPUT_SLOT_0),
-                inventory.getStackInSlot(INPUT_SLOT_1)
-        ));
-        boolean diagnosisStale = recipeDirty || cachedEpoch != epoch || level.getGameTime() % 20L == 0L;
-        if (!recipeDirty && cachedEpoch == epoch && cachedRecipe != null) {
-            BlastFurnaceRecipe candidate = cachedRecipe.value();
-            if (structuralTier.meets(candidate.minTier()) && candidate.matches(input, level)) {
-                diagnosis = null;
-                return candidate;
-            }
-        }
-        recipeDirty = false;
-        cachedEpoch = epoch;
-        RecipeHolder<BlastFurnaceRecipe> previous = cachedRecipe;
-        Optional<RecipeHolder<BlastFurnaceRecipe>> found = level.getRecipeManager()
-                .getRecipesFor(ERRecipes.BLAST_FURNACE_TYPE.get(), input, level)
-                .stream()
-                .filter(h -> structuralTier.meets(h.value().minTier()))
-                .min(BlastFurnaceControllerBlockEntity::compareBlastRecipePriority);
-        cachedRecipe = found.orElse(null);
-        if (previous != null && (cachedRecipe == null || !previous.id().equals(cachedRecipe.id()))) {
-            progress = 0;
-            activeBatch = 1;
-        }
-        if (cachedRecipe != null) {
-            diagnosis = null;
-        } else if (diagnosisStale) {
-            diagnosis = level.getRecipeManager()
-                    .getRecipesFor(ERRecipes.BLAST_FURNACE_TYPE.get(), input, level)
-                    .stream()
-                    .map(h -> h.value().minTier())
-                    .filter(required -> !structuralTier.meets(required))
-                    .min(Comparator.comparingInt(StructuralTier::level))
-                    .map(required -> new MachineDiagnosis(List.of(MachineDiagnosis.tier(required))))
-                    .orElse(null);
-        }
-        return cachedRecipe != null ? cachedRecipe.value() : null;
+        MultiblockInputPool.ItemPool itemPool = buildItemPool(level);
+        BlastParallelPlan plan = buildBlastPlan(level, itemPool, 1, null, false, getEffectiveMaxTemperature());
+        return plan != null ? plan.primary().recipe() : null;
     }
 
     /**
@@ -559,45 +836,28 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
     }
 
     private void completeRecipe(Level level, BlastFurnaceRecipe recipe) {
-        MachineRecipeInput input = new MachineRecipeInput(List.of(
-                inventory.getStackInSlot(INPUT_SLOT_0),
-                inventory.getStackInSlot(INPUT_SLOT_1)
-        ));
-        int[] matchedSlots = recipe.matchSlots(input);
-        if (matchedSlots != null) {
-            List<IngredientWithCount> inputs = recipe.inputs();
-            for (int i = 0; i < inputs.size(); i++) {
-                inventory.extractItem(matchedSlots[i], inputs.get(i).count(), false);
-            }
-        } else {
-            boolean[] used = new boolean[2];
-            for (IngredientWithCount req : recipe.inputs()) {
-                for (int slot = 0; slot < 2; slot++) {
-                    if (!used[slot] && req.test(inventory.getStackInSlot(slot))) {
-                        inventory.extractItem(slot, req.count(), false);
-                        used[slot] = true;
-                        break;
-                    }
-                }
-            }
+        MultiblockInputPool.ItemPool itemPool = buildItemPool(level);
+        if (!itemPool.consumeInputs(recipe.inputs())) {
+            return;
         }
         for (ChanceOutput out : recipe.outputs()) {
             ItemStack rolled = out.roll(level.random);
             if (!rolled.isEmpty()) {
-                inventory.insertItem(OUTPUT_SLOT, rolled, false);
+                insertIntoOutputs(inventory, OUTPUT_SLOT, OUTPUT_SLOT + 1, rolled);
             }
         }
     }
 
     @Override
     public void dropContents(Level level, BlockPos pos) {
-        dropInventoriesAndUpgrades(level, pos, inventory);
+        dropInventoriesAndUpgrades(level, pos, inventory, automationInputBuffer);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Inventory", inventory.serializeNBT(registries));
+        tag.put("AutoInputBuffer", automationInputBuffer.serializeNBT(registries));
         tag.putInt("Temperature", temperature);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("MaxBurnTime", maxBurnTime);
@@ -608,7 +868,22 @@ public final class BlastFurnaceControllerBlockEntity extends AbstractMultiblockC
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains("Inventory")) {
-            inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+            ItemStackHandler tmp = new ItemStackHandler(SLOT_COUNT);
+            tmp.deserializeNBT(registries, tag.getCompound("Inventory"));
+            for (int i = 0; i < SLOT_COUNT; i++) {
+                inventory.setStackInSlot(i, i < tmp.getSlots() ? tmp.getStackInSlot(i) : ItemStack.EMPTY);
+            }
+        }
+        if (tag.contains("AutoInputBuffer")) {
+            ItemStackHandler tmp = new ItemStackHandler(AUTO_INPUT_BUFFER_SLOTS);
+            tmp.deserializeNBT(registries, tag.getCompound("AutoInputBuffer"));
+            for (int i = 0; i < AUTO_INPUT_BUFFER_SLOTS; i++) {
+                automationInputBuffer.setStackInSlot(i, i < tmp.getSlots() ? tmp.getStackInSlot(i) : ItemStack.EMPTY);
+            }
+        } else {
+            for (int i = 0; i < AUTO_INPUT_BUFFER_SLOTS; i++) {
+                automationInputBuffer.setStackInSlot(i, ItemStack.EMPTY);
+            }
         }
         this.temperature = Math.max(AMBIENT_TEMP, tag.getInt("Temperature"));
         this.burnTime = tag.getInt("BurnTime");

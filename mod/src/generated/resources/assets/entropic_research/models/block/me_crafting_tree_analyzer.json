@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "entropic_research:block/me_crafting_tree_analyzer_front",
+    "side": "entropic_research:block/me_crafting_tree_analyzer_side",
+    "top": "entropic_research:block/me_crafting_tree_analyzer_side"
+  }
+}

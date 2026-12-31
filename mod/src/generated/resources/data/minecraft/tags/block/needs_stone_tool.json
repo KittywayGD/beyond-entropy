@@ -11,6 +11,7 @@
     "entropic_research:circuit_assembler",
     "entropic_research:chemical_reactor",
     "entropic_research:dna_sequencer",
+    "entropic_research:me_crafting_tree_analyzer",
     "entropic_research:blast_furnace_controller",
     "entropic_research:item_input_port",
     "entropic_research:item_output_port",

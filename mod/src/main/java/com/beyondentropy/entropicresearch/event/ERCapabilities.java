@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.event;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.compat.ArsApparatusAutomationBridge;
 import com.beyondentropy.entropicresearch.compat.MagicFluidBridge;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import net.neoforged.bus.api.EventPriority;
@@ -152,6 +153,11 @@ public final class ERCapabilities {
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
+                ERBlockEntities.BLAST_FURNACE_CONTROLLER.get(),
+                (be, side) -> be.getAutomationItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
                 ERBlockEntities.DISTILLATION_TOWER.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
         );
@@ -280,6 +286,11 @@ public final class ERCapabilities {
                 ERBlockEntities.EXTREME_ASSEMBLER.get(),
                 (be, side) -> be.getAutomationItemHandler(side)
         );
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void registerCompatAutomationCapabilities(RegisterCapabilitiesEvent event) {
+        ArsApparatusAutomationBridge.registerCapabilities(event);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

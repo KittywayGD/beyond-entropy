@@ -113,23 +113,20 @@ public final class FluidPortBlock extends BaseEntityBlock {
                         true
                 );
             } else {
-                var f0 = nonEmpty.get(0);
-                var f1 = nonEmpty.get(1);
-                player.displayClientMessage(
-                        Component.translatable(
-                                "message.entropic_research.fluid_port_status",
-                                f0.getHoverName(),
-                                f0.getAmount(),
-                                FluidPortBlockEntity.CAPACITY
-                        ).append(Component.literal(" | "))
-                                .append(Component.translatable(
-                                        "message.entropic_research.fluid_port_status",
-                                        f1.getHoverName(),
-                                        f1.getAmount(),
-                                        FluidPortBlockEntity.CAPACITY
-                                )),
-                        true
-                );
+                var msg = Component.empty();
+                for (int i = 0; i < nonEmpty.size(); i++) {
+                    if (i > 0) {
+                        msg.append(Component.literal(" | "));
+                    }
+                    var f = nonEmpty.get(i);
+                    msg.append(Component.translatable(
+                            "message.entropic_research.fluid_port_status",
+                            f.getHoverName(),
+                            f.getAmount(),
+                            FluidPortBlockEntity.CAPACITY
+                    ));
+                }
+                player.displayClientMessage(msg, true);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

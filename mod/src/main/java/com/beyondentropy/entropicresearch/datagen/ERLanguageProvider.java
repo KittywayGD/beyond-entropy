@@ -228,6 +228,65 @@ public final class ERLanguageProvider extends LanguageProvider {
                 french ? "Réacteur chimique" : "Chemical Reactor");
         add(ERBlocks.DNA_SEQUENCER.get(),
                 french ? "Séquenceur ADN" : "DNA Sequencer");
+        add(ERBlocks.ME_CRAFTING_TREE_ANALYZER.get(),
+                french ? "Analyseur d'arbre de craft ME" : "ME Crafting Tree Analyzer");
+        add("tooltip.entropic_research.me_crafting_tree_analyzer",
+                french
+                        ? "Placez à côté d'un réseau ME actif (AE2) pour débloquer l'arbre de craft interactif."
+                        : "Place adjacent to an active AE2 ME network to unlock the interactive Crafting Tree view.");
+        add("message.entropic_research.me_crafting_tree_analyzer.connected",
+                french
+                        ? "Analyseur ME connecté à un réseau actif — le bouton Arbre de craft est disponible."
+                        : "ME Analyzer connected to an active network — Crafting Tree button is enabled.");
+        add("message.entropic_research.me_crafting_tree_analyzer.disconnected",
+                french
+                        ? "Analyseur ME hors ligne — placez-le à côté d'un câble ou contrôleur ME actif."
+                        : "ME Analyzer offline — place it adjacent to an active ME cable or controller.");
+        add("jade.entropic_research.me_crafting_tree_analyzer.connected",
+                french ? "Réseau ME : Connecté (Arbre actif)" : "ME Network: Connected (Tree Enabled)");
+        add("jade.entropic_research.me_crafting_tree_analyzer.disconnected",
+                french ? "Réseau ME : Hors ligne" : "ME Network: Offline");
+        add("screen.entropic_research.crafting_tree.button",
+                french ? "Arbre de craft" : "Crafting Tree");
+        add("screen.entropic_research.crafting_tree.button_tooltip",
+                french ? "Afficher l'arbre hiérarchique complet de ce craft" : "Open interactive hierarchical crafting tree");
+        add("screen.entropic_research.crafting_tree.title",
+                french ? "Arbre de craft ME" : "ME Crafting Tree");
+        add("screen.entropic_research.crafting_tree.reset_view",
+                french ? "Réinitialiser" : "Reset View");
+        add("screen.entropic_research.crafting_tree.missing_only_off",
+                french ? "Manquants : Tous" : "Missing Only: Off");
+        add("screen.entropic_research.crafting_tree.missing_only_on",
+                french ? "Manquants : Oui" : "Missing Only: On");
+        add("screen.entropic_research.crafting_tree.back",
+                french ? "Retour" : "Back");
+        add("screen.entropic_research.crafting_tree.summary_ok",
+                french ? "%s nœuds · %s à fabriquer · Prêt" : "%s nodes · %s to craft · Ready");
+        add("screen.entropic_research.crafting_tree.summary_missing",
+                french ? "%s nœuds · %s à fabriquer · %s manquant(s)" : "%s nodes · %s to craft · %s missing");
+        add("screen.entropic_research.crafting_tree.no_missing",
+                french ? "Aucun ingrédient manquant dans cet arbre !" : "No missing ingredients in this crafting tree!");
+        add("screen.entropic_research.crafting_tree.legend_missing",
+                french ? "Manquant" : "Missing");
+        add("screen.entropic_research.crafting_tree.legend_craft",
+                french ? "À fabriquer" : "To Craft");
+        add("screen.entropic_research.crafting_tree.legend_stored",
+                french ? "En stock" : "Stored");
+        add("screen.entropic_research.crafting_tree.controls",
+                french ? "Glisser : Déplacer · Molette : Zoom · R : Centrer · Échap : Retour"
+                       : "Drag: Pan · Scroll: Zoom · R: Reset · Esc: Back");
+        add("screen.entropic_research.crafting_tree.fluid_tag",
+                french ? "(Fluide)" : "(Fluid)");
+        add("screen.entropic_research.crafting_tree.tooltip_requested",
+                french ? "Requis : %s" : "Requested: %s");
+        add("screen.entropic_research.crafting_tree.tooltip_stored",
+                french ? "En stock : %s" : "Stored: %s");
+        add("screen.entropic_research.crafting_tree.tooltip_to_craft",
+                french ? "À fabriquer : %s" : "To Craft: %s");
+        add("screen.entropic_research.crafting_tree.tooltip_missing",
+                french ? "Manquant : %s" : "Missing: %s");
+        add("screen.entropic_research.crafting_tree.tooltip_truncated",
+                french ? "Branche tronquée (limite d'affichage atteinte)" : "Branch truncated (display limit reached)");
         add(ERItems.SPEED_UPGRADE.get(),
                 french ? "Module de vitesse" : "Speed Upgrade Module");
         add(ERItems.EFFICIENCY_UPGRADE.get(),

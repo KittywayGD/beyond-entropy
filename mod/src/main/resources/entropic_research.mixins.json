@@ -5,13 +5,16 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.beyondentropy.entropicresearch.mixin.ERMixinPlugin",
   "mixins": [
+    "compat.AE2CraftConfirmMenuMixin",
     "compat.AE2CraftingCalculationMixin",
     "compat.AE2CraftingTreeNodeMixin",
     "compat.AE2SecondaryOutputsMixin",
+    "compat.ArsApparatusAutomationMixin",
     "compat.BeePollinateGoalCaptureMixin",
     "compat.BeePollinateGoalFixMixin",
     "compat.HnnLootFabBlockUpgradeMixin",
     "compat.HnnLootFabUpgradeMixin",
+    "compat.MekanismUpgradeMaxMixin",
     "compat.PowahPipezCompatMixin"
   ],
   "client": [

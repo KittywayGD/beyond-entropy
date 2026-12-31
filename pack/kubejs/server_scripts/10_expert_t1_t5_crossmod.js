@@ -1010,5 +1010,22 @@ ServerEvents.recipes(event => {
         }).id('beyond_entropy:expert/merequester_requester')
     }
 
+    // ME Crafting Tree Analyzer : arbre interactif de dépendances d'autocrafting AE2 dès T3
+    if (hasAE2) {
+        event.remove({ id: 'entropic_research:crafting/me_crafting_tree_analyzer' })
+        event.shaped('entropic_research:me_crafting_tree_analyzer', [
+            'PMP',
+            'CNE',
+            'PFP'
+        ], {
+            P: 'entropic_research:polymer_sheet',
+            M: 'ae2:crafting_monitor',
+            C: 'ae2:calculation_processor',
+            N: 'entropic_research:neural_data_core',
+            E: 'ae2:engineering_processor',
+            F: 'ae2:fluix_smart_cable'
+        }).id('beyond_entropy:expert/me_crafting_tree_analyzer')
+    }
+
     console.info('[Beyond Entropy] Expert T1 -> T5 cross-mod engineering overhaul applied.')
 })

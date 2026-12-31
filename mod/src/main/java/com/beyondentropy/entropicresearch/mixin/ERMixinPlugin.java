@@ -15,6 +15,8 @@ public final class ERMixinPlugin implements IMixinConfigPlugin {
     private boolean hasPowahAndPipez;
     private boolean hasAe2;
     private boolean hasHostileNetworks;
+    private boolean hasMekanism;
+    private boolean hasArsNouveau;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -29,6 +31,10 @@ public final class ERMixinPlugin implements IMixinConfigPlugin {
                 && modList.getModFileById("ae2") != null;
         this.hasHostileNetworks = modList != null
                 && modList.getModFileById("hostilenetworks") != null;
+        this.hasMekanism = modList != null
+                && modList.getModFileById("mekanism") != null;
+        this.hasArsNouveau = modList != null
+                && modList.getModFileById("ars_nouveau") != null;
     }
 
     @Override
@@ -46,11 +52,18 @@ public final class ERMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.contains("AE2SecondaryOutputs")
                 || mixinClassName.contains("AE2CraftingCalculation")
-                || mixinClassName.contains("AE2CraftingTreeNode")) {
+                || mixinClassName.contains("AE2CraftingTreeNode")
+                || mixinClassName.contains("AE2CraftConfirmMenu")) {
             return hasAe2;
         }
         if (mixinClassName.contains("HnnLootFab")) {
             return hasHostileNetworks;
+        }
+        if (mixinClassName.contains("MekanismUpgradeMax")) {
+            return hasMekanism;
+        }
+        if (mixinClassName.contains("ArsApparatusAutomation")) {
+            return hasArsNouveau;
         }
         return true;
     }

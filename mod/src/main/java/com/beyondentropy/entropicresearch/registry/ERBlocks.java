@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.registry;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.compat.ae2.MECraftingTreeAnalyzerBlock;
 import com.beyondentropy.entropicresearch.machine.assembler.CircuitAssemblerBlock;
 import com.beyondentropy.entropicresearch.machine.crusher.CrusherBlock;
 import com.beyondentropy.entropicresearch.machine.dna.DnaSequencerBlock;
@@ -148,6 +149,16 @@ public final class ERBlocks {
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
                     .strength(4.5F, 7.0F)
                     .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
+    public static final DeferredBlock<MECraftingTreeAnalyzerBlock> ME_CRAFTING_TREE_ANALYZER = registerBlockWithItem(
+            "me_crafting_tree_analyzer",
+            () -> new MECraftingTreeAnalyzerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(4.5F, 8.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(s -> s.getValue(MECraftingTreeAnalyzerBlock.LIT) ? 7 : 0)
                     .sound(SoundType.METAL))
     );
 

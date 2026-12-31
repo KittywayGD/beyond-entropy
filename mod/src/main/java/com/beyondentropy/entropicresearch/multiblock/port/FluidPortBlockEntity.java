@@ -1,6 +1,8 @@
 package com.beyondentropy.entropicresearch.multiblock.port;
 
+import com.beyondentropy.entropicresearch.multiblock.AbstractMultiblockControllerBlockEntity;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,8 +19,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Port générique d'entrée ou de sortie de fluides pour tous les multiblocks (MACH-10).
- * Dispose de 2 cuves indépendantes (32 000 mB chacune) afin de recevoir ou sortir 2 fluides différents
- * sur un même port sans blocage ni contrainte d'ordre (idéal avec AE2 Pattern Providers / tuyaux).
+ * Dispose de 6 cuves indépendantes (32 000 mB chacune) afin de recevoir ou sortir plusieurs fluides
+ * différents sur un même port sans blocage ni contrainte d'ordre (idéal avec AE2 Pattern Providers / tuyaux).
  */
 public final class FluidPortBlockEntity extends BlockEntity {
     public enum FluidPortMode {
@@ -26,12 +28,14 @@ public final class FluidPortBlockEntity extends BlockEntity {
         FLUID_OUTPUT
     }
 
-    public static final int TANK_COUNT = 2;
+    public static final int TANK_COUNT = 6;
     public static final int CAPACITY = 32_000;
     private static final int PUSH_RATE = 2_000;
 
     private final FluidPortMode mode;
     private final List<FluidTank> tanks;
+    @Nullable
+    private BlockPos linkedControllerPos;
 
     private final IFluidHandler externalHandler = new IFluidHandler() {
         @Override
@@ -59,20 +63,7 @@ public final class FluidPortBlockEntity extends BlockEntity {
             if (mode != FluidPortMode.FLUID_INPUT || resource.isEmpty()) {
                 return 0;
             }
-            // Passe 1 : privilégier la cuve contenant déjà ce fluide (ne duplique jamais sur 2 cuves)
-            for (FluidTank t : tanks) {
-                FluidStack existing = t.getFluid();
-                if (!existing.isEmpty() && FluidStack.isSameFluidSameComponents(existing, resource)) {
-                    return t.fill(resource, action);
-                }
-            }
-            // Passe 2 : sinon remplir la première cuve vide
-            for (FluidTank t : tanks) {
-                if (t.isEmpty()) {
-                    return t.fill(resource, action);
-                }
-            }
-            return 0;
+            return fillIntoTanks(resource, action);
         }
 
         @Override
@@ -128,18 +119,7 @@ public final class FluidPortBlockEntity extends BlockEntity {
             if (resource.isEmpty()) {
                 return 0;
             }
-            for (FluidTank t : tanks) {
-                FluidStack existing = t.getFluid();
-                if (!existing.isEmpty() && FluidStack.isSameFluidSameComponents(existing, resource)) {
-                    return t.fill(resource, action);
-                }
-            }
-            for (FluidTank t : tanks) {
-                if (t.isEmpty()) {
-                    return t.fill(resource, action);
-                }
-            }
-            return 0;
+            return fillIntoTanks(resource, action);
         }
 
         @Override
@@ -166,12 +146,48 @@ public final class FluidPortBlockEntity extends BlockEntity {
         }
     };
 
+    private int fillIntoTanks(FluidStack resource, IFluidHandler.FluidAction action) {
+        if (resource.isEmpty()) {
+            return 0;
+        }
+        int remaining = resource.getAmount();
+        int totalAccepted = 0;
+        // Passe 1 : remplir d'abord les cuves contenant déjà le même fluide et ayant de la place
+        for (FluidTank t : tanks) {
+            if (remaining <= 0) break;
+            FluidStack existing = t.getFluid();
+            if (!existing.isEmpty()
+                    && FluidStack.isSameFluidSameComponents(existing, resource)
+                    && t.getSpace() > 0) {
+                FluidStack chunk = resource.copyWithAmount(remaining);
+                int accepted = t.fill(chunk, action);
+                totalAccepted += accepted;
+                remaining -= accepted;
+            }
+        }
+        // Passe 2 : déborder dans les cuves vides si nécessaire (ex. gros lots parallèles > 32 000 mB)
+        for (FluidTank t : tanks) {
+            if (remaining <= 0) break;
+            if (t.isEmpty()) {
+                FluidStack chunk = resource.copyWithAmount(remaining);
+                int accepted = t.fill(chunk, action);
+                totalAccepted += accepted;
+                remaining -= accepted;
+            }
+        }
+        return totalAccepted;
+    }
+
     public FluidPortBlockEntity(BlockPos pos, BlockState state) {
         super(ERBlockEntities.FLUID_PORT.get(), pos, state);
         this.mode = state.getBlock() instanceof FluidPortBlock portBlock
                 ? portBlock.getMode()
                 : FluidPortMode.FLUID_INPUT;
-        this.tanks = List.of(createTank(), createTank());
+        List<FluidTank> created = new ArrayList<>(TANK_COUNT);
+        for (int i = 0; i < TANK_COUNT; i++) {
+            created.add(createTank());
+        }
+        this.tanks = List.copyOf(created);
     }
 
     private FluidTank createTank() {
@@ -179,8 +195,29 @@ public final class FluidPortBlockEntity extends BlockEntity {
             @Override
             protected void onContentsChanged() {
                 setChanged();
+                if (mode == FluidPortMode.FLUID_INPUT) {
+                    notifyLinkedController();
+                }
             }
         };
+    }
+
+    public void setLinkedController(@Nullable BlockPos controllerPos) {
+        this.linkedControllerPos = controllerPos;
+    }
+
+    public void clearLinkedControllerIfMatches(BlockPos controllerPos) {
+        if (controllerPos.equals(this.linkedControllerPos)) {
+            this.linkedControllerPos = null;
+        }
+    }
+
+    private void notifyLinkedController() {
+        if (level != null && !level.isClientSide && linkedControllerPos != null && level.isLoaded(linkedControllerPos)) {
+            if (level.getBlockEntity(linkedControllerPos) instanceof AbstractMultiblockControllerBlockEntity controller) {
+                controller.markRecipeDirty();
+            }
+        }
     }
 
     public FluidPortMode getMode() {
@@ -243,21 +280,28 @@ public final class FluidPortBlockEntity extends BlockEntity {
         }
     }
 
+    private static String tankTagKey(int index) {
+        return index == 0 ? "Tank" : "Tank" + index;
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.put("Tank", tanks.get(0).writeToNBT(registries, new CompoundTag()));
-        tag.put("Tank1", tanks.get(1).writeToNBT(registries, new CompoundTag()));
+        for (int i = 0; i < tanks.size(); i++) {
+            tag.put(tankTagKey(i), tanks.get(i).writeToNBT(registries, new CompoundTag()));
+        }
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("Tank")) {
-            tanks.get(0).readFromNBT(registries, tag.getCompound("Tank"));
-        }
-        if (tag.contains("Tank1")) {
-            tanks.get(1).readFromNBT(registries, tag.getCompound("Tank1"));
+        for (int i = 0; i < tanks.size(); i++) {
+            String key = tankTagKey(i);
+            if (tag.contains(key)) {
+                tanks.get(i).readFromNBT(registries, tag.getCompound(key));
+            } else {
+                tanks.get(i).setFluid(FluidStack.EMPTY);
+            }
         }
     }
 }

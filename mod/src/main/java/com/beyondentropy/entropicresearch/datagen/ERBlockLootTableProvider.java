@@ -29,6 +29,7 @@ public final class ERBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ERBlocks.CIRCUIT_ASSEMBLER.get());
         dropSelf(ERBlocks.CHEMICAL_REACTOR.get());
         dropSelf(ERBlocks.DNA_SEQUENCER.get());
+        dropSelf(ERBlocks.ME_CRAFTING_TREE_ANALYZER.get());
         dropSelf(ERBlocks.BLAST_FURNACE_CONTROLLER.get());
         dropSelf(ERBlocks.ITEM_INPUT_PORT.get());
         dropSelf(ERBlocks.ITEM_OUTPUT_PORT.get());

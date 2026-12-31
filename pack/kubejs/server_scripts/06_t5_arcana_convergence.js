@@ -240,6 +240,39 @@ ServerEvents.recipes(event => {
                 { item: { id: 'ars_nouveau:magebloom_fiber', count: 4 }, chance: 1.0 }
             ]
         }).id('beyond_entropy:ars_auto/magebloom_fiber_crushing')
+
+        // Option B (T5) : Synthèse en lot de Graines de Magebloom dans la Chambre de convergence (avec Liquid Source)
+        event.custom({
+            type: 'entropic_research:arcane_convergence',
+            duration: 100,
+            energy_per_tick: 1024,
+            fluid_input: { id: 'entropic_research:liquid_source', amount: 500 },
+            inputs: [
+                { ingredient: { item: 'ars_nouveau:source_gem' }, count: 4 },
+                { ingredient: { tag: 'c:seeds' }, count: 1 }
+            ],
+            outputs: [
+                { item: { id: 'ars_nouveau:magebloom_crop', count: 4 }, chance: 1.0 }
+            ]
+        }).id('beyond_entropy:ars_auto/magebloom_crop_convergence')
+
+        // Option B (T5) : Synthèse en lot de Gaia Spirit Ingots dans la Chambre de convergence (Liquid Source + Botania + Powah)
+        if (hasBotania && Platform.isLoaded('powah')) {
+            event.custom({
+                type: 'entropic_research:arcane_convergence',
+                duration: 200,
+                energy_per_tick: 4096,
+                fluid_input: { id: 'entropic_research:liquid_source', amount: 5000 },
+                inputs: [
+                    { ingredient: { item: 'botania:terrasteel_ingot' }, count: 2 },
+                    { ingredient: { item: 'botania:life_essence' }, count: 8 },
+                    { ingredient: { item: 'powah:crystal_spirited' }, count: 4 }
+                ],
+                outputs: [
+                    { item: { id: 'botania:gaia_ingot', count: 2 }, chance: 1.0 }
+                ]
+            }).id('beyond_entropy:ars_auto/gaia_ingot_convergence')
+        }
     }
 
     // Synthèse bulk T5 de Matter Balls (alternative industrielle au spam de Matter Condensers)

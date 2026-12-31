@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.datagen;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.compat.ae2.MECraftingTreeAnalyzerBlock;
 import com.beyondentropy.entropicresearch.machine.AbstractMachineBlock;
 import com.beyondentropy.entropicresearch.material.ERMaterials;
 import com.beyondentropy.entropicresearch.material.MaterialEntry;
@@ -323,6 +324,29 @@ public final class ERBlockStateProvider extends BlockStateProvider {
                 modLoc("block/extreme_assembler_front_on"),
                 modLoc("block/extreme_assembler_top")
         );
+
+        // Analyseur d'arbre de craft ME orientable avec état LIT (connecté / hors ligne)
+        ModelFile analyzerOff = models().orientable(
+                "me_crafting_tree_analyzer",
+                modLoc("block/me_crafting_tree_analyzer_side"),
+                modLoc("block/me_crafting_tree_analyzer_front"),
+                modLoc("block/me_crafting_tree_analyzer_side")
+        );
+        ModelFile analyzerOn = models().orientable(
+                "me_crafting_tree_analyzer_active",
+                modLoc("block/me_crafting_tree_analyzer_side"),
+                modLoc("block/me_crafting_tree_analyzer_front_active"),
+                modLoc("block/me_crafting_tree_analyzer_side")
+        );
+        getVariantBuilder(ERBlocks.ME_CRAFTING_TREE_ANALYZER.get()).forAllStates(state -> {
+            Direction facing = state.getValue(MECraftingTreeAnalyzerBlock.FACING);
+            boolean lit = state.getValue(MECraftingTreeAnalyzerBlock.LIT);
+            return ConfiguredModel.builder()
+                    .modelFile(lit ? analyzerOn : analyzerOff)
+                    .rotationY(((int) facing.toYRot() + 180) % 360)
+                    .build();
+        });
+        simpleBlockItem(ERBlocks.ME_CRAFTING_TREE_ANALYZER.get(), analyzerOff);
 
         // Banc de recherche orientable
         ModelFile benchModel = models().orientable(

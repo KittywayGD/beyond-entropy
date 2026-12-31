@@ -1703,5 +1703,30 @@
 			x: 20.0d
 			y: -4.5d
 		}
+		{
+			dependencies: ["2000000000001015"]
+			id: "2000000000001044"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000104401"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000104401"
+					item: {
+						count: 1
+						id: "entropic_research:me_crafting_tree_analyzer"
+					}
+					type: "item"
+				}
+			]
+			x: 17.5d
+			y: 5.5d
+		}
 	]
 }

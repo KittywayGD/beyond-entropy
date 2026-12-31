@@ -866,6 +866,19 @@ public final class ERRecipeProvider extends RecipeProvider implements ICondition
                 .unlockedBy("has_high_temp_seal", has(ERItems.HIGH_TEMP_SEAL.get()))
                 .save(output, EntropicResearch.id("crafting/reinforced_alloy_casing"));
 
+        // Analyseur d'arbre de craft ME (recette ER T3 par défaut ; remplacée par KubeJS avec des composants AE2 si AE2 est présent)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.ME_CRAFTING_TREE_ANALYZER.get())
+                .define('P', ERMaterials.STEEL.commonItemTag(MaterialForm.PLATE))
+                .define('G', Items.GLASS_PANE)
+                .define('C', ERItems.BASIC_CIRCUIT.get())
+                .define('N', ERItems.NEURAL_DATA_CORE.get())
+                .define('M', ERBlocks.REINFORCED_ALLOY_CASING.get())
+                .pattern("PGP")
+                .pattern("NMN")
+                .pattern("PCP")
+                .unlockedBy("has_neural_data_core", has(ERItems.NEURAL_DATA_CORE.get()))
+                .save(output, EntropicResearch.id("crafting/me_crafting_tree_analyzer"));
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ERBlocks.CERAMIC_COMPOSITE_CASING.get(), 4)
                 .define('T', ERMaterials.TITANIUM.commonItemTag(MaterialForm.PLATE))
                 .define('X', ERItems.HEAT_EXCHANGER.get())

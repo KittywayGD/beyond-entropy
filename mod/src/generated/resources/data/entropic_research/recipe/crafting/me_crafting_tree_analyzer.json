@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "entropic_research:basic_circuit"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "M": {
+      "item": "entropic_research:reinforced_alloy_casing"
+    },
+    "N": {
+      "item": "entropic_research:neural_data_core"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "NMN",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "entropic_research:me_crafting_tree_analyzer"
+  }
+}

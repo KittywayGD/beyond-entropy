@@ -1,6 +1,7 @@
 package com.beyondentropy.entropicresearch.registry;
 
 import com.beyondentropy.entropicresearch.EntropicResearch;
+import com.beyondentropy.entropicresearch.compat.ae2.MECraftingTreeAnalyzerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.assembler.CircuitAssemblerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.crusher.CrusherBlockEntity;
 import com.beyondentropy.entropicresearch.machine.dna.DnaSequencerBlockEntity;
@@ -330,6 +331,15 @@ public final class ERBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             EntropicSieveBlockEntity::new,
                             ERBlocks.ENTROPIC_SIEVE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MECraftingTreeAnalyzerBlockEntity>> ME_CRAFTING_TREE_ANALYZER =
+            BLOCK_ENTITIES.register(
+                    "me_crafting_tree_analyzer",
+                    () -> BlockEntityType.Builder.of(
+                            MECraftingTreeAnalyzerBlockEntity::new,
+                            ERBlocks.ME_CRAFTING_TREE_ANALYZER.get()
                     ).build(null)
             );
 

@@ -195,6 +195,10 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         setChanged();
     }
 
+    public void markRecipeDirty() {
+        this.recipeDirty = true;
+    }
+
     public boolean hasUnloadedChunks() {
         return chunksUnloaded;
     }
@@ -241,19 +245,26 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
         }
 
         StructuralTier previousTier = this.structuralTier;
+        List<BlockPos> previousPorts = this.portPositions;
         this.formed = result.valid();
         this.structurePositions = result.structurePositions();
         this.structurePosSet = new HashSet<>(result.structurePositions());
         this.structuralTier = result.structuralTier();
+
+        unlinkRegisteredPorts(level);
 
         // Mise en cache des ports réels pour éviter de parcourir 900+ blocs de structure à chaque tick
         if (this.formed) {
             List<BlockPos> ports = new ArrayList<>();
             for (BlockPos p : this.structurePositions) {
                 BlockEntity be = level.getBlockEntity(p);
-                if (be instanceof MultiblockPortBlockEntity
-                        || be instanceof FluidPortBlockEntity
-                        || be instanceof EnergyPortBlockEntity
+                if (be instanceof MultiblockPortBlockEntity mp) {
+                    mp.setLinkedController(this.worldPosition);
+                    ports.add(p);
+                } else if (be instanceof FluidPortBlockEntity fp) {
+                    fp.setLinkedController(this.worldPosition);
+                    ports.add(p);
+                } else if (be instanceof EnergyPortBlockEntity
                         || be instanceof RedstonePortBlockEntity
                         || be instanceof com.beyondentropy.entropicresearch.multiblock.port.ElectricHeaterPortBlockEntity) {
                     ports.add(p);
@@ -278,7 +289,7 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
                 serverLevel.playSound(null, center, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.55f, 0.75f);
             }
         }
-        if (previousTier != this.structuralTier) {
+        if (previousTier != this.structuralTier || (!wasFormed && this.formed) || !this.portPositions.equals(previousPorts)) {
             this.recipeDirty = true;
         }
         this.checkCooldown = STRUCTURE_CHECK_INTERVAL;
@@ -287,6 +298,21 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
             syncVisualStateToClient();
         }
         return result;
+    }
+
+    private void unlinkRegisteredPorts(@Nullable Level lvl) {
+        if (lvl == null || portPositions.isEmpty()) {
+            return;
+        }
+        for (BlockPos p : portPositions) {
+            if (!lvl.isLoaded(p)) continue;
+            BlockEntity be = lvl.getBlockEntity(p);
+            if (be instanceof MultiblockPortBlockEntity mp) {
+                mp.clearLinkedControllerIfMatches(this.worldPosition);
+            } else if (be instanceof FluidPortBlockEntity fp) {
+                fp.clearLinkedControllerIfMatches(this.worldPosition);
+            }
+        }
     }
 
     /**
@@ -881,6 +907,7 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
 
     @Override
     public void setRemoved() {
+        unlinkRegisteredPorts(level);
         super.setRemoved();
         this.clientCacheLocked = false;
         if (level != null && level.isClientSide) {
@@ -1101,20 +1128,41 @@ public abstract class AbstractMultiblockControllerBlockEntity extends BlockEntit
     }
 
     protected static FluidTank findMatchingInputTank(List<FluidTank> inputTanks, FluidStack incoming) {
-        // Passe 1 : privilégier une cuve contenant déjà le même fluide (évite de dupliquer le même fluide sur 2 cuves)
+        // Passe 1 : privilégier une cuve contenant déjà le même fluide ET disposant encore d'espace
         for (FluidTank tank : inputTanks) {
             FluidStack existing = tank.getFluid();
-            if (!existing.isEmpty() && FluidStack.isSameFluidSameComponents(existing, incoming)) {
-                return tank.getSpace() > 0 ? tank : null;
+            if (!existing.isEmpty()
+                    && FluidStack.isSameFluidSameComponents(existing, incoming)
+                    && tank.getSpace() > 0) {
+                return tank;
             }
         }
-        // Passe 2 : sinon remplir la première cuve vide
+        // Passe 2 : sinon remplir la première cuve vide (permet le débordement pour gros lots parallèles)
         for (FluidTank tank : inputTanks) {
             if (tank.isEmpty()) {
                 return tank;
             }
         }
         return null;
+    }
+
+    /**
+     * Ajuste {@code progress} lorsqu'un plan parallèle s'agrandit en début de cycle (ex. AE2 Pattern Provider
+     * ou tuyaux poussant plusieurs crafts sur quelques ticks consécutifs).
+     * Garantit qu'aucune recette ne termine plus vite que sa durée nominale et qu'aucun FE n'est économisé.
+     */
+    protected static int scaleProgressForExpandedBatch(
+            int currentProgress,
+            int oldBatch,
+            int newBatch,
+            int newMaxProgress,
+            int slowestNewlyAddedDuration
+    ) {
+        int scaled = (int) (((long) currentProgress * Math.max(1, oldBatch)) / Math.max(1, newBatch));
+        if (slowestNewlyAddedDuration > 0) {
+            scaled = Math.min(scaled, Math.max(0, newMaxProgress - slowestNewlyAddedDuration));
+        }
+        return Math.max(0, Math.min(scaled, Math.max(0, newMaxProgress - 1)));
     }
 
     protected void pushFluidsToPorts(Level level, List<FluidTank> outputTanks, int maxPerTank) {
