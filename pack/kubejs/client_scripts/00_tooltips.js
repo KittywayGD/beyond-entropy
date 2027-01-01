@@ -403,10 +403,17 @@ ItemEvents.modifyTooltips(event => {
     ], Text.translate('tooltip.beyond_entropy.tier.t12').yellow())
 
     // =========================================================================
-    // CUSTOM BEYOND ENTROPY ITEMS
+    // CUSTOM BEYOND ENTROPY ITEMS & SKYBLOCK HINTS
     // =========================================================================
     event.add(
         'beyond_entropy:infinity_matter_ball_cell',
         Text.translate('tooltip.beyond_entropy.tier.t6').darkGreen()
     )
+
+    if (Platform.isLoaded('fluxnetworks')) {
+        event.add(
+            'fluxnetworks:flux_dust',
+            Text.translate('tooltip.beyond_entropy.flux_dust_skyblock').gold()
+        )
+    }
 })

@@ -39,6 +39,7 @@
   "tooltip.beyond_entropy.farmland.t7": "Botany Pot : ×8 vitesse · ×3 récolte (Sol universel : toutes cultures)",
   "tooltip.beyond_entropy.farmland.t9": "Botany Pot : ×16 vitesse · ×4 récolte (Sol universel : toutes cultures)",
   "tooltip.beyond_entropy.electric_heater_hint": "Remplace un revêtement de multibloc thermique : chauffe à l'électricité jusqu'à la température exacte de la recette (0 FE/t à vide)",
+  "tooltip.beyond_entropy.flux_dust_skyblock": "Skyblock : écrase de la Redstone entre 2 blocs d'Obsidienne (1 bloc d'air au milieu, clic gauche sur l'Obsidienne du haut) — fonctionne aussi sur Bedrock ou Flux Block",
 
   "quest.beyond_entropy.title": "Beyond Entropy",
   "quest.beyond_entropy.group.main": "Progression principale",

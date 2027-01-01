@@ -39,6 +39,7 @@
   "tooltip.beyond_entropy.farmland.t7": "Botany Pot: ×8 speed · ×3 yield (Universal soil: all crops)",
   "tooltip.beyond_entropy.farmland.t9": "Botany Pot: ×16 speed · ×4 yield (Universal soil: all crops)",
   "tooltip.beyond_entropy.electric_heater_hint": "Replaces a thermal multiblock casing: electrically heats to the exact recipe temperature (0 FE/t when idle)",
+  "tooltip.beyond_entropy.flux_dust_skyblock": "Skyblock: crush dropped Redstone between 2 Obsidian blocks (1-block air gap, left-click the top Obsidian) — also works on Bedrock or Flux Block",
 
   "quest.beyond_entropy.title": "Beyond Entropy",
   "quest.beyond_entropy.group.main": "Main Progression",

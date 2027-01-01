@@ -107,5 +107,8 @@ jobs:
             node --check "$f"
           done
 
+      - name: Test intermod recipe analysis on synthetic JARs
+        run: python3 pack/scripts/test_intermod.py
+
       - name: Validate FTB Quests, KubeJS rules, and manifest
         run: python3 pack/scripts/validate-pack.py

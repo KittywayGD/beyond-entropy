@@ -53,6 +53,22 @@ ServerEvents.recipes(event => {
         }
     }
 
+    // Corrige les recettes tierces qui référencent un item spécifique plutôt que le tag #c:
+    // (ex. Ad Astra demande ad_astra:iron_rod / ad_astra:steel_rod alors que les sorties sont
+    //  unifiées vers entropic_research:iron_rod / entropic_research:steel_rod).
+    const hardcodedInputFixes = [
+        { from: 'ad_astra:iron_rod', to: '#c:rods/iron' },
+        { from: 'ad_astra:steel_rod', to: '#c:rods/steel' }
+    ]
+
+    for (const fix of hardcodedInputFixes) {
+        if (Item.exists(fix.from)) {
+            for (const recipeType of safeUnifyTypes) {
+                event.replaceInput({ type: recipeType, not: { mod: 'entropic_research' } }, fix.from, fix.to)
+            }
+        }
+    }
+
     // Assure la fonte (Four + Haut-fourneau vanilla) des poussières ER de métaux vanilla (fer, cuivre, or)
     const vanillaDustSmelts = [
         ['iron', 'entropic_research:iron_dust', 'minecraft:iron_ingot'],

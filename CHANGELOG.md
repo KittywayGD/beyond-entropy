@@ -3,6 +3,23 @@
 Toutes les évolutions notables du mod **Entropic Research** et du modpack **Beyond Entropy** sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [Semantic Versioning](https://semver.org/lang/fr/) (`MAJOR.MINOR.PATCH`).
 
+## [0.4.4] - 2027-01-01
+
+### Ajouté
+- **Refonte complète du guide AE2 — « Applied Energistics 2 — Step-by-Step » (`ae2_networks.snbt`, EN/FR)** : parcours débutant numéroté **Étapes 1 → 11** expliquant tout de zéro (Skyblock sans météorites, Charger/Fluix, Inscriber, Énergie/Controller/Canaux, règle des 63 types & Bytes vs Types, Bus & Priorités Drawers, Cell Workbench/IO Port, Crafting vs Processing Patterns, Crafting CPUs, Molecular Assemblers, automatisation machine en 3 étapes + Blocking Mode, Câbles denses & P2P Tunnels en 4 étapes) + 5 nouvelles quêtes couvrant les exclusivités Beyond Entropy, **Ars Énergistique**, **Applied Botanical Machinery**, **Cable Facades** et la **MEGA Radioactive Chemical Cell** (avec rappel obligatoire du partitionnement Slot 1).
+- **Nouveaux mods & intégrations (`modlist.json`, `10_expert`, `11_expert`)** : **Applied Mekanistics**, **MEGA Cells** (`spentNuclearWasteAllowed = true` dès le T6), **Mekanism Extras** (T7–T10), **ME Requester**, **Ars Énergistique**, **Applied Botanical Machinery**, **Cable Facades**, **Cellule ME Infinie de Matter Balls** (`beyond_entropy:infinity_matter_ball_cell`).
+- **Entropic Research `0.4.4` — Écosystème AE2, Multiblocks & Skyblock** :
+  - **Analyseur d'arbre de craft ME (`me_crafting_tree_analyzer`)** : arbre interactif zoomable des dépendances AE2 depuis `CraftConfirmScreen`.
+  - **Solveur DAG topologique `O(|V|+|E|)` (`AE2FastCraftingHelper`)** : accélération majeure du calcul des grands arbres d'autocrafting AE2.
+  - **Constructeur de multiblocks lié au réseau AE2 (`AE2BuilderBridge`)** : pioche les blocs dans AE2, auto-lance le craft des blocs manquants et renvoie tout au démontage + previews EMI 3D pour les multiblocks Mekanism.
+  - **Automatisation directe Enchanting Apparatus (`ArsApparatusAutomationBridge`)** : compatible directement avec les Pattern Providers AE2.
+  - **Flux Dust en Skyblock sans Bedrock (`FluxObsidianCrushCompat`)** : permet d'écraser de la Redstone entre deux blocs d'**Obsidienne** (1 bloc d'air au milieu, clic gauche sur l'Obsidienne du haut) pour produire de la `fluxnetworks:flux_dust`, avec tooltip bilingue EN/FR et mise à jour de la quête Flux Networks.
+- **Analyseur de softlocks inter-mods (`pack/scripts/intermod.py`, `test_intermod.py`, CI)** : vérifie l'accessibilité multi-mods des recettes et objectifs de quêtes directement depuis les JARs.
+
+### Corrigé
+- **Softlock d'unification Ad Astra (`00_unification.js`)** : ajoute `replaceInput` pour convertir les entrées codées en dur `ad_astra:iron_rod` → `#c:rods/iron` et `ad_astra:steel_rod` → `#c:rods/steel` (31 recettes Ad Astra débloquées, `0` objectif bloqué dans l'analyseur inter-mods).
+- **Compatibilité `export-pack.py` Python 3.10+** : repli propre sans `tomllib` et passage des workflows GitHub Actions sur Python `3.12`.
+
 ## [0.4.3] - 2026-12-29
 
 ### Ajouté

@@ -1,0 +1,353 @@
+{
+  "sources": {
+    "0": [
+      "entropic_research:forge_hammer",
+      "entropic_research:entropic_sieve",
+      "entropic_research:research_bench",
+      "minecraft:lava_bucket",
+      "minecraft:bucket",
+      "minecraft:water_bucket",
+      "minecraft:ice",
+      "minecraft:oak_sapling",
+      "minecraft:dirt",
+      "minecraft:bone_meal",
+      "minecraft:wheat_seeds",
+      "minecraft:potato",
+      "minecraft:sugar_cane",
+      "minecraft:cactus",
+      "minecraft:sweet_berries",
+      "minecraft:bread",
+      "minecraft:torch",
+      "minecraft:cobblestone",
+      "minecraft:oak_log",
+      "minecraft:oak_leaves",
+      "minecraft:water",
+      "minecraft:lava",
+      "fluid:minecraft:water",
+      "fluid:minecraft:lava",
+      "minecraft:rotten_flesh",
+      "minecraft:bone",
+      "minecraft:ender_pearl",
+      "minecraft:leather",
+      "minecraft:wheat",
+      "minecraft:feather",
+      "minecraft:egg",
+      "minecraft:arrow",
+      "minecraft:spider_eye",
+      "minecraft:cod",
+      "minecraft:salmon",
+      "minecraft:white_wool"
+    ]
+  },
+  "floors": {
+    "1": [
+      "entropic_research:fluid_washer"
+    ],
+    "2": [
+      "entropic_research:circuit_assembler"
+    ],
+    "3": [
+      "entropic_research:chemical_reactor",
+      "entropic_research:dna_sequencer"
+    ],
+    "4": [
+      "entropic_research:cleanroom_controller"
+    ],
+    "5": [
+      "entropic_research:convergence_chamber_controller"
+    ],
+    "6": [
+      "entropic_research:plasma_synthesizer_controller"
+    ],
+    "7": [
+      "entropic_research:nano_processor_t7"
+    ],
+    "8": [
+      "entropic_research:orbital_alloy_t8"
+    ],
+    "9": [
+      "entropic_research:draconic_singularity_core_t9"
+    ],
+    "10": [
+      "entropic_research:transfinite_logic_cube"
+    ],
+    "11": [
+      "entropic_research:event_horizon_shard"
+    ],
+    "12": [
+      "entropic_research:entropy_reverser_controller"
+    ]
+  },
+  "restricted": [
+    "ad_astra:deepslate_calorite_ore",
+    "ad_astra:deepslate_ostrum_ore",
+    "ad_astra:deepslate_desh_ore",
+    "ad_astra:deepslate_ice_shard_ore",
+    "ad_astra:oil_bucket",
+    "fluid:ad_astra:oil",
+    "fluid:ad_astra:fuel",
+    "fluid:ad_astra:cryo_fuel",
+    "minecraft:sculk_catalyst",
+    "molecularmanipulator:compact_singularity_hub"
+  ],
+  "routes": {
+    "magebloom": {
+      "inputs": [
+        "ars_nouveau:magebloom_crop"
+      ],
+      "outputs": [
+        "ars_nouveau:magebloom"
+      ]
+    },
+    "blue_archwood": {
+      "inputs": [
+        "ars_nouveau:blue_archwood_sapling"
+      ],
+      "outputs": [
+        "ars_nouveau:blue_archwood_log"
+      ]
+    },
+    "purple_archwood": {
+      "inputs": [
+        "ars_nouveau:purple_archwood_sapling"
+      ],
+      "outputs": [
+        "ars_nouveau:purple_archwood_log"
+      ]
+    },
+    "red_archwood": {
+      "inputs": [
+        "ars_nouveau:red_archwood_sapling"
+      ],
+      "outputs": [
+        "ars_nouveau:red_archwood_log"
+      ]
+    },
+    "starbuncle_trade": {
+      "inputs": [
+        "minecraft:gold_nugget",
+        "?spawn:ars_nouveau:starbuncle"
+      ],
+      "outputs": [
+        "ars_nouveau:starbuncle_shards"
+      ]
+    },
+    "condenser": {
+      "inputs": [
+        "ae2:condenser",
+        "ae2:cell_component_64k"
+      ],
+      "outputs": [
+        "ae2:singularity",
+        "ae2:matter_ball"
+      ]
+    },
+    "flowers": {
+      "inputs": [
+        "botania:fertilizer"
+      ],
+      "outputs": [
+        "botania:white_mystical_flower",
+        "botania:blue_mystical_flower",
+        "botania:red_mystical_flower",
+        "botania:light_blue_mystical_flower",
+        "botania:yellow_mystical_flower",
+        "botania:orange_mystical_flower",
+        "botania:gray_mystical_flower",
+        "botania:lime_mystical_flower",
+        "botania:brown_mystical_flower",
+        "botania:green_mystical_flower",
+        "botania:pink_mystical_flower",
+        "botania:light_gray_mystical_flower",
+        "botania:black_mystical_flower",
+        "botania:cyan_mystical_flower",
+        "botania:purple_mystical_flower",
+        "botania:magenta_mystical_flower"
+      ]
+    },
+    "steam": {
+      "inputs": [
+        "entropic_research:steam_boiler"
+      ],
+      "outputs": [
+        "fluid:entropic_research:steam"
+      ]
+    },
+    "mana": {
+      "inputs": [
+        "botania:mana_pool",
+        [
+          "entropic_research:fluid_input_port",
+          "entropic_research:fluid_output_port"
+        ]
+      ],
+      "outputs": [
+        "fluid:entropic_research:liquid_mana"
+      ]
+    },
+    "source": {
+      "inputs": [
+        "ars_nouveau:source_jar",
+        [
+          "entropic_research:fluid_input_port",
+          "entropic_research:fluid_output_port"
+        ]
+      ],
+      "outputs": [
+        "fluid:entropic_research:liquid_source"
+      ]
+    },
+    "gaia": {
+      "inputs": [
+        "botania:terrasteel_ingot",
+        "minecraft:beacon",
+        "botania:gaia_pylon"
+      ],
+      "outputs": [
+        "botania:life_essence"
+      ]
+    },
+    "wither": {
+      "inputs": [
+        "minecraft:soul_sand",
+        "minecraft:wither_skeleton_skull"
+      ],
+      "outputs": [
+        "minecraft:nether_star"
+      ]
+    },
+    "nether": {
+      "inputs": [
+        "minecraft:lava_bucket",
+        "minecraft:water_bucket",
+        "minecraft:flint_and_steel"
+      ],
+      "outputs": [
+        "minecraft:blaze_rod",
+        "minecraft:wither_skeleton_skull",
+        "minecraft:brown_mushroom",
+        "minecraft:red_mushroom",
+        "minecraft:ghast_tear",
+        "minecraft:nether_wart",
+        "minecraft:ancient_debris",
+        "minecraft:netherite_upgrade_smithing_template",
+        "cataclysm:monstrous_horn",
+        "cataclysm:ignitium_ingot"
+      ]
+    },
+    "end": {
+      "inputs": [
+        "minecraft:end_portal_frame",
+        "minecraft:ender_eye"
+      ],
+      "outputs": [
+        "minecraft:dragon_breath",
+        "minecraft:shulker_shell",
+        "draconicevolution:dragon_heart",
+        "draconicevolution:chaos_shard",
+        "cataclysm:void_core"
+      ]
+    },
+    "fission": {
+      "inputs": [
+        "mekanismgenerators:fission_reactor_casing",
+        "mekanismgenerators:fission_reactor_port",
+        "mekanismgenerators:fission_fuel_assembly",
+        "mekanismgenerators:control_rod_assembly",
+        "chemical:mekanism:fissile_fuel"
+      ],
+      "outputs": [
+        "chemical:mekanism:nuclear_waste"
+      ]
+    },
+    "polonium": {
+      "inputs": [
+        "chemical:mekanism:nuclear_waste",
+        "mekanism:solar_neutron_activator"
+      ],
+      "outputs": [
+        "chemical:mekanism:polonium"
+      ]
+    },
+    "plutonium": {
+      "inputs": [
+        "chemical:mekanism:nuclear_waste",
+        "mekanism:isotopic_centrifuge"
+      ],
+      "outputs": [
+        "chemical:mekanism:plutonium"
+      ]
+    },
+    "sps": {
+      "inputs": [
+        "mekanism:sps_casing",
+        "mekanism:sps_port",
+        "mekanism:supercharged_coil",
+        "mekanism:pellet_polonium"
+      ],
+      "outputs": [
+        "chemical:mekanism:antimatter"
+      ]
+    },
+    "neutrons": {
+      "inputs": [
+        "avaritia:neutron_collector"
+      ],
+      "outputs": [
+        "avaritia:neutron_pile"
+      ]
+    },
+    "star_marrow": {
+      "inputs": [
+        "molecularmanipulator:primordial_crystal_core"
+      ],
+      "outputs": [
+        "molecularmanipulator:star_marrow_crystal"
+      ]
+    },
+    "oil": {
+      "inputs": [
+        "ad_astra:oil_bucket"
+      ],
+      "outputs": [
+        "fluid:ad_astra:oil"
+      ]
+    },
+    "moon": {
+      "inputs": [
+        "ad_astra:tier_1_rocket",
+        [
+          "fluid:ad_astra:fuel",
+          "fluid:ad_astra:cryo_fuel"
+        ]
+      ],
+      "outputs": [
+        "ad_astra:raw_desh",
+        "ad_astra:ice_shard",
+        "ad_astra:moon_desh_ore",
+        "ad_astra:moon_ice_shard_ore"
+      ]
+    },
+    "mars": {
+      "inputs": [
+        "ad_astra:tier_2_rocket",
+        "ad_astra:raw_desh"
+      ],
+      "outputs": [
+        "ad_astra:raw_ostrum",
+        "ad_astra:mars_ostrum_ore",
+        "ad_astra:mars_ice_shard_ore"
+      ]
+    },
+    "venus": {
+      "inputs": [
+        "ad_astra:tier_3_rocket",
+        "ad_astra:raw_ostrum"
+      ],
+      "outputs": [
+        "ad_astra:raw_calorite",
+        "ad_astra:venus_calorite_ore"
+      ]
+    }
+  }
+}

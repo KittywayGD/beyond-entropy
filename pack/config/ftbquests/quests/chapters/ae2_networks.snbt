@@ -30,7 +30,7 @@
 					type: "checkmark"
 				}
 			]
-			x: -10.0d
+			x: -12.0d
 			y: 0.0d
 		}
 		{
@@ -72,7 +72,7 @@
 					type: "item"
 				}
 			]
-			x: -7.5d
+			x: -9.5d
 			y: 0.0d
 		}
 		{
@@ -98,7 +98,7 @@
 					type: "item"
 				}
 			]
-			x: -7.5d
+			x: -9.5d
 			y: -2.5d
 		}
 		{
@@ -139,14 +139,11 @@
 					type: "item"
 				}
 			]
-			x: -7.5d
-			y: 2.5d
+			x: -7.0d
+			y: 0.0d
 		}
 		{
-			dependencies: [
-				"2000000000001002"
-				"2000000000001003"
-			]
+			dependencies: ["2000000000001003"]
 			id: "2000000000001004"
 			rewards: [
 				{
@@ -192,7 +189,7 @@
 					type: "item"
 				}
 			]
-			x: -5.0d
+			x: -4.5d
 			y: 0.0d
 		}
 		{
@@ -242,7 +239,7 @@
 					type: "item"
 				}
 			]
-			x: -2.5d
+			x: -2.0d
 			y: 0.0d
 		}
 		{
@@ -268,7 +265,7 @@
 					type: "item"
 				}
 			]
-			x: -2.5d
+			x: -2.0d
 			y: -2.5d
 		}
 		{
@@ -293,8 +290,41 @@
 					type: "item"
 				}
 			]
-			x: -2.5d
+			x: -2.0d
 			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001022"]
+			id: "2000000000001048"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000104801"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000104801"
+					item: {
+						count: 1
+						id: "cable_facades:facade"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000104802"
+					item: {
+						count: 1
+						id: "cable_facades:facade_wrench"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["2000000000001005"]
@@ -334,7 +364,7 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
+			x: 0.5d
 			y: 0.0d
 		}
 		{
@@ -357,80 +387,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
+			x: 0.5d
 			y: -2.5d
-		}
-		{
-			dependencies: ["2000000000001006"]
-			id: "2000000000001008"
-			rewards: [
-				{
-					id: "4000000000100801"
-					type: "xp"
-					xp: 350
-				}
-			]
-			tasks: [
-				{
-					id: "3000000000100801"
-					item: {
-						count: 1
-						id: "ae2:storage_bus"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000100802"
-					item: {
-						count: 1
-						id: "ae2:import_bus"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000100803"
-					item: {
-						count: 1
-						id: "ae2:export_bus"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 2.5d
-		}
-		{
-			dependencies: ["2000000000001008"]
-			id: "2000000000001023"
-			optional: true
-			rewards: [
-				{
-					id: "4000000000102301"
-					type: "xp"
-					xp: 350
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "3000000000102301"
-					item: {
-						count: 1
-						id: "ae2:cell_workbench"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000102302"
-					item: {
-						count: 1
-						id: "ae2:io_port"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 4.5d
 		}
 		{
 			dependencies: ["2000000000001007"]
@@ -471,16 +429,55 @@
 					type: "item"
 				}
 			]
-			x: 2.5d
-			y: -2.5d
+			x: 0.5d
+			y: -5.0d
 		}
 		{
 			dependencies: ["2000000000001006"]
-			id: "2000000000001025"
+			id: "2000000000001008"
+			rewards: [
+				{
+					id: "4000000000100801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000100801"
+					item: {
+						count: 1
+						id: "ae2:storage_bus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000100802"
+					item: {
+						count: 1
+						id: "ae2:import_bus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000100803"
+					item: {
+						count: 1
+						id: "ae2:export_bus"
+					}
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001008"]
+			id: "2000000000001023"
 			optional: true
 			rewards: [
 				{
-					id: "4000000000102501"
+					id: "4000000000102301"
 					type: "xp"
 					xp: 350
 				}
@@ -488,55 +485,24 @@
 			shape: "circle"
 			tasks: [
 				{
-					id: "3000000000102501"
+					id: "3000000000102301"
 					item: {
 						count: 1
-						id: "ae2:item_storage_cell_16k"
+						id: "ae2:cell_workbench"
 					}
 					type: "item"
 				}
 				{
-					id: "3000000000102502"
+					id: "3000000000102302"
 					item: {
 						count: 1
-						id: "ae2:item_storage_cell_64k"
-					}
-					type: "item"
-				}
-			]
-			x: 2.5d
-			y: 2.5d
-		}
-		{
-			dependencies: ["2000000000001006"]
-			id: "2000000000001013"
-			rewards: [
-				{
-					id: "4000000000101301"
-					type: "xp"
-					xp: 350
-				}
-			]
-			tasks: [
-				{
-					id: "3000000000101301"
-					item: {
-						count: 1
-						id: "ae2:fluid_storage_cell_1k"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000101302"
-					item: {
-						count: 1
-						id: "ae2:fluid_storage_cell_16k"
+						id: "ae2:io_port"
 					}
 					type: "item"
 				}
 			]
-			x: 2.5d
-			y: 4.5d
+			x: 0.5d
+			y: 5.0d
 		}
 		{
 			dependencies: [
@@ -581,8 +547,72 @@
 					type: "item"
 				}
 			]
-			x: 2.5d
+			x: 3.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001006"]
+			id: "2000000000001025"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000102501"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_16k"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102502"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_64k"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001006"]
+			id: "2000000000001013"
+			rewards: [
+				{
+					id: "4000000000101301"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000101301"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_1k"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000101302"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_16k"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["2000000000001009"]
@@ -620,8 +650,41 @@
 					type: "item"
 				}
 			]
-			x: 5.0d
+			x: 5.5d
 			y: -1.75d
+		}
+		{
+			dependencies: ["2000000000001010"]
+			id: "2000000000001028"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000102801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000102801"
+					item: {
+						count: 1
+						id: "ae2:16k_crafting_storage"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102802"
+					item: {
+						count: 1
+						id: "ae2:64k_crafting_storage"
+					}
+					type: "item"
+				}
+			]
+			x: 5.5d
+			y: -4.5d
 		}
 		{
 			dependencies: ["2000000000001009"]
@@ -662,7 +725,7 @@
 					type: "item"
 				}
 			]
-			x: 5.0d
+			x: 5.5d
 			y: 1.75d
 		}
 		{
@@ -697,7 +760,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 8.0d
 			y: 0.0d
 		}
 		{
@@ -746,8 +809,32 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 8.0d
 			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001012"]
+			icon: {
+				id: "entropic_research:multiblock_builder"
+			}
+			id: "2000000000001045"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000104501"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "3000000000104501"
+					type: "checkmark"
+				}
+			]
+			x: 8.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["2000000000001012"]
@@ -779,41 +866,8 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 8.0d
 			y: 2.5d
-		}
-		{
-			dependencies: ["2000000000001010"]
-			id: "2000000000001028"
-			optional: true
-			rewards: [
-				{
-					id: "4000000000102801"
-					type: "xp"
-					xp: 350
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "3000000000102801"
-					item: {
-						count: 1
-						id: "ae2:16k_crafting_storage"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000102802"
-					item: {
-						count: 1
-						id: "ae2:64k_crafting_storage"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: -4.5d
 		}
 		{
 			dependencies: ["2000000000001012"]
@@ -854,81 +908,107 @@
 					type: "item"
 				}
 			]
-			x: 10.0d
-			y: -2.0d
+			x: 10.5d
+			y: 0.0d
 		}
 		{
-			dependencies: ["2000000000001012"]
-			id: "2000000000001029"
+			dependencies: ["2000000000001014"]
+			id: "2000000000001040"
+			optional: true
 			rewards: [
 				{
-					id: "4000000000102901"
+					id: "4000000000104001"
 					type: "xp"
-					xp: 350
+					xp: 450
 				}
 			]
+			shape: "circle"
 			tasks: [
 				{
-					id: "3000000000102901"
+					id: "3000000000104001"
 					item: {
 						count: 1
-						id: "ae2:condenser"
+						id: "appmek:chemical_storage_cell_4k"
 					}
 					type: "item"
 				}
 				{
-					id: "3000000000102902"
+					id: "3000000000104002"
 					item: {
 						count: 1
-						id: "ae2:singularity"
+						id: "appmek:chemical_p2p_tunnel"
 					}
 					type: "item"
 				}
 			]
-			x: 10.0d
-			y: 2.0d
+			x: 10.5d
+			y: -2.5d
 		}
 		{
-			dependencies: ["2000000000001029"]
-			id: "2000000000001030"
+			dependencies: ["2000000000001014"]
+			id: "2000000000001046"
+			optional: true
 			rewards: [
 				{
-					id: "4000000000103001"
+					id: "4000000000104601"
 					type: "xp"
-					xp: 350
+					xp: 450
 				}
 			]
-			shape: "diamond"
+			shape: "circle"
 			tasks: [
 				{
-					count: 8L
-					id: "3000000000103001"
+					id: "3000000000104601"
 					item: {
 						count: 1
-						id: "ae2:quantum_ring"
+						id: "arseng:me_source_jar"
 					}
 					type: "item"
 				}
 				{
-					id: "3000000000103002"
+					id: "3000000000104602"
 					item: {
 						count: 1
-						id: "ae2:quantum_link"
-					}
-					type: "item"
-				}
-				{
-					count: 2L
-					id: "3000000000103003"
-					item: {
-						count: 1
-						id: "ae2:quantum_entangled_singularity"
+						id: "arseng:source_storage_cell_4k"
 					}
 					type: "item"
 				}
 			]
-			x: 12.5d
-			y: 2.0d
+			x: 10.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["2000000000001014"]
+			id: "2000000000001047"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000104701"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000104701"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:fluix_mana_pool"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000104702"
+					item: {
+						count: 1
+						id: "appliedbotanicalmachinery:mechanical_mana_pool"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["2000000000001013"]
@@ -969,8 +1049,41 @@
 					type: "item"
 				}
 			]
-			x: 10.0d
-			y: 4.5d
+			x: 10.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["2000000000001014"]
+			id: "2000000000001042"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000104201"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000104201"
+					item: {
+						count: 1
+						id: "merequester:requester"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000104202"
+					item: {
+						count: 1
+						id: "merequester:requester_terminal"
+					}
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["2000000000001014"]
@@ -1000,8 +1113,104 @@
 					type: "item"
 				}
 			]
-			x: 12.5d
-			y: -3.5d
+			x: 13.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2000000000001014"]
+			id: "2000000000001035"
+			rewards: [
+				{
+					id: "4000000000103501"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000103501"
+					item: {
+						count: 1
+						id: "appflux:flux_accessor"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103502"
+					item: {
+						count: 1
+						id: "appflux:fe_16k_cell"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103503"
+					item: {
+						count: 1
+						id: "appflux:induction_card"
+					}
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001012"]
+			id: "2000000000001029"
+			rewards: [
+				{
+					id: "4000000000102901"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000102901"
+					item: {
+						count: 1
+						id: "ae2:condenser"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000102902"
+					item: {
+						count: 1
+						id: "ae2:singularity"
+					}
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001014"]
+			id: "2000000000001044"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000104401"
+					type: "xp"
+					xp: 450
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000104401"
+					item: {
+						count: 1
+						id: "entropic_research:me_crafting_tree_analyzer"
+					}
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["2000000000001015"]
@@ -1031,7 +1240,189 @@
 					type: "item"
 				}
 			]
-			x: 15.0d
+			x: 15.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["2000000000001015"]
+			id: "2000000000001034"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000103401"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 2L
+					id: "3000000000103401"
+					item: {
+						count: 1
+						id: "extendedae:wireless_connect"
+					}
+					type: "item"
+				}
+			]
+			x: 15.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2000000000001015"]
+			id: "2000000000001036"
+			rewards: [
+				{
+					id: "4000000000103601"
+					type: "xp"
+					xp: 350
+				}
+			]
+			tasks: [
+				{
+					id: "3000000000103601"
+					item: {
+						count: 1
+						id: "advanced_ae:reaction_chamber"
+					}
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3000000000103602"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_alloy"
+					}
+					type: "item"
+				}
+			]
+			x: 15.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2000000000001029"]
+			id: "2000000000001030"
+			rewards: [
+				{
+					id: "4000000000103001"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					count: 8L
+					id: "3000000000103001"
+					item: {
+						count: 1
+						id: "ae2:quantum_ring"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103002"
+					item: {
+						count: 1
+						id: "ae2:quantum_link"
+					}
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3000000000103003"
+					item: {
+						count: 1
+						id: "ae2:quantum_entangled_singularity"
+					}
+					type: "item"
+				}
+			]
+			x: 15.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2000000000001014"]
+			id: "2000000000001038"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000103801"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000103801"
+					item: {
+						count: 1
+						id: "appliedenhancements:enhanced_interface"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103802"
+					item: {
+						count: 1
+						id: "appliedenhancements:enhanced_import_bus"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000103803"
+					item: {
+						count: 1
+						id: "appliedenhancements:enhanced_export_bus"
+					}
+					type: "item"
+				}
+			]
+			x: 15.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["2000000000001032"]
+			id: "2000000000001041"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000104101"
+					type: "xp"
+					xp: 750
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000104101"
+					item: {
+						count: 1
+						id: "megacells:accumulation_processor_press"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000104102"
+					item: {
+						count: 1
+						id: "megacells:cell_component_1m"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000104103"
+					item: {
+						count: 1
+						id: "megacells:bulk_item_cell"
+					}
+					type: "item"
+				}
+			]
+			x: 18.0d
 			y: -4.5d
 		}
 		{
@@ -1080,106 +1471,8 @@
 					type: "item"
 				}
 			]
-			x: 15.0d
-			y: -2.5d
-		}
-		{
-			dependencies: ["2000000000001015"]
-			id: "2000000000001034"
-			optional: true
-			rewards: [
-				{
-					id: "4000000000103401"
-					type: "xp"
-					xp: 350
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					count: 2L
-					id: "3000000000103401"
-					item: {
-						count: 1
-						id: "extendedae:wireless_connect"
-					}
-					type: "item"
-				}
-			]
-			x: 12.5d
-			y: -1.0d
-		}
-		{
-			dependencies: ["2000000000001014"]
-			id: "2000000000001035"
-			rewards: [
-				{
-					id: "4000000000103501"
-					type: "xp"
-					xp: 350
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "3000000000103501"
-					item: {
-						count: 1
-						id: "appflux:flux_accessor"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000103502"
-					item: {
-						count: 1
-						id: "appflux:fe_16k_cell"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000103503"
-					item: {
-						count: 1
-						id: "appflux:induction_card"
-					}
-					type: "item"
-				}
-			]
-			x: 12.5d
-			y: 4.5d
-		}
-		{
-			dependencies: ["2000000000001015"]
-			id: "2000000000001036"
-			rewards: [
-				{
-					id: "4000000000103601"
-					type: "xp"
-					xp: 350
-				}
-			]
-			tasks: [
-				{
-					id: "3000000000103601"
-					item: {
-						count: 1
-						id: "advanced_ae:reaction_chamber"
-					}
-					type: "item"
-				}
-				{
-					count: 4L
-					id: "3000000000103602"
-					item: {
-						count: 1
-						id: "advanced_ae:quantum_alloy"
-					}
-					type: "item"
-				}
-			]
-			x: 15.0d
-			y: 0.0d
+			x: 18.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["2000000000001036"]
@@ -1201,8 +1494,8 @@
 					type: "item"
 				}
 			]
-			x: 17.5d
-			y: -1.5d
+			x: 18.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
@@ -1246,49 +1539,72 @@
 					type: "item"
 				}
 			]
-			x: 17.5d
-			y: 1.5d
+			x: 18.0d
+			y: 2.0d
 		}
 		{
-			dependencies: ["2000000000001014"]
-			id: "2000000000001038"
+			dependencies: [
+				"2000000000001040"
+				"2000000000001041"
+			]
+			id: "2000000000001049"
 			optional: true
 			rewards: [
 				{
-					id: "4000000000103801"
+					id: "4000000000104901"
 					type: "xp"
-					xp: 350
+					xp: 600
 				}
 			]
-			shape: "circle"
+			shape: "diamond"
 			tasks: [
 				{
-					id: "3000000000103801"
+					id: "3000000000104901"
 					item: {
 						count: 1
-						id: "appliedenhancements:enhanced_interface"
+						id: "megacells:radioactive_cell_component"
 					}
 					type: "item"
 				}
 				{
-					id: "3000000000103802"
+					id: "3000000000104902"
 					item: {
 						count: 1
-						id: "appliedenhancements:enhanced_import_bus"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000103803"
-					item: {
-						count: 1
-						id: "appliedenhancements:enhanced_export_bus"
+						id: "megacells:radioactive_chemical_cell"
 					}
 					type: "item"
 				}
 			]
-			x: 15.0d
-			y: 3.5d
+			x: 20.5d
+			y: -5.5d
+		}
+		{
+			dependencies: [
+				"2000000000001030"
+				"2000000000001041"
+			]
+			id: "2000000000001043"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000104301"
+					type: "xp"
+					xp: 800
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3000000000104301"
+					item: {
+						count: 1
+						id: "beyond_entropy:infinity_matter_ball_cell"
+					}
+					type: "item"
+				}
+			]
+			x: 20.5d
+			y: -3.5d
 		}
 		{
 			dependencies: ["2000000000001016"]
@@ -1329,7 +1645,7 @@
 					type: "item"
 				}
 			]
-			x: 20.0d
+			x: 20.5d
 			y: 0.0d
 		}
 		{
@@ -1362,8 +1678,8 @@
 					type: "item"
 				}
 			]
-			x: 20.0d
-			y: -2.5d
+			x: 20.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["2000000000001039"]
@@ -1401,8 +1717,8 @@
 					type: "item"
 				}
 			]
-			x: 20.0d
-			y: 2.5d
+			x: 20.5d
+			y: 5.0d
 		}
 		{
 			dependencies: ["2000000000001039"]
@@ -1443,7 +1759,7 @@
 					type: "item"
 				}
 			]
-			x: 22.5d
+			x: 23.0d
 			y: -1.5d
 		}
 		{
@@ -1489,7 +1805,7 @@
 					type: "item"
 				}
 			]
-			x: 22.5d
+			x: 23.0d
 			y: 1.5d
 		}
 		{
@@ -1532,7 +1848,7 @@
 					type: "item"
 				}
 			]
-			x: 25.0d
+			x: 25.5d
 			y: 0.0d
 		}
 		{
@@ -1565,168 +1881,8 @@
 					type: "item"
 				}
 			]
-			x: 27.5d
+			x: 28.0d
 			y: 0.0d
-		}
-		{
-			dependencies: ["2000000000001014"]
-			id: "2000000000001040"
-			optional: true
-			rewards: [
-				{
-					id: "4000000000104001"
-					type: "xp"
-					xp: 450
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "3000000000104001"
-					item: {
-						count: 1
-						id: "appmek:chemical_storage_cell_4k"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000104002"
-					item: {
-						count: 1
-						id: "appmek:chemical_p2p_tunnel"
-					}
-					type: "item"
-				}
-			]
-			x: 10.0d
-			y: -4.5d
-		}
-		{
-			dependencies: ["2000000000001032"]
-			id: "2000000000001041"
-			optional: true
-			rewards: [
-				{
-					id: "4000000000104101"
-					type: "xp"
-					xp: 750
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "3000000000104101"
-					item: {
-						count: 1
-						id: "megacells:accumulation_processor_press"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000104102"
-					item: {
-						count: 1
-						id: "megacells:cell_component_1m"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000104103"
-					item: {
-						count: 1
-						id: "megacells:bulk_item_cell"
-					}
-					type: "item"
-				}
-			]
-			x: 17.5d
-			y: -4.0d
-		}
-		{
-			dependencies: ["2000000000001015"]
-			id: "2000000000001042"
-			optional: true
-			rewards: [
-				{
-					id: "4000000000104201"
-					type: "xp"
-					xp: 450
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "3000000000104201"
-					item: {
-						count: 1
-						id: "merequester:requester"
-					}
-					type: "item"
-				}
-				{
-					id: "3000000000104202"
-					item: {
-						count: 1
-						id: "merequester:requester_terminal"
-					}
-					type: "item"
-				}
-			]
-			x: 15.0d
-			y: 5.5d
-		}
-		{
-			dependencies: [
-				"2000000000001030"
-				"2000000000001041"
-			]
-			id: "2000000000001043"
-			optional: true
-			rewards: [
-				{
-					id: "4000000000104301"
-					type: "xp"
-					xp: 800
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "3000000000104301"
-					item: {
-						count: 1
-						id: "beyond_entropy:infinity_matter_ball_cell"
-					}
-					type: "item"
-				}
-			]
-			x: 20.0d
-			y: -4.5d
-		}
-		{
-			dependencies: ["2000000000001015"]
-			id: "2000000000001044"
-			optional: true
-			rewards: [
-				{
-					id: "4000000000104401"
-					type: "xp"
-					xp: 450
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "3000000000104401"
-					item: {
-						count: 1
-						id: "entropic_research:me_crafting_tree_analyzer"
-					}
-					type: "item"
-				}
-			]
-			x: 17.5d
-			y: 5.5d
 		}
 	]
 }

@@ -45,3 +45,45 @@ Les chemins ci-dessous sont ceux de Linux. Sur macOS, remplace `$HOME/.local/sha
   # Bêta privée .mrpack / serveur incluant des JAR CurseForge locaux :
   ./pack/scripts/export-pack.py --use-lock --curseforge-dir /chemin/vers/cf-jars
   ```
+
+## Vérifier la progression intermods du T0 au T12
+
+Depuis la racine du dépôt, avec Python 3.11+ et Node.js 20+ :
+
+```bash
+python3 pack/scripts/validate-pack.py --intermod-report build/intermod-report.json
+python3 pack/scripts/test_intermod.py
+```
+
+Le validateur cherche les JAR dans `pack/mods`, puis dans `~/.local/share/PrismLauncher/instances/Beyond Entropy/minecraft/mods`. Pour cette instance Linux, il cherche aussi les bibliothèques vanilla et NeoForge dans PrismLauncher. Pour une autre installation, indiquer les chemins explicitement.
+
+```bash
+python3 pack/scripts/validate-pack.py \
+  --mods-dir "/chemin/instance/minecraft/mods" \
+  --vanilla-jar "/chemin/minecraft-1.21.1-client.jar" \
+  --neoforge-jar "/chemin/neoforge-21.1.268-universal.jar" \
+  --intermod-report build/intermod-report.json --strict-intermod
+```
+
+Le mode normal prévient en cas de problème intermods. Avec `--strict-intermod`, un objectif bloqué ou trop tôt donne le code de sortie 1, y compris pour les quêtes optionnelles. Les inconnues seules ne font pas échouer la commande. Sans JAR, la CI conserve les contrôles historiques et exécute les tests sur JAR synthétique. Une demande explicite de rapport ou de contrôle strict exige des JAR.
+
+### Lire les résultats
+
+Le contrôle porte sur les tâches de collecte des chapitres numérotés. Dans le JSON, `summary` compte ces objectifs par palier et `goals` indique l'identifiant de quête, le statut, le chemin du diagnostic et les recettes concernées. `campaign` identifie les prérequis transitifs de la fin 0C09 et la fin elle-même. Une seule cause peut affecter de nombreuses tâches. Le rapport fournit un chemin témoin par tâche, parmi les alternatives évaluées.
+
+| Statut | Interprétation dans le modèle |
+|---|---|
+| `reachable` | Au moins une voie issue des sources déclarées atteint l'objet à temps. |
+| `unknown` | Une voie possible dépend d'une source, d'un ingrédient ou d'une condition non vérifiés. |
+| `late` | Même avec les sources inconnues disponibles, le premier palier possible dépasse le chapitre. |
+| `blocked` | Aucune voie trouvée, même en accordant les sources inconnues. Examiner la fin de `path`, en particulier `cycle`, `no_source` ou `lost_producer`. |
+
+Le calcul part du [profil Skyblock](scripts/skyblock-sources.json). Les objets d'une même liste d'alternatives sont interchangeables. Tous les groupes d'une recette doivent être satisfaits. Le premier palier accessible est le minimum sur les voies de production du maximum des paliers de leurs prérequis. Une boucle sans amorce ne suffit jamais à produire sa première unité. Le calcul est répété avec les feuilles inconnues disponibles dès le départ pour distinguer l'incertitude d'un blocage.
+
+Pour tester une hypothèse sans modifier le pack, copier le profil et passer `--sources autre-profil.json`. Les clés `sources` regroupent les ressources de départ ou supposées accessibles par palier, y compris les butins courants. Les `floors` sont des bornes de conception, sans création d'objet. Les `routes` représentent les procédés hors JSON et acceptent un champ `tier` facultatif. Dans `inputs`, une liste imbriquée représente des alternatives. Les objets `restricted` ne sont jamais offerts par la passe optimiste. Les fluides et produits chimiques portent les préfixes `fluid:` et `chemical:`.
+
+### Limites
+
+Les JAR fournissent leurs données JSON en lecture seule. Les recettes ER et les scripts KubeJS viennent du dépôt. Le profil KubeJS complet est simulé, tous les tests `isLoaded` et `Item.exists` renvoient vrai. Les conditions de présence NeoForge utilisent le manifeste. Les JAR peuvent différer de la distribution publiée, voir `unmatched_cflock_files`. Le moteur couvre notamment les grilles, les tags imbriqués, les machines ER, AE2, Mekanism, Ad Astra, Botania, Ars Nouveau, Powah et Avaritia. Les types ignorés, conditions non résolues et feuilles inconnues sont inventoriés dans `skipped`, `conditional` et `unknown_inputs`.
+
+Les quantités, la consommation de catalyseurs, l'énergie, les probabilités, les mondes, les composants d'objets, les recettes dynamiques, les récompenses et les méthodes d'accès aux créatures ne sont pas simulés intégralement. Les chapitres annexes et les advancements ne sont pas des verrous de fabrication. Confirmer les diagnostics dans le gestionnaire de recettes du serveur ou en survie, en particulier après une unification KubeJS.

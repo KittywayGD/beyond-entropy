@@ -13,7 +13,7 @@
 	chapter.2000000000000A00.title: "T10 — Transfinite Matter"
 	chapter.2000000000000B00.title: "T11 — Event Horizon"
 	chapter.2000000000000C00.title: "T12 — Beyond Entropy"
-	chapter.2000000000001000.title: "Applied Energistics 2"
+	chapter.2000000000001000.title: "Applied Energistics 2 — Step-by-Step"
 	chapter.2000000000002000.title: "Powah!"
 	chapter.2000000000003000.title: "Ars Nouveau"
 	chapter.2000000000004000.title: "Botania"
@@ -182,7 +182,7 @@
 	quest.20000000000000A4.quest_desc: [
 		"Débloqué dès le &dPalier 4&r (le &6Flux Core&r se forge dans l'&bEnergizing Orb Powah&r à 600 000 FE : Flux Dust + Ender Core + Microprocesseur T4 + Alloy Reinforced + Nether Prediction -> 4x), &cFlux Networks&r transfère des FE quasi illimités sans fil entre toutes les dimensions !"
 		""
-		"- &6Flux Dust (Skyblock) :&r pas de Bedrock en Overworld et le Nether est scellé — écrase de la Redstone sous de l'Obsidienne sur la &efontaine de sortie de l'End&r (accessible via les Cadres de portail de l'End craftables dès le T3) ou directement sur un &6Flux Block&r !"
+		"- &6Flux Dust (Skyblock) :&r pas besoin de Bedrock — pose 2 blocs d'&5Obsidienne&r avec 1 bloc d'air entre eux, jette de la Redstone au milieu et fais un clic gauche sur l'Obsidienne du haut ! (Fonctionne aussi sur un &6Flux Block&r ou de la Bedrock.)"
 		"- &cFlux Plug :&r injecte les FE. &aFlux Point :&r alimente les machines."
 	]
 
@@ -2250,263 +2250,431 @@
 		"Fabriquez-les pour pousser votre mégabase au-delà des lois de la physique."
 	]
 
-	quest.2000000000001001.title: "Bienvenue dans Applied Energistics 2"
-	quest.2000000000001001.quest_subtitle: "Le système nerveux numérique de Beyond Entropy"
+	quest.2000000000001001.title: "Bienvenue : Guide AE2 Step-by-Step"
+	quest.2000000000001001.quest_subtitle: "Tout comprendre à AE2, du premier cristal jusqu'au T12"
 	quest.2000000000001001.quest_desc: [
-		"&bApplied Energistics 2 (AE2)&r gère ton stockage, ta logistique et ton autocrafting du Palier 2 jusqu'au Palier 12."
+		"&bApplied Energistics 2 (AE2)&r est le cœur logistique de &eBeyond Entropy&r : il centralise ton stockage (items, fluides, gaz Mekanism, Source, Mana, FE) et automatise tes crafts du Palier 2 au Palier 12."
 		""
-		"&aProgression dans le pack :&r"
-		"- &bPalier 2 :&r Stockage complet (1k–4k), branchement des Drawers et &aautocrafting de base&r (Pattern Providers, Molecular Assemblers, CPUs 1k/4k, Co-Processors)."
-		"- &aPaliers 3–4 :&r Cellules 16k/64k, Cellules fluides, Tunnels P2P (Polymères), Câbles denses, Terminaux sans fil et &dAddons AE2 de base&r (&dExtendedAE&r, Reaction Chamber &dAdvancedAE&r, &bApplied Flux&r) verrouillés derrière Cœurs neuraux et Réacteur chimique !"
-		"- &dPalier 5+ :&r Scaling AE2 (Cellules 256k, &dAssembler Matrix&r, &dQuantum Computer&r), puis &bMEGA Cells&r (T6) et &cOmniSequence: Transfinite&r (T7+) !"
+		"&aComment lire ce guide :&r"
+		"- &eLigne centrale (Étapes 1 -> 11) :&r le parcours &bAE2 Step-by-Step&r pour débutants — chaque étape explique concrètement comment poser, brancher et configurer ton réseau sans rien supposer."
+		"- &dBranches autour (T3 -> T12) :&r toutes les modifs &eBeyond Entropy&r et tous les addons (&bExtendedAE&r, &dAdvancedAE&r, &6Applied Flux&r, &aApplied Mekanistics&r, &dArs Énergistique&r, &2Applied Botanical Machinery&r, &bME Requester&r, &eMEGA Cells&r, &bApplied Enhancements&r, &cOmniSequence&r)."
 		""
-		"&eAstuce Silicium :&r Convertis tes &bLingots de silicium T1&r en &bSilicium AE2&r 1:1 dans n'importe quelle grille !"
+		"&6Raccourcis Beyond Entropy dès le début :&r"
+		"- &b1 Lingot de silicium T1 <-> 1 Silicium AE2&r directement en grille de craft !"
+		"- &aSorties secondaires craftables&r sur les Processing Patterns + &bSolveur DAG rapide&r intégré !"
 	]
-	task.3000000000100101.title: "Montons notre réseau ME !"
+	task.3000000000100101.title: "C'est parti : montons notre réseau AE2 !"
 
-	quest.2000000000001002.title: "Origines Skyblock : Sky Stone et Presses"
-	quest.2000000000001002.quest_subtitle: "Sans météorites : tout par le Tamis et le craft"
+	quest.2000000000001002.title: "Étape 1 : Ressources Skyblock (Certus, Sky Stone et Presses)"
+	quest.2000000000001002.quest_subtitle: "Pas de météorites : tout s'obtient sur ton île"
 	quest.2000000000001002.quest_desc: [
-		"En Skyblock, tout le loot des météorites AE2 s'obtient sur ton île :"
-		"- Tamise du &eSable&r au &bTamis entropique&r pour &fCertus Quartz&r et &8Sky Dust&r."
-		"- Crafte &88× Sky Stone&r avec 8× Pierre + 1× &8Sky Dust&r."
-		"- Crafte les 4 &eInscriber Presses&r (8× Fer autour de Certus, Diamant, Or ou Silicium) et le &bFlawed Budding Certus Quartz&r !"
+		"En Skyblock, il n'y a pas de météorites à explorer — tout se fabrique directement sur ton île :"
+		"- &bCertus Quartz et Sky Dust :&r tamise du &eSable&r dans ton &bTamis entropique&r."
+		"- &8Sky Stone :&r crafte &88× Sky Stone&r avec 8× Pierre autour d'1× &8Sky Dust&r (puis cuis-la en Smooth Sky Stone pour le Controller)."
+		"- &eLes 4 Inscriber Presses :&r crafte-les directement (8× Lingot de fer autour de Certus Quartz, Diamant, Or ou Silicium). Elles ne se consomment jamais dans l'Inscriber !"
+		"- &bBudding Certus Quartz :&r crafte du &bFlawed Budding Certus&r pour cultiver tes cristaux en continu (casse les grappes mûres avec Fortune !)."
 	]
 
-	quest.2000000000001020.title: "Accélérateurs de croissance"
-	quest.2000000000001020.quest_subtitle: "Ferme rapide de Certus Quartz"
+	quest.2000000000001020.title: "Ferme à Certus : Growth Accelerators"
+	quest.2000000000001020.quest_subtitle: "Faire pousser tes cristaux 5x plus vite"
 	quest.2000000000001020.quest_desc: [
-		"Colle des &bCrystal Growth Accelerators&r alimentés contre tes blocs de Budding Certus Quartz pour faire pousser les cristaux en quelques secondes !"
+		"Pose des &bCrystal Growth Accelerators&r collés contre les faces de ton &bFlawed Budding Certus Quartz&r (tu peux en mettre jusqu'à 4 autour)."
+		"- Alimente-les en énergie AE (via câble ME ou &fQuartz Fiber&r) ou en FE directement : chaque accélérateur booste drastiquement la vitesse de pousse !"
+		"- Astuce : ne casse le bloc &bBudding&r qu'avec &dSilk Touch&r (sinon il perd un niveau de qualité)."
 	]
 
-	quest.2000000000001003.title: "Charge et cristaux de Fluix"
-	quest.2000000000001003.quest_subtitle: "Synthèse cristalline dans l'eau"
+	quest.2000000000001003.title: "Étape 2 : Charger et Cristaux de Fluix"
+	quest.2000000000001003.quest_subtitle: "Créer du Charged Certus et du Fluix dans l'eau"
 	quest.2000000000001003.quest_desc: [
-		"Alimente un &bCharger&r pour créer du &bCharged Certus Quartz&r. Jette &b1 Charged Certus + 1 Redstone + 1 Quartz du Nether&r dans l'eau pour &d2 Fluix Crystals&r !"
+		"Le &dFluix Crystal&r est le conducteur de base de tout AE2 (câbles, cœurs, machines) :"
+		"1. Pose un &bCharger&r et alimente-le en FE (par le dessous, le dessus ou l'arrière)."
+		"2. Clic droit avec un &fCertus Quartz Crystal&r -> tu obtiens un &bCharged Certus Quartz&r."
+		"3. Creuse un trou d'1 bloc rempli d'&9Eau&r et jette dedans &b1 Charged Certus + 1 Redstone + 1 Quartz du Nether&r : en 1 seconde, ça fusionne en &d2 Fluix Crystals&r !"
+		""
+		"&eAstuce Budding :&r jeter un &bBudding Certus&r dégradé + &bCharged Certus&r dans l'eau le répare d'un palier !"
 	]
 
-	quest.2000000000001004.title: "Inscriber et Processeurs"
-	quest.2000000000001004.quest_subtitle: "Logic, Calculation et Engineering"
+	quest.2000000000001004.title: "Étape 3 : Inscriber et les 3 Processeurs"
+	quest.2000000000001004.quest_subtitle: "Comment fabriquer Logic, Calculation et Engineering"
 	quest.2000000000001004.quest_desc: [
-		"Fabrique un &bInscriber&r (Plaques d'acier + Moteur électrique). Convertis tes &bLingots de silicium T1&r en &bSilicium AE2&r 1:1, puis presse tes processeurs Logic (Or), Calculation (Certus) et Engineering (Diamant)."
+		"L'&bInscriber&r (recette &eBeyond Entropy&r : &fPlaques d'acier + Moteur électrique&r) fabrique les 3 cerveaux d'AE2 en 2 étapes :"
+		"1. &eGraver les pièces&r (Presse dans le slot du haut, matériau au milieu) :"
+		"   - &bPrinted Silicon&r : Silicon Press + &bSilicium AE2&r (&a1 Lingot de silicium T1 <-> 1 Silicium AE2&r en craft !)."
+		"   - &6Printed Logic&r (Or), &bPrinted Calculation&r (Certus), &dPrinted Engineering&r (Diamant)."
+		"2. &aAssembler le processeur&r (retire les presses) : &eCircuit imprimé&r en haut + &cRedstone&r au milieu + &bPrinted Silicon&r en bas."
 		""
-		"Astuce : active les &astacks de 64&r et l'&aAuto-Export&r dans le GUI !"
+		"&eRéglages obligatoires dans l'Inscriber :&r clique sur le bouton &a64 items&r (au lieu de 1) et active &aAuto-Export&r !"
+		"&dRaccourcis Wafers (T4) :&r 1 Wafer brut -> &a4 Printed Silicon&r · 1 Wafer poli -> &a8 Printed Silicon&r · 1 Wafer gravé + 1 Diamant -> &d4 Printed Engineering&r !"
 	]
 
-	quest.2000000000001005.title: "Énergie, Controller et Canaux"
-	quest.2000000000001005.quest_subtitle: "8 canaux ad-hoc contre 32 canaux par face"
+	quest.2000000000001005.title: "Étape 4 : Premier Réseau ME — Énergie, Controller et Canaux"
+	quest.2000000000001005.quest_subtitle: "La règle d'or d'AE2 expliquée simplement"
 	quest.2000000000001005.quest_desc: [
-		"Fabrique un &bEnergy Acceptor&r (Acier + Bobine) et un &bME Controller&r (Plaques d'acier + Smooth Sky Stone + Circuits de base + &eAcier énergisé Powah&r + &dBloc de gemmes de Source Ars Nouveau&r + Engineering Processor)."
+		"Un réseau AE2 a besoin de 2 choses : de l'&eÉnergie&r et des &bCanaux&r."
 		""
-		"- Sans Controller : &e8 canaux max&r."
-		"- Avec &bME Controller&r : &a32 canaux par face&r ! Les Smart Cables portent 8 canaux et affichent visuellement la charge."
+		"&e1. Alimenter le réseau :&r branche tes câbles FE sur un &bME Energy Acceptor&r (recette Beyond Entropy : Plaques d'acier + Bobine de cuivre), puis tire des &bFluix Smart Cables&r. Ajoute vite une &bME Energy Cell&r comme batterie tampon !"
+		"&b2. Comprendre les Canaux :&r chaque appareil actif (Drive, Terminal, Bus, Pattern Provider, Interface) utilise &e1 canal&r. Les câbles, Energy Acceptor, Energy Cell et Molecular Assemblers consomment &a0 canal&r."
+		"- &7Sans Controller (réseau ad-hoc) :&r &e8 canaux max&r pour tout le réseau."
+		"- &bAvec ME Controller&r (T2 Beyond Entropy : Acier + Smooth Sky Stone + Circuits de base + &eAcier énergisé Powah&r + &dBloc de Source Gems Ars&r + Engineering Processor) : &a32 canaux par face&r ! Tu peux en coller plusieurs (jusqu'à 7x7x7, sans qu'un bloc ne touche plus de 3 autres Controllers)."
+		"&a3. Lis tes Smart Cables :&r chaque trait allumé sur un &bSmart Cable&r = 1 canal utilisé (max 8 par câble normal ; 32 sur un Dense Cable)."
 	]
 
-	quest.2000000000001021.title: "Sous-réseaux avec Quartz Fiber"
-	quest.2000000000001021.quest_subtitle: "Partager l'énergie sans partager les canaux"
+	quest.2000000000001021.title: "Sous-réseaux (Quartz Fiber)"
+	quest.2000000000001021.quest_subtitle: "Partager l'énergie sans consommer de canaux"
 	quest.2000000000001021.quest_desc: [
-		"Place une &fQuartz Fiber&r entre deux câbles pour transférer &el'énergie AE uniquement&r en gardant deux réseaux de canaux indépendants — génial pour les fermes à Certus ou murs de coffres sans dépenser de canaux principaux !"
+		"Une &fQuartz Fiber&r placée entre deux câbles ME laisse passer &el'énergie uniquement&r, tout en gardant deux réseaux complètement séparés !"
+		"- Chaque sous-réseau ad-hoc dispose de ses propres &a8 canaux gratuits&r sans toucher au Controller principal."
+		"- Exemple classique : une ferme à Certus (Annihilation Planes + Storage Bus vers un coffre) alimentée par une simple Quartz Fiber !"
 	]
 
 	quest.2000000000001022.title: "Coloration des câbles"
-	quest.2000000000001022.quest_subtitle: "Séparer proprement deux artères côte à côte"
+	quest.2000000000001022.quest_subtitle: "Faire passer plusieurs lignes côte à côte sans court-circuit"
 	quest.2000000000001022.quest_desc: [
-		"Les câbles Fluix se connectent à tout, tandis que deux câbles de &ecouleurs différentes&r (ex. Rouge et Bleu) ne fusionnent jamais ! Utilise un &bColor Applicator&r pour des gaines propres."
+		"Un câble &dFluix&r (non coloré) se connecte à toutes les couleurs, mais deux câbles de &ecouleurs différentes&r (ex. Rouge et Bleu) ne se connectent &cjamais&r entre eux !"
+		"- Indispensable dès que tu tires plusieurs lignes de 8 ou 32 canaux depuis les différentes faces de ton &bME Controller&r."
+		"- Charge un &bColor Applicator&r avec des teintures (ou boules de neige pour nettoyer) dans un ME Chest ou Drive."
 	]
 
-	quest.2000000000001006.title: "ME Drive et règle des 63 types"
-	quest.2000000000001006.quest_subtitle: "Comprendre les bytes contre les types d'items"
+	quest.2000000000001048.title: "Camoufler ses câbles (Cable Facades)"
+	quest.2000000000001048.quest_subtitle: "Cacher proprement tes câbles AE2, Pipez et Mekanism"
+	quest.2000000000001048.quest_desc: [
+		"Grâce au mod &bCable Facades&r, rends ta base ultra propre :"
+		"- Crafte une &eFacade&r avec n'importe quel bloc de construction (pierre, bois, blocs Rechiseled...) puis fais clic droit sur un câble AE2, Pipez, Powah ou Mekanism pour le camoufler !"
+		"- Utilise la &eFacade Wrench&r pour retirer une facade ou passer en transparence quand tu bricoles ton câblage."
+	]
+
+	quest.2000000000001006.title: "Étape 5 : Stockage — ME Drive et Règle des 63 Types"
+	quest.2000000000001006.quest_subtitle: "Comprendre Bytes vs Types (l'erreur n°1 des débutants !)"
 	quest.2000000000001006.quest_desc: [
-		"Fabrique un &bME Drive&r (10 cellules) et &b2 Cellules 4k&r."
+		"Branche un &bME Drive&r (recette Beyond Entropy : Plaques d'acier ; 10 cellules pour &a1 seul canal&r) sur ton câble ME et glisse tes &bCellules 4k&r dedans."
 		""
-		"&eRègle d'or :&r CHAQUE cellule d'objets stocke au maximum &c63 types différents&r ! Utilise plusieurs cellules 1k/4k pour le vrac varié, et des Drawers via Storage Bus pour les gros volumes."
+		"&cRÈGLE D'OR — Bytes vs Types :&r"
+		"- Chaque cellule d'items ne peut stocker que &c63 types d'items différents max&r !"
+		"- Chaque nouveau type consomme une petite taxe fixe en bytes : &e63 épées/outils différents&r remplissent la cellule à 100 %, alors que &a30 000 Cobblestones&r (1 seul type) tiennent facilement dans une 4k !"
+		"- &aBonne pratique :&r utilise plusieurs cellules 4k pour le vrac varié, évite de stocker des outils/armures NBT dedans, et branche tes &eDrawers&r (Étape 6) pour les gros stocks !"
+		"- &eVoyants LED du Drive :&r &aVert&r = vide · &bBleu&r = en cours · &6Orange&r = 63 types atteints (accepte encore les mêmes items) · &cRouge&r = 100 % plein."
 	]
 
-	quest.2000000000001007.title: "ME Crafting Terminal"
-	quest.2000000000001007.quest_subtitle: "Stockage centralisé avec bouton + EMI"
+	quest.2000000000001007.title: "Étape 5b : ME Crafting Terminal"
+	quest.2000000000001007.quest_subtitle: "Ton coffre géant + table de craft + bouton + EMI"
 	quest.2000000000001007.quest_desc: [
-		"Branche un &bME Crafting Terminal&r sur ton réseau : cherche tous tes items et clique sur le &abouton + d'EMI&r pour remplir la grille depuis ton réseau ME !"
+		"Pose un &bME Crafting Terminal&r directement sur un câble ME (coûte 1 canal) :"
+		"- Accède instantanément à &atous les items de toutes tes cellules et Drawers&r dans une seule barre de recherche."
+		"- Recherche par mod (&e@mekanism&r, &e@entropic&r) ou par tag (&e#c:ingots&r), et clique sur le &abouton + d'EMI&r pour remplir la grille 3x3 directement depuis ton réseau !"
+		"- Utilise la &bCrafting Terminal&r pour lancer tes futurs autocrafts (clic molette ou clic sur les items marqués &eCraft&r)."
 	]
 
-	quest.2000000000001008.title: "Bus et branchement des Drawers"
-	quest.2000000000001008.quest_subtitle: "Storage Bus Priorité +10 sur tes Drawers"
+	quest.2000000000001024.title: "Accès Sans Fil (Wireless Terminal)"
+	quest.2000000000001024.quest_subtitle: "Ouvrir ton stockage ME partout dans ta base"
+	quest.2000000000001024.quest_desc: [
+		"Pose un &bME Wireless Access Point&r sur ton réseau (1 canal), ajoute des &eWireless Boosters&r dedans pour étendre la portée, puis place ton &bWireless Crafting Terminal&r dans le slot de liaison en haut à droite."
+		"- Pense à le recharger (Charger AE2 ou recharge sans fil Flux Controller en T5) et assigne un raccourci clavier pour l'ouvrir instantanément !"
+	]
+
+	quest.2000000000001008.title: "Étape 6 : Bus (Storage, Import, Export) et Drawers"
+	quest.2000000000001008.quest_subtitle: "Comprendre les Priorités et relier ton mur de Drawers"
 	quest.2000000000001008.quest_desc: [
-		"- &bStorage Bus :&r Colle-le sur un &eStorage Controller&r avec &ePriorité = +10&r pour que tes gros stocks aillent dans tes Drawers tout en restant visibles dans ton Terminal ME !"
-		"- &bImport Bus :&r aspire vers AE2. &6Export Bus :&r exporte en continu."
+		"Les 3 bus indispensables (1 canal chacun) :"
+		"- &bME Storage Bus :&r transforme un inventaire externe en stockage ME. Colle-le sur ton &eStorage Controller (Functional Storage)&r et ouvre son bouton &ePriorité&r (en haut à droite) -> mets &aPriorité = +10&r ! Plus la priorité est haute, plus AE2 range les items là en premier : tous tes minerais/lingots vont dans tes Drawers verrouillés sans gaspiller tes cellules !"
+		"- &bME Import Bus :&r aspire en continu les items/fluides d'un coffre ou d'une machine vers AE2."
+		"- &6ME Export Bus :&r pousse en continu un item/fluide filtré depuis AE2 vers une machine (ex. Charbon dans un générateur, Eau dans un réacteur)."
 	]
 
 	quest.2000000000001023.title: "Cell Workbench et ME IO Port"
-	quest.2000000000001023.quest_subtitle: "Partitionner et vider tes cellules"
+	quest.2000000000001023.quest_subtitle: "Partitionner une cellule et migrer son contenu"
 	quest.2000000000001023.quest_desc: [
-		"- &eCell Workbench :&r Partitionne une cellule pour filtrer son contenu (ou ajouter une carte de destruction de surplus)."
-		"- &bME IO Port :&r Vide tes vieilles cellules 1k/4k dans ton réseau ou tes nouvelles cellules en quelques secondes !"
+		"- &eCell Workbench :&r pose une cellule dedans et glisse des items/fluides/gaz depuis EMI dans la grille pour la &bpartitionner&r (elle n'acceptera alors QUE ces ressources !). C'est aussi là qu'on insère une &cOverflow Destruction Card&r (détruit le surplus) ou une &aEqual Distribution Card&r. &6Indispensable plus tard pour la MEGA Bulk Cell et la Radioactive Chemical Cell !&r"
+		"- &bME IO Port :&r pose une vieille cellule 1k/4k à gauche (flèche vers le réseau) pour vider instantanément son contenu vers tes nouvelles cellules ou tes Drawers !"
 	]
 
-	quest.2000000000001024.title: "Terminal de craft sans fil"
-	quest.2000000000001024.quest_subtitle: "Accéder à ton réseau ME dans toute la base"
-	quest.2000000000001024.quest_desc: [
-		"Pose un &bWireless Access Point&r (boosté avec des &eWireless Boosters&r), lie ton &bWireless Crafting Terminal&r dedans, et ouvre ton stockage partout dans ta base !"
-	]
-
-	quest.2000000000001025.title: "Monter en capacité (16k à 256k)"
-	quest.2000000000001025.quest_subtitle: "Plus de densité pour le mid et late game"
-	quest.2000000000001025.quest_desc: [
-		"Passe aux cellules &b16k&r, &b64k&r puis &d256k&r quand tes usines produisent des milliers d'alliages, circuits et polymères."
-	]
-
-	quest.2000000000001013.title: "Stockage numérique de fluides"
-	quest.2000000000001013.quest_subtitle: "Eau, Vapeur et Solvant chimique dans AE2"
-	quest.2000000000001013.quest_desc: [
-		"Fabrique des &bCellules de fluides&r (5 types de fluides par cellule, énorme capacité mB !) pour stocker Eau, Vapeur et Solvant chimique dans ton réseau ME dès le T3 !"
-	]
-
-	quest.2000000000001009.title: "Autocrafting T2 : les Patterns"
-	quest.2000000000001009.quest_subtitle: "Crafting Patterns contre Processing Patterns"
+	quest.2000000000001009.title: "Étape 7 : Autocrafting — Encoder ses Patterns"
+	quest.2000000000001009.quest_subtitle: "La différence entre Crafting Pattern et Processing Pattern"
 	quest.2000000000001009.quest_desc: [
-		"Fabrique un &bME Pattern Encoding Terminal&r et des &fBlank Patterns&r."
-		"- &aCrafting Pattern :&r recettes 3x3 -> Pattern Providers collés aux Molecular Assemblers."
-		"- &6Processing Pattern :&r recettes machines (Presse, Broyeur, Assembleur, Réacteur, Energizing Orb) -> Pattern Provider collé à la machine."
-		"Clique sur le &abouton + d'EMI&r dans ce terminal pour encoder une recette en un clic !"
-	]
-
-	quest.2000000000001010.title: "Construire tes Crafting CPUs"
-	quest.2000000000001010.quest_subtitle: "Bytes de stockage, Co-Processors et Moniteurs"
-	quest.2000000000001010.quest_desc: [
-		"Monte un pavé plein &bCrafting CPU&r (1 seul canal !) :"
-		"- &bCrafting Storage (1k/4k/16k/64k) :&r bytes pour les grands arbres de craft."
-		"- &eCo-Processing Units :&r exécution parallèle de plusieurs étapes."
-		"- &aCrafting Monitor :&r affiche le craft en cours sur le mur."
-		"Construis 2–3 CPUs séparés (sans se toucher !) pour lancer plusieurs commandes en parallèle."
-	]
-
-	quest.2000000000001011.title: "Pattern Providers et Assemblers"
-	quest.2000000000001011.quest_subtitle: "La fleur de Molecular Assemblers"
-	quest.2000000000001011.quest_desc: [
-		"Colle tes &bMolecular Assemblers&r autour de tes &bPattern Providers&r (jusqu'à 6 par provider, ou en damier 3D !). Zéro canal consommé et ultra rapide avec des Acceleration Cards !"
-	]
-
-	quest.2000000000001012.title: "Automatisation machines et Stock maintenu"
-	quest.2000000000001012.quest_subtitle: "Blocking Mode, ME Interface et Level Emitter"
-	quest.2000000000001012.quest_desc: [
-		"&aÀ la demande :&r Colle un Pattern Provider sur toute machine Entropic Research / Powah / Mekanism, active le &eBlocking Mode&r pour les recettes multi-entrées (Energizing Orb), et renvoie les sorties dans le Pattern Provider !"
+		"L'autocrafting permet de commander n'importe quel objet complexe en 1 clic — AE2 fabrique automatiquement tous les sous-composants !"
+		"Pose un &bME Pattern Encoding Terminal&r, mets des &fBlank Patterns&r dans le slot dédié, et choisis le bon onglet à droite :"
+		"1. &aCrafting Pattern (table 3x3) :&r cherche la recette dans EMI -> clique sur &a+&r -> clique sur la flèche d'encodage. Ce pattern va dans un &bPattern Provider collé à des Molecular Assemblers&r."
+		"2. &6Processing Pattern (machines) :&r pour Four, Presse, Broyeur, Assembleur, Réacteur, Energizing Orb, Mekanism... Il encode &eEntrées -> Sorties&r (items, fluides ET gaz !). Ce pattern va dans un &bPattern Provider collé à la machine&r."
 		""
-		"&eStock maintenu passif :&r Pointe un &bME Level Emitter&r sur une machine ou Export Bus (avec Redstone Card) pour garder automatiquement 512 Plaques d'acier ou 256 Circuits en stock !"
+		"&eExclusivité Beyond Entropy :&r sur les Processing Patterns à &a2+ sorties&r, &btoutes les sorties secondaires sont automatiquement craftables&r et commandables au terminal !"
 	]
 
-	quest.2000000000001026.title: "Cartes d'amélioration"
-	quest.2000000000001026.quest_subtitle: "Vitesse, Capacité, Fuzzy et Redstone"
-	quest.2000000000001026.quest_desc: [
-		"Booste tes bus, Assemblers et Interfaces :"
-		"- &eAcceleration Card :&r accélère Inscribers, Molecular Assemblers et Bus."
-		"- &bCapacity Card :&r ajoute des slots de filtre."
-		"- &aFuzzy / Inverter Card :&r ignore la durabilité ou passe en liste noire."
-		"- &cRedstone Card :&r contrôle par Level Emitter !"
+	quest.2000000000001025.title: "Cellules 16k -> 256k (T3–T5)"
+	quest.2000000000001025.quest_subtitle: "Monter en densité au fil des paliers"
+	quest.2000000000001025.quest_desc: [
+		"Dans &eBeyond Entropy&r, les grosses cellules s'échelonnent avec ta progression : &b16k (T3)&r, &b64k (T4)&r et &d256k (T5)&r."
+		"- N'oublie pas qu'une cellule 64k reste limitée à 63 types : idéale pour les ressources intermédiaires en grande quantité (Alliages, Polymères, Circuits), puis tu passeras aux &bMEGA Cells (1M -> 256M)&r au T6 !"
 	]
+
+	quest.2000000000001013.title: "Stockage de Fluides dans AE2"
+	quest.2000000000001013.quest_subtitle: "Eau, Vapeur, Solvant, Acide et Azote liquide en réseau"
+	quest.2000000000001013.quest_desc: [
+		"AE2 stocke nativement les &bFluides&r sans mod supplémentaire !"
+		"- Chaque &bFluid Storage Cell&r contient jusqu'à &e5 types de fluides&r avec une capacité gigantesque en mB (une 16k stocke déjà plus de 1 000 seaux)."
+		"- Tous tes outils AE2 (Storage/Import/Export Bus, ME Interface, Pattern Provider, Terminal) gèrent les fluides en même temps que les items : clique sur un fluide avec un seau dans le Terminal ou glisse-le depuis EMI pour configurer un filtre !"
+	]
+
+	quest.2000000000001010.title: "Étape 8 : Construire ses Crafting CPUs"
+	quest.2000000000001010.quest_subtitle: "Le cerveau qui exécute tes commandes d'autocrafting"
+	quest.2000000000001010.quest_desc: [
+		"Pour lancer un autocraft, ton réseau a besoin d'au moins un &bCrafting CPU&r :"
+		"- &eRègle de forme :&r assemble un &apavé rectangulaire plein&r (ex. 1x2x1, 2x2x1, 2x2x2) composé uniquement de blocs de CPU. Un CPU entier ne coûte qu'&a1 seul canal&r !"
+		"- &bCrafting Storage (1k/4k/16k/64k/256k) :&r la mémoire RAM qui stocke les ingrédients temporaires pendant le craft. Si AE2 dit &c« Not enough bytes »&r, ajoute du Crafting Storage !"
+		"- &eCrafting Co-Processing Unit :&r permet d'exécuter plusieurs étapes/machines en parallèle (1 de base + 1 par Co-Processor)."
+		"- &aCrafting Monitor :&r affiche en temps réel le craft en cours sur le bloc."
+		""
+		"&6Astuce débutant :&r construis &a3 ou 4 CPUs séparés&r (avec 1 bloc d'espace ou de câble entre eux pour qu'ils ne fusionnent pas) afin de pouvoir lancer plusieurs commandes en même temps !"
+	]
+
+	quest.2000000000001028.title: "Crafting CPUs haute capacité (16k et 64k)"
+	quest.2000000000001028.quest_subtitle: "Encaisser les gros arbres imbriqués"
+	quest.2000000000001028.quest_desc: [
+		"Les gros crafts multi-étapes (Réacteurs Powah, Usines Mekanism, Multiblocks T4–T5) demandent vite plusieurs dizaines de kilobytes de RAM."
+		"- Remplace tes 4k par des &b16k&r puis &d64k Crafting Storage&r avec 2–4 Co-Processors par CPU, en attendant le &dQuantum Computer&r en T5 !"
+	]
+
+	quest.2000000000001011.title: "Étape 9 : Pattern Providers et Molecular Assemblers"
+	quest.2000000000001011.quest_subtitle: "La fleur d'autocrafting 3x3 (0 canal par Assembler !)"
+	quest.2000000000001011.quest_desc: [
+		"Pour exécuter tes &aCrafting Patterns (3x3)&r :"
+		"1. Pose un &bME Pattern Provider&r relié à ton réseau (1 canal)."
+		"2. Colle jusqu'à &e6 Molecular Assemblers&r directement sur ses 6 faces (ou monte un damier 3D en alternant Pattern Providers et Molecular Assemblers)."
+		"3. Glisse tes Crafting Patterns dans le Pattern Provider et mets des &eAcceleration Cards&r dans les Assemblers."
+		"- Les Molecular Assemblers consomment &a0 canal&r et partagent l'énergie automatiquement entre eux !"
+		""
+		"&aLancer ton premier craft :&r ouvre ton Terminal, clique sur un objet marqué &eCraft&r (ou clic molette), choisis la quantité -> &aNext&r -> vérifie le résumé -> &aStart&r !"
+	]
+
+	quest.2000000000001012.title: "Étape 10 : Automatiser une Machine et Stock Maintenu"
+	quest.2000000000001012.quest_subtitle: "La méthode universelle en 3 étapes + Blocking Mode"
+	quest.2000000000001012.quest_desc: [
+		"&aAutomatiser N'IMPORTE QUELLE machine en 3 étapes :&r"
+		"1. Colle un &bPattern Provider&r sur la machine (ou vers un coffre tampon) et mets ton &6Processing Pattern&r dedans."
+		"2. Configure la machine pour &erenvoyer sa sortie dans le Pattern Provider&r (Auto-Export ou tuyau Pipez vers le Pattern Provider ou une ME Interface) — dès que le produit revient dans le réseau, AE2 sait que le craft est terminé !"
+		"3. Active le &eBlocking Mode&r (bouton dans le Pattern Provider : ne pas pousser si la machine contient déjà des items) pour toute machine multi-entrées (&eEnergizing Orb Powah&r, Haut-Fourneau, Réacteur chimique, &dEnchanting Apparatus&r) !"
+		""
+		"&bME Interface :&r garde en permanence un stock d'items/fluides dans sa rangée (ex. pour alimenter un tuyau) ET aspire tout ce qu'on pousse dedans vers AE2."
+		"&eME Level Emitter :&r émet un signal Redstone quand ton stock ME passe au-dessus/en dessous d'un seuil (à coupler avec une Redstone Card sur une machine ou un Export Bus)."
+	]
+
+	quest.2000000000001026.title: "Cartes d'amélioration AE2"
+	quest.2000000000001026.quest_subtitle: "Accélérer, filtrer et contrôler chaque bus"
+	quest.2000000000001026.quest_desc: [
+		"Les upgrades clés à glisser dans tes bus, Assemblers, Interfaces et Cellules :"
+		"- &eAcceleration Card :&r indispensable dans les Inscribers, Molecular Assemblers, Import/Export Bus et IO Port."
+		"- &bCapacity Card :&r débloque plus de slots de filtre sur les Import/Export/Storage Bus."
+		"- &aFuzzy Card :&r ignore la durabilité/NBT dans un filtre. &7Inverter Card :&r passe le filtre en liste noire."
+		"- &cRedstone Card :&r active/désactive un bus selon un &eME Level Emitter&r."
+		"- &dCrafting Card :&r permet à une Interface ou un Export Bus de demander un autocraft s'il manque l'item !"
+	]
+
+	quest.2000000000001045.title: "Exclusivités AE2 de Beyond Entropy"
+	quest.2000000000001045.quest_subtitle: "Tout ce que le modpack améliore sur AE2"
+	quest.2000000000001045.quest_desc: [
+		"Beyond Entropy embarque plusieurs améliorations exclusives pour rendre AE2 encore plus fluide :"
+		"- &bConstructeur de multiblocks lié à AE2 :&r fais &eShift + clic droit&r avec ton &bConstructeur de multiblocks&r sur un bloc de ton réseau ME pour le lier ! Il pioche alors les blocs directement dans AE2, &alance automatiquement l'autocrafting des blocs manquants&r, et renvoie tout dans AE2 au démontage !"
+		"- &aSorties secondaires craftables :&r sur tout Processing Pattern AE2 / ExtendedAE / AdvancedAE ayant 2+ sorties, &btoutes les sorties distinctes&r sont enregistrées comme craftables et commandables au terminal."
+		"- &eSolveur DAG rapide O(|V|+|E|) :&r calcul quasi instantané des arbres de craft géants sans freeze."
+		"- &dPattern Providers directs :&r compatibles directement sur l'&dEnchanting Apparatus&r (Ars Nouveau), la &cFusion Chamber (T9)&r et l'&dExtreme Assembler (T10)&r !"
+	]
+	task.3000000000104501.title: "J'ai bien noté les bonus AE2 de Beyond Entropy !"
 
 	quest.2000000000001027.title: "Automatisation en monde : Planes"
-	quest.2000000000001027.quest_subtitle: "Récolter le Certus automatiquement"
+	quest.2000000000001027.quest_subtitle: "Récolter ton Certus Quartz sans lever le petit doigt"
 	quest.2000000000001027.quest_desc: [
-		"Un &bAnnihilation Plane&r (enchantable Fortune/Silk Touch !) casse automatiquement les cristaux de Certus mûrs vers un sous-réseau, et un &aFormation Plane&r pose ou jette des objets dans le monde !"
+		"- &bME Annihilation Plane :&r casse automatiquement le bloc devant lui et envoie les drops dans son réseau. Tu peux l'enchanter &dFortune III&r ou &bSilk Touch&r à l'enclume !"
+		"- &aME Formation Plane :&r pose des blocs ou jette des items dans le monde devant lui."
+		"- &eSetup ferme à Certus :&r mets les Annihilation Planes sur un &fsous-réseau Quartz Fiber&r avec un seul &bStorage Bus filtré sur Certus Quartz Crystal&r -> les planes ne casseront que les grappes mûres, jamais les bourgeons !"
 	]
 
-	quest.2000000000001028.title: "Crafting CPUs haute capacité"
-	quest.2000000000001028.quest_subtitle: "Stockage 16k et 64k pour gros arbres"
-	quest.2000000000001028.quest_desc: [
-		"Passe aux &b16k&r et &d64k Crafting Storage&r pour lancer d'un coup de gros crafts imbriqués (Réacteurs Powah, Usines Ultimate Mekanism) !"
-	]
-
-	quest.2000000000001014.title: "Câbles denses et Tunnels P2P"
-	quest.2000000000001014.quest_subtitle: "Multiplexage 32 canaux débloqué en T3"
+	quest.2000000000001014.title: "Étape 11 (T3) : Câbles Denses et Tunnels P2P"
+	quest.2000000000001014.quest_subtitle: "Transporter 32 canaux partout sans prise de tête"
 	quest.2000000000001014.quest_desc: [
-		"Les Dense Smart Cables transportent &a32 canaux&r en sortie du Controller. Combine-les avec des &bME P2P Tunnels&r (Feuilles de polymère T3 !) et une &eMemory Card&r pour transporter 32 canaux sur un seul câble !"
+		"Quand 8 canaux ne suffisent plus, passe à l'architecture pro (T3 : P2P craftés avec des &fFeuilles de polymère&r) :"
+		"- &bDense Smart Cable :&r transporte &a32 canaux&r en sortie directe d'une face du ME Controller. (Tu ne peux pas poser de terminaux/bus directement dessus : branche un câble normal 8 canaux sur le câble dense.)"
+		""
+		"&eComment utiliser un ME P2P Tunnel en 4 étapes :&r"
+		"1. Colle un &bME P2P Tunnel (Entrée)&r directement sur une face libre du Controller (32 canaux)."
+		"2. Relie-le par un simple câble normal (ou un sous-réseau dédié P2P) jusqu'à ta salle de machines."
+		"3. Pose un &bME P2P Tunnel (Sortie)&r au bout et tire un &bDense Cable&r depuis sa face avant."
+		"4. Avec une &eMemory Card&r : &aShift + clic droit&r sur l'Entrée (copie la fréquence) -> &aclic droit&r sur la Sortie (liaison) ! Tu viens de transporter &a32 canaux&r pour le coût de seulement 2 canaux sur le câble porteur !"
+		"- Bonus : clic droit sur un P2P avec un objet dédié pour l'accorder en P2P &cFE&r, &9Fluide&r, &aChimique&r, &dSource&r ou &eRedstone&r !"
 	]
 
-	quest.2000000000001029.title: "Matter Condenser et Singularité"
-	quest.2000000000001029.quest_subtitle: "Compresser 256 000 objets en Singularité"
-	quest.2000000000001029.quest_desc: [
-		"Pompe de l'eau infinie (ou de la pierre) dans un &dMatter Condenser&r équipé d'un composant 64k pour forger des &dSingularités AE2&r, puis fais exploser 1 Singularité + 1 Ender Dust à la TNT pour obtenir une paire de &dQuantum Entangled Singularities&r !"
+	quest.2000000000001040.title: "Applied Mekanistics : Gaz et Chimie dans AE2"
+	quest.2000000000001040.quest_subtitle: "Stocker et autocrafter tous les produits chimiques Mekanism"
+	quest.2000000000001040.quest_desc: [
+		"Grâce à &bApplied Mekanistics&r, ton réseau AE2 manipule nativement tous les produits chimiques Mekanism (gaz, slurries, pigments, types infusés) :"
+		"- &aChemical Storage Cells (1k -> 256k)&r : stockent jusqu'à 5 produits chimiques &enon radioactifs&r par cellule dans tes ME Drives."
+		"- &bPattern Providers, Interfaces et Import/Export/Storage Buses&r : fonctionnent directement avec les machines et tuyaux Mekanism !"
+		"- &dChemical P2P Tunnel&r : transporte des débits massifs de gaz à travers toute ta base."
+		"- &cNote radioactivité :&r les gaz radioactifs (&eNuclear Waste, Polonium, Plutonium, Spent Nuclear Waste&r) sont refusés par ces cellules — utilise la &eMEGA Radioactive Chemical Cell&r (T6) !"
 	]
 
-	quest.2000000000001030.title: "Quantum Network Bridge"
-	quest.2000000000001030.quest_subtitle: "Liaison ME interdimensionnelle et planétaire"
-	quest.2000000000001030.quest_desc: [
-		"Construis deux anneaux 3x3 de &b8 Quantum Rings&r autour d'un &dQuantum Link Chamber&r, place une moitié de ta paire de Singularités dans chaque pont, et relie ton réseau ME entre dimensions et planètes Ad Astra !"
+	quest.2000000000001046.title: "Ars Énergistique : La Source dans AE2"
+	quest.2000000000001046.quest_subtitle: "Stocker et distribuer la Source Ars Nouveau par câble ME"
+	quest.2000000000001046.quest_desc: [
+		"Grâce à &dArs Énergistique&r, plus besoin de dizaines de Source Jars et Relays éparpillés :"
+		"- &dME Source Storage Cells (1k -> 256k)&r : stockent la Source Ars Nouveau directement dans tes ME Drives."
+		"- &bME Source Acceptor&r : absorbe la Source envoyée par tes Sourcelinks directement dans le réseau AE2."
+		"- &dME Source Jar&r : expose la Source stockée dans AE2 pour alimenter les machines Ars Nouveau à proximité (Enchanting Apparatus, Imbuement Chamber, Agronomic...)."
+		"- &eRappel Beyond Entropy :&r tu peux coller un &bPattern Provider AE2 directement sur l'Enchanting Apparatus&r pour autocrafter tes recettes Ars en un clic !"
+	]
+
+	quest.2000000000001047.title: "Applied Botanical Machinery : Botania dans AE2"
+	quest.2000000000001047.quest_subtitle: "Mana numérique et machines Botania automatisables par Pattern Provider"
+	quest.2000000000001047.quest_desc: [
+		"&2Applied Botanical Machinery&r connecte Botania directement à ton réseau AE2 :"
+		"- &bFluix Mana Pool&r (Fabulous Mana Pool + ME Interface) : relie le Mana de ton réseau AE2 à tes Sparks / piscines Botania et permet de stocker le Mana dans AE2 !"
+		"- &aMachines mécaniques&r (&eMechanical Mana Pool, Runic Altar, Pure Daisy, Petal Apothecary, Industrial Agglomeration Factory, Alfheim Market&r) : versions blocs compacts avec inventaires propres, parfaites pour être pilotées par &bPattern Providers AE2&r (et évolutives jusqu'au tier Ultimate !)."
 	]
 
 	quest.2000000000001031.title: "Stockage Spatial IO"
-	quest.2000000000001031.quest_subtitle: "Déplacer une salle ou un setup complet intact !"
+	quest.2000000000001031.quest_subtitle: "Capturer et déplacer une salle ou une usine entière intacte !"
 	quest.2000000000001031.quest_desc: [
-		"Encadre une pièce, une ferme à Certus ou une installation complète avec des &bSpatial Pylons&r, active le &bSpatial IO Port&r à la redstone et capture tout l'espace 3D dans une cellule !"
+		"Encadre un volume 3D (ferme à Certus, salle de machines, décoration) sur 3 axes avec des &bSpatial Pylons&r, branche un &bSpatial IO Port&r avec beaucoup d'énergie AE (Energy Cells), insère une &bSpatial Storage Cell&r et envoie une impulsion Redstone : toute la pièce est stockée dans la cellule !"
 	]
 
-	quest.2000000000001015.title: "ExtendedAE : Crystal Assembler et Ex-Inscriber"
-	quest.2000000000001015.quest_subtitle: "AE2 industriel verrouillé par Cœurs neuraux"
+	quest.2000000000001042.title: "ME Requester (Maintien de stock T3)"
+	quest.2000000000001042.quest_subtitle: "Garder automatiquement tes ressources clés toujours en stock"
+	quest.2000000000001042.quest_desc: [
+		"Bien plus simple que 20 Level Emitters : crafte un &bME Requester&r (T3 Beyond Entropy : Polymer Sheets + Neural Data Cores + Co-Processors + ME Interface + Source Gem) et un &eME Requester Terminal&r."
+		"- Indique l'item/fluide/gaz voulu, le &eseuil cible&r (ex. 256) et la &ataille de lot&r (ex. 64) : dès que le stock descend sous le seuil, AE2 lance l'autocraft tout seul !"
+		"- Pilote tous les Requesters de ta base depuis un seul &eME Requester Terminal&r et copie leurs réglages à la Memory Card."
+	]
+
+	quest.2000000000001015.title: "ExtendedAE (T3) : Crystal Assembler et Ex-Inscriber"
+	quest.2000000000001015.quest_subtitle: "Industrialiser AE2 dès le Palier 3"
 	quest.2000000000001015.quest_desc: [
-		"Les Machine Frames d'&dExtendedAE&r demandent &dCœurs neuraux&r et &fFeuilles de polymère&r ! Construis le &bCrystal Assembler&r et l'&bExtended Inscriber&r (4 slots en parallèle !) pour produire en masse."
+		"Dans &eBeyond Entropy&r, les &dMachine Frames&r d'ExtendedAE se débloquent dès le &aPalier 3&r (Polymer Sheets + Neural Data Cores + Advanced Control Circuit) :"
+		"- &bExtended Inscriber :&r 4 jobs d'inscribing en parallèle dans un seul bloc (fini les murs de 20 Inscribers !)."
+		"- &bCrystal Assembler :&r fabrique directement câbles, processeurs, composants et blocs AE2 en masse, automatisable par Pattern Provider !"
 	]
 
-	quest.2000000000001032.title: "Extended Pattern Providers et Drives"
-	quest.2000000000001032.quest_subtitle: "36 patterns et 20 cellules par bloc"
+	quest.2000000000001035.title: "Applied Flux (T3) : Les FE dans ton réseau AE2"
+	quest.2000000000001035.quest_subtitle: "Stocker des milliards de FE et alimenter tes machines par câble ME"
+	quest.2000000000001035.quest_desc: [
+		"&bApplied Flux&r (débloqué au T3 via Neural Data Cores + Polymer Sheets) fusionne énergie et logistique :"
+		"- &eFlux Accessor :&r injecte et extrait des FE entre tes générateurs/câbles et ton réseau ME."
+		"- &bFE Storage Cells (1k -> 256M) :&r stockent des millions voire milliards de FE directement dans tes ME Drives !"
+		"- &6Induction Card :&r glisse-la dans un &bPattern Provider&r ou une &bME Interface&r -> le câble ME alimente directement la machine collée en FE (plus besoin de tirer un câble d'énergie en plus !)."
+	]
+
+	quest.2000000000001029.title: "Matter Condenser et Singularité AE2"
+	quest.2000000000001029.quest_subtitle: "Compresser 256 000 objets en Singularité"
+	quest.2000000000001029.quest_desc: [
+		"Pose un &dMatter Condenser&r, mets un &b64k Storage Component&r dedans, passe-le en mode &dSingularity&r et pompe un flux massif d'eau (Sink / Pompe infinie) ou de Cobblestone pour forger des &dSingularités AE2&r (256 000 items chacune)."
+		"- Pour le pont quantique : pose &d1 Singularité + 1 Ender Dust&r au sol et fais exploser une TNT (ou Tiny TNT) dessus -> tu obtiens une &epaire liée de Quantum Entangled Singularities&r !"
+	]
+
+	quest.2000000000001044.title: "Analyseur d'arbre de craft ME (T3)"
+	quest.2000000000001044.quest_subtitle: "Visualiser et déboguer tout arbre d'autocrafting AE2"
+	quest.2000000000001044.quest_desc: [
+		"Exclusivité &eEntropic Research&r (T3 : Polymer Sheets + Neural Data Core + Crafting Monitor + Processeurs Calculation/Engineering + Smart Cable) :"
+		"- Pose-le &eadjacent à n'importe quel câble ou bloc de ton réseau AE2 actif&r — son écran s'allume dès qu'il est connecté."
+		"- À chaque écran de confirmation d'autocraft (&eCraftConfirmScreen&r), un bouton &bArbre de craft&r apparaît pour explorer et zoomer tout l'arbre de dépendances (&aVert = En stock&r, &bCyan = À crafter&r, &cRouge = Manquant&r) !"
+	]
+
+	quest.2000000000001032.title: "Extended Pattern Providers et Extended Drives"
+	quest.2000000000001032.quest_subtitle: "36 patterns et 20 cellules par bloc (pour 1 seul canal !)"
 	quest.2000000000001032.quest_desc: [
-		"Passe tes Pattern Providers en &dExtended Pattern Providers (36 slots)&r et tes ME Drives en &dExtended ME Drives (20 cellules)&r !"
-	]
-
-	quest.2000000000001033.title: "L'Assembler Matrix"
-	quest.2000000000001033.quest_subtitle: "Un seul multiblock remplaçant des murs d'Assemblers"
-	quest.2000000000001033.quest_desc: [
-		"Monte l'&dAssembler Matrix&r d'ExtendedAE (pavé jusqu'à 7x7x7 rempli de Pattern Cores, Craft Cores et Speed Cores) : remplace des centaines de Molecular Assemblers sur un seul canal !"
+		"Remplace tes blocs AE2 de base sans même les casser grâce aux &eUpgrade Items&r d'ExtendedAE :"
+		"- &dExtended Pattern Provider :&r &a36 slots de patterns&r (4x plus qu'un provider normal) pour 1 seul canal."
+		"- &dExtended ME Drive :&r &a20 cellules&r (2x plus qu'un ME Drive normal) pour 1 seul canal."
 	]
 
 	quest.2000000000001034.title: "ME Wireless Connectors"
-	quest.2000000000001034.quest_subtitle: "32 canaux point à point sans câbles"
+	quest.2000000000001034.quest_subtitle: "32 canaux point à point sans tirer un seul câble"
 	quest.2000000000001034.quest_desc: [
-		"Relie deux &dME Wireless Connectors&r pour transférer 32 canaux proprement d'une salle ou d'un étage à l'autre !"
+		"Relie deux &dME Wireless Connectors&r avec un &eWireless Setup Kit&r pour transférer jusqu'à &a32 canaux&r sans fil entre deux salles ou étages de ton île !"
+		"- Attention : consomme un peu d'AE/t selon la distance (garde des Energy Cells ou Applied Flux en buffer)."
 	]
 
-	quest.2000000000001035.title: "Applied Flux : les FE dans AE2"
-	quest.2000000000001035.quest_subtitle: "Stocker les FE en cellules ME et alimenter par câble ME"
-	quest.2000000000001035.quest_desc: [
-		"Débloque &bApplied Flux&r (Flux Accessor via Cœurs neuraux + Polymères) :"
-		"- Stocke des millions/milliards de FE dans des &bFE Storage Cells&r."
-		"- Glisse une &eInduction Card&r dans un Pattern Provider ou une Interface pour que le câble ME alimente directement la machine adjacente en FE !"
-	]
-
-	quest.2000000000001036.title: "AdvancedAE : Reaction Chamber et Quantum Alloy"
-	quest.2000000000001036.quest_subtitle: "Convergence Réacteur chimique + Cœur neural"
+	quest.2000000000001036.title: "AdvancedAE (T3 -> T5) : Reaction Chamber et Quantum Alloy"
+	quest.2000000000001036.quest_subtitle: "La forge quantique pour le scaling mid/late game"
 	quest.2000000000001036.quest_desc: [
-		"Construis la &dReaction Chamber&r d'AdvancedAE (Réacteur chimique T3 + Cœur neural !) pour synthétiser le &dQuantum Alloy&r."
+		"- &aDès T3 :&r la &dReaction Chamber&r (recette Beyond Entropy : Réacteur chimique T3 + Neural Data Core + Condenser + Blazing Crystal) accélère énormément la synthèse de Fluix, Certus, Ender Dust et Shattered Singularities !"
+		"- &dEn T5 :&r synthétise le &dQuantum Alloy&r (recette Beyond Entropy : Quantum Infusion + Atomic Alloy + Terrasteel + Shattered Singularity + AE2 Singularity) pour débloquer les Advanced Pattern Providers et le Quantum Computer !"
 	]
 
-	quest.2000000000001037.title: "Advanced Pattern Providers"
-	quest.2000000000001037.quest_subtitle: "Routage par face pour machines complexes"
-	quest.2000000000001037.quest_desc: [
-		"Un &dAdvanced Pattern Provider&r te permet d'envoyer chaque ingrédient sur une face précise de la machine — un rêve pour Mekanism et les multiblocks !"
+	quest.2000000000001030.title: "Quantum Network Bridge"
+	quest.2000000000001030.quest_subtitle: "Relier ton réseau ME entre dimensions et planètes"
+	quest.2000000000001030.quest_desc: [
+		"Construis deux anneaux 3x3 de &b8 Quantum Rings&r entourant &d1 Quantum Link Chamber&r (un sur ton île, un dans l'End ou sur une planète Ad Astra)."
+		"- Insère &e1 Quantum Entangled Singularity&r de la même paire dans chaque Link Chamber et alimente les deux côtés (ex. avec un Flux Point) : ton réseau ME entier est accessible de l'autre côté de la galaxie !"
 	]
 
-	quest.2000000000001016.title: "AdvancedAE : Le Quantum Computer"
-	quest.2000000000001016.quest_subtitle: "Supercalculateur massivement parallèle T5–T6"
-	quest.2000000000001016.quest_desc: [
-		"Construis le multiblock &dQuantum Computer&r d'AdvancedAE (Quantum Core + Structure + Storage + Multi-Threaders + Accelerators) — ton cerveau de craft T5–T6 et la porte d'entrée vers &cOmniSequence: Transfinite&r !"
-	]
-
-	quest.2000000000001038.title: "Applied Enhancements"
-	quest.2000000000001038.quest_subtitle: "Planificateur AELIS et bus ME haute vitesse"
+	quest.2000000000001038.title: "Applied Enhancements (AELIS et Bus haute vitesse)"
+	quest.2000000000001038.quest_subtitle: "Planificateur géant et débits massifs"
 	quest.2000000000001038.quest_desc: [
-		"&bApplied Enhancements&r améliore le planificateur de craft AE2 (arbres AELIS plein écran et commandes géantes) et ajoute les &bEnhanced Interfaces, Import et Export Buses&r !"
+		"&bApplied Enhancements&r booste le planificateur AE2 (arbres &eAELIS&r plein écran, suivi ultra clair des commandes géantes) et ajoute les &bEnhanced Interfaces, Import Buses et Export Buses&r pour les débits industriels."
+	]
+
+	quest.2000000000001041.title: "MEGA Cells (T6) : 1M -> 256M et Bulk Cell"
+	quest.2000000000001041.quest_subtitle: "Stockage massif multi-mods (Items, Fluides, Gaz, Mana, Source)"
+	quest.2000000000001041.quest_desc: [
+		"Débloqué au &bPalier 6&r (recettes Beyond Entropy via &eQuantum Coils&r et &dStabilized Plasma Cells&r) :"
+		"- &bCellules 1M -> 256M :&r disponibles pour Items, Fluides, Produits chimiques Mekanism, Mana Botania et Source Ars Nouveau."
+		"- &aMEGA Bulk Item Cell :&r stocke &eun seul type d'item à l'infini&r (à partitionner dans le &e1er slot d'un Cell Workbench&r !), avec &bCompression Card + Decompression Module&r pour auto-convertir Lingots <-> Blocs <-> Pépites à la volée !"
+		"- &dMEGA Crafting CPUs :&r Crafting Storages 1M -> 256M."
+	]
+
+	quest.2000000000001033.title: "ExtendedAE (T5) : L'Assembler Matrix"
+	quest.2000000000001033.quest_subtitle: "Un seul multiblock remplaçant des centaines de Molecular Assemblers"
+	quest.2000000000001033.quest_desc: [
+		"Débloqué au &dPalier 5&r (Frames avec &dArcane Processor T5&r) : monte un cube creux d'&dAssembler Matrix Frames / Glass&r (jusqu'à 7x7x7) rempli de :"
+		"- &bPattern Cores :&r stockent des centaines de Crafting Patterns 3x3."
+		"- &eCraft Cores :&r exécutent les crafts en parallèle."
+		"- &aSpeed Cores :&r jusqu'à 5 pour une vitesse instantanée."
+		"Tout ton autocrafting 3x3 tient dans &a1 seul multiblock sur 1 seul canal&r !"
+	]
+
+	quest.2000000000001037.title: "AdvancedAE : Advanced Pattern Providers"
+	quest.2000000000001037.quest_subtitle: "Routage face par face pour machines complexes"
+	quest.2000000000001037.quest_desc: [
+		"L'&dAdvanced Pattern Provider&r permet de spécifier &esur quelle face de la machine&r envoyer chaque ingrédient directement dans le pattern (et accepte 36 slots en version Extended) !"
+		"- Un bonheur pour les machines Mekanism (Infuser, Combiner, PRC) et les multiblocks multi-entrées sans spaghettis de tuyaux."
+	]
+
+	quest.2000000000001016.title: "AdvancedAE (T5–T6) : Le Quantum Computer"
+	quest.2000000000001016.quest_subtitle: "Un supercalculateur massivement parallèle pour 1 seul canal"
+	quest.2000000000001016.quest_desc: [
+		"Assemble le multiblock &dQuantum Computer&r (recette Beyond Entropy du &dQuantum Core&r : Quantum Alloy + Convergence Core T5 + Gaia Ingot + End Prediction HNN + Infusion Matrix) :"
+		"- Remplace tous tes Crafting CPUs classiques par un seul multiblock qui gère &ades dizaines de crafts simultanés&r grâce aux &dQuantum Multi-Threaders&r, &bQuantum Storage (128M/256M)&r et &eQuantum Accelerators&r !"
+		"- Porte d'entrée directe vers &cOmniSequence: Transfinite&r au Palier 7."
+	]
+
+	quest.2000000000001049.title: "MEGA Radioactive Chemical Cell (T6 Nucléaire)"
+	quest.2000000000001049.quest_subtitle: "Stocker Nuclear Waste, Polonium, Plutonium et Spent Nuclear Waste dans AE2 !"
+	quest.2000000000001049.quest_desc: [
+		"Les cellules chimiques normales rejettent les gaz radioactifs. Dès le début du &bPalier 6&r (avec ton Réacteur à Fission), crafte la &eMEGA Radioactive Chemical Storage Cell&r (recette Beyond Entropy : Shielded Casings + Waste Barrels + Reactor Glass + Ultimate Control Circuit)."
+		"- Capacité : &b2 048 seaux (256 bytes = 4 Waste Barrels)&r d'un gaz radioactif Mekanism : &aNuclear Waste&r, &bPolonium&r, &dPlutonium&r et &cSpent Nuclear Waste&r (&aactivé dans Beyond Entropy !&r)."
+		""
+		"&cATTENTION — RÈGLES OBLIGATOIRES (sinon elle refuse TOUS les gaz !) :&r"
+		"1. &ePartitionnement obligatoire :&r mets la cellule dans un &bCell Workbench&r et glisse le gaz radioactif voulu depuis EMI dans le &a1er slot (en haut à gauche)&r ! &61 cellule = 1 seul type de gaz radioactif.&r"
+		"2. &eÉnergie :&r consomme &c250 AE/t&r en continu dans un Drive (prévois de bonnes Energy Cells / Applied Flux)."
+		"3. &7Gaz Mekanism Extras :&r les gaz non marqués radioactifs (ex. Polonium-208, Naquadah) vont dans des &bcellules chimiques normales&r."
+	]
+
+	quest.2000000000001043.title: "Cellule ME Infinie de Matter Balls (T6)"
+	quest.2000000000001043.quest_subtitle: "Matter Balls infinies sans lag dans ton ME Drive"
+	quest.2000000000001043.quest_desc: [
+		"Exclusivité &eBeyond Entropy&r — fini le spam de Matter Condensers en mid/endgame :"
+		"- En &dPalier 5&r, la &dChambre de convergence&r produit &a64x Matter Balls&r d'un coup (32x Crushed Dust + 16x Obsidienne + 4x Fluix Dust + 500 mB Solvant chimique)."
+		"- En &bPalier 6&r, combine un &eMatter Condenser&r, une &bInfinity Cobblestone Cell&r, &d2x Singularités AE2&r, un &aComposant 64k&r, une &6Stabilized Plasma Cell&r et &f4x Matter Balls&r pour obtenir des &bMatter Balls infinies&r directement dans ton ME Drive !"
 	]
 
 	quest.2000000000001039.title: "T7–T8 : OmniSequence — Matter Fabrication Well"
 	quest.2000000000001039.quest_subtitle: "Entrer dans l'AE2 Transfini (Quantum Core + Antimatière)"
 	quest.2000000000001039.quest_desc: [
-		"Bienvenue dans &cOmniSequence: Transfinite&r — le vrai endgame AE2 conçu pour gérer &edes milliards de crafts&r jusqu'aux Singularités Avaritia et à la mégastructure Beyond Entropy !"
-		""
-		"&eGate Beyond Entropy :&r Le &cMatter Fabrication Controller&r combine Quantum Cores, Antimatière Mekanism, Assembler Matrix Crafter et &bConduits de singularité T6&r. Survole n'importe quel bloc et appuie sur &eG&r pour ouvrir son guide GuideME !"
+		"Bienvenue dans &cOmniSequence: Transfinite&r — l'endgame AE2 conçu pour encaisser &edes milliards de crafts&r jusqu'aux Singularités Avaritia et à la mégastructure Beyond Entropy !"
+		"- &eGate Beyond Entropy :&r le &cMatter Fabrication Controller&r combine Quantum Cores, Antimatière Mekanism, Assembler Matrix Crafter et &bConduits de singularité T6&r."
+		"- Astuce : survole n'importe quel bloc OmniSequence et appuie sur &eG&r pour ouvrir son guide 3D GuideME !"
 	]
 
 	quest.200000000000103A.title: "Hubs sans fil et Multiblocks pliables"
 	quest.200000000000103A.quest_subtitle: "Liaisons ME interdimensionnelles et pliage spatial"
 	quest.200000000000103A.quest_desc: [
-		"- &bSequence Wireless Hub :&r relie tes méga-usines entre dimensions sans câbles."
+		"- &bSequence Wireless Hub :&r relie tes méga-usines entre dimensions sans câbles ni anneaux quantiques."
 		"- &eFolding Assembler :&r replie et déplace proprement tes multiblocks géants dans des &bFolded Building Packages&r !"
 	]
 
@@ -4346,15 +4514,6 @@
 		"- &dChambre de convergence (T5)&r : fabrique par lots de 4 &eles 7 Essences Ars Nouveau&r directement via Pattern Provider AE2 !"
 	]
 
-	quest.2000000000001040.title: "Chimie numérique (Applied Mekanistics)"
-	quest.2000000000001040.quest_subtitle: "Stocker et autocrafter les produits chimiques Mekanism dans AE2"
-	quest.2000000000001040.quest_desc: [
-		"Grâce à &bApplied Mekanistics&r, ton réseau ME gère nativement tous les produits chimiques Mekanism (gaz, slurries, pigments, types infusés) :"
-		"- &aME Chemical Storage Cells (1k -> 256k)&r pour stocker tes produits chimiques dans tes ME Drives."
-		"- &bInterfaces, Import/Export/Storage Buses et Pattern Providers&r compatibles directement avec les machines Mekanism."
-		"- &dChemical P2P Tunnels&r pour transporter de gros débits de gaz proprement dans ta base !"
-	]
-
 	quest.2000000000007015.title: "Simulation du Gardien de Gaïa"
 	quest.2000000000007015.quest_subtitle: "Simuler Gaia Spirits, Black Lotus et Overgrowth Seeds"
 	quest.2000000000007015.quest_desc: [
@@ -4369,39 +4528,6 @@
 		"Beyond Entropy ajoute un Data Model HNN dédié au &cChaos Guardian&r (&c32 768 FE/t&r) :"
 		"- Accorde un Model Framework sur le Chaos Guardian (1 kill = Basic), OU crafte le modèle &cBasic&r directement avec un &cChaos Shard&r et un &6Dragon Heart&r de ton premier kill !"
 		"- Loots du Loot Fabricator : &cChaos Shard&r, &42x Large Chaos Fragment&r, &6Dragon Heart&r, &e4x Awakened Draconium Dust&r et 16x Draconium Dust."
-	]
-
-	quest.2000000000001041.title: "MEGA Cells (Stockage T6)"
-	quest.2000000000001041.quest_subtitle: "Cellules 1M à 256M, Bulk Cell et Cellules Radioactives"
-	quest.2000000000001041.quest_desc: [
-		"Débloqué au &bPalier 6&r via les &eQuantum Coils&r et &dStabilized Plasma Cells&r :"
-		"- &bCellules 1M -> 256M&r pour Items, Fluides, Produits chimiques Mekanism, Mana et Source Ars Nouveau."
-		"- &aMEGA Bulk Item Cell&r + Decompression Module pour stocker une ressource à l'infini avec compression auto."
-		"- &eRadioactive Chemical Cell&r (dispo dès le début du T6 avec la Fission !) pour Nuclear Waste, Polonium, Plutonium et &aSpent Nuclear Waste&r, plus les &dMEGA Crafting CPUs&r !"
-	]
-
-	quest.2000000000001042.title: "ME Requester (Maintien de stock T3)"
-	quest.2000000000001042.quest_subtitle: "Maintien automatique d'items et fluides dans AE2"
-	quest.2000000000001042.quest_desc: [
-		"Crafte un &bME Requester&r (T3 : Polymer Sheets + Neural Data Cores + Crafting Co-Processing Units + ME Interface + Engineering Processor + Source Gem) et un &eME Requester Terminal&r."
-		"- Définis un seuil cible et une taille de lot pour n'importe quel item ou fluide : AE2 lance automatiquement l'autocrafting dès que le stock passe sous le seuil."
-		"- Copie la configuration avec une Memory Card et pilote tous les Requesters du réseau depuis un seul Terminal !"
-	]
-
-	quest.2000000000001043.title: "Cellule ME infinie de Matter Balls (T6)"
-	quest.2000000000001043.quest_subtitle: "Matter Balls infinies sans lag dans ton ME Drive"
-	quest.2000000000001043.quest_desc: [
-		"Fini le spam de Matter Condensers en mid/endgame :"
-		"- En &bPalier 5&r, la &dChambre de convergence&r produit &a64x Matter Balls&r d'un coup depuis 32x Crushed Dust + 16x Obsidienne + 4x Fluix Dust + 500 mB Chemical Solvent (2 048 FE/t)."
-		"- En &bPalier 6&r, combine un &eMatter Condenser&r, une &bInfinity Cobblestone Cell&r, &d2x Singularités AE2&r, un &aComposant 64k&r, une &6Stabilized Plasma Cell&r et &f4x Matter Balls&r pour créer la &bCellule ME infinie de Matter Balls&r !"
-	]
-
-	quest.2000000000001044.title: "Analyseur d'arbre de craft ME (T3)"
-	quest.2000000000001044.quest_subtitle: "Vue interactive de l'arbre de dépendances d'autocrafting AE2"
-	quest.2000000000001044.quest_desc: [
-		"Crafte l'&bAnalyseur d'arbre de craft ME&r (T3 : Polymer Sheets + Neural Data Core + Crafting Monitor + Processeurs Calculation/Engineering + Fluix Smart Cable)."
-		"- Place-le &eadjacent à n'importe quel câble ou bloc de ton réseau AE2 actif&r — son écran s'illumine dès qu'il est relié."
-		"- À chaque ouverture de l'écran de confirmation d'autocraft AE2 (&eCraftConfirmScreen&r), un bouton &bArbre de craft&r apparaît pour parcourir et zoomer l'arbre interactif des dépendances (&aEn stock en vert&r, &bÀ crafter en cyan&r, &cManquant en rouge&r) !"
 	]
 
 	quest.2000000000005023.title: "Mekanism Extras T7 : Radiance \\& Absolute"

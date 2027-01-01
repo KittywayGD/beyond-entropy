@@ -6,14 +6,17 @@ Valide l'intégrité du modpack Beyond Entropy (Phase A.5) :
 - Couverture des traductions EN/FR pour toutes les quêtes
 - Scripts KubeJS serveur (IDs uniques, 0 remove/replaceInput ciblant un ajout du même événement, 0 ID entropic_research invalide)
 - Synchronisation & couverture de la blacklist OmniSequence (config/ == defaultconfigs/, tous les composants T9–T12 protégés)
+- Contrôle intermods T0–T12 à partir des JAR locaux et du profil Skyblock
 - Audit des recettes générées + KubeJS (détection des cycles directs sans recette d'amorçage)
 """
+import argparse
 import collections
 import json
 import re
 import shutil
 import subprocess
 import sys
+from zipfile import BadZipFile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -88,7 +91,8 @@ def validate_json_files() -> None:
     print(f"[OK] JSON syntax valid ({len(targets)} files)")
 
 
-def validate_ftb_quests() -> None:
+def validate_ftb_quests() -> list[dict]:
+    goals = []
     quest_files = sorted((REPO_ROOT / "pack/config/ftbquests/quests/chapters").glob("*.snbt"))
     assert quest_files, "No FTB Quests chapter files found"
 
@@ -132,6 +136,12 @@ def validate_ftb_quests() -> None:
             qid = m_ids[0]
             assert qid not in all_quests, f"Duplicate quest id {qid}"
             all_quests[qid] = qf.name
+            chapter = re.match(r"t(\d+)_", qf.stem)
+            if chapter and "tasks: [" in blk:
+                tasks = blk.split("tasks: [", 1)[1]
+                for item in re.findall(r'item:\s*(?:\{[^{}]*?\bid:\s*)?"([a-z0-9_.-]+:[a-z0-9_./-]+)"', tasks):
+                    goals.append({"tier": int(chapter[1]), "chapter": qf.stem, "quest": qid,
+                                  "item": item, "optional": "optional: true" in blk})
 
             qdeps: list[str] = []
             m_inline = re.search(r'^\t\t\tdependencies: \["([0-9A-F]+)"\]', blk, re.M)
@@ -156,6 +166,7 @@ def validate_ftb_quests() -> None:
                 assert sid not in all_ids, f"Duplicate SNBT ID {sid} in {qf.name}"
                 all_ids.add(sid)
 
+    assert {g["tier"] for g in goals} == set(range(13)), "Missing T0–T12 item tasks"
     assert not found_forbidden, f"Forbidden items present in quests: {found_forbidden}"
 
     missing_deps = [(q, d) for q, ds in deps.items() for d in ds if d not in all_quests]
@@ -178,6 +189,16 @@ def validate_ftb_quests() -> None:
                 queue.append(v)
 
     assert sorted_count == len(all_quests), f"Cycle detected in quests ({sorted_count}/{len(all_quests)})"
+
+    required = set()
+    queue = ["2000000000000C09"]  # Fin de la campagne, hors post-jeu
+    while queue:
+        qid = queue.pop()
+        if qid not in required:
+            required.add(qid)
+            queue.extend(deps.get(qid, []))
+    for goal in goals:
+        goal["campaign"] = goal["quest"] in required
 
     overlaps = []
     for chap, pts in chapter_coords.items():
@@ -213,6 +234,8 @@ def validate_ftb_quests() -> None:
         assert not bad_amp, f"Unescaped '&' in {lang} (use \\\\&): {bad_amp[:5]}"
 
     print(f"[OK] FTB Quests valid: {len(all_quests)} quests across {len(quest_files)} chapters, 0 cycles, EN/FR complete")
+
+    return goals
 
 
 def collect_entropic_research_registry_ids() -> set[str]:
@@ -803,8 +826,8 @@ def _collect_quest_er_items() -> set[str]:
     return items
 
 
-def validate_recipe_reachability() -> None:
-    """Calcule le point fixe d'accessibilité complet (recettes générées + KubeJS + multiblocks + quêtes)."""
+def validate_recipe_reachability() -> dict:
+    """Valide le sous-graphe ER et retourne les opérations KubeJS pour le contrôle intermods."""
     node_bin = shutil.which("node")
     assert node_bin, "Node.js is required to evaluate KubeJS scripts for recipe reachability"
 
@@ -1007,7 +1030,7 @@ def validate_recipe_reachability() -> None:
     assert not unreachable_quest_items, f"FTB Quest entropic_research items unreachable by recipes: {unreachable_quest_items}"
 
     print(
-        f"[OK] Full recipe reachability verified: {len(reachable_recipes)}/{len(recipes)} active recipes reachable "
+        f"[OK] ER graph (external inputs assumed available): {len(reachable_recipes)}/{len(recipes)} active recipes reachable "
         f"({len(recipes) - len(reachable_recipes)} Skyblock-ore-only), "
         f"{len(reachable_items)} ER items & {len(reachable_fluids)} ER fluids unlocked, "
         f"all {len(quest_er_items)} quest ER items reachable"
@@ -1027,6 +1050,8 @@ def validate_recipe_reachability() -> None:
                 f"Creative recipe {rec['id']} for {c_item} does not require heart_of_beyond_entropy"
             )
     print(f"[OK] All {len(REQUIRED_CREATIVE_GATES)} T12 creative rewards verified gated behind heart_of_beyond_entropy")
+
+    return kjs
 
 
 def validate_lockfiles_parity() -> None:
@@ -1096,14 +1121,29 @@ def validate_lockfiles_parity() -> None:
 
 
 def main() -> int:
+    import intermod
+
+    parser = argparse.ArgumentParser(description="Validate Beyond Entropy and its Skyblock progression")
+    parser.add_argument("--mods-dir", type=Path, help="Local JAR directory (default pack/mods)")
+    parser.add_argument("--neoforge-jar", type=Path, help="NeoForge universal JAR for common tags")
+    parser.add_argument("--vanilla-jar", type=Path, help="Minecraft 1.21.1 client JAR")
+    parser.add_argument("--sources", type=Path, default=Path(__file__).with_name("skyblock-sources.json"))
+    parser.add_argument("--intermod-report", type=Path, help="Write detailed T0-T12 JSON report")
+    parser.add_argument("--strict-intermod", action="store_true", help="Fail on blocked or late objectives")
+    args = parser.parse_args()
     validate_json_files()
     validate_lockfiles_parity()
-    validate_ftb_quests()
+    goals = validate_ftb_quests()
     validate_kubejs()
     validate_omnisequence_blacklist()
     validate_generated_recipes_self_cycles()
-    validate_recipe_reachability()
-    return 0
+    kjs = validate_recipe_reachability()
+    try:
+        ok = intermod.run(REPO_ROOT, args, kjs, goals, RECIPE_TYPE_MACHINES,
+                          _load_casing_tiers(), _load_fluid_bucket_map())
+    except (OSError, ValueError, BadZipFile) as exc:
+        parser.error(str(exc))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
