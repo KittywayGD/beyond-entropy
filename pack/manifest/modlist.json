@@ -39,6 +39,36 @@
       "tiers": "T0-T10"
     },
     {
+      "id": "ftblibrary",
+      "name": "FTB Library (NeoForge)",
+      "category": "library",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "ftb-library-forge",
+      "curseforge_id": 404465,
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "ftbteams",
+      "name": "FTB Teams (NeoForge)",
+      "category": "library",
+      "status": "essential",
+      "platform": "curseforge",
+      "slug": "ftb-teams-forge",
+      "curseforge_id": 404468,
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "architectury",
+      "name": "Architectury API",
+      "category": "library",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "architectury-api",
+      "curseforge_id": 419699,
+      "tiers": "T0-T12"
+    },
+    {
       "id": "ftbultimine",
       "name": "FTB Ultimine (NeoForge)",
       "category": "qol",
@@ -324,6 +354,26 @@
       "tiers": "T1-T10"
     },
     {
+      "id": "patchouli",
+      "name": "Patchouli",
+      "category": "library",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "patchouli",
+      "curseforge_id": 306770,
+      "tiers": "T1-T12"
+    },
+    {
+      "id": "curios",
+      "name": "Curios API",
+      "category": "library",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "curios",
+      "curseforge_id": 309927,
+      "tiers": "T1-T12"
+    },
+    {
       "id": "appliedbotanicalmachinery",
       "name": "Applied Botanical Machinery",
       "category": "magic",
@@ -566,6 +616,16 @@
       "slug": "rechiseled",
       "curseforge_id": 558998,
       "curseforge_file_id": 10295998,
+      "tiers": "T0-T12"
+    },
+    {
+      "id": "cable_facades",
+      "name": "Cable Facades",
+      "category": "decoration",
+      "status": "essential",
+      "platform": "modrinth",
+      "slug": "cable-facades",
+      "curseforge_id": 1140577,
       "tiers": "T0-T12"
     },
     {

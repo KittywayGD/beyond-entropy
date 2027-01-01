@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "generated_at":  "2026-12-26T19:47:29.145303+00:00",
+    "generated_at":  "2027-01-01T10:46:29+00:00",
     "source":  "cfwidget",
     "minecraft":  "1.21.1",
     "loader":  "neoforge",
@@ -963,6 +963,16 @@
                       "title":  "Applied Botanical Machinery",
                       "filename":  "appliedbotanicalmachinery-1.21.1-1.1.2.jar",
                       "url":  "https://www.curseforge.com/minecraft/mc-mods/applied-botanical-machinery",
+                      "required":  true,
+                      "client_only":  false
+                  },
+                  {
+                      "projectID":  1140577,
+                      "fileID":  8734901,
+                      "slug":  "cable-facades",
+                      "title":  "Cable Facades",
+                      "filename":  "cable_facades-1.21.1-NeoForge-2.1.4.jar",
+                      "url":  "https://www.curseforge.com/minecraft/mc-mods/cable-facades",
                       "required":  true,
                       "client_only":  false
                   }

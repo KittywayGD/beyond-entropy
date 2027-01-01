@@ -38,21 +38,37 @@ import com.beyondentropy.entropicresearch.material.ERMaterials;
 import com.beyondentropy.entropicresearch.material.MaterialForm;
 import com.beyondentropy.entropicresearch.registry.ERBlocks;
 import com.beyondentropy.entropicresearch.registry.ERItems;
+import com.beyondentropy.entropicresearch.research.ERResearches;
+import com.beyondentropy.entropicresearch.research.ResearchBenchBlockEntity;
+import com.beyondentropy.entropicresearch.research.ResearchDefinition;
+import com.beyondentropy.entropicresearch.research.ResearchSavedData;
+import com.mojang.authlib.GameProfile;
 import java.util.List;
+import java.util.UUID;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -1387,6 +1403,163 @@ public final class MultiblockLifecycleGameTests {
                         && port.getInternalTanks().get(2).getFluidAmount() == 10_000,
                 "Second distinct fluid must fill tank 2 cleanly, got " + solventAccepted);
         helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void multiblockBuilderConservesItemsOnCanceledPlaceAndBreak(GameTestHelper helper) {
+        // Régression Audit #3 : en survie, un refus de pose (EntityPlaceEvent annulé) doit rembourser le bloc,
+        // et un refus de démontage (BreakEvent annulé) ne doit ni dupliquer le bloc ni vider le port.
+        BlockPos relAnchor = new BlockPos(4, 2, 4);
+        BlockPos absAnchor = helper.absolutePos(relAnchor);
+        helper.setBlock(relAnchor, ERBlocks.BLAST_FURNACE_CONTROLLER.get().defaultBlockState()
+                .setValue(AbstractMachineBlock.FACING, Direction.NORTH));
+
+        ServerPlayer survivalPlayer = FakePlayerFactory.get(
+                helper.getLevel(),
+                new GameProfile(UUID.randomUUID(), "BuilderAuditTest")
+        );
+        survivalPlayer.getAbilities().instabuild = false;
+        survivalPlayer.getInventory().clearContent();
+
+        ItemStack builder = new ItemStack(ERItems.MULTIBLOCK_BUILDER.get());
+        survivalPlayer.setItemInHand(InteractionHand.MAIN_HAND, builder);
+        survivalPlayer.getInventory().add(new ItemStack(ERBlocks.FIREBRICK_CASING.get(), 30));
+        survivalPlayer.getInventory().add(new ItemStack(ERBlocks.ITEM_INPUT_PORT.get(), 2));
+        survivalPlayer.getInventory().add(new ItemStack(ERBlocks.ITEM_OUTPUT_PORT.get(), 2));
+
+        // Protège une coordonnée précise contre toute pose (simule une frontière FTB Chunks)
+        BlockPos blockedPlaceAbs = absAnchor.west();
+        Consumer<BlockEvent.EntityPlaceEvent> denyPlace = event -> {
+            if (event.getPos().equals(blockedPlaceAbs)) {
+                event.setCanceled(true);
+            }
+        };
+        NeoForge.EVENT_BUS.addListener(denyPlace);
+        try {
+            UseOnContext ctx = new UseOnContext(
+                    helper.getLevel(), survivalPlayer, InteractionHand.MAIN_HAND, builder,
+                    new BlockHitResult(Vec3.atCenterOf(absAnchor), Direction.NORTH, absAnchor, false)
+            );
+            builder.getItem().onItemUseFirst(builder, ctx);
+        } finally {
+            NeoForge.EVENT_BUS.unregister(denyPlace);
+        }
+
+        // Vérifie la conservation stricte : (blocs posés dans le monde) + (blocs restants en inventaire) == stock initial !
+        helper.assertTrue(helper.getLevel().getBlockState(blockedPlaceAbs).isAir(),
+                "Blocked position must stay air when EntityPlaceEvent is canceled");
+        int worldCasing = 0;
+        int worldPorts = 0;
+        MultiblockBlueprint bp = MultiblockBlueprints.findByAnchor(ERBlocks.BLAST_FURNACE_CONTROLLER.get()).orElseThrow();
+        for (MultiblockBlueprint.Slot s : bp.slots()) {
+            if (s.requireAir()) continue;
+            BlockPos wp = bp.toWorldPos(absAnchor, Direction.NORTH, s.x(), s.y(), s.z());
+            BlockState st = helper.getLevel().getBlockState(wp);
+            if (st.is(ERBlocks.FIREBRICK_CASING.get())) worldCasing++;
+            if (st.is(ERBlocks.ITEM_INPUT_PORT.get()) || st.is(ERBlocks.ITEM_OUTPUT_PORT.get())) worldPorts++;
+        }
+        int invCasing = countInPlayerInventory(survivalPlayer, ERBlocks.FIREBRICK_CASING.get().asItem());
+        int invPorts = countInPlayerInventory(survivalPlayer, ERBlocks.ITEM_INPUT_PORT.get().asItem())
+                + countInPlayerInventory(survivalPlayer, ERBlocks.ITEM_OUTPUT_PORT.get().asItem());
+        helper.assertTrue(worldCasing + invCasing == 30 && worldPorts + invPorts == 4,
+                "Strict block conservation violated after canceled place: casing=" + worldCasing + "+" + invCasing
+                        + " (exp 30), ports=" + worldPorts + "+" + invPorts + " (exp 4)");
+
+        // Démontage avec BreakEvent annulé sur toute la zone : aucun bloc cassé, aucune duplication, port intact !
+        MultiblockBuilderItem.setDismantleMode(builder, true);
+        int beforeInvCasing = invCasing;
+        int beforeInvPorts = invPorts;
+        Consumer<BlockEvent.BreakEvent> denyAllBreak = event -> event.setCanceled(true);
+        NeoForge.EVENT_BUS.addListener(denyAllBreak);
+        try {
+            UseOnContext ctx = new UseOnContext(
+                    helper.getLevel(), survivalPlayer, InteractionHand.MAIN_HAND, builder,
+                    new BlockHitResult(Vec3.atCenterOf(absAnchor), Direction.NORTH, absAnchor, false)
+            );
+            builder.getItem().onItemUseFirst(builder, ctx);
+        } finally {
+            NeoForge.EVENT_BUS.unregister(denyAllBreak);
+        }
+        int afterInvCasing = countInPlayerInventory(survivalPlayer, ERBlocks.FIREBRICK_CASING.get().asItem());
+        int afterInvPorts = countInPlayerInventory(survivalPlayer, ERBlocks.ITEM_INPUT_PORT.get().asItem())
+                + countInPlayerInventory(survivalPlayer, ERBlocks.ITEM_OUTPUT_PORT.get().asItem());
+        helper.assertTrue(afterInvCasing == beforeInvCasing && afterInvPorts == beforeInvPorts,
+                "Canceled dismantle must not duplicate or refund unremoved blocks");
+        helper.assertTrue(helper.getLevel().getBlockState(absAnchor).is(ERBlocks.BLAST_FURNACE_CONTROLLER.get()),
+                "Controller must remain when dismantle is denied");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_9)
+    public static void researchBenchLocksConcurrentResearchPerPlayerAndReleasesOnBreak(GameTestHelper helper) {
+        // Régression Audit #6 : deux bancs ne peuvent pas débiter simultanément la même recherche pour un même joueur,
+        // un 2e joueur peut la lancer en parallèle, et détruire le banc 1 libère immédiatement le verrou.
+        BlockPos pos1 = new BlockPos(2, 2, 4);
+        BlockPos pos2 = new BlockPos(6, 2, 4);
+        helper.setBlock(pos1, ERBlocks.RESEARCH_BENCH.get());
+        helper.setBlock(pos2, ERBlocks.RESEARCH_BENCH.get());
+
+        ResearchBenchBlockEntity bench1 = helper.getBlockEntity(pos1);
+        ResearchBenchBlockEntity bench2 = helper.getBlockEntity(pos2);
+
+        ResearchDefinition def = ERResearches.byIndex(0);
+        ItemStack reqA = def.sampleA().get();
+        ItemStack reqB = def.sampleB().get();
+        bench1.getInventory().setStackInSlot(ResearchBenchBlockEntity.SAMPLE_SLOT_A, reqA.copy());
+        bench1.getInventory().setStackInSlot(ResearchBenchBlockEntity.SAMPLE_SLOT_B, reqB.copy());
+        bench2.getInventory().setStackInSlot(ResearchBenchBlockEntity.SAMPLE_SLOT_A, reqA.copy());
+        bench2.getInventory().setStackInSlot(ResearchBenchBlockEntity.SAMPLE_SLOT_B, reqB.copy());
+
+        ServerPlayer playerA = FakePlayerFactory.get(
+                helper.getLevel(), new GameProfile(UUID.randomUUID(), "ResearcherA"));
+        ServerPlayer playerB = FakePlayerFactory.get(
+                helper.getLevel(), new GameProfile(UUID.randomUUID(), "ResearcherB"));
+
+        ResearchSavedData savedData = ResearchSavedData.get(helper.getLevel().getServer());
+
+        // 1. Joueur A démarre sur banc 1 -> succès et verrou posé
+        helper.assertTrue(bench1.tryStartResearch(playerA), "Bench 1 should start research for player A");
+        helper.assertTrue(savedData.isInProgress(playerA.getUUID(), def.id()),
+                "ResearchSavedData must track active reservation for player A");
+
+        // 2. Joueur A tente la MÊME recherche sur banc 2 -> refusé, échantillons du banc 2 intacts !
+        helper.assertFalse(bench2.tryStartResearch(playerA),
+                "Bench 2 must refuse duplicate concurrent research for player A");
+        helper.assertTrue(bench2.getInventory().getStackInSlot(ResearchBenchBlockEntity.SAMPLE_SLOT_A).getCount() == reqA.getCount()
+                        && bench2.getInventory().getStackInSlot(ResearchBenchBlockEntity.SAMPLE_SLOT_B).getCount() == reqB.getCount(),
+                "Bench 2 samples must stay untouched when reservation is rejected");
+
+        // 3. Round-trip NBT de ResearchSavedData conserve bien les réservations en cours
+        HolderLookup.Provider registries = helper.getLevel().registryAccess();
+        CompoundTag savedTag = savedData.save(new CompoundTag(), registries);
+        ResearchSavedData reloaded = ResearchSavedData.load(savedTag, registries);
+        helper.assertTrue(reloaded.isInProgress(playerA.getUUID(), def.id()),
+                "Active research reservation must survive NBT round-trip");
+
+        // 4. Joueur B peut lancer la même recherche sur banc 2 sans conflit avec Joueur A
+        helper.assertTrue(bench2.tryStartResearch(playerB),
+                "Player B must be able to run the same research concurrently on bench 2");
+
+        // 5. Détruire le banc 1 libère le verrou de Joueur A
+        helper.setBlock(pos1, Blocks.AIR);
+        helper.assertFalse(savedData.isInProgress(playerA.getUUID(), def.id()),
+                "Destroying bench 1 must release player A's research reservation");
+
+        // Nettoyage du verrou de joueur B
+        savedData.releaseReservation(playerB.getUUID(), def.id(),
+                GlobalPos.of(helper.getLevel().dimension(), helper.absolutePos(pos2)));
+        helper.succeed();
+    }
+
+    private static int countInPlayerInventory(ServerPlayer player, net.minecraft.world.item.Item item) {
+        int total = 0;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack s = player.getInventory().getItem(i);
+            if (!s.isEmpty() && s.is(item)) {
+                total += s.getCount();
+            }
+        }
+        return total;
     }
 
     private static void assertLargeMonumentForms(GameTestHelper helper, Block controllerBlock, StructuralTier minTier) {

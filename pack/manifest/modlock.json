@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "generated_at":  "2026-12-26T19:47:09.654885+00:00",
+    "generated_at":  "2027-01-01T10:46:29+00:00",
     "minecraft":  "1.21.1",
     "loader":  "neoforge",
     "loaderVersion":  "21.1.268",
@@ -46,6 +46,26 @@
                                "fileSize":  4791255
                            },
                            {
+                               "project_id":  "EsAfCjCV",
+                               "slug":  "appleskin",
+                               "title":  "AppleSkin",
+                               "version_id":  "uAKA6Laj",
+                               "version_number":  "3.0.9+mc1.21",
+                               "path":  "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
+                               "hashes":  {
+                                              "sha1":  "81cf0e668f991f83ac8820c386fbd6c9c3602246",
+                                              "sha512":  "f4ea46273e407334b63e262e2555c9a8204f7b5e60f23f272fbaa83ad9e88800e0ee186aca840710df2dbe0a18b37758695fef2ae1a902c10b3706e3de772937"
+                                          },
+                               "env":  {
+                                           "client":  "optional",
+                                           "server":  "unsupported"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar"
+                                             ],
+                               "fileSize":  75804
+                           },
+                           {
                                "project_id":  "XxWD5pD3",
                                "slug":  "ae2",
                                "title":  "Applied Energistics 2",
@@ -86,26 +106,6 @@
                                "fileSize":  345117
                            },
                            {
-                               "project_id":  "EsAfCjCV",
-                               "slug":  "appleskin",
-                               "title":  "AppleSkin",
-                               "version_id":  "uAKA6Laj",
-                               "version_number":  "3.0.9+mc1.21",
-                               "path":  "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
-                               "hashes":  {
-                                              "sha1":  "81cf0e668f991f83ac8820c386fbd6c9c3602246",
-                                              "sha512":  "f4ea46273e407334b63e262e2555c9a8204f7b5e60f23f272fbaa83ad9e88800e0ee186aca840710df2dbe0a18b37758695fef2ae1a902c10b3706e3de772937"
-                                          },
-                               "env":  {
-                                           "client":  "optional",
-                                           "server":  "unsupported"
-                                       },
-                               "downloads":  [
-                                                 "https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar"
-                                             ],
-                               "fileSize":  75804
-                           },
-                           {
                                "project_id":  "IiATswDj",
                                "slug":  "applied-mekanistics",
                                "title":  "Applied Mekanistics",
@@ -126,6 +126,26 @@
                                "fileSize":  149709
                            },
                            {
+                               "project_id":  "lhGA9TYQ",
+                               "slug":  "architectury-api",
+                               "title":  "Architectury API",
+                               "version_id":  "xGfBrBzj",
+                               "version_number":  "13.0.12+neoforge",
+                               "path":  "mods/architectury-13.0.12-neoforge.jar",
+                               "hashes":  {
+                                              "sha1":  "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+                                              "sha512":  "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
+                                             ],
+                               "fileSize":  584731
+                           },
+                           {
                                "project_id":  "TKB6INcv",
                                "slug":  "ars-nouveau",
                                "title":  "Ars Nouveau",
@@ -144,6 +164,26 @@
                                                  "https://cdn.modrinth.com/data/TKB6INcv/versions/QdnXYimH/ars_nouveau-1.21.1-5.14.0.jar"
                                              ],
                                "fileSize":  19964709
+                           },
+                           {
+                               "project_id":  "IJI3QuK8",
+                               "slug":  "ars-energistique",
+                               "title":  "Ars Énergistique",
+                               "version_id":  "Bdb8HLZ0",
+                               "version_number":  "2.1.1-beta",
+                               "path":  "mods/arseng-2.1.1-beta.jar",
+                               "hashes":  {
+                                              "sha1":  "e46e7cf5c4fc5f48d1b1ea025eb59c484811b2c6",
+                                              "sha512":  "4d6229c3c4f627e9804b2afdbeb58fedf172c70e8704b0fa91cfc4d5073bb13ede99b71cd35ee397a92b891a4f884b63bead4a7fbcbe8513fbc8f29c786f42c2"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/IJI3QuK8/versions/Bdb8HLZ0/arseng-2.1.1-beta.jar"
+                                             ],
+                               "fileSize":  123229
                            },
                            {
                                "project_id":  "MBAkmtvl",
@@ -406,6 +446,26 @@
                                "fileSize":  256086
                            },
                            {
+                               "project_id":  "vvuO3ImH",
+                               "slug":  "curios",
+                               "title":  "Curios API",
+                               "version_id":  "8lywiRts",
+                               "version_number":  "9.6.1+1.21.1",
+                               "path":  "mods/curios-neoforge-9.6.1+1.21.1.jar",
+                               "hashes":  {
+                                              "sha1":  "0655348ff267e114dff016332ea7ed4527b43284",
+                                              "sha512":  "da2b98fac6c9c01cddbc37e35392f9ba4ef430b580549297bfbff2f04632d31b63da66f5db281e28bc7828f7a0f31672c0a71008ac8f2f530fe43e78ae0c4bc0"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar"
+                                             ],
+                               "fileSize":  411934
+                           },
+                           {
                                "project_id":  "nBqivi8H",
                                "slug":  "draconic-evolution",
                                "title":  "Draconic Evolution",
@@ -426,26 +486,6 @@
                                "fileSize":  6046229
                            },
                            {
-                               "project_id":  "fRiHVvU7",
-                               "slug":  "emi",
-                               "title":  "EMI",
-                               "version_id":  "5sIPA1To",
-                               "version_number":  "1.1.24+1.21.1+neoforge",
-                               "path":  "mods/emi-1.1.24+1.21.1+neoforge.jar",
-                               "hashes":  {
-                                              "sha1":  "3fd494b37027dfbc7f78414d7cbf251c9eb6738a",
-                                              "sha512":  "f4c45ed686fe617311d6debadcb6ace5963e66f8cfe0cfed398231f081f87407070efc7a73c8b695d158f1d87a97180737b9107a46771e77df2bc9a7dc715ebd"
-                                          },
-                               "env":  {
-                                           "client":  "required",
-                                           "server":  "optional"
-                                       },
-                               "downloads":  [
-                                                 "https://cdn.modrinth.com/data/fRiHVvU7/versions/5sIPA1To/emi-1.1.24%2B1.21.1%2Bneoforge.jar"
-                                             ],
-                               "fileSize":  1111538
-                           },
-                           {
                                "project_id":  "qbbO7Jns",
                                "slug":  "emi-loot",
                                "title":  "EMI Loot",
@@ -464,6 +504,26 @@
                                                  "https://cdn.modrinth.com/data/qbbO7Jns/versions/kOwbrV11/emi_loot-0.7.10%2B1.21%2Bneoforge.jar"
                                              ],
                                "fileSize":  466654
+                           },
+                           {
+                               "project_id":  "fRiHVvU7",
+                               "slug":  "emi",
+                               "title":  "EMI",
+                               "version_id":  "5sIPA1To",
+                               "version_number":  "1.1.24+1.21.1+neoforge",
+                               "path":  "mods/emi-1.1.24+1.21.1+neoforge.jar",
+                               "hashes":  {
+                                              "sha1":  "3fd494b37027dfbc7f78414d7cbf251c9eb6738a",
+                                              "sha512":  "f4c45ed686fe617311d6debadcb6ace5963e66f8cfe0cfed398231f081f87407070efc7a73c8b695d158f1d87a97180737b9107a46771e77df2bc9a7dc715ebd"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "optional"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/fRiHVvU7/versions/5sIPA1To/emi-1.1.24%2B1.21.1%2Bneoforge.jar"
+                                             ],
+                               "fileSize":  1111538
                            },
                            {
                                "project_id":  "vrv0jJyI",
@@ -817,8 +877,8 @@
                                               "sha512":  "f8286f9f371d0c1fb2b37e56b1dbb359dcfc5a9064a7384cbf6722450f5b5a77f05f55688d7a338b500a6f49590d51e3d3541664dfc0296e50fe573a34e5a529"
                                           },
                                "env":  {
-                                           "client":  "optional",
-                                           "server":  "optional"
+                                           "client":  "required",
+                                           "server":  "required"
                                        },
                                "downloads":  [
                                                  "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar"
@@ -844,6 +904,26 @@
                                                  "https://cdn.modrinth.com/data/B1CBVXHX/versions/KAvbtdoP/ldlib2-neoforge-1.21.1-2.2.52-all.jar"
                                              ],
                                "fileSize":  8552421
+                           },
+                           {
+                               "project_id":  "qEH6GYul",
+                               "slug":  "libx",
+                               "title":  "LibX",
+                               "version_id":  "ADxNEmse",
+                               "version_number":  "1.21.1-6.0.15",
+                               "path":  "mods/LibX-1.21.1-6.0.15.jar",
+                               "hashes":  {
+                                              "sha1":  "2361a1abbb4a55dd729fb90c6df41d31864dacc6",
+                                              "sha512":  "944dd7834cfb88b15de9527c302dc7206d7e8b1e449d97cc605fb6e7225619c68d05ea5ba934f1d1da1bf5ff2a7e79bb990870e886293dc336deeea537e07382"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/qEH6GYul/versions/ADxNEmse/LibX-1.21.1-6.0.15.jar"
+                                             ],
+                               "fileSize":  1263056
                            },
                            {
                                "project_id":  "gvQqBUqZ",
@@ -984,6 +1064,26 @@
                                                  "https://cdn.modrinth.com/data/aC3cM3Vq/versions/9I21YYxf/MouseTweaks-neoforge-mc1.21-2.26.1.jar"
                                              ],
                                "fileSize":  73938
+                           },
+                           {
+                               "project_id":  "nU0bVIaL",
+                               "slug":  "patchouli",
+                               "title":  "Patchouli",
+                               "version_id":  "BIogJv2D",
+                               "version_number":  "1.21.1-93-neoforge",
+                               "path":  "mods/Patchouli-1.21.1-93-NEOFORGE.jar",
+                               "hashes":  {
+                                              "sha1":  "5413bb9b8fc35ebe46b06b48bf9afafbd8471140",
+                                              "sha512":  "0b5c172db9a6eeecb5ca44b359a83548c3a60be7ff313959acdfc1e5b8039736c18e57e947d435b52d06da31159d2d02ea36e5742668dbc826308a4c99e4039f"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/nU0bVIaL/versions/BIogJv2D/Patchouli-1.21.1-93-NEOFORGE.jar"
+                                             ],
+                               "fileSize":  646777
                            },
                            {
                                "project_id":  "iRmWy6ga",
@@ -1177,8 +1277,8 @@
                                               "sha512":  "0a6c7f4410281aeb03b815ec03487a8e80a4d3dae013d81282e447bf9c08144ef57318af614ea6d40b7d9a8c25031c557890ec792a5895a82467c1643116f693"
                                           },
                                "env":  {
-                                           "client":  "optional",
-                                           "server":  "optional"
+                                           "client":  "required",
+                                           "server":  "required"
                                        },
                                "downloads":  [
                                                  "https://cdn.modrinth.com/data/sk9knFPE/versions/cQ4POTah/rhino-2101.2.7-build.85.jar"
@@ -1444,106 +1544,218 @@
                                                  "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar"
                                              ],
                                "fileSize":  1427078
+                           },
+                           {
+                               "project_id":  "twipgzWx",
+                               "slug":  "cable-facades",
+                               "title":  "Cable Facades",
+                               "version_id":  "XWCAtdzJ",
+                               "version_number":  "2.1.4",
+                               "path":  "mods/cable_facades-1.21.1-NeoForge-2.1.4.jar",
+                               "hashes":  {
+                                              "sha1":  "ab793d3c2dbb5a492f2bee15d75f3a45011c4578",
+                                              "sha512":  "c7753e7eeeb76b55dee2b66fb6b311d358688dbd20f2b42977cd9366bb9a8be690635ffc5243d470321364d6b1f041673f2a021e43b37794f42c6fcc45671f86"
+                                          },
+                               "env":  {
+                                           "client":  "required",
+                                           "server":  "required"
+                                       },
+                               "downloads":  [
+                                                 "https://cdn.modrinth.com/data/twipgzWx/versions/XWCAtdzJ/cable_facades-1.21.1-NeoForge-2.1.4.jar"
+                                             ],
+                               "fileSize":  285434
                            }
                        ],
     "curseforge_manual":  [
                               {
-                                  "id":  "ftbquests",
-                                  "name":  "FTB Quests (NeoForge)",
-                                  "slug":  "ftb-quests-forge",
-                                  "category":  "quests",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "ftbultimine",
-                                  "name":  "FTB Ultimine (NeoForge)",
-                                  "slug":  "ftb-ultimine-forge",
-                                  "category":  "qol",
-                                  "client_only":  false
+                                  "id":  "ftbteams",
+                                  "name":  "FTB Teams (NeoForge)",
+                                  "slug":  "ftb-teams-forge",
+                                  "category":  "library",
+                                  "client_only":  false,
+                                  "project_id":  404468,
+                                  "file_id":  9434081,
+                                  "filename":  "ftb-teams-neoforge-2101.1.12.jar"
                               },
                               {
                                   "id":  "cobblegengalore",
                                   "name":  "Cobblegen Galore",
                                   "slug":  "cobblegen-galore",
                                   "category":  "skyblock",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "laserio",
-                                  "name":  "LaserIO",
-                                  "slug":  "laserio",
-                                  "category":  "logistics",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "extendedae",
-                                  "name":  "ExtendedAE",
-                                  "slug":  "ex-pattern-provider",
-                                  "category":  "ae2_addon",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "appliedenhancements",
-                                  "name":  "Applied Enhancements",
-                                  "slug":  "applied-enhancements",
-                                  "category":  "ae2_addon",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "molecularmanipulator",
-                                  "name":  "OmniSequence: Transfinite",
-                                  "slug":  "omnisequence-transfinite",
-                                  "category":  "ae2_addon",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "powah",
-                                  "name":  "Powah! (Rearchitected)",
-                                  "slug":  "powah-rearchitected",
-                                  "category":  "energy",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "fluxnetworks",
-                                  "name":  "Flux Networks",
-                                  "slug":  "flux-networks",
-                                  "category":  "energy",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "botania",
-                                  "name":  "Botania Revived",
-                                  "slug":  "botania-revived",
-                                  "category":  "magic",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "ftbchunks",
-                                  "name":  "FTB Chunks (NeoForge)",
-                                  "slug":  "ftb-chunks-forge",
-                                  "category":  "qol",
-                                  "client_only":  false
-                              },
-                              {
-                                  "id":  "ftbxmodcompat",
-                                  "name":  "FTB XMod Compat (pont officiel FTB Quests -\u003e JEI/EMI)",
-                                  "slug":  "ftb-xmod-compat",
-                                  "category":  "qol",
-                                  "client_only":  false
+                                  "client_only":  false,
+                                  "project_id":  1108467,
+                                  "file_id":  8523192,
+                                  "filename":  "cobblegengalore-1.21.1-0.2.9.jar"
                               },
                               {
                                   "id":  "buildinggadgets2",
                                   "name":  "Building Gadgets 2",
                                   "slug":  "building-gadgets",
                                   "category":  "qol",
-                                  "client_only":  false
+                                  "client_only":  false,
+                                  "project_id":  298187,
+                                  "file_id":  9310471,
+                                  "filename":  "buildinggadgets2-21.1.1.jar"
+                              },
+                              {
+                                  "id":  "laserio",
+                                  "name":  "LaserIO",
+                                  "slug":  "laserio",
+                                  "category":  "logistics",
+                                  "client_only":  false,
+                                  "project_id":  626839,
+                                  "file_id":  5730007,
+                                  "filename":  "laserio-1.9.11.jar"
+                              },
+                              {
+                                  "id":  "appliedenhancements",
+                                  "name":  "Applied Enhancements",
+                                  "slug":  "applied-enhancements",
+                                  "category":  "ae2_addon",
+                                  "client_only":  false,
+                                  "project_id":  1665696,
+                                  "file_id":  10441491,
+                                  "filename":  "appliedenhancements-1.2.4.jar"
+                              },
+                              {
+                                  "id":  "powah",
+                                  "name":  "Powah! (Rearchitected)",
+                                  "slug":  "powah-rearchitected",
+                                  "category":  "energy",
+                                  "client_only":  false,
+                                  "project_id":  633483,
+                                  "file_id":  8011715,
+                                  "filename":  "Powah-6.2.10.jar"
+                              },
+                              {
+                                  "id":  "botania",
+                                  "name":  "Botania Revived",
+                                  "slug":  "botania-revived",
+                                  "category":  "magic",
+                                  "client_only":  false,
+                                  "project_id":  1725641,
+                                  "file_id":  10586591,
+                                  "filename":  "Botania-Revived-1.21.1-3.0.10-NeoForge.jar"
+                              },
+                              {
+                                  "id":  "ftbxmodcompat",
+                                  "name":  "FTB XMod Compat (pont officiel FTB Quests -\u003e JEI/EMI)",
+                                  "slug":  "ftb-xmod-compat",
+                                  "category":  "qol",
+                                  "client_only":  false,
+                                  "project_id":  889915,
+                                  "file_id":  10118842,
+                                  "filename":  "ftb-xmod-compat-neoforge-21.1.15.jar"
+                              },
+                              {
+                                  "id":  "fluxnetworks",
+                                  "name":  "Flux Networks",
+                                  "slug":  "flux-networks",
+                                  "category":  "energy",
+                                  "client_only":  false,
+                                  "project_id":  248020,
+                                  "file_id":  6089446,
+                                  "filename":  "FluxNetworks-1.21.1-8.0.0.jar"
+                              },
+                              {
+                                  "id":  "megacells",
+                                  "name":  "MEGA Cells",
+                                  "slug":  "mega-cells",
+                                  "category":  "ae2_addon",
+                                  "client_only":  false,
+                                  "project_id":  622112,
+                                  "file_id":  7952621,
+                                  "filename":  "megacells-4.11.0.jar"
+                              },
+                              {
+                                  "id":  "ftblibrary",
+                                  "name":  "FTB Library (NeoForge)",
+                                  "slug":  "ftb-library-forge",
+                                  "category":  "library",
+                                  "client_only":  false,
+                                  "project_id":  404465,
+                                  "file_id":  10116940,
+                                  "filename":  "ftb-library-neoforge-2101.1.41.jar"
+                              },
+                              {
+                                  "id":  "ftbquests",
+                                  "name":  "FTB Quests (NeoForge)",
+                                  "slug":  "ftb-quests-forge",
+                                  "category":  "quests",
+                                  "client_only":  false,
+                                  "project_id":  289412,
+                                  "file_id":  10412788,
+                                  "filename":  "ftb-quests-neoforge-2101.1.42.jar"
+                              },
+                              {
+                                  "id":  "mekanism_extras",
+                                  "name":  "Mekanism Extras",
+                                  "slug":  "mekanism-extras",
+                                  "category":  "tech",
+                                  "client_only":  false,
+                                  "project_id":  1026040,
+                                  "file_id":  10699313,
+                                  "filename":  "mekanism_extras-1.21.1-1.4.3.jar"
                               },
                               {
                                   "id":  "elevatorid",
                                   "name":  "OpenBlocks Elevator",
                                   "slug":  "openblocks-elevator",
                                   "category":  "qol",
-                                  "client_only":  false
+                                  "client_only":  false,
+                                  "project_id":  250832,
+                                  "file_id":  6199696,
+                                  "filename":  "elevatorid-neoforge-1.21.1-1.11.4.jar"
+                              },
+                              {
+                                  "id":  "molecularmanipulator",
+                                  "name":  "OmniSequence: Transfinite",
+                                  "slug":  "omnisequence-transfinite",
+                                  "category":  "ae2_addon",
+                                  "client_only":  false,
+                                  "project_id":  1624558,
+                                  "file_id":  10437731,
+                                  "filename":  "omnisequence-transfinite-21.3.1.3.jar"
+                              },
+                              {
+                                  "id":  "extendedae",
+                                  "name":  "ExtendedAE",
+                                  "slug":  "ex-pattern-provider",
+                                  "category":  "ae2_addon",
+                                  "client_only":  false,
+                                  "project_id":  892005,
+                                  "file_id":  9884657,
+                                  "filename":  "ExtendedAE-1.21-2.2.44-neoforge.jar"
+                              },
+                              {
+                                  "id":  "ftbchunks",
+                                  "name":  "FTB Chunks (NeoForge)",
+                                  "slug":  "ftb-chunks-forge",
+                                  "category":  "qol",
+                                  "client_only":  false,
+                                  "project_id":  314906,
+                                  "file_id":  10122163,
+                                  "filename":  "ftb-chunks-neoforge-2101.1.25.jar"
+                              },
+                              {
+                                  "id":  "ftbultimine",
+                                  "name":  "FTB Ultimine (NeoForge)",
+                                  "slug":  "ftb-ultimine-forge",
+                                  "category":  "qol",
+                                  "client_only":  false,
+                                  "project_id":  386134,
+                                  "file_id":  10522236,
+                                  "filename":  "ftb-ultimine-neoforge-2101.1.17.jar"
+                              },
+                              {
+                                  "id":  "appliedbotanicalmachinery",
+                                  "name":  "Applied Botanical Machinery",
+                                  "slug":  "applied-botanical-machinery",
+                                  "category":  "magic",
+                                  "client_only":  false,
+                                  "project_id":  1766519,
+                                  "file_id":  10039478,
+                                  "filename":  "appliedbotanicalmachinery-1.21.1-1.1.2.jar"
                               }
                           ],
     "unresolved":  [

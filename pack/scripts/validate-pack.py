@@ -53,6 +53,27 @@ REQUIRED_OMNISEQUENCE_BLACKLIST = {
     "avaritia:eternal_singularity",
     "avaritia:neutron_ingot",
     "draconicevolution:chaotic_core",
+    "ae2:creative_energy_cell",
+    "botania:creative_pool",
+    "botania:corporea_spark_creative",
+    "mekanism:creative_energy_cube",
+    "mekanism:creative_fluid_tank",
+    "mekanism:creative_chemical_tank",
+    "mekanism:creative_bin",
+    "draconicevolution:creative_capacitor",
+    "draconicevolution:creative_op_capacitor",
+}
+
+REQUIRED_CREATIVE_GATES = {
+    "ae2:creative_energy_cell",
+    "botania:creative_pool",
+    "botania:corporea_spark_creative",
+    "mekanism:creative_energy_cube",
+    "mekanism:creative_fluid_tank",
+    "mekanism:creative_chemical_tank",
+    "mekanism:creative_bin",
+    "draconicevolution:creative_capacitor",
+    "draconicevolution:creative_op_capacitor",
 }
 
 
@@ -913,11 +934,36 @@ def validate_recipe_reachability() -> None:
         return True
 
     changed = True
+    manifest_mod_ids = {
+        m["id"]
+        for m in json.loads((REPO_ROOT / "pack/manifest/modlist.json").read_text(encoding="utf-8")).get("mods", [])
+    }
+    magic_bridge_src = (
+        REPO_ROOT / "mod/src/main/java/com/beyondentropy/entropicresearch/compat/MagicFluidBridge.java"
+    ).read_text(encoding="utf-8")
+    has_source_bridge = "ars_nouveau" in manifest_mod_ids and "wrapSourceStorage" in magic_bridge_src
+    has_mana_bridge = "botania" in manifest_mod_ids and "wrapManaReceiver" in magic_bridge_src
+
+    # Garde-fou négatif : la Source liquide et le Mana liquide ne sont PAS disponibles dès la première seconde
+    assert "fluid:entropic_research:liquid_source" not in reachable_fluids
+    assert "fluid:entropic_research:liquid_mana" not in reachable_fluids
+
     while changed:
         changed = False
         # La Chaudière à vapeur génère la vapeur (fluide) sans recette JSON dédiée
         if "entropic_research:steam_boiler" in reachable_items and "fluid:entropic_research:steam" not in reachable_fluids:
             reachable_fluids.add("fluid:entropic_research:steam")
+            changed = True
+        # Conversion conditionnelle MagicFluidBridge (Ars Source Jar / Botania Mana Pool -> fluide via Port Fluide)
+        has_fluid_port = (
+            "entropic_research:fluid_input_port" in reachable_items
+            or "entropic_research:fluid_output_port" in reachable_items
+        )
+        if has_source_bridge and has_fluid_port and "fluid:entropic_research:liquid_source" not in reachable_fluids:
+            reachable_fluids.add("fluid:entropic_research:liquid_source")
+            changed = True
+        if has_mana_bridge and has_fluid_port and "fluid:entropic_research:liquid_mana" not in reachable_fluids:
+            reachable_fluids.add("fluid:entropic_research:liquid_mana")
             changed = True
         # Équivalence fluide <-> seau déclarée dans ERFluids.java
         for fl in list(reachable_fluids):
@@ -967,9 +1013,91 @@ def validate_recipe_reachability() -> None:
         f"all {len(quest_er_items)} quest ER items reachable"
     )
 
+    # Vérifie que tous les objets créatifs T12 exigent le Cœur de Beyond Entropy
+    by_output: dict[str, list[dict]] = collections.defaultdict(list)
+    for rec in recipes:
+        for out in rec["outputs"]:
+            by_output[out].append(rec)
+    for c_item in sorted(REQUIRED_CREATIVE_GATES):
+        matching = by_output.get(c_item, [])
+        assert matching, f"Creative item missing T12 KubeJS gate recipe: {c_item}"
+        for rec in matching:
+            flat_inputs = {tok for grp in rec["item_inputs"] for tok in grp}
+            assert "entropic_research:heart_of_beyond_entropy" in flat_inputs, (
+                f"Creative recipe {rec['id']} for {c_item} does not require heart_of_beyond_entropy"
+            )
+    print(f"[OK] All {len(REQUIRED_CREATIVE_GATES)} T12 creative rewards verified gated behind heart_of_beyond_entropy")
+
+
+def validate_lockfiles_parity() -> None:
+    """Vérifie la cohérence entre modlist.json, modlock.json et cflock.json."""
+    manifest = json.loads((REPO_ROOT / "pack/manifest/modlist.json").read_text(encoding="utf-8"))
+    modlock = json.loads((REPO_ROOT / "pack/manifest/modlock.json").read_text(encoding="utf-8"))
+    cflock = json.loads((REPO_ROOT / "pack/manifest/cflock.json").read_text(encoding="utf-8"))
+
+    assert not modlock.get("unresolved"), f"Unresolved mods in modlock.json: {modlock['unresolved']}"
+    assert not cflock.get("unresolved"), f"Unresolved mods in cflock.json: {cflock['unresolved']}"
+
+    slug_aliases = {
+        "papyrus-config-lib": "supermartijn642s-config-lib",
+        "applied-energistics-2": "ae2",
+        "applied-flux": "appflux",
+        "bookshelf": "bookshelf-lib",
+        "codechicken-lib-1-8": "codechicken-lib",
+        "ferritecore": "ferrite-core",
+        "me-requester": "merequester",
+    }
+
+    mr_by_slug = {
+        slug_aliases.get(f["slug"], f["slug"]): f
+        for f in modlock.get("modrinth_files", [])
+    }
+    cf_manual_slugs = {
+        slug_aliases.get(m["slug"], m["slug"])
+        for m in modlock.get("curseforge_manual", [])
+    }
+    modlock_all = set(mr_by_slug.keys()) | cf_manual_slugs
+
+    cf_pids = {int(f["projectID"]) for f in cflock.get("files", [])}
+    cf_slugs = {slug_aliases.get(f["slug"], f["slug"]) for f in cflock.get("files", [])}
+
+    missing_in_modlock = []
+    missing_in_cflock = []
+    for mod in manifest.get("mods", []):
+        if mod.get("status") == "local":
+            continue
+        norm_slug = slug_aliases.get(mod["slug"], mod["slug"])
+        if norm_slug not in modlock_all:
+            missing_in_modlock.append(f"{mod['id']} ({mod['slug']})")
+        pid = mod.get("curseforge_id")
+        if (pid and int(pid) not in cf_pids) or (not pid and norm_slug not in cf_slugs):
+            missing_in_cflock.append(f"{mod['id']} ({mod['slug']})")
+
+    assert not missing_in_modlock, f"Mods from modlist.json missing in modlock.json: {missing_in_modlock}"
+    assert not missing_in_cflock, f"Mods from modlist.json missing in cflock.json: {missing_in_cflock}"
+
+    for core_slug in ("kubejs", "rhino"):
+        entry = mr_by_slug.get(core_slug)
+        assert entry is not None, f"Core mod {core_slug} missing from modlock.json modrinth_files"
+        assert entry.get("env", {}).get("client") == "required" and entry.get("env", {}).get("server") == "required", (
+            f"{core_slug} must be env=required on both client and server in modlock.json, got {entry.get('env')}"
+        )
+
+    for manual_entry in modlock.get("curseforge_manual", []):
+        assert manual_entry.get("filename"), f"Missing target filename on curseforge_manual entry: {manual_entry}"
+        assert manual_entry.get("project_id") and manual_entry.get("file_id"), (
+            f"Missing CurseForge project_id/file_id on curseforge_manual entry: {manual_entry}"
+        )
+
+    print(
+        f"[OK] Lockfile parity verified: {len(mr_by_slug)} Modrinth + {len(cf_manual_slugs)} CF-manual in modlock.json, "
+        f"{len(cf_pids)} CurseForge files in cflock.json (0 missing manifest mods)"
+    )
+
 
 def main() -> int:
     validate_json_files()
+    validate_lockfiles_parity()
     validate_ftb_quests()
     validate_kubejs()
     validate_omnisequence_blacklist()

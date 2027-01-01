@@ -16,6 +16,7 @@ import com.beyondentropy.entropicresearch.recipe.MachineRecipeInput;
 import com.beyondentropy.entropicresearch.recipe.RecipeCacheInvalidator;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import com.beyondentropy.entropicresearch.registry.ERRecipes;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -372,22 +373,84 @@ public final class ChemicalReactorBlockEntity extends BlockEntity implements Men
     }
 
     private int computeParallelBatch(ChemicalReactorRecipe recipe) {
-        int available = upgrades.maxParallel();
-        if (available <= 1) return 1;
-        for (IngredientWithCount req : recipe.inputs()) {
-            int total = 0;
-            for (int slot = INPUT_SLOT_0; slot <= INPUT_SLOT_1; slot++) {
-                ItemStack st = inventory.getStackInSlot(slot);
-                if (!st.isEmpty() && req.ingredient().test(st)) {
-                    total += st.getCount();
-                }
-            }
-            available = Math.min(available, total / Math.max(1, req.count()));
-        }
+        int maxPar = upgrades.maxParallel();
+        int available = computeMaxInputBatch(recipe, maxPar);
         if (!recipe.fluidInput().isEmpty()) {
             available = Math.min(available, inputTank.getFluidAmount() / Math.max(1, recipe.fluidInput().getAmount()));
         }
-        return Math.max(1, available);
+        if (!recipe.fluidOutput().isEmpty()) {
+            FluidStack existing = outputTank.getFluid();
+            if (!existing.isEmpty() && !FluidStack.isSameFluidSameComponents(existing, recipe.fluidOutput())) {
+                return 0;
+            }
+            available = Math.min(available, outputTank.getSpace() / Math.max(1, recipe.fluidOutput().getAmount()));
+        }
+        if (available <= 0) {
+            return 0;
+        }
+        return computeMaxItemOutputBatch(recipe.outputs(), available);
+    }
+
+    private int computeMaxItemOutputBatch(List<ChanceOutput> outputs, int maxBatch) {
+        if (outputs.isEmpty()) {
+            return maxBatch;
+        }
+        ItemStack sim = inventory.getStackInSlot(OUTPUT_SLOT).copy();
+        int slotLimit = inventory.getSlotLimit(OUTPUT_SLOT);
+        int batches = 0;
+        for (int b = 0; b < maxBatch; b++) {
+            boolean fits = true;
+            for (ChanceOutput out : outputs) {
+                ItemStack stack = out.stack();
+                if (stack.isEmpty()) continue;
+                int maxStack = Math.min(slotLimit, stack.getMaxStackSize());
+                if (sim.isEmpty()) {
+                    if (stack.getCount() > maxStack) {
+                        fits = false;
+                        break;
+                    }
+                    sim = stack.copy();
+                } else if (ItemStack.isSameItemSameComponents(sim, stack)
+                        && sim.getCount() + stack.getCount() <= maxStack) {
+                    sim.grow(stack.getCount());
+                } else {
+                    fits = false;
+                    break;
+                }
+            }
+            if (!fits) {
+                break;
+            }
+            batches++;
+        }
+        return batches;
+    }
+
+    private int computeMaxInputBatch(ChemicalReactorRecipe recipe, int maxBatch) {
+        if (maxBatch <= 0) {
+            return 0;
+        }
+        List<ItemStack> sim = new ArrayList<>(2);
+        sim.add(inventory.getStackInSlot(INPUT_SLOT_0).copy());
+        sim.add(inventory.getStackInSlot(INPUT_SLOT_1).copy());
+        int batches = 0;
+        List<IngredientWithCount> reqs = recipe.inputs();
+        for (int b = 0; b < maxBatch; b++) {
+            int[] matched = recipe.matchSlots(new MachineRecipeInput(sim));
+            if (matched == null) {
+                break;
+            }
+            for (int i = 0; i < reqs.size(); i++) {
+                int slot = matched[i];
+                ItemStack st = sim.get(slot);
+                st.shrink(reqs.get(i).count());
+                if (st.isEmpty()) {
+                    sim.set(slot, ItemStack.EMPTY);
+                }
+            }
+            batches++;
+        }
+        return batches;
     }
 
     private int findAffordableBatch(int baseEnergyPerTick, int maxBatch) {

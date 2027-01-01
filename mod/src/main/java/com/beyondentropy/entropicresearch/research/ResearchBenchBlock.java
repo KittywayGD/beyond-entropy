@@ -113,6 +113,7 @@ public final class ResearchBenchBlock extends BaseEntityBlock {
     ) {
         if (!state.is(newState.getBlock())
                 && level.getBlockEntity(pos) instanceof ResearchBenchBlockEntity bench) {
+            bench.releaseActiveReservation(level, pos);
             bench.dropContents(level, pos);
         }
         super.onRemove(state, level, pos, newState, movedByPiston);

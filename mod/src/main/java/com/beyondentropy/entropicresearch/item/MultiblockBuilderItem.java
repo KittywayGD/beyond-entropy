@@ -48,6 +48,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
@@ -66,6 +69,14 @@ public final class MultiblockBuilderItem extends Item {
     private static final int MAX_PLACE_PER_CLICK_SURVIVAL = 2048;
     private static final int MAX_PLACE_PER_CLICK_CREATIVE = 4096;
     private static final int MAX_DISMANTLE_PER_CLICK = 4096;
+
+    private enum ConsumedSource {
+        CREATIVE,
+        INVENTORY,
+        AE2
+    }
+
+    private record ConsumedBlock(BlockState state, ConsumedSource source) {}
 
     public record AE2Link(ResourceKey<Level> dimension, BlockPos pos) {}
 
@@ -202,10 +213,13 @@ public final class MultiblockBuilderItem extends Item {
             // Rotation en 1 clic des machines mono-blocs orientables sans les casser
             if (anchorState.getBlock() instanceof AbstractMachineBlock
                     && anchorState.hasProperty(AbstractMachineBlock.FACING)) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide && level instanceof ServerLevel serverLevel
+                        && canModifyPos(serverLevel, player, anchorPos)) {
                     Direction nextFacing = anchorState.getValue(AbstractMachineBlock.FACING).getClockWise();
-                    level.setBlock(anchorPos, anchorState.setValue(AbstractMachineBlock.FACING, nextFacing), Block.UPDATE_ALL);
-                    level.playSound(null, anchorPos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.65F, 1.35F);
+                    BlockState rotated = anchorState.setValue(AbstractMachineBlock.FACING, nextFacing);
+                    if (tryPlaceBlock(serverLevel, player, anchorPos, anchorState, rotated)) {
+                        level.playSound(null, anchorPos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.65F, 1.35F);
+                    }
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -260,11 +274,14 @@ public final class MultiblockBuilderItem extends Item {
             if (existing.isAir() || !slot.isSatisfiedBy(existing)) {
                 continue;
             }
-            BlockEntity portBe = level.getBlockEntity(wp);
-            if (portBe instanceof MultiblockPortBlockEntity itemPort) {
-                itemPort.dropContents(level, wp);
+            if (!canBreakBlock(level, player, wp, existing)) {
+                continue;
             }
-            level.setBlock(wp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            // Les contenus des ports (MultiblockPortBlock#onRemove) ne sont droppés qu'une fois setBlock confirmé.
+            if (!level.setBlock(wp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL)
+                    || !level.getBlockState(wp).isAir()) {
+                continue;
+            }
             collected.merge(existing.getBlock(), 1, Integer::sum);
             removed++;
             if (removed >= MAX_DISMANTLE_PER_CLICK) {
@@ -304,12 +321,15 @@ public final class MultiblockBuilderItem extends Item {
             return;
         }
 
-        // 2e clic sur un contrôleur déjà nu : récupère proprement le contrôleur après dropContents
-        BlockEntity ctrlBe = level.getBlockEntity(anchorPos);
-        if (ctrlBe instanceof IMultiblockController ctrl) {
-            ctrl.dropContents(level, anchorPos);
+        // 2e clic sur un contrôleur déjà nu : vérifie les droits et la réussite avant restitution
+        // (AbstractMultiblockControllerBlock#onRemove gère dropContents uniquement si setBlock réussit)
+        if (!canBreakBlock(level, player, anchorPos, anchorState)) {
+            return;
         }
-        level.setBlock(anchorPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        if (!level.setBlock(anchorPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL)
+                || !level.getBlockState(anchorPos).isAir()) {
+            return;
+        }
         if (!creative) {
             long ins = ae2 != null ? AE2BuilderBridge.insertItem(ae2, anchorState.getBlock().asItem(), 1L) : 0L;
             if (ins == 0L) {
@@ -482,16 +502,29 @@ public final class MultiblockBuilderItem extends Item {
                 continue;
             }
 
-            BlockState chosen = selectAndConsume(player, creative, ae2, fromAe2, slot);
-            if (chosen == null) {
+            if (!canModifyPos(level, player, wp)) {
+                obstructions++;
+                if (firstObstruction == null) firstObstruction = wp;
+                spawnParticle(level, wp, true);
+                continue;
+            }
+
+            ConsumedBlock consumed = selectAndConsume(player, creative, ae2, fromAe2, slot);
+            if (consumed == null) {
                 if (slot.primaryState() != null) {
                     missing.merge(slot.primaryState().getBlock(), 1, Integer::sum);
                 }
                 continue;
             }
 
-            BlockState oriented = MultiblockBlueprint.rotateFromSouth(chosen, facing);
-            level.setBlock(wp, oriented, Block.UPDATE_ALL);
+            BlockState oriented = MultiblockBlueprint.rotateFromSouth(consumed.state(), facing);
+            if (!tryPlaceBlock(level, player, wp, existing, oriented)) {
+                refundConsumed(player, ae2, fromAe2, consumed);
+                obstructions++;
+                if (firstObstruction == null) firstObstruction = wp;
+                spawnParticle(level, wp, true);
+                continue;
+            }
             if (placed < 48) {
                 spawnParticle(level, wp, false);
             }
@@ -620,6 +653,9 @@ public final class MultiblockBuilderItem extends Item {
                 continue;
             }
             BlockPos wp = blueprint.toWorldPos(anchorPos, facing, slot.x(), slot.y(), slot.z());
+            if (!level.isInWorldBounds(wp) || !level.isLoaded(wp)) {
+                continue;
+            }
             BlockState existing = level.getBlockState(wp);
             if (existing.is(targetBlock)) {
                 continue;
@@ -629,16 +665,25 @@ public final class MultiblockBuilderItem extends Item {
             if (currentTier == StructuralTier.NONE || currentTier.level() >= targetTier.level()) {
                 continue;
             }
+            if (!canBreakBlock(level, player, wp, existing)) {
+                continue;
+            }
+            ConsumedSource source = ConsumedSource.CREATIVE;
             if (!creative) {
-                boolean consumed = consumeBlockItem(player.getInventory(), targetBlock)
-                        || (ae2 != null && AE2BuilderBridge.extractItem(ae2, targetBlock.asItem(), 1L) == 1L);
-                if (!consumed) {
+                if (consumeBlockItem(player.getInventory(), targetBlock)) {
+                    source = ConsumedSource.INVENTORY;
+                } else if (ae2 != null && AE2BuilderBridge.extractItem(ae2, targetBlock.asItem(), 1L) == 1L) {
+                    source = ConsumedSource.AE2;
+                } else {
                     remainingNeeded++;
                     continue;
                 }
             }
             BlockState oriented = MultiblockBlueprint.rotateFromSouth(targetState, facing);
-            level.setBlock(wp, oriented, Block.UPDATE_ALL);
+            if (!tryPlaceBlock(level, player, wp, existing, oriented)) {
+                refundConsumed(player, ae2, null, new ConsumedBlock(targetState, source));
+                continue;
+            }
             if (!creative) {
                 long ins = ae2 != null ? AE2BuilderBridge.insertItem(ae2, existing.getBlock().asItem(), 1L) : 0L;
                 if (ins == 0L) {
@@ -686,7 +731,69 @@ public final class MultiblockBuilderItem extends Item {
         return true;
     }
 
-    private static BlockState selectAndConsume(
+    private static boolean canModifyPos(ServerLevel level, Player player, BlockPos pos) {
+        return level.isInWorldBounds(pos)
+                && level.isLoaded(pos)
+                && player.mayBuild()
+                && level.mayInteract(player, pos);
+    }
+
+    private static boolean canBreakBlock(ServerLevel level, Player player, BlockPos pos, BlockState state) {
+        if (!canModifyPos(level, player, pos)) {
+            return false;
+        }
+        BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(level, pos, state, player);
+        return !NeoForge.EVENT_BUS.post(event).isCanceled();
+    }
+
+    private static boolean tryPlaceBlock(
+            ServerLevel level,
+            Player player,
+            BlockPos pos,
+            BlockState previousState,
+            BlockState newState
+    ) {
+        if (!canModifyPos(level, player, pos)) {
+            return false;
+        }
+        BlockSnapshot snapshot = BlockSnapshot.create(level.dimension(), level, pos);
+        if (!level.setBlock(pos, newState, Block.UPDATE_ALL)) {
+            return false;
+        }
+        BlockEvent.EntityPlaceEvent event = new BlockEvent.EntityPlaceEvent(
+                snapshot, level.getBlockState(pos.below()), player);
+        if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
+            if (!snapshot.restore(Block.UPDATE_ALL)) {
+                level.setBlock(pos, previousState, Block.UPDATE_ALL);
+            }
+            return false;
+        }
+        return level.getBlockState(pos).is(newState.getBlock());
+    }
+
+    private static void refundConsumed(
+            Player player,
+            @Nullable AE2BuilderBridge.GridHandle ae2,
+            @Nullable int[] fromAe2Counter,
+            ConsumedBlock consumed
+    ) {
+        if (consumed.source() == ConsumedSource.CREATIVE) {
+            return;
+        }
+        Block block = consumed.state().getBlock();
+        if (consumed.source() == ConsumedSource.AE2) {
+            if (fromAe2Counter != null && fromAe2Counter[0] > 0) {
+                fromAe2Counter[0]--;
+            }
+            if (ae2 != null && AE2BuilderBridge.insertItem(ae2, block.asItem(), 1L) == 1L) {
+                return;
+            }
+        }
+        giveBlocksToPlayer(player, block, 1);
+    }
+
+    @Nullable
+    private static ConsumedBlock selectAndConsume(
             Player player,
             boolean creative,
             @Nullable AE2BuilderBridge.GridHandle ae2,
@@ -699,14 +806,14 @@ public final class MultiblockBuilderItem extends Item {
             return null;
         }
         if (creative) {
-            return primary;
+            return new ConsumedBlock(primary, ConsumedSource.CREATIVE);
         }
         if (consumeBlockItem(player.getInventory(), primary.getBlock())) {
-            return primary;
+            return new ConsumedBlock(primary, ConsumedSource.INVENTORY);
         }
         if (ae2 != null && AE2BuilderBridge.extractItem(ae2, primary.getBlock().asItem(), 1L) == 1L) {
             fromAe2Counter[0]++;
-            return primary;
+            return new ConsumedBlock(primary, ConsumedSource.AE2);
         }
         // Accepte aussi toutes les variantes de cuivre (cirées / oxydées / taillées) sur les slots de cuivre
         if (primary.is(Blocks.COPPER_BLOCK)) {
@@ -715,21 +822,21 @@ public final class MultiblockBuilderItem extends Item {
                     continue;
                 }
                 if (consumeBlockItem(player.getInventory(), copper)) {
-                    return copper.defaultBlockState();
+                    return new ConsumedBlock(copper.defaultBlockState(), ConsumedSource.INVENTORY);
                 }
                 if (ae2 != null && AE2BuilderBridge.extractItem(ae2, copper.asItem(), 1L) == 1L) {
                     fromAe2Counter[0]++;
-                    return copper.defaultBlockState();
+                    return new ConsumedBlock(copper.defaultBlockState(), ConsumedSource.AE2);
                 }
             }
         }
         if (fallback != null && consumeBlockItem(player.getInventory(), fallback.getBlock())) {
-            return fallback;
+            return new ConsumedBlock(fallback, ConsumedSource.INVENTORY);
         }
         if (fallback != null && ae2 != null
                 && AE2BuilderBridge.extractItem(ae2, fallback.getBlock().asItem(), 1L) == 1L) {
             fromAe2Counter[0]++;
-            return fallback;
+            return new ConsumedBlock(fallback, ConsumedSource.AE2);
         }
         return null;
     }

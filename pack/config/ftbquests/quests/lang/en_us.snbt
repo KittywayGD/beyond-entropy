@@ -4379,7 +4379,7 @@
 		"Unlocked in &bTier 6&r using &eQuantum Coils&r and &dStabilized Plasma Cells&r:"
 		"- &b1M -> 256M Storage Cells&r for Items, Fluids, Mekanism Chemicals, Mana and Ars Source."
 		"- &aMEGA Bulk Item Cell&r + Decompression Module for infinite single-item storage with auto-compression."
-		"- &eRadioactive Chemical Cell&r for Mekanism Polonium, Plutonium and Nuclear Waste, plus &dMEGA Crafting CPUs&r!"
+		"- &eRadioactive Chemical Cell&r (available early T6 alongside Fission!) for Mekanism Nuclear Waste, Polonium, Plutonium and &aSpent Nuclear Waste&r, plus &dMEGA Crafting CPUs&r!"
 	]
 
 	quest.2000000000001042.title: "ME Requester (T3 Auto-Stocking)"
@@ -4436,5 +4436,13 @@
 		"- Stabilize &bSpectrum Alloys&r inside the &5Quantum Stabilizer&r (T10, 458,752 FE/t, Spacetime Anchor catalyst): 4x Shining Alloy + 4x Enriched Spectrum + 1,000 mB Temporal Fluid + 500 mB Quark Plasma."
 		"- Craft &bInfinite Control Circuits&r using Spectrum Alloys, Cosmic Circuits, &dT10 Eternal Convergence Matrix&r, Crystal Matrix Ingots and Quantum Capacitors."
 		"- &62x Infinite Control Circuits&r are now woven directly into the &e9x9 Grand Convergence Infinity Catalyst&r!"
+	]
+
+	quest.2000000000005027.title: "Nuclear Storage: Radioactive Chemical Cell (T6)"
+	quest.2000000000005027.quest_subtitle: "Store Mekanism radioactive chemicals directly inside AE2"
+	quest.2000000000005027.quest_desc: [
+		"Standard Applied Mekanistics cells reject radioactive gases. Right at &bTier 6&r (alongside your Fission Reactor), craft the &eMEGA Radioactive Storage Component&r (Shielded Casings + Arcane Processor T5 + 2x Radioactive Waste Barrels + Quartz Vibrant Glass + 256k Cell Component) and assemble it into a &eMEGA Radioactive Chemical Storage Cell&r (Reactor Glass + Ultimate Control Circuit + HDPE Sheets + Atomic Alloys + Shielded Casing)."
+		"- Stores up to &b2,048 buckets (256 bytes = 4 Waste Barrels)&r of any Mekanism radioactive chemical: &aNuclear Waste&r, &bPolonium&r, &dPlutonium&r, &cSpent Nuclear Waste&r (enabled in Beyond Entropy!), and Mekanism Extras isotopes."
+		"- &eImportant:&r each cell holds &61 radioactive chemical type&r and &cmust be partitioned in an AE2 Cell Workbench&r before inserting gas (draws 250 AE/t in an ME Drive)."
 	]
 }

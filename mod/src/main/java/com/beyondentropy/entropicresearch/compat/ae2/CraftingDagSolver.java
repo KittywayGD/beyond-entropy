@@ -4,17 +4,16 @@ import java.util.Arrays;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Solveur mathématique exact en $O(|V| + |E|)$ pour la planification d'autocrafting AE2 sur DAG.
+ * Solveur mathématique exact en $O(|V| + |E|)$ pour la planification d'autocrafting AE2 sur DAG pur.
  *
  * <p>Contrairement à la simulation récursive par arbre d'AE2 ({@code CraftingTreeNode}/{@code CraftingTreeProcess})
  * qui explose sur les graphes en diamant ($O(b^d)$) ou boucle 1 par 1 sur les patterns multi-chemins et les
  * catalyseurs réutilisables ($O(N)$), ce solveur travaille exclusivement sur des tableaux primitifs plats :
  * <ol>
- *   <li>Vérifie l'acyclicité stricte du graphe de demande (algorithme de Kahn).</li>
- *   <li>Vérifie l'absence d'interblocage d'exécution pour tous les sous-produits / conteneurs retournés
- *       (aucun producteur de sous-produit {@code v} ne doit dépendre en demande du sous-produit {@code b}).</li>
- *   <li>Calcule un ordre topologique combiné garantissant que tous les consommateurs ET tous les producteurs
- *       de sous-produits d'un item {@code k} sont résolus avant {@code k}.</li>
+ *   <li>Vérifie l'acyclicité stricte du graphe de demande (algorithme de Kahn en $O(|V| + |E|)$).</li>
+ *   <li>Délègue à AE2 tout graphe réutilisant des sous-produits ou conteneurs retournés entre branches
+ *       (garantit l'absence d'interblocage mutuel entre branches sœurs, la monotonie stricte de {@code CRAFT_LESS}
+ *       et une complexité strictement linéaire).</li>
  *   <li>Propage la demande agrégée en une seule passe linéaire, indépendante de la quantité demandée {@code N}
  *       et du nombre de bytes.</li>
  * </ol>
@@ -193,15 +192,33 @@ public final class CraftingDagSolver {
     }
 
     /**
-     * Valide l'acyclicité du graphe de demande, vérifie l'absence de deadlock sur tous les sous-produits /
-     * conteneurs retournés, puis retourne un ordre topologique combiné (consommateurs et producteurs de
-     * sous-produits toujours évalués avant le nœud cible).
+     * Valide en temps strictement linéaire $O(|V| + |E|)$ que :
+     * 1. Aucun pattern ne réinjecte un sous-produit ou un conteneur retourné non identique dans un nœud du DAG
+     *    (évite les deadlocks mutuels entre branches sœurs, ex. A: X->Y et B: Y->X, ainsi que la non-monotonie
+     *    des arrondis par lot en mode CRAFT_LESS).
+     * 2. Le graphe de demande est strictement acyclique (tri topologique de Kahn).
      */
     @Nullable
     static int[] computeSafeTopologicalOrder(DagGraph g) {
         int n = g.nodeCount;
 
-        // Passe 1 : vérifier l'acyclicité du graphe de demande pur (Kahn)
+        // Passe 1 : rejeter tout graphe réutilisant des sous-produits ou conteneurs retournés entre branches
+        // (les patterns ayant des sorties secondaires NON consommées dans le DAG ont bypStart[p] == bypStart[p+1]
+        // et continuent donc de bénéficier pleinement de la voie rapide O(|V| + |E|) !).
+        for (int v = 0; v < n; v++) {
+            int p = g.producerPattern[v];
+            if (p < 0) continue;
+            if (g.bypStart[p] < g.bypStart[p + 1]) {
+                return null;
+            }
+            for (int e = g.inStart[p]; e < g.inStart[p + 1]; e++) {
+                if (g.inRemNode[e] >= 0) {
+                    return null;
+                }
+            }
+        }
+
+        // Passe 2 : vérifier l'acyclicité du graphe de demande pur (Kahn) en O(|V| + |E|)
         int[] demandInDeg = new int[n];
         for (int v = 0; v < n; v++) {
             int p = g.producerPattern[v];
@@ -236,130 +253,7 @@ public final class CraftingDagSolver {
                 }
             }
         }
-        if (visited != n) {
-            return null; // Cycle détecté dans le graphe de demande -> fallback AE2
-        }
-
-        // Vérifier s'il existe des sous-produits ou conteneurs retournés non identiques dans le DAG
-        boolean hasByproductEdges = false;
-        for (int v = 0; v < n && !hasByproductEdges; v++) {
-            int p = g.producerPattern[v];
-            if (p < 0) continue;
-            if (g.bypStart[p] < g.bypStart[p + 1]) {
-                hasByproductEdges = true;
-                break;
-            }
-            for (int e = g.inStart[p]; e < g.inStart[p + 1]; e++) {
-                if (g.inRemNode[e] >= 0) {
-                    hasByproductEdges = true;
-                    break;
-                }
-            }
-        }
-        if (!hasByproductEdges) {
-            return demandOrder; // Voie rapide : aucun sous-produit interne -> ordre topologique déjà prêt !
-        }
-
-        // Passe 2 : s'assurer qu'aucun producteur `v` ne dépend (directement ou transitivement) d'un
-        // sous-produit/conteneur `b` qu'il émet, sinon l'ordre d'exécution dans le CPU AE2 bloquerait.
-        int[] visitStamp = new int[n];
-        int[] dfsStack = new int[n];
-        int stamp = 1;
-        for (int v = 0; v < n; v++) {
-            int p = g.producerPattern[v];
-            if (p < 0) continue;
-            boolean hasAnyOut = g.bypStart[p] < g.bypStart[p + 1];
-            if (!hasAnyOut) {
-                for (int e = g.inStart[p]; e < g.inStart[p + 1]; e++) {
-                    if (g.inRemNode[e] >= 0) {
-                        hasAnyOut = true;
-                        break;
-                    }
-                }
-            }
-            if (!hasAnyOut) continue;
-
-            // Marque tous les descendants atteignables depuis `v` dans le graphe de demande pur
-            int curStamp = stamp++;
-            int sp = 0;
-            dfsStack[sp++] = v;
-            visitStamp[v] = curStamp;
-            while (sp > 0) {
-                int cur = dfsStack[--sp];
-                int cp = g.producerPattern[cur];
-                if (cp < 0) continue;
-                for (int e = g.inStart[cp]; e < g.inStart[cp + 1]; e++) {
-                    int u = g.inNode[e];
-                    if (visitStamp[u] != curStamp) {
-                        visitStamp[u] = curStamp;
-                        dfsStack[sp++] = u;
-                    }
-                }
-            }
-
-            for (int b = g.bypStart[p]; b < g.bypStart[p + 1]; b++) {
-                if (visitStamp[g.bypNode[b]] == curStamp) {
-                    return null; // Cycle de sous-produit (ex. A dépend de B et produit B) -> fallback AE2
-                }
-            }
-            for (int e = g.inStart[p]; e < g.inStart[p + 1]; e++) {
-                int rem = g.inRemNode[e];
-                if (rem >= 0 && visitStamp[rem] == curStamp) {
-                    return null; // Cycle de conteneur (ex. Seau d'eau <-> Seau vide) -> fallback AE2
-                }
-            }
-        }
-
-        // Passe 3 : tri topologique combiné (arêtes de demande + arêtes d'ordonnancement de sous-produits)
-        int[] combInDeg = new int[n];
-        for (int v = 0; v < n; v++) {
-            int p = g.producerPattern[v];
-            if (p < 0) continue;
-            for (int e = g.inStart[p]; e < g.inStart[p + 1]; e++) {
-                combInDeg[g.inNode[e]]++;
-                if (g.inRemNode[e] >= 0) {
-                    combInDeg[g.inRemNode[e]]++;
-                }
-            }
-            for (int b = g.bypStart[p]; b < g.bypStart[p + 1]; b++) {
-                combInDeg[g.bypNode[b]]++;
-            }
-        }
-
-        qHead = 0;
-        qTail = 0;
-        for (int v = 0; v < n; v++) {
-            if (combInDeg[v] == 0) {
-                queue[qTail++] = v;
-            }
-        }
-
-        int[] combinedOrder = new int[n];
-        visited = 0;
-        while (qHead < qTail) {
-            int v = queue[qHead++];
-            combinedOrder[visited++] = v;
-            int p = g.producerPattern[v];
-            if (p < 0) continue;
-            for (int e = g.inStart[p]; e < g.inStart[p + 1]; e++) {
-                int u = g.inNode[e];
-                if (--combInDeg[u] == 0) {
-                    queue[qTail++] = u;
-                }
-                int rem = g.inRemNode[e];
-                if (rem >= 0 && --combInDeg[rem] == 0) {
-                    queue[qTail++] = rem;
-                }
-            }
-            for (int b = g.bypStart[p]; b < g.bypStart[p + 1]; b++) {
-                int bn = g.bypNode[b];
-                if (--combInDeg[bn] == 0) {
-                    queue[qTail++] = bn;
-                }
-            }
-        }
-
-        return visited == n ? combinedOrder : null;
+        return visited == n ? demandOrder : null;
     }
 
     private static SolveOutcome evaluate(

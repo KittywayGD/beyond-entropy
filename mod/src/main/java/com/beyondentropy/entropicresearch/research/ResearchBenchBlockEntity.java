@@ -4,6 +4,7 @@ import com.beyondentropy.entropicresearch.advancement.ERTriggers;
 import com.beyondentropy.entropicresearch.registry.ERBlockEntities;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -108,6 +109,10 @@ public final class ResearchBenchBlockEntity extends BlockEntity implements MenuP
         return researching;
     }
 
+    public boolean isResearchingFor(UUID playerId, String researchId) {
+        return researching && playerId.equals(activePlayerId) && researchId.equals(activeResearchId);
+    }
+
     public void selectDelta(int delta) {
         if (researching) {
             return;
@@ -144,6 +149,12 @@ public final class ResearchBenchBlockEntity extends BlockEntity implements MenuP
 
         if (!directMatch && !swappedMatch) {
             player.displayClientMessage(Component.translatable("message.entropic_research.research_missing_samples"), true);
+            return false;
+        }
+
+        // Réserve atomiquement le couple (joueur, recherche) AVANT toute consommation d'échantillons
+        if (!savedData.tryReserve(serverLevel, player.getUUID(), def.id(), worldPosition)) {
+            player.displayClientMessage(Component.translatable("message.entropic_research.research_already_done"), true);
             return false;
         }
 
@@ -195,22 +206,37 @@ public final class ResearchBenchBlockEntity extends BlockEntity implements MenuP
 
         if (level instanceof ServerLevel serverLevel && completedId != null && ownerId != null) {
             ResearchSavedData savedData = ResearchSavedData.get(serverLevel.getServer());
-            savedData.markCompleted(ownerId, completedId);
+            boolean newlyCompleted = savedData.completeAndRelease(
+                    ownerId, completedId, GlobalPos.of(serverLevel.dimension(), worldPosition));
 
-            ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(ownerId);
-            if (player != null) {
-                ERTriggers.RESEARCH_COMPLETED.get().trigger(player, completedId);
-                ERResearches.byId(completedId).ifPresent(def ->
-                        player.displayClientMessage(
-                                Component.translatable(
-                                        "message.entropic_research.research_completed",
-                                        Component.translatable(def.titleKey())
-                                ),
-                                false
-                        )
-                );
+            if (newlyCompleted) {
+                ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(ownerId);
+                if (player != null) {
+                    ERTriggers.RESEARCH_COMPLETED.get().trigger(player, completedId);
+                    ERResearches.byId(completedId).ifPresent(def ->
+                            player.displayClientMessage(
+                                    Component.translatable(
+                                            "message.entropic_research.research_completed",
+                                            Component.translatable(def.titleKey())
+                                    ),
+                                    false
+                            )
+                    );
+                }
             }
         }
+    }
+
+    public void releaseActiveReservation(Level level, BlockPos pos) {
+        if (level instanceof ServerLevel serverLevel && researching && activePlayerId != null && activeResearchId != null) {
+            ResearchSavedData.get(serverLevel.getServer())
+                    .releaseReservation(activePlayerId, activeResearchId, GlobalPos.of(serverLevel.dimension(), pos));
+        }
+        this.researching = false;
+        this.progress = 0;
+        this.maxProgress = 0;
+        this.activeResearchId = null;
+        this.activePlayerId = null;
     }
 
     public void dropContents(Level level, BlockPos pos) {

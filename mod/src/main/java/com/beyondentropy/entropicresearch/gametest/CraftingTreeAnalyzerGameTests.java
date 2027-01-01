@@ -132,17 +132,17 @@ public final class CraftingTreeAnalyzerGameTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void dagSolverHandlesDiamondCatalystByproductAndEmitterExactly(GameTestHelper helper) {
-        // Nodes:
+    public static void dagSolverHandlesDiamondCatalystAndEmitterExactly(GameTestHelper helper) {
+        // Pure DAG (sans réutilisation de sous-produits entre branches) :
         // 0: Root (pat 0: 2*A + 3*B -> 1*Root)
-        // 1: A    (pat 1: 1*Shared + 1*Press[reusable] -> 1*A + 1*Byproduct[byp])
-        // 2: B    (pat 2: 2*Shared + 1*Byproduct -> 1*B)
+        // 1: A    (pat 1: 1*Shared + 1*Press[reusable] -> 1*A)
+        // 2: B    (pat 2: 2*Shared + 1*LeafB -> 1*B)
         // 3: Shared (pat 3: 4*Raw + 1000*Fluid -> 2*Shared), stock=5
         // 4: Press  (leaf), stock=1
-        // 5: Byproduct (leaf), stock=100
-        // 6: Raw (leaf), stock=100000
-        // 7: Fluid (canEmit=true, amountPerByte=1000), stock=0
-        long[] stock = {0, 0, 0, 5, 1, 100, 100_000, 0};
+        // 5: LeafB  (leaf), stock=300
+        // 6: Raw    (leaf), stock=100000
+        // 7: Fluid  (canEmit=true, amountPerByte=1000), stock=0
+        long[] stock = {0, 0, 0, 5, 1, 300, 100_000, 0};
         boolean[] canEmit = {false, false, false, false, false, false, false, true};
         int[] apb = {1, 1, 1, 1, 1, 1, 1, 1000};
         int[] prodPat = {0, 1, 2, 3, -1, -1, -1, -1};
@@ -155,9 +155,9 @@ public final class CraftingTreeAnalyzerGameTests {
         boolean[] inReusable = {false, false, false, true, false, false, false, false};
         int[] inRemNode = {-1, -1, -1, -1, -1, -1, -1, -1};
 
-        int[] bypStart = {0, 0, 1, 1, 1};
-        int[] bypNode = {5};
-        long[] bypAmt = {1};
+        int[] bypStart = {0, 0, 0, 0, 0};
+        int[] bypNode = {};
+        long[] bypAmt = {};
 
         CraftingDagSolver.DagGraph graph = new CraftingDagSolver.DagGraph(
                 8, 4, stock, canEmit, apb, prodPat, prodOut,
@@ -171,11 +171,87 @@ public final class CraftingTreeAnalyzerGameTests {
         helper.assertTrue(res.patternCrafts[0] == 100L && res.patternCrafts[1] == 200L
                         && res.patternCrafts[2] == 300L && res.patternCrafts[3] == 398L,
                 "Unexpected pattern craft counts: " + java.util.Arrays.toString(res.patternCrafts));
-        helper.assertTrue(res.used[3] == 5L && res.used[4] == 1L && res.used[5] == 100L && res.used[6] == 1592L,
-                "Unexpected usedItems (Press must be 1, Byproduct 100, Raw 1592): " + java.util.Arrays.toString(res.used));
+        helper.assertTrue(res.used[3] == 5L && res.used[4] == 1L && res.used[5] == 300L && res.used[6] == 1592L,
+                "Unexpected usedItems (Press must be 1, LeafB 300, Raw 1592): " + java.util.Arrays.toString(res.used));
         helper.assertTrue(res.emitted[7] == 398_000L,
                 "Expected 398000 mB emitted fluid, got " + res.emitted[7]);
         helper.assertTrue(res.bytes > 0L, "Bytes must be strictly positive");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void dagSolverDelegatesCrossBranchReturnsAndNonMonotonicByproducts(GameTestHelper helper) {
+        // Audit #1 : R -> A + B ; A: X -> Y ; B: Y -> X (deadlock mutuel entre branches sœurs).
+        // Doit déléguer à AE2 (null) aussi bien avec stock vide qu'avec 1x X initial.
+        CraftingDagSolver.DagGraph mutualEmpty = new CraftingDagSolver.DagGraph(
+                5, 3, new long[]{0, 0, 0, 0, 0}, new boolean[5], new int[]{1, 1, 1, 1, 1},
+                new int[]{0, 1, 2, -1, -1}, new long[]{1, 1, 1, 0, 0},
+                new int[]{0, 2, 3, 4}, new int[]{1, 2, 3, 4},
+                new long[]{1, 1, 1, 1}, new long[]{1, 1, 1, 1},
+                new boolean[4], new int[]{-1, -1, 4, 3},
+                new int[]{0, 0, 0, 0}, new int[0], new long[0], false
+        );
+        helper.assertTrue(CraftingDagSolver.solve(mutualEmpty, 1L, false) == null,
+                "Mutual cross-branch return deadlock (empty stock) must fall back to AE2");
+
+        CraftingDagSolver.DagGraph mutualSeeded = new CraftingDagSolver.DagGraph(
+                5, 3, new long[]{0, 0, 0, 1, 0}, new boolean[5], new int[]{1, 1, 1, 1, 1},
+                new int[]{0, 1, 2, -1, -1}, new long[]{1, 1, 1, 0, 0},
+                new int[]{0, 2, 3, 4}, new int[]{1, 2, 3, 4},
+                new long[]{1, 1, 1, 1}, new long[]{1, 1, 1, 1},
+                new boolean[4], new int[]{-1, -1, 4, 3},
+                new int[]{0, 0, 0, 0}, new int[0], new long[0], false
+        );
+        helper.assertTrue(CraftingDagSolver.solve(mutualSeeded, 1L, false) == null,
+                "Cross-branch return graph (seeded stock) must fall back to AE2");
+
+        // Audit #4 : R -> A + B ; 3 X -> 4 A en rendant 3 B ; stock(X)=6 (non monotone en CRAFT_LESS).
+        CraftingDagSolver.DagGraph nonMonoReturn = new CraftingDagSolver.DagGraph(
+                4, 2, new long[]{0, 0, 0, 6}, new boolean[4], new int[]{1, 1, 1, 1},
+                new int[]{0, 1, -1, -1}, new long[]{1, 4, 0, 0},
+                new int[]{0, 2, 3}, new int[]{1, 2, 3},
+                new long[]{1, 1, 1}, new long[]{1, 1, 3},
+                new boolean[3], new int[]{-1, -1, 2},
+                new int[]{0, 0, 0}, new int[0], new long[0], false
+        );
+        for (int req = 1; req <= 8; req++) {
+            helper.assertTrue(CraftingDagSolver.solve(nonMonoReturn, req, true) == null,
+                    "Non-monotonic return graph must delegate to AE2 for req=" + req);
+        }
+
+        // Même chose pour une sortie secondaire (bypNode) réutilisée entre branches
+        CraftingDagSolver.DagGraph reusedByproduct = new CraftingDagSolver.DagGraph(
+                4, 2, new long[]{0, 0, 0, 6}, new boolean[4], new int[]{1, 1, 1, 1},
+                new int[]{0, 1, -1, -1}, new long[]{1, 4, 0, 0},
+                new int[]{0, 2, 3}, new int[]{1, 2, 3},
+                new long[]{1, 1, 1}, new long[]{1, 1, 3},
+                new boolean[3], new int[]{-1, -1, -1},
+                new int[]{0, 0, 1}, new int[]{2}, new long[]{3}, false
+        );
+        helper.assertTrue(CraftingDagSolver.solve(reusedByproduct, 6L, true) == null,
+                "Graph reusing secondary byproduct across branches must delegate to AE2");
+
+        // Vérification exhaustive de monotonie CRAFT_LESS sur un DAG pur à arrondis par lots + catalyseur
+        // Root: 2*Mid + 1*Press -> 1*Root ; Mid: 5*Raw -> 3*Mid ; stock(Mid)=1, stock(Press)=1, stock(Raw)=47
+        CraftingDagSolver.DagGraph pureDag = new CraftingDagSolver.DagGraph(
+                4, 2, new long[]{0, 1, 1, 47}, new boolean[4], new int[]{1, 1, 1, 1},
+                new int[]{0, 1, -1, -1}, new long[]{1, 3, 0, 0},
+                new int[]{0, 2, 3}, new int[]{1, 2, 3},
+                new long[]{1, 1, 1}, new long[]{2, 1, 5},
+                new boolean[]{false, true, false}, new int[]{-1, -1, -1},
+                new int[]{0, 0, 0}, new int[0], new long[0], false
+        );
+        long exhaustiveMax = 0L;
+        for (long k = 1L; k <= 40L; k++) {
+            CraftingDagSolver.SolveResult r = CraftingDagSolver.solve(pureDag, k, false);
+            if (r != null && !r.simulation) {
+                exhaustiveMax = k;
+            }
+        }
+        CraftingDagSolver.SolveResult craftLess = CraftingDagSolver.solve(pureDag, 40L, true);
+        helper.assertTrue(craftLess != null && !craftLess.simulation && craftLess.finalAmount == exhaustiveMax,
+                "Pure DAG CRAFT_LESS (" + (craftLess != null ? craftLess.finalAmount : "null")
+                        + ") must match exhaustive max (" + exhaustiveMax + ")");
         helper.succeed();
     }
 

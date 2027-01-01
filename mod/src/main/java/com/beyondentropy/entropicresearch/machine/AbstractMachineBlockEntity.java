@@ -304,25 +304,77 @@ public abstract class AbstractMachineBlockEntity<R extends AbstractProcessingRec
     }
 
     private int computeParallelBatch(R recipe) {
-        if (!canInsertAllOutputs(recipe.outputs())) {
+        int maxPar = upgrades.maxParallel();
+        int maxByInputs = computeMaxInputBatch(recipe, maxPar);
+        if (maxByInputs <= 0) {
             return 0;
         }
-        int maxPar = upgrades.maxParallel();
-        if (maxPar <= 1) {
-            return 1;
+        return computeMaxOutputBatch(recipe.outputs(), maxByInputs);
+    }
+
+    /**
+     * Simule la consommation cumulée des entrées sur une copie des slots d'entrée afin d'éviter
+     * toute sur-estimation quand deux ingrédients se chevauchent ou partagent un slot.
+     */
+    private int computeMaxInputBatch(R recipe, int maxBatch) {
+        if (maxBatch <= 0) {
+            return 0;
         }
-        int available = maxPar;
-        for (IngredientWithCount required : recipe.inputs()) {
-            int total = 0;
-            for (int slot = 0; slot < inputSlotCount; slot++) {
-                ItemStack st = inventory.getStackInSlot(slot);
-                if (!st.isEmpty() && required.ingredient().test(st)) {
-                    total += st.getCount();
+        List<ItemStack> simInputs = new ArrayList<>(inputSlotCount);
+        for (int i = 0; i < inputSlotCount; i++) {
+            simInputs.add(inventory.getStackInSlot(i).copy());
+        }
+        int batches = 0;
+        List<IngredientWithCount> reqs = recipe.inputs();
+        for (int b = 0; b < maxBatch; b++) {
+            int[] matchedSlots = recipe.matchSlots(new MachineRecipeInput(simInputs));
+            if (matchedSlots == null) {
+                break;
+            }
+            for (int i = 0; i < reqs.size(); i++) {
+                int slot = matchedSlots[i];
+                ItemStack st = simInputs.get(slot);
+                st.shrink(reqs.get(i).count());
+                if (st.isEmpty()) {
+                    simInputs.set(slot, ItemStack.EMPTY);
                 }
             }
-            available = Math.min(available, total / Math.max(1, required.count()));
+            batches++;
         }
-        return Math.max(1, available);
+        return batches;
+    }
+
+    /**
+     * Simule l'insertion cumulée des sorties (y compris les sorties secondaires aléatoires au pire cas)
+     * sur une copie de l'inventaire de sortie afin de ne jamais facturer en FE un lot qui ne tiendra pas.
+     */
+    private int computeMaxOutputBatch(List<ChanceOutput> outputs, int maxBatch) {
+        if (maxBatch <= 0) {
+            return 0;
+        }
+        List<ItemStack> simulated = new ArrayList<>(outputSlotCount);
+        for (int i = 0; i < outputSlotCount; i++) {
+            simulated.add(inventory.getStackInSlot(inputSlotCount + i).copy());
+        }
+        int batches = 0;
+        for (int b = 0; b < maxBatch; b++) {
+            boolean fits = true;
+            for (ChanceOutput chanceOutput : outputs) {
+                ItemStack toInsert = chanceOutput.stack().copy();
+                if (toInsert.isEmpty()) {
+                    continue;
+                }
+                if (!simulateInsert(simulated, toInsert)) {
+                    fits = false;
+                    break;
+                }
+            }
+            if (!fits) {
+                break;
+            }
+            batches++;
+        }
+        return batches;
     }
 
     @Nullable

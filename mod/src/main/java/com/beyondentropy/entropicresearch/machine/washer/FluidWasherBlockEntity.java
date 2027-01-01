@@ -317,7 +317,6 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
 
     private int computeParallelBatch(FluidWashingRecipe recipe) {
         int available = upgrades.maxParallel();
-        if (available <= 1) return 1;
         ItemStack st = inventory.getStackInSlot(INPUT_SLOT);
         for (IngredientWithCount req : recipe.inputs()) {
             available = Math.min(available, st.getCount() / Math.max(1, req.count()));
@@ -325,7 +324,33 @@ public final class FluidWasherBlockEntity extends BlockEntity implements MenuPro
         if (!recipe.fluidInput().isEmpty()) {
             available = Math.min(available, fluidTank.getFluidAmount() / Math.max(1, recipe.fluidInput().getAmount()));
         }
-        return Math.max(1, available);
+        if (available <= 0) {
+            return 0;
+        }
+        return computeMaxOutputBatch(recipe.outputs(), available);
+    }
+
+    private int computeMaxOutputBatch(List<ChanceOutput> outputs, int maxBatch) {
+        List<ItemStack> sim = new ArrayList<>(2);
+        sim.add(inventory.getStackInSlot(OUTPUT_SLOT_0).copy());
+        sim.add(inventory.getStackInSlot(OUTPUT_SLOT_1).copy());
+        int batches = 0;
+        for (int b = 0; b < maxBatch; b++) {
+            boolean fits = true;
+            for (ChanceOutput out : outputs) {
+                ItemStack toInsert = out.stack().copy();
+                if (toInsert.isEmpty()) continue;
+                if (!simulateInsert(sim, toInsert)) {
+                    fits = false;
+                    break;
+                }
+            }
+            if (!fits) {
+                break;
+            }
+            batches++;
+        }
+        return batches;
     }
 
     private int findAffordableBatch(int baseEnergyPerTick, int maxBatch) {

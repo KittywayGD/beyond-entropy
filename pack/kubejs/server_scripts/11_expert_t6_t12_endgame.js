@@ -162,6 +162,36 @@ ServerEvents.recipes(event => {
             B: 'megacells:accumulation_processor',
             C: hasMek ? 'mekanism:ultimate_control_circuit' : 'entropic_research:arcane_processor_t5'
         }).id('beyond_entropy:expert/megacells_crafting_unit')
+
+        // Cellule Chimique Radioactive (T6 nucléaire, disponible dès la Fission — autorise aussi Spent Nuclear Waste)
+        if (hasMek && Platform.isLoaded('appmek')) {
+            event.remove({ id: 'megacells:crafting/radioactive_cell_component' })
+            event.shaped('megacells:radioactive_cell_component', [
+                'SAS',
+                'BGB',
+                'SCS'
+            ], {
+                S: 'entropic_research:shielded_casing',
+                A: 'entropic_research:arcane_processor_t5',
+                B: 'mekanism:radioactive_waste_barrel',
+                G: 'ae2:quartz_vibrant_glass',
+                C: 'ae2:cell_component_256k'
+            }).id('beyond_entropy:expert/megacells_radioactive_cell_component')
+
+            event.remove({ id: 'megacells:cells/standard/radioactive_chemical_cell' })
+            event.shaped('megacells:radioactive_chemical_cell', [
+                'RUR',
+                'HCH',
+                'ASA'
+            ], {
+                R: hasMekGen ? 'mekanismgenerators:reactor_glass' : 'ae2:quartz_vibrant_glass',
+                U: 'mekanism:ultimate_control_circuit',
+                H: 'mekanism:hdpe_sheet',
+                C: 'megacells:radioactive_cell_component',
+                A: 'mekanism:alloy_atomic',
+                S: 'entropic_research:shielded_casing'
+            }).id('beyond_entropy:expert/megacells_radioactive_chemical_cell')
+        }
     }
 
     // =========================================================================
@@ -1144,6 +1174,7 @@ ServerEvents.recipes(event => {
             ],
             ['avaritia:mek_creative_fluid_tank', 'mekanism:creative_fluid_tank', 'mekanism:ultimate_fluid_tank', null],
             ['avaritia:mek_creative_chemical_tank', 'mekanism:creative_chemical_tank', 'mekanism:ultimate_chemical_tank', null],
+            ['avaritia:mek_creative_bin', 'mekanism:creative_bin', 'mekanism:ultimate_bin', null],
             ['avaritia:de_creative_capacitor', 'draconicevolution:creative_capacitor', 'draconicevolution:chaotic_capacitor', null],
             ['avaritia:de_creative_op_capacitor', 'draconicevolution:creative_op_capacitor', 'draconicevolution:chaotic_core', null]
         ]

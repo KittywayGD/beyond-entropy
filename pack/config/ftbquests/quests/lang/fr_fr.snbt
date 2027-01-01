@@ -4377,7 +4377,7 @@
 		"Débloqué au &bPalier 6&r via les &eQuantum Coils&r et &dStabilized Plasma Cells&r :"
 		"- &bCellules 1M -> 256M&r pour Items, Fluides, Produits chimiques Mekanism, Mana et Source Ars Nouveau."
 		"- &aMEGA Bulk Item Cell&r + Decompression Module pour stocker une ressource à l'infini avec compression auto."
-		"- &eRadioactive Chemical Cell&r pour Polonium/Plutonium/Nuclear Waste Mekanism, plus les &dMEGA Crafting CPUs&r !"
+		"- &eRadioactive Chemical Cell&r (dispo dès le début du T6 avec la Fission !) pour Nuclear Waste, Polonium, Plutonium et &aSpent Nuclear Waste&r, plus les &dMEGA Crafting CPUs&r !"
 	]
 
 	quest.2000000000001042.title: "ME Requester (Maintien de stock T3)"
@@ -4434,5 +4434,13 @@
 		"- Stabilise les &bSpectrum Alloys&r dans le &5Stabilisateur quantique&r (T10, 458 752 FE/t, catalyseur Spacetime Anchor) : 4x Shining Alloy + 4x Enriched Spectrum + 1 000 mB Fluide temporel + 500 mB Plasma de quarks."
 		"- Crafte les &bInfinite Control Circuits&r avec Spectrum Alloys, Cosmic Circuits, &dMatrice de convergence éternelle T10&r, Crystal Matrix Ingots et Quantum Capacitors."
 		"- &62x Infinite Control Circuits&r sont désormais intégrés directement dans la &eGrande Convergence 9x9 de l'Infinity Catalyst&r !"
+	]
+
+	quest.2000000000005027.title: "Stockage nucléaire : Cellule chimique radioactive (T6)"
+	quest.2000000000005027.quest_subtitle: "Stocker les gaz radioactifs Mekanism directement dans AE2"
+	quest.2000000000005027.quest_desc: [
+		"Les cellules chimiques classiques d'Applied Mekanistics refusent les gaz radioactifs. Dès le &bPalier 6&r (en parallèle du Réacteur à Fission), fabrique le &eMEGA Radioactive Storage Component&r (Shielded Casings + Processeur arcanique T5 + 2x Radioactive Waste Barrels + Quartz Vibrant Glass + Composant 256k), puis la &eMEGA Radioactive Chemical Storage Cell&r (Reactor Glass + Ultimate Control Circuit + Feuilles HDPE + Atomic Alloys + Shielded Casing)."
+		"- Stocke jusqu'à &b2 048 seaux (256 bytes = 4 Waste Barrels)&r de n'importe quel élément radioactif Mekanism : &aNuclear Waste&r, &bPolonium&r, &dPlutonium&r, &cSpent Nuclear Waste&r (autorisé dans Beyond Entropy !) et isotopes de Mekanism Extras."
+		"- &eImportant :&r chaque cellule stocke &61 seul type de gaz radioactif&r et &cdoit être partitionnée dans un AE2 Cell Workbench&r avant de recevoir du gaz (consomme 250 AE/t dans un ME Drive)."
 	]
 }

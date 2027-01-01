@@ -95,6 +95,7 @@ CURSEFORGE_PROJECT_IDS: dict[str, int] = {
     "botany-trees": 411357,
     "brandons-core": 231382,
     "building-gadgets": 298187,
+    "cable-facades": 1140577,
     "cloth-config": 348521,
     "cobblegen-galore": 1108467,
     "codechicken-lib": 242818,
@@ -147,7 +148,10 @@ CURSEFORGE_PROJECT_IDS: dict[str, int] = {
     "mega-cells": 622112,
     "megacells": 622112,
     "mekanism": 268560,
+    "mekanism-extras": 1026040,
     "mekanism-generators": 268566,
+    "me-requester": 688367,
+    "merequester": 688367,
     "mezzconfig": 1689768,
     "modernfix": 790626,
     "mouse-tweaks": 60089,
@@ -203,6 +207,23 @@ CURSEFORGE_REQUIRED_EXTRA_DEPS: list[tuple[str, int]] = [
     ("patchouli", 306770),
     ("libx", 412525),
 ]
+
+# Mods dont les métadonnées Modrinth indiquent 'optional' mais qui sont strictement obligatoires
+# côté client ET serveur pour Beyond Entropy (scripts KubeJS, objets personnalisés au démarrage).
+FORCE_REQUIRED_ENV_SLUGS = {
+    "kubejs",
+    "rhino",
+}
+
+SLUG_ALIASES: dict[str, str] = {
+    "papyrus-config-lib": "supermartijn642s-config-lib",
+    "applied-energistics-2": "ae2",
+    "applied-flux": "appflux",
+    "bookshelf": "bookshelf-lib",
+    "codechicken-lib-1-8": "codechicken-lib",
+    "ferritecore": "ferrite-core",
+    "me-requester": "merequester",
+}
 
 # Sécurité supplémentaire en plus des métadonnées Modrinth (client_side / server_side)
 CLIENT_ONLY_SLUGS = {
@@ -269,9 +290,9 @@ if [ ! -f "run.sh" ]; then
     rm -f "$INSTALLER"
 fi
 
-if [ -f "install-server-mods.py" ] && [ ! -f ".mods-installed" ]; then
-    echo "[Beyond Entropy] Téléchargement des mods serveur Modrinth..."
-    python3 install-server-mods.py && touch .mods-installed
+if [ -f "install-server-mods.py" ]; then
+    echo "[Beyond Entropy] Vérification et téléchargement des mods serveur..."
+    python3 install-server-mods.py
 fi
 
 exec ./run.sh "$@"
@@ -293,22 +314,38 @@ if not exist eula.txt (
 if not exist run.bat (
     echo [Beyond Entropy] Installation de NeoForge %NEOFORGE_VERSION%...
     curl -fsSL "%INSTALLER_URL%" -o "%INSTALLER%"
+    if errorlevel 1 (
+        echo [ERREUR] Echec du telechargement de NeoForge.
+        pause
+        exit /b 1
+    )
     java -jar "%INSTALLER%" --installServer
+    if errorlevel 1 (
+        echo [ERREUR] Echec de l'installation de NeoForge.
+        pause
+        exit /b 1
+    )
     del /q "%INSTALLER%"
 )
 
-if exist install-server-mods.py if not exist .mods-installed (
-    echo [Beyond Entropy] Telechargement des mods serveur Modrinth...
-    python install-server-mods.py && type nul > .mods-installed
+if exist install-server-mods.py (
+    echo [Beyond Entropy] Verification et telechargement des mods serveur...
+    python install-server-mods.py
+    if errorlevel 1 (
+        echo [ERREUR] Installation des mods serveur incomplete. Corrige les erreurs ci-dessus avant de relancer.
+        pause
+        exit /b 1
+    )
 )
 
 call run.bat %*
 """
 
 INSTALL_SERVER_MODS_PY = r'''#!/usr/bin/env python3
-"""Télécharge les mods serveur Modrinth vérifiés par SHA-512 depuis server-mods.json."""
+"""Télécharge les mods serveur Modrinth (SHA-512) et vérifie tous les compléments CurseForge requis."""
 import hashlib
 import json
+import sys
 import urllib.request
 from pathlib import Path
 
@@ -323,11 +360,48 @@ def sha512(path: Path) -> str:
     return h.hexdigest()
 
 
-def main() -> None:
+def sha256_bytes(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def has_manual_jar(mods_dir: Path, entry: dict, existing_names: list[str]) -> bool:
+    target = str(entry.get("filename") or "").strip()
+    if target and (mods_dir / target).is_file():
+        return True
+    slug_prefix = str(entry.get("slug") or "").lower().replace("-", "").replace("_", "")
+    id_prefix = str(entry.get("id") or "").lower().replace("-", "").replace("_", "")
+    for name in existing_names:
+        norm = name.lower().replace("-", "").replace("_", "")
+        if target and name.lower() == target.lower():
+            return True
+        if id_prefix and len(id_prefix) >= 4 and norm.startswith(id_prefix):
+            return True
+        if slug_prefix and len(slug_prefix) >= 4 and norm.startswith(slug_prefix):
+            return True
+    return False
+
+
+def main() -> int:
     root = Path(__file__).resolve().parent
-    data = json.loads((root / "server-mods.json").read_text(encoding="utf-8"))
+    manifest_path = root / "server-mods.json"
+    raw_manifest = manifest_path.read_bytes()
+    manifest_hash = sha256_bytes(raw_manifest)
+    marker_path = root / ".mods-installed"
+    data = json.loads(raw_manifest.decode("utf-8"))
     mods_dir = root / "mods"
     mods_dir.mkdir(parents=True, exist_ok=True)
+
+    # Voie rapide : marqueur correspondant exactement à server-mods.json ET tous les fichiers présents
+    if marker_path.is_file() and marker_path.read_text(encoding="utf-8").strip() == manifest_hash:
+        all_mr_present = all((root / entry["path"]).is_file() for entry in data.get("files", []))
+        existing_jars = [p.name for p in mods_dir.glob("*.jar")]
+        all_cf_present = all(has_manual_jar(mods_dir, m, existing_jars) for m in data.get("curseforge_manual", []))
+        if all_mr_present and all_cf_present:
+            print("[OK] Tous les mods serveur sont déjà installés et à jour.")
+            return 0
+
+    if marker_path.is_file():
+        marker_path.unlink(missing_ok=True)
 
     for entry in data.get("files", []):
         dest = root / entry["path"]
@@ -350,15 +424,30 @@ def main() -> None:
             raise RuntimeError(f"Checksum mismatch for {dest.name}")
         tmp.replace(dest)
 
-    cf = data.get("curseforge_manual", [])
-    if cf:
-        print("\nMods CurseForge-only à ajouter manuellement dans mods/ :")
-        for m in cf:
-            print(f"  - {m['name']} : https://www.curseforge.com/minecraft/mc-mods/{m['slug']}")
+    existing_jars = [p.name for p in mods_dir.glob("*.jar")]
+    missing_cf = [m for m in data.get("curseforge_manual", []) if not has_manual_jar(mods_dir, m, existing_jars)]
+    if missing_cf:
+        print("\n[ERREUR] Mods CurseForge-only obligatoires manquants dans mods/ :", file=sys.stderr)
+        for m in missing_cf:
+            target = m.get("filename") or f"{m['slug']}.jar"
+            pid = m.get("project_id")
+            fid = m.get("file_id")
+            cf_ref = f" (CF {pid}/{fid})" if pid and fid else ""
+            print(
+                f"  - {m['name']} -> fichier attendu : {target}{cf_ref}\n"
+                f"    https://www.curseforge.com/minecraft/mc-mods/{m['slug']}",
+                file=sys.stderr,
+            )
+        print("\nCopie ces JAR dans mods/ puis relance le serveur.", file=sys.stderr)
+        return 1
+
+    marker_path.write_text(manifest_hash + "\n", encoding="utf-8")
+    print("[OK] Tous les mods serveur (Modrinth + CurseForge) sont présents et vérifiés.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
 '''
 
 
@@ -428,8 +517,13 @@ def resolve_modrinth_recursive(
         failed.append((slug, "No primary jar file"))
         return False
 
-    client_env = normalize_env_value(project.get("client_side"))
-    server_env = "unsupported" if slug in CLIENT_ONLY_SLUGS else normalize_env_value(project.get("server_side"))
+    client_env = "required" if slug in FORCE_REQUIRED_ENV_SLUGS else normalize_env_value(project.get("client_side"))
+    if slug in CLIENT_ONLY_SLUGS:
+        server_env = "unsupported"
+    elif slug in FORCE_REQUIRED_ENV_SLUGS:
+        server_env = "required"
+    else:
+        server_env = normalize_env_value(project.get("server_side"))
 
     resolved.append({
         "project_id": canonical_id,
@@ -498,11 +592,59 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def validate_modlock_against_manifest(manifest: dict, lock_data: dict) -> None:
+    """Refuse l'export si modlock.json omet des mods du manifeste ou contient des entrées non résolues."""
+    unresolved = lock_data.get("unresolved") or []
+    if unresolved:
+        sample = ", ".join(f"{u.get('slug')} ({u.get('reason')})" for u in unresolved[:8])
+        raise RuntimeError(f"modlock.json contient {len(unresolved)} mod(s) non résolu(s) : {sample}")
+
+    available = {
+        SLUG_ALIASES.get(f["slug"], f["slug"])
+        for f in (lock_data.get("modrinth_files", []) + lock_data.get("curseforge_manual", []))
+    }
+    missing = []
+    for mod in manifest.get("mods", []):
+        if mod.get("status") == "local":
+            continue
+        slug = mod.get("slug", "")
+        norm = SLUG_ALIASES.get(slug, slug)
+        if norm not in available:
+            missing.append(f"{mod.get('id', slug)} ({slug})")
+    if missing:
+        raise RuntimeError(
+            f"modlock.json est désynchronisé de modlist.json ({len(missing)} mod(s) manquant(s)) : "
+            f"{', '.join(missing[:10])}. Relance avec --lock pour régénérer les verrous."
+        )
+
+
+def enrich_curseforge_manual_with_cflock(curseforge_manual: list[dict], cflock_path: Path) -> None:
+    """Associe à chaque mod CurseForge-only son project_id, file_id et nom de fichier exact depuis cflock.json."""
+    if not cflock_path.is_file():
+        return
+    cf_files = json.loads(cflock_path.read_text(encoding="utf-8")).get("files", [])
+    by_pid = {int(f["projectID"]): f for f in cf_files if f.get("projectID")}
+    by_slug = {SLUG_ALIASES.get(f["slug"], f["slug"]): f for f in cf_files if f.get("slug")}
+    for m in curseforge_manual:
+        slug = m.get("slug", "")
+        pid = m.get("project_id") or CURSEFORGE_PROJECT_IDS.get(slug)
+        cf_entry = by_pid.get(int(pid)) if pid else None
+        if cf_entry is None:
+            cf_entry = by_slug.get(SLUG_ALIASES.get(slug, slug))
+        if cf_entry:
+            m["project_id"] = int(cf_entry["projectID"])
+            m["file_id"] = int(cf_entry["fileID"])
+            m["filename"] = cf_entry.get("filename", "")
+
+
 def resolve_or_load_mods(manifest: dict, lock_path: Path, use_lock: bool, write_lock: bool) -> dict:
+    cflock_path = lock_path.parent / "cflock.json"
     if use_lock:
         if not lock_path.is_file():
             raise FileNotFoundError(f"Lockfile introuvable : {lock_path} (lance d'abord avec --lock)")
-        return json.loads(lock_path.read_text(encoding="utf-8"))
+        lock_data = json.loads(lock_path.read_text(encoding="utf-8"))
+        validate_modlock_against_manifest(manifest, lock_data)
+        return lock_data
 
     mc_version = manifest["minecraft"]
     loader = manifest["loader"]
@@ -524,19 +666,45 @@ def resolve_or_load_mods(manifest: dict, lock_path: Path, use_lock: bool, write_
             if not ok:
                 if len(failed) > before:
                     failed.pop()
-                curseforge_manual.append({
+                entry = {
                     "id": mod["id"],
                     "name": mod["name"],
                     "slug": slug,
                     "category": mod.get("category", "misc"),
                     "client_only": slug in CLIENT_ONLY_SLUGS,
-                })
+                }
+                if mod.get("curseforge_id"):
+                    entry["project_id"] = int(mod["curseforge_id"])
+                curseforge_manual.append(entry)
+
+    # Assure également la présence des dépendances connues des mods CurseForge-only (FTB, Ars, Botania)
+    known_manual_slugs = {m["slug"] for m in curseforge_manual}
+    for extra_slug, extra_pid in CURSEFORGE_REQUIRED_EXTRA_DEPS:
+        if extra_slug in visited or extra_slug in known_manual_slugs:
+            continue
+        before = len(failed)
+        ok = resolve_modrinth_recursive(extra_slug, mc_version, loader, visited, resolved, failed)
+        if not ok:
+            if len(failed) > before:
+                failed.pop()
+            curseforge_manual.append({
+                "id": extra_slug.replace("-", "_"),
+                "name": extra_slug,
+                "slug": extra_slug,
+                "category": "library",
+                "client_only": extra_slug in CLIENT_ONLY_SLUGS,
+                "project_id": int(extra_pid),
+            })
+            known_manual_slugs.add(extra_slug)
+
+    enrich_curseforge_manual_with_cflock(curseforge_manual, cflock_path)
 
     # Dédoublonnage par chemin cible (au cas où deux dépendances pointent le même jar)
     dedup: dict[str, dict] = {}
     for entry in resolved:
         dedup[entry["path"]] = entry
     files = sorted(dedup.values(), key=lambda e: e["path"])
+    curseforge_manual.sort(key=lambda e: e["slug"])
 
     lock_data = {
         "schema": 1,
@@ -555,6 +723,8 @@ def resolve_or_load_mods(manifest: dict, lock_path: Path, use_lock: bool, write_
             f"Aucun mod Modrinth n'a pu être résolu (réseau indisponible ?). "
             f"Exemples d'erreurs : {sample}. Utilise --use-lock ou --skip-modrinth en mode hors-ligne."
         )
+
+    validate_modlock_against_manifest(manifest, lock_data)
 
     if write_lock:
         lock_path.write_text(json.dumps(lock_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -632,7 +802,8 @@ def build_mrpack(
                 "",
             ]
             for m in lock_data["curseforge_manual"]:
-                lines.append(f"- **{m['name']}** : https://www.curseforge.com/minecraft/mc-mods/{m['slug']}")
+                target = f" (`{m['filename']}`)" if m.get("filename") else ""
+                lines.append(f"- **{m['name']}**{target} : https://www.curseforge.com/minecraft/mc-mods/{m['slug']}")
             zf.writestr("overrides/CURSEFORGE_MODS.md", "\n".join(lines) + "\n")
             override_count += 1
 
@@ -729,9 +900,10 @@ def build_server_pack(
             "",
         ]
         if server_cf:
-            readme.append("Mods CurseForge-only à copier dans mods/ :")
+            readme.append("Mods CurseForge-only à copier dans mods/ (versions cibles exactes) :")
             for m in server_cf:
-                readme.append(f"  - {m['name']} : https://www.curseforge.com/minecraft/mc-mods/{m['slug']}")
+                target = f" [{m['filename']}]" if m.get("filename") else ""
+                readme.append(f"  - {m['name']}{target} : https://www.curseforge.com/minecraft/mc-mods/{m['slug']}")
         zf.writestr("README-SERVER.txt", "\n".join(readme) + "\n")
 
     return {

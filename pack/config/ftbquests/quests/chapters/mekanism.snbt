@@ -1420,5 +1420,38 @@
 			x: 22.5d
 			y: 0.0d
 		}
+		{
+			dependencies: ["2000000000005017"]
+			id: "2000000000005027"
+			optional: true
+			rewards: [
+				{
+					id: "4000000000502701"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3000000000502701"
+					item: {
+						count: 1
+						id: "megacells:radioactive_cell_component"
+					}
+					type: "item"
+				}
+				{
+					id: "3000000000502702"
+					item: {
+						count: 1
+						id: "megacells:radioactive_chemical_cell"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -4.5d
+		}
 	]
 }

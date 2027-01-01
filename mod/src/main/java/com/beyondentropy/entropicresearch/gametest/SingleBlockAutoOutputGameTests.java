@@ -12,6 +12,7 @@ import com.beyondentropy.entropicresearch.machine.press.MechanicalPressBlockEnti
 import com.beyondentropy.entropicresearch.machine.reactor.ChemicalReactorBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamBoilerBlockEntity;
 import com.beyondentropy.entropicresearch.machine.steam.SteamTurbineBlockEntity;
+import com.beyondentropy.entropicresearch.machine.upgrade.UpgradeType;
 import com.beyondentropy.entropicresearch.machine.washer.FluidWasherBlockEntity;
 import com.beyondentropy.entropicresearch.material.ERMaterials;
 import com.beyondentropy.entropicresearch.material.MaterialForm;
@@ -430,6 +431,49 @@ public final class SingleBlockAutoOutputGameTests {
             helper.assertTrue(recipes.getRecipeFor(RecipeType.BLASTING, input, level).isPresent(),
                     "Early dust must keep vanilla blasting recipe: " + dust);
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void parallelCrusherNeverOverbillsWhenOutputSlotsAreNearlyFull(GameTestHelper helper) {
+        // Régression Audit #2 : Broyeur parallèle T1 (x2) avec 63 graviers + 64 terres en sortie.
+        // Avec 1 OU 2 pierres en entrée, seule 1 sortie tient -> la machine doit facturer EXACTEMENT 800 FE dans les deux cas.
+        for (int n = 1; n <= 2; n++) {
+            BlockPos p = new BlockPos(n * 2, 2, 4);
+            helper.setBlock(p, ERBlocks.CRUSHER.get());
+            CrusherBlockEntity crusher = helper.getBlockEntity(p);
+            crusher.getUpgrades().tryInstall(UpgradeType.PARALLEL_T1);
+            crusher.getInventory().setStackInSlot(CrusherBlockEntity.INPUT_SLOT, new ItemStack(Items.COBBLESTONE, n));
+            crusher.getInventory().setStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY, new ItemStack(Items.GRAVEL, 63));
+            crusher.getInventory().setStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_SECONDARY, new ItemStack(Items.DIRT, 64));
+            var energy = crusher.getEnergyStorage(null);
+            int start = energy.receiveEnergy(4096, false);
+            tickCrusher(helper, p, crusher, 40);
+            int spent = start - energy.getEnergyStored();
+            int remaining = crusher.getInventory().getStackInSlot(CrusherBlockEntity.INPUT_SLOT).getCount();
+            int gravel = crusher.getInventory().getStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY).getCount();
+            helper.assertTrue(spent == 800,
+                    "Parallel crusher must bill 800 FE when only 1 output fits (inputs=" + n + "), got " + spent);
+            helper.assertTrue(remaining == n - 1 && gravel == 64,
+                    "Expected remaining=" + (n - 1) + " and gravel=64, got rem=" + remaining + ", gravel=" + gravel);
+        }
+
+        // Quand le 2e slot de sortie est libre (63 graviers + vide), le lot x2 complet doit tourner (1600 FE, 0 restant, 65 graviers)
+        BlockPos p2 = new BlockPos(6, 2, 4);
+        helper.setBlock(p2, ERBlocks.CRUSHER.get());
+        CrusherBlockEntity c2 = helper.getBlockEntity(p2);
+        c2.getUpgrades().tryInstall(UpgradeType.PARALLEL_T1);
+        c2.getInventory().setStackInSlot(CrusherBlockEntity.INPUT_SLOT, new ItemStack(Items.COBBLESTONE, 2));
+        c2.getInventory().setStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY, new ItemStack(Items.GRAVEL, 63));
+        var e2 = c2.getEnergyStorage(null);
+        int start2 = e2.receiveEnergy(4096, false);
+        tickCrusher(helper, p2, c2, 40);
+        int spent2 = start2 - e2.getEnergyStored();
+        int rem2 = c2.getInventory().getStackInSlot(CrusherBlockEntity.INPUT_SLOT).getCount();
+        int totalGravel = c2.getInventory().getStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_PRIMARY).getCount()
+                + c2.getInventory().getStackInSlot(CrusherBlockEntity.OUTPUT_SLOT_SECONDARY).getCount();
+        helper.assertTrue(spent2 == 1600 && rem2 == 0 && totalGravel == 65,
+                "Expected full x2 batch (1600 FE, 0 rem, 65 gravel), got FE=" + spent2 + ", rem=" + rem2 + ", gravel=" + totalGravel);
         helper.succeed();
     }
 
