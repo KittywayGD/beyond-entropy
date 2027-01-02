@@ -195,6 +195,7 @@ PINNED_MODRINTH_VERSIONS: dict[str, str] = {
 }
 PINNED_CURSEFORGE_FILES: dict[int, int] = {
     438332: 5546996,
+    412525: 8813062,
 }
 
 # Dépendances requises des mods CurseForge-only (FTB, Botania Revived, Powah).
