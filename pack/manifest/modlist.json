@@ -1,6 +1,6 @@
 {
   "name": "Beyond Entropy",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "minecraft": "1.21.1",
   "loader": "neoforge",
   "loaderVersion": "21.1.268",
